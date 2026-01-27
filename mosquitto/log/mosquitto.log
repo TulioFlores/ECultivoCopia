@@ -41,3 +41,17 @@
 1769532337: Saving in-memory database to /mosquitto/data//mosquitto.db.
 1769532691: mosquitto version 2.0.22 terminating
 1769532691: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1769534586: mosquitto version 2.0.22 starting
+1769534586: Config loaded from /mosquitto/config/mosquitto.conf.
+1769534586: Opening ipv4 listen socket on port 1883.
+1769534586: Opening ipv6 listen socket on port 1883.
+1769534586: mosquitto version 2.0.22 running
+1769534655: mosquitto version 2.0.22 terminating
+1769534655: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1769534689: mosquitto version 2.0.22 starting
+1769534689: Config loaded from /mosquitto/config/mosquitto.conf.
+1769534689: Opening ipv4 listen socket on port 1883.
+1769534689: Opening ipv6 listen socket on port 1883.
+1769534689: mosquitto version 2.0.22 running
+1769534795: mosquitto version 2.0.22 terminating
+1769534795: Saving in-memory database to /mosquitto/data//mosquitto.db.
