@@ -29,6 +29,7 @@ services:
       - POSTGRES_DB=smart_ecultivo
     volumes:
       - timescale_data:/var/lib/postgresql/data
+      - /database/init.sql:/docker-entrypoint-initdb.d/init.sql
 
   # 3. MQTT Mosquitto
   mosquitto:

@@ -1,0 +1,59 @@
+# 🌱 Smart E-Cultivo - Proyecto IoT
+
+Este repositorio contiene todo el código fuente del proyecto: Backend, Base de Datos, Configuración MQTT, Firmware del ESP32 y la App Móvil.
+
+## 📋 1. Requisitos Previos
+Antes de empezar, asegúrate de tener instalado lo siguiente en tu computadora:
+
+1.  **Docker Desktop:** [Descargar aquí](https://www.docker.com/products/docker-desktop/) (Necesario para correr el servidor y la BD).
+2.  **Git:** [Descargar aquí](https://git-scm.com/downloads).
+3.  **VS Code:** [Descargar aquí](https://code.visualstudio.com/).
+4.  **DBeaver (Community):** [Descargar aquí](https://dbeaver.io/download/) (Para ver la base de datos).
+5.  **Node.js (LTS):** [Descargar aquí](https://nodejs.org/) (Necesario para que VS Code reconozca el código, aunque Docker se encarga de ejecutarlo).
+
+---
+
+## 🚀 2. Instalación y Puesta en Marcha (Paso a Paso)
+
+Sigue estos pasos la primera vez que descargues el proyecto.
+
+### Paso A: Clonar el repositorio
+Abre tu terminal (PowerShell, CMD o Terminal de Mac) y ejecuta:
+
+    ```bash
+    git clone <URL_DEL_REPOSITORIO_AQUI>
+    cd nombre-del-repo
+    ```
+
+### Paso B: Encender los Servidores
+Desde la raíz del proyecto (donde está docker-compose.yml):
+```bash
+Bashdocker-compose up -d
+```
+
+⏳ Espera unos minutos. Esto descargará e instalará Backend, Base de Datos y MQTT.
+
+### Paso C: Inicializar la Base de Datos
+1. Abre DBeaver.
+2. Crea una conexión PostgreSQL con estos datos:
+    Host: localhostPort: 5433
+    Database: smart_ecultivo
+    Username: user
+    Password: 1234
+3. Conecta y abre un Editor SQL.
+4. Abre el archivo database/init.sql (que está en este proyecto), copia el contenido, pégalo en DBeaver y ejecútalo.
+
+## 🛠️ 3. Guía de Comandos (Cheat Sheet)
+
+Ejecuta estos comandos siempre desde la terminal en la raíz del proyecto.
+🟢 Comandos Básicos (Día a Día)
+Comando ¿Qué hace? ¿Cuándo usarlo? 
+"docker-compose up -d" Levanta todo el sistema en segundo plano. Al empezar a trabajar.
+"docker-compose down"  Apaga y elimina los contenedores (guarda los datos). Al terminar tu jornada para liberar RAM.
+"docker-compose logs -f" api Muestra la consola del Backend en tiempo real. Cuando quieras ver console.log o errores.
+"docker-compose restart api" Reinicia solo el backend. Si el servidor se trabó y no responde.
+🟠 Comandos de Desarrollo (Cambios y Mantenimiento)
+Comando ¿Qué hace?  ¿Cuándo usarlo?
+"docker-compose up -d --build" Reconstruye los contenedores. Obligatorio después de instalar una nueva librería (npm install).
+"docker-compose down -v"⚠️ NUCLEAR: Apaga todo y BORRA la base de datos. Si la BD se corrompió o quieres empezar de cero (development).
+"docker-compose build --no-cache api" Fuerza una reinstalación limpia desde cero.Si te sale error module not found o nodemon not found.
