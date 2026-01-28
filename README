@@ -43,7 +43,10 @@ Bashdocker-compose up -d
 3. Conecta y abre un Editor SQL.
 4. Abre el archivo database/init.sql (que está en este proyecto), copia el contenido, pégalo en DBeaver y ejecútalo.
 
-## 🛠️ 3. Guía de Comandos (Cheat Sheet)
+## 3. Inicializar landing, expo-app y backend
+Recuerden hacer el respectivo npm install
+
+## 🛠️ 4. Guía de Comandos (Cheat Sheet)
 
 Ejecuta estos comandos siempre desde la terminal en la raíz del proyecto.
 🟢 Comandos Básicos (Día a Día)
