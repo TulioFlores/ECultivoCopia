@@ -17,11 +17,13 @@ export default function RootLayout() {
           headerStyle: {
             backgroundColor: "#F9FAFB", // Un gris muy suave
           },
+          headerShown:false,
           headerShadowVisible: false, // Quita la línea de sombra fea del header nativo
           headerTintColor: "#10B981", // Color de los botones de "Atrás" (Tu verde Brand)
           headerTitleStyle: {
             fontWeight: "bold",
           },
+          
         }}
       >
         {/* 1. Pantalla de Login (index) - Sin Header */}
@@ -36,7 +38,7 @@ export default function RootLayout() {
         {/* 2. Grupo de Pestañas (Dashboard, Plantas, etc) - Sin Header del Stack */}
         {/* El propio layout de (tabs) se encargará de su header */}
         <Stack.Screen 
-          name="(tabs)" 
+          name="tabs" 
           options={{ 
             headerShown: false 
           }} 
