@@ -59,7 +59,7 @@ const PlantDetailCard = ({
       <View className="h-[1px] bg-gray-100 w-full mb-5" />
 
       {/* 3. Información Técnica (Grid) */}
-      <View className="flex-col gap-4">
+      <View className="flex-col gap-4 md:flex-row md:justify-around ">
         
         {/* Fila MAC Address */}
         <View className="flex-row items-center">

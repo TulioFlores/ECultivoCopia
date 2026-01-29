@@ -6,6 +6,7 @@ import  {SensorCard} from '../../components/SensorCard';
 import  {IrrigationPanel} from '../../components/IrrigationPanel'; 
 import  PlantDetailCard from '../../components/PlantDetailCard';
 import {StatusBanner} from '../../components/StatusBanner';
+import { SENSORS_DATA } from '../../scripts/DatosSensors';
 export default function PlantDetail() {
   const router = useRouter();
 
@@ -53,11 +54,20 @@ export default function PlantDetail() {
                           </Pressable>
                       </View>
 
-                      <View className="flex-row flex-wrap justify-between ">
-                          <SensorCard icon="droplet" label="Humedad Suelo" value="68%" color="text-blue-500" />
-                          <SensorCard icon="thermometer" label="Temperatura" value="24°C" color="text-orange-500" />
-                          <SensorCard icon="sun" label="Luz" value="850 lux" color="text-yellow-500" />
-                          <SensorCard icon="wind" label="Humedad Aire" value="62%" color="text-teal-500" />
+                      <View className="flex-row  w-full">
+                          <View className="flex-row flex-wrap w-full">
+                              {SENSORS_DATA.map((sensor) => (
+                                  <View key={sensor.id} className="w-1/2 md:w-1/4 p-2">
+                                      <SensorCard
+                                          icon={sensor.icon}
+                                          label={sensor.label}  
+                                          value={sensor.value}
+                                          color={sensor.color}
+                                      />
+                                  </View>
+                              ))}
+
+                          </View>
                       </View>
                   </View>
 
