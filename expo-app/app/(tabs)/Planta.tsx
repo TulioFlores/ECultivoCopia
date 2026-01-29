@@ -27,7 +27,7 @@ export default function PlantDetail() {
                     
                   {/* --- Main Info Card --- */}
                   <View className="md:h-2/4  h-screen">
-                      <View className="flex-col md:flex-row gap-6 items-start md:h-full">
+                      <View className="flex-col md:flex-row gap-6 items-start md:h-full h-4/6">
                           <View className="w-full md:flex-1 h-full">
                               <PlantDetailCard
                                   name="Basil Plant #12"
@@ -38,7 +38,7 @@ export default function PlantDetail() {
                               />
                           </View>
 
-                          <View className="w-full md:w-1/4 md:h-full">
+                          <View className="w-full md:w-1/4 md:h-full h-auto">
                               <StatusBanner status="Healthy" />
                           </View>
 
