@@ -7,6 +7,7 @@ import  {IrrigationPanel} from '../../components/IrrigationPanel';
 import  PlantDetailCard from '../../components/PlantDetailCard';
 import {StatusBanner} from '../../components/StatusBanner';
 import { SENSORS_DATA } from '../../scripts/DatosSensors';
+import { Link } from 'expo-router';
 export default function PlantDetail() {
   const router = useRouter();
 
@@ -49,9 +50,9 @@ export default function PlantDetail() {
                   <View className="bg-white p-4 rounded-2xl shadow-sm">
                       <View className="flex-row justify-between items-center mb-4">
                           <Text className="text-lg font-bold text-gray-800">Lecturas Actuales</Text>
-                          <Pressable>
-                              <Text className="text-brand text-sm font-medium">Ver Historial</Text>
-                          </Pressable>
+                          <Link href="/AnalyticsScreen" className="text-brand text-sm font-medium">
+                              Ver Historial
+                          </Link>
                       </View>
 
                       <View className="flex-row  w-full">
