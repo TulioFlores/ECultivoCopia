@@ -8,6 +8,10 @@ export const AreaChartComponent = ({ data, color }: { data: any[], color: string
       data={data}
       areaChart
       curved
+      maxValue={300}
+      noOfSections={20}
+      stepValue={20}
+      yAxisLabelSuffix="%"
       color={color}
       startFillColor={color}
       endFillColor="#ffffff"
@@ -35,10 +39,12 @@ export const AreaChartComponent = ({ data, color }: { data: any[], color: string
         radius: 6,
         pointerLabelWidth: 100,
         pointerLabelHeight: 90,
+        shiftPointerLabelY: 30, 
+        shiftPointerLabelX: 30,
         activatePointersOnLongPress: false,
         autoAdjustPointerLabelPosition: false,
         pointerLabelComponent: (items: any) => (
-          <View className="bg-slate-800 p-2 rounded-lg items-center justify-center -ml-4 shadow-md">
+          <View className="bg-slate-800 p-2 rounded-lg items-center justify-center -ml-4 shadow-md" >
              <Text className="text-white text-xs font-bold">{items[0].value}</Text>
           </View>
         ),

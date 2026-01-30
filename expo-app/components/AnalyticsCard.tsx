@@ -35,7 +35,7 @@ export const AnalyticsCard = ({ title, value, unit, status, icon, iconColor, chi
       </View>
 
       {/* Contenedor del Gráfico */}
-      <View className="overflow-hidden">
+      <View className="overflow-visible">
         {children}
       </View>
 

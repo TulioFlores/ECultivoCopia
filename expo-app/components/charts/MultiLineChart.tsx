@@ -30,7 +30,7 @@ export const MultiLineChartComponent = () => {
             pointerStripWidth: 2,
             radius: 6,
             pointerLabelComponent: (items: any) => (
-              <View className="bg-white border border-gray-200 p-2 rounded shadow flex-row gap-2 -ml-6">
+              <View className="bg-white border border-gray-200 p-2 rounded shadow flex-row gap-2 -ml-16">
                  <Text className="text-red-500 font-bold">{items[0].value}°</Text>
                  <Text className="text-blue-500 font-bold">{items[1]?.value}%</Text>
               </View>
