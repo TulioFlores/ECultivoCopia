@@ -7,21 +7,20 @@ interface SensorCardProps {
   icon: keyof typeof Feather.glyphMap; // Esto valida que el icono exista
   label: string;
   value: string;
-  iconColor?: string; // Código Hex (ej: #3B82F6)
-  color: String;
+  color: string;
 }
 
 export const SensorCard = ({ 
   icon, 
   label, 
   value, 
-  iconColor = "#10B981" // Verde por defecto si no pasas nada
+  color // Verde por defecto si no pasas nada
 }: SensorCardProps) => {
   return (
-    <View className="bg-gray-50 rounded-xl p-4 items-center justify-center w-[48%] mb-4">
+    <View className="bg-gray-50 rounded-xl p-4 items-center justify-center  mb-4">
       {/* Círculo blanco detrás del icono */}
       <View className="mb-2 bg-white p-2 rounded-full shadow-sm">
-        <Feather name={icon} size={20} color={iconColor} />
+        <Feather name={icon} size={20} color={color} />
       </View>
       
       {/* Textos */}

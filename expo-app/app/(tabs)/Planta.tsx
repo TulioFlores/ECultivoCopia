@@ -6,6 +6,8 @@ import  {SensorCard} from '../../components/SensorCard';
 import  {IrrigationPanel} from '../../components/IrrigationPanel'; 
 import  PlantDetailCard from '../../components/PlantDetailCard';
 import {StatusBanner} from '../../components/StatusBanner';
+import { SENSORS_DATA } from '../../scripts/DatosSensors';
+import { Link } from 'expo-router';
 export default function PlantDetail() {
   const router = useRouter();
 
@@ -27,7 +29,7 @@ export default function PlantDetail() {
                     
                   {/* --- Main Info Card --- */}
                   <View className="md:h-2/4  h-screen">
-                      <View className="flex-col md:flex-row gap-6 items-start md:h-full">
+                      <View className="flex-col md:flex-row gap-6 items-start md:h-full h-4/6">
                           <View className="w-full md:flex-1 h-full">
                               <PlantDetailCard
                                   name="Basil Plant #12"
@@ -38,7 +40,7 @@ export default function PlantDetail() {
                               />
                           </View>
 
-                          <View className="w-full md:w-1/4 md:h-full">
+                          <View className="w-full md:w-1/4 md:h-full h-auto">
                               <StatusBanner status="Healthy" />
                           </View>
 
@@ -48,16 +50,25 @@ export default function PlantDetail() {
                   <View className="bg-white p-4 rounded-2xl shadow-sm">
                       <View className="flex-row justify-between items-center mb-4">
                           <Text className="text-lg font-bold text-gray-800">Lecturas Actuales</Text>
-                          <Pressable>
-                              <Text className="text-brand text-sm font-medium">Ver Historial</Text>
-                          </Pressable>
+                          <Link href="/AnalyticsScreen" className="text-brand text-sm font-medium">
+                              Ver Historial
+                          </Link>
                       </View>
 
-                      <View className="flex-row flex-wrap justify-between ">
-                          <SensorCard icon="droplet" label="Humedad Suelo" value="68%" color="text-blue-500" />
-                          <SensorCard icon="thermometer" label="Temperatura" value="24°C" color="text-orange-500" />
-                          <SensorCard icon="sun" label="Luz" value="850 lux" color="text-yellow-500" />
-                          <SensorCard icon="wind" label="Humedad Aire" value="62%" color="text-teal-500" />
+                      <View className="flex-row  w-full">
+                          <View className="flex-row flex-wrap w-full">
+                              {SENSORS_DATA.map((sensor) => (
+                                  <View key={sensor.id} className="w-1/2 md:w-1/4 p-2">
+                                      <SensorCard
+                                          icon={sensor.icon}
+                                          label={sensor.label}  
+                                          value={sensor.value}
+                                          color={sensor.color}
+                                      />
+                                  </View>
+                              ))}
+
+                          </View>
                       </View>
                   </View>
 

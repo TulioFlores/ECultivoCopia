@@ -24,7 +24,7 @@ const PlantDetailCard = ({
     <View className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 h-full">
       
       {/* 1. Imagen Principal */}
-      <View className="h-3/5 rounded-2xl overflow-hidden bg-white relative">
+      <View className="md:h-3/5 h-3/6 rounded-2xl overflow-hidden bg-white relative">
         <Image
           source={ImageUrl}
           style={{
@@ -59,7 +59,7 @@ const PlantDetailCard = ({
       <View className="h-[1px] bg-gray-100 w-full mb-5" />
 
       {/* 3. Información Técnica (Grid) */}
-      <View className="flex-col gap-4">
+      <View className="flex-col gap-4 md:flex-row md:justify-around ">
         
         {/* Fila MAC Address */}
         <View className="flex-row items-center">
