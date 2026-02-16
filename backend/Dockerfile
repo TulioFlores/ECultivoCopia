@@ -17,4 +17,4 @@ COPY . .
 EXPOSE 3000
 
 # Usamos nodemon para que se reinicie si cambias código
-CMD ["npx", "nodemon", "src/index.js"]
+CMD ["npm", "start"]
