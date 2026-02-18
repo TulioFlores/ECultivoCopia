@@ -2,19 +2,16 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
-import {MoistureCard} from '../../components/AnalyticsGrafics/HumSuelo';
-import {SoilTempCard} from '../../components/AnalyticsGrafics/TempSuelo';
-import {Luminosidad} from '../../components/AnalyticsGrafics/Luminosidad';
-import {HumAire} from '../../components/AnalyticsGrafics/HumAire';
+import {MoistureCard} from '../../components/AnalyticsScreen/HumSuelo';
+import {SoilTempCard} from '../../components/AnalyticsScreen/TempSuelo';
+import {Luminosidad} from '../../components/AnalyticsScreen/Luminosidad';
+import {HumAire} from '../../components/AnalyticsScreen/HumAire';
+import { RangoTiempo, TimeRangeOption } from '../../components/AnalyticsScreen/RangoTiempo';
 import { Pressable } from 'react-native';
 export default function AnalyticsScreen() {
-    const [range, setRange] = useState('7d');
+    const [globalRange, setGlobalRange] = useState<TimeRangeOption>('30d');
     const router = useRouter();
-    // Datos Dummy
-    const moistureData = [{ value: 50 }, { value: 55 }, { value: 55 }, { value: 45 }, { value: 40 }, { value: 50 }, { value: 55 }];
-    const conductivityData = [{ value: 200 }, { value: 240 }, { value: 230 }, { value: 190 }, { value: 210 }, { value: 280 }, { value: 250 }];
-    const lightData = [{ value: 800 }, { value: 1200 }, { value: 1100 }, { value: 900 }, { value: 1600 }, { value: 1300 }, { value: 1000 }];
-    const macAddress = '24:0A:C4:00:01:10'; // La MAC de la planta actual
+    const macAddress = '24:0A:C4:00:01:10'; 
     return (
         <View className="flex-1 bg-gray-50">
 
@@ -37,25 +34,10 @@ export default function AnalyticsScreen() {
             <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
 
                 {/* SELECCIÓN DE RANGO DE TIEMPO */}
-                <View className="flex-row justify-between items-center mb-6">
-                    <View>
-                        <Text className="font-bold text-gray-700">Time Range</Text>
-                        <Text className="text-xs text-gray-400">Select period to analyze</Text>
-                    </View>
-                    <View className="flex-row bg-white border border-gray-200 rounded-lg p-1">
-                        {['24h', '7d', '30d'].map((item) => (
-                            <TouchableOpacity
-                                key={item}
-                                onPress={() => setRange(item)}
-                                className={`px-3 py-1.5 rounded-md ${range === item ? 'bg-green-50' : 'bg-transparent'}`}
-                            >
-                                <Text className={`text-xs font-semibold ${range === item ? 'text-green-700' : 'text-gray-500'}`}>
-                                    {item === '7d' ? 'Last 7 days' : item === '24h' ? 'Last 24h' : 'Last 30 days'}
-                                </Text>
-                            </TouchableOpacity>
-                        ))}
-                    </View>
-                </View>
+                    <RangoTiempo
+                        currentRange={globalRange} 
+                        onRangeChange={setGlobalRange}
+                    />
 
                 {/* GRID DE TARJETAS (Responsive con Flex-Wrap) */}
                 <View className="flex-row flex-wrap -mx-2">
@@ -63,22 +45,22 @@ export default function AnalyticsScreen() {
                     {/* 1. HUMEDAD SUELO */}
                     <View className="w-full lg:w-1/2 px-2 mb-4">
                         {/* ¡Un solo componente que trae sus datos, dibuja la tarjeta y dibuja la gráfica! */}
-                        <MoistureCard macAddress={macAddress} />
+                        <MoistureCard macAddress={macAddress} rango={globalRange}/>
                     </View>
 
                     {/* 2. TEMP SUELO */}
                     <View className="w-full lg:w-1/2 px-2">
-                        <SoilTempCard macAddress={macAddress}/>
+                        <SoilTempCard macAddress={macAddress} rango={globalRange}/>
                     </View>
 
                     {/* 3. LUZ (Barras) */}
                     <View className="w-full lg:w-1/2 px-2">
-                        <Luminosidad macAddress={macAddress}/>
+                        <Luminosidad macAddress={macAddress} rango={globalRange}/>
                     </View>
 
                     {/* 4. HUMEDAD AIRE*/}
                     <View className="w-full lg:w-1/2 px-2">
-                        <HumAire macAddress={macAddress}/>
+                        <HumAire macAddress={macAddress} rango={globalRange}/>
                     </View>
 
                 </View>

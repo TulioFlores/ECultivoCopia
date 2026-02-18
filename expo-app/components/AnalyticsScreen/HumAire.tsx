@@ -12,7 +12,7 @@ interface HumAireProps {
 export const HumAire = ({ 
   macAddress, 
   sensorCode = 'HUM_AIRE', // 👇 Código del sensor ajustado para el ambiente
-  rango = '30d' 
+  rango 
 }: HumAireProps) => {
   
   const [chartData, setChartData] = useState<{value: number, label: string}[]>([]);
