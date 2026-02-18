@@ -1,43 +1,41 @@
 import React from 'react';
 import { View, Text, Image } from 'react-native';
-import { Feather } from '@expo/vector-icons'; // Usamos Feather para los iconos de Wifi/Calendar
+import { Feather } from '@expo/vector-icons';
+import { StatusBanner } from './StatusBanner';
 
 interface PlantDetailCardProps {
-  name: string;
-  species: string;
-  macAddress: string;
-  registeredDate: string;
+  name?: string;
+  species?: string;
+  macAddress?: string;
+  registeredDate?: string;
   ImageUrl: any;
-  status?: 'Healthy' | 'Critical';
 }
 
-const PlantDetailCard = ({ 
+export const PlantDetailCard = ({ 
   name = "Basil Plant #12", 
   species = "Ocimum basilicum", 
   macAddress = "A4:CF:12:8E:6F:2D",
   registeredDate = "Nov 14, 2024",
   ImageUrl
- 
 }: PlantDetailCardProps) => {
 
   return (
-    <View className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 h-full">
+    <View className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 ">
       
       {/* 1. Imagen Principal */}
-      <View className="md:h-3/5 h-3/6 rounded-2xl overflow-hidden bg-white relative">
+      <View className="h-48 md:h-64 rounded-2xl overflow-hidden bg-white relative mb-5">
         <Image
           source={ImageUrl}
           style={{
-            width: 'auto',
+            width: '100%',
             height: '100%',
             resizeMode: 'contain'
           }}
         />
       </View>
         
-      
       {/* 2. Título y Especie */}
-      <View className="mb-6">
+      <View className="mb-5">
         <View className="flex-row justify-between items-start">
             <View>
                 <Text className="text-xl font-bold text-gray-900 mb-1">
@@ -46,7 +44,6 @@ const PlantDetailCard = ({
                 
                 <View className="flex-row items-center">
                 <Feather name="anchor" size={14} color="#10B981" style={{ marginRight: 6 }} /> 
-                {/* Nota: Usé 'anchor' como placeholder del ícono de planta, puedes usar MaterialCommunityIcons 'sprout' */}
                 <Text className="text-gray-500 italic text-sm">
                     {species}
                 </Text>
@@ -59,11 +56,12 @@ const PlantDetailCard = ({
       <View className="h-[1px] bg-gray-100 w-full mb-5" />
 
       {/* 3. Información Técnica (Grid) */}
-      <View className="flex-col gap-4 md:flex-row md:justify-around ">
+      {/* md:flex-row pone los 3 elementos lado a lado en web. flex-col los apila en móvil. gap-4 los separa. */}
+      <View className="flex-col md:flex-row md:items-center gap-4 w-full">
         
         {/* Fila MAC Address */}
-        <View className="flex-row items-center">
-          <View className="w-10 h-10 bg-blue-50 rounded-xl items-center justify-center mr-4">
+        <View className="flex-row justify-center items-center md:flex-1">
+          <View className="w-10 h-10 bg-blue-50 rounded-xl items-center justify-center mr-3">
             <Feather name="wifi" size={20} color="#3B82F6" />
           </View>
           <View>
@@ -73,8 +71,8 @@ const PlantDetailCard = ({
         </View>
 
         {/* Fila Fecha Registro */}
-        <View className="flex-row items-center">
-          <View className="w-10 h-10 bg-purple-50 rounded-xl items-center justify-center mr-4">
+        <View className="flex-row justify-center items-center md:flex-1">
+          <View className="w-10 h-10 bg-purple-50 rounded-xl items-center justify-center mr-3">
             <Feather name="calendar" size={20} color="#9333EA" />
           </View>
           <View>
@@ -83,6 +81,11 @@ const PlantDetailCard = ({
           </View>
         </View>
 
+        {/* Status Banner */}
+        <View className="md:flex-1">
+          <StatusBanner status='Healthy'/>
+        </View>
+        
       </View>
       
     </View>

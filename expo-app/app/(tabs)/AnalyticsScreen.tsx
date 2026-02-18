@@ -3,9 +3,9 @@ import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { AnalyticsCard } from '../../components/AnalyticsCard';
-import { AreaChartComponent } from '../../components/charts/LineChartComponent';
 import { BarChartComponent } from '../../components/charts/BarChartComponent';
-import { MultiLineChartComponent } from '../../components/charts/MultiLineChart';
+import {MoistureCard} from '../../components/AnalyticsGrafics/HumSuelo';
+import {SoilTempCard} from '../../components/AnalyticsGrafics/TempSuelo';
 import { Pressable } from 'react-native';
 export default function AnalyticsScreen() {
     const [range, setRange] = useState('7d');
@@ -14,7 +14,7 @@ export default function AnalyticsScreen() {
     const moistureData = [{ value: 50 }, { value: 55 }, { value: 55 }, { value: 45 }, { value: 40 }, { value: 50 }, { value: 55 }];
     const conductivityData = [{ value: 200 }, { value: 240 }, { value: 230 }, { value: 190 }, { value: 210 }, { value: 280 }, { value: 250 }];
     const lightData = [{ value: 800 }, { value: 1200 }, { value: 1100 }, { value: 900 }, { value: 1600 }, { value: 1300 }, { value: 1000 }];
-
+    const macAddress = '24:0A:C4:00:01:10'; // La MAC de la planta actual
     return (
         <View className="flex-1 bg-gray-50">
 
@@ -61,31 +61,26 @@ export default function AnalyticsScreen() {
                 <View className="flex-row flex-wrap -mx-2">
 
                     {/* 1. HUMEDAD SUELO */}
-                    <View className="w-full lg:w-1/2 px-2">
-                        <AnalyticsCard title="Soil Moisture" value="43.3" unit="%" status="Optimal" icon="droplet" iconColor="#0ea5e9">
-                            <AreaChartComponent data={moistureData} color="#10B981" />
-                        </AnalyticsCard>
+                    <View className="w-full lg:w-1/2 px-2 mb-4">
+                        {/* ¡Un solo componente que trae sus datos, dibuja la tarjeta y dibuja la gráfica! */}
+                        <MoistureCard macAddress={macAddress} />
                     </View>
 
-                    {/* 2. TEMP & HUMEDAD (Gráfico Doble) */}
+                    {/* 2. TEMP SUELO */}
                     <View className="w-full lg:w-1/2 px-2">
-                        <AnalyticsCard title="Temp & Humidity" value="21.9" unit="°C" status="Optimal" icon="thermometer" iconColor="#EF4444">
-                            <MultiLineChartComponent />
-                        </AnalyticsCard>
+                        <SoilTempCard macAddress={macAddress}/>
                     </View>
 
                     {/* 3. LUZ (Barras) */}
                     <View className="w-full lg:w-1/2 px-2">
-                        <AnalyticsCard title="Light Intensity" value="1306" unit="lux" status="Good" icon="sun" iconColor="#EAB308">
+                        <AnalyticsCard title="Luminosidad" value="1306" unit="lux" status="Good" icon="sun" iconColor="#EAB308">
                             <BarChartComponent data={lightData} />
                         </AnalyticsCard>
                     </View>
 
-                    {/* 4. CONDUCTIVIDAD (Area Violeta) */}
+                    {/* 4. HUMEDAD AIRE*/}
                     <View className="w-full lg:w-1/2 px-2">
-                        <AnalyticsCard title="Soil Conductivity" value="272.9" unit="µS/cm" status="Optimal" icon="zap" iconColor="#A855F7">
-                            <AreaChartComponent data={conductivityData} color="#A855F7" />
-                        </AnalyticsCard>
+                        
                     </View>
 
                 </View>

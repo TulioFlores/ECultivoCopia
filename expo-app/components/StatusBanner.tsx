@@ -3,42 +3,38 @@ import { View, Text } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 
 interface StatusBannerProps {
-  status: string; // Ej: 'Healthy'
+  status: string;
 }
 
 export const StatusBanner = ({ status }: StatusBannerProps) => {
   const isHealthy = status === 'Healthy';
 
-  return (
-    // CONTENEDOR ANCHO: w-full, fondo verde sólido, bordes redondeados
-    <View className={`w-full md:h-full min-h-36 md:min-h-96 flex-row items-center justify-between p-4 rounded-xl mb-4 flex md:flex-wrap ${
-      isHealthy ? 'bg-[#10B981]' : 'bg-red-500'
-    }`}>
-      
-      {/* Lado Izquierdo: Icono y Texto */}
-      <View className="flex-row items-center">
-        {/* Círculo translúcido para el icono */}
-        <View className="bg-white/20 p-2 rounded-full mr-3">
-            <Feather 
-                name={isHealthy ? "check-circle" : "alert-triangle"} 
-                size={24} 
-                color="white" 
-            />
-        </View>
-        
-        <View className=''>
-            <Text className="text-white text-xs opacity-90 uppercase tracking-wider">
-                Estado de la Planta
-            </Text>
-            <Text className="text-white font-bold text-xl">
-                {status}
-            </Text>
-        </View>
-      </View>
+  // Definimos los colores dependiendo del estado
+  const iconColor = isHealthy ? '#10B981' : '#EF4444'; // Verde (Emerald) o Rojo
+  const bgIconClass = isHealthy ? 'bg-green-50' : 'bg-red-50';
+  const textColorClass = isHealthy ? 'text-green-600' : 'text-red-600';
 
-      {/* Lado Derecho: Indicador visual (Opcional, ej: un pulso o icono pequeño) */}
-      <View className="bg-white/20 px-3 py-1 rounded-lg">
-         <Text className="text-white text-xs font-bold">ACTIVO</Text>
+  return (
+    // Estructura idéntica a sus hermanos (flex-row items-center)
+    <View className="flex-row justify-center items-center">
+      
+      {/* Caja del ícono (w-10 h-10, bordes redondeados, fondo clarito) */}
+      <View className={`w-10 h-10 rounded-xl items-center justify-center mr-3 ${bgIconClass}`}>
+        <Feather 
+            name={isHealthy ? "check-circle" : "alert-triangle"} 
+            size={20} 
+            color={iconColor} 
+        />
+      </View>
+      
+      {/* Textos (Mismas clases de Tailwind que "Device MAC" y "Registered") */}
+      <View>
+        <Text className="text-xs text-gray-400 font-medium">Status</Text>
+        
+        {/* Usamos el color de texto dinámico para que resalte un poco el estado */}
+        <Text className={`text-sm font-semibold ${textColorClass}`}>
+            {status}
+        </Text>
       </View>
 
     </View>

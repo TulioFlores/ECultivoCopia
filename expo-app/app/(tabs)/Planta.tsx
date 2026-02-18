@@ -5,7 +5,6 @@ import { Feather } from '@expo/vector-icons';
 import  {SensorCard} from '../../components/SensorCard'; 
 import  {IrrigationPanel} from '../../components/IrrigationPanel'; 
 import  PlantDetailCard from '../../components/PlantDetailCard';
-import {StatusBanner} from '../../components/StatusBanner';
 import { SENSORS_DATA } from '../../scripts/DatosSensors';
 import { Link } from 'expo-router';
 export default function PlantDetail() {
@@ -28,7 +27,7 @@ export default function PlantDetail() {
                   </View>
                     
                   {/* --- Main Info Card --- */}
-                  <View className="md:h-2/4  h-screen">
+                  <View className="">
                       <View className="flex-col md:flex-row gap-6 items-start md:h-full h-4/6">
                           <View className="w-full md:flex-1 h-full">
                               <PlantDetailCard
@@ -40,9 +39,6 @@ export default function PlantDetail() {
                               />
                           </View>
 
-                          <View className="w-full md:w-1/4 md:h-full h-auto">
-                              <StatusBanner status="Healthy" />
-                          </View>
 
                       </View>
                   </View>
