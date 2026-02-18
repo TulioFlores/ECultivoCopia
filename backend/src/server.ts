@@ -1,9 +1,11 @@
 // src/server.ts
 import express, { Request, Response } from 'express';
 import db from '../src/config/db.js'; // 👈 1. Importamos nuestra conexión
-
+import sensorRoutes from './routes/sensor.routes.js';
 const app = express();
 const port = process.env.PORT || 3000;
+app.use(express.json());
+app.use('/api/sensores', sensorRoutes);
 
 app.get('/', (req: Request, res: Response) => {
   res.json({ mensaje: "API de Smart ECultivo funcionando 🚀" });
