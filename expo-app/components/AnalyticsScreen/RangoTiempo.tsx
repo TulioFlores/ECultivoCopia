@@ -17,8 +17,8 @@ export const RangoTiempo = ({ currentRange, onRangeChange }: TimeRangeSelectorPr
 
           {/* Lado izquierdo: Textos */}
           <View>
-              <Text className="font-bold text-gray-700">Time Range</Text>
-              <Text className="text-xs text-gray-400">Select period to analyze</Text>
+              <Text className="font-bold text-gray-700">Rango de Tiempo</Text>
+              <Text className="text-xs text-gray-400">Selecciona el periodo</Text>
           </View>
 
           {/* Lado derecho: Contenedor de botones compactos */}
