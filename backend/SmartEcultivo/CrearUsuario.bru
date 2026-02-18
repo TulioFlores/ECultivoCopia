@@ -1,0 +1,24 @@
+meta {
+  name: CrearUsuario
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3000/api/usuarios/registro
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nombre": "Guillermo",
+    "email": "guillermo@smartcultivo.com",
+    "password": "mi_super_secreto_123"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
