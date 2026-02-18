@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
-import { LineChart } from "react-native-gifted-charts";
-import { LinearGradient, Stop } from 'react-native-svg';
+import { LineChartComponent } from '../charts/LineChartComponent' 
+
 // Si usas expo-icons o react-native-vector-icons, ajusta esta importación
 import { Feather } from '@expo/vector-icons'; 
 
@@ -108,56 +108,13 @@ export const SoilTempCard = ({
 
       {/* --- EL ÁREA DE LA GRÁFICA --- */}
       <View className="mt-2 -mx-2">
-        <LineChart
-          data={chartData}
-          areaChart
-          curved
-          maxValue={50} // Ajustado a 50 grados máximo
-          noOfSections={5} // Para dividir el eje Y en 0, 10, 20, 30, 40, 50
-          stepValue={10} 
-          yAxisLabelSuffix="°C"
-          color={color}
-          thickness={3}
-          
-          areaGradientId={gradientId}
-          areaGradientComponent={() => (
-            <LinearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={color} stopOpacity="0.2" />
-              <Stop offset="1" stopColor="#ffffff" stopOpacity="0.0" />
-            </LinearGradient>
-          )}
-          
-          hideDataPoints
-          hideRules={false}
-          rulesType="dashed"
-          rulesColor="#f3f4f6"
-          yAxisColor="transparent"
-          xAxisColor="transparent"
-          yAxisTextStyle={{ color: '#9ca3af', fontSize: 10 }}
-          xAxisLabelTextStyle={{ color: '#9ca3af', fontSize: 10 }}
-          height={180}
-          spacing={40}
-          initialSpacing={10}
-          
-          // Interacción táctil
-          pointerConfig={{
-            pointerStripHeight: 160,
-            pointerStripColor: 'lightgray',
-            pointerStripWidth: 2,
-            pointerColor: color,
-            radius: 6,
-            pointerLabelWidth: 80,
-            pointerLabelHeight: 40,
-            activatePointersOnLongPress: false,
-            autoAdjustPointerLabelPosition: false,
-            pointerLabelComponent: (items: any) => (
-              <View className="bg-slate-800 px-3 py-1 rounded-lg items-center justify-center -ml-4 shadow-md">
-                 {/* Aquí también cambiamos el sufijo al presionar a °C */}
-                 <Text className="text-white text-xs font-bold">{items[0].value}°C</Text>
-              </View>
-            ),
-          }}
-        />
+        <LineChartComponent 
+          data={chartData} 
+          color={color} 
+          maxValue={100} 
+          stepValue={20} 
+          suffix="%" 
+        />      
       </View>
 
     </View>

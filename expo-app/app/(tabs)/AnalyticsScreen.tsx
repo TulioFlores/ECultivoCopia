@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
-import { AnalyticsCard } from '../../components/AnalyticsCard';
-import { BarChartComponent } from '../../components/charts/BarChartComponent';
 import {MoistureCard} from '../../components/AnalyticsGrafics/HumSuelo';
 import {SoilTempCard} from '../../components/AnalyticsGrafics/TempSuelo';
+import {Luminosidad} from '../../components/AnalyticsGrafics/Luminosidad';
+import {HumAire} from '../../components/AnalyticsGrafics/HumAire';
 import { Pressable } from 'react-native';
 export default function AnalyticsScreen() {
     const [range, setRange] = useState('7d');
@@ -73,14 +73,12 @@ export default function AnalyticsScreen() {
 
                     {/* 3. LUZ (Barras) */}
                     <View className="w-full lg:w-1/2 px-2">
-                        <AnalyticsCard title="Luminosidad" value="1306" unit="lux" status="Good" icon="sun" iconColor="#EAB308">
-                            <BarChartComponent data={lightData} />
-                        </AnalyticsCard>
+                        <Luminosidad macAddress={macAddress}/>
                     </View>
 
                     {/* 4. HUMEDAD AIRE*/}
                     <View className="w-full lg:w-1/2 px-2">
-                        
+                        <HumAire macAddress={macAddress}/>
                     </View>
 
                 </View>

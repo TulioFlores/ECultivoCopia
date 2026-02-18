@@ -18,7 +18,8 @@ CREATE TABLE dispositivos (
     alias TEXT,
     estado_activo BOOLEAN DEFAULT TRUE,
     usuario_id UUID REFERENCES usuarios(id), -- Referencia con UUID
-    fecha_vinculacion TIMESTAMPTZ DEFAULT NOW()
+    fecha_vinculacion TIMESTAMPTZ DEFAULT NOW(),
+    image_url TEXT 
 );
 
 -- 3. CATÁLOGO DE SENSORES
