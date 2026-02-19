@@ -7,7 +7,7 @@ interface StatusBannerProps {
 }
 
 export const StatusBanner = ({ status }: StatusBannerProps) => {
-  const isHealthy = status === 'Healthy';
+  const isHealthy = status === 'Saludable';
 
   // Definimos los colores dependiendo del estado
   const iconColor = isHealthy ? '#10B981' : '#EF4444'; // Verde (Emerald) o Rojo
@@ -29,7 +29,7 @@ export const StatusBanner = ({ status }: StatusBannerProps) => {
       
       {/* Textos (Mismas clases de Tailwind que "Device MAC" y "Registered") */}
       <View>
-        <Text className="text-xs text-gray-400 font-medium">Status</Text>
+        <Text className="text-xs text-gray-400 font-medium">Estado</Text>
         
         {/* Usamos el color de texto dinámico para que resalte un poco el estado */}
         <Text className={`text-sm font-semibold ${textColorClass}`}>
