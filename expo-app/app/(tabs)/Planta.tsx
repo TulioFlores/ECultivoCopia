@@ -5,8 +5,8 @@ import { Feather } from '@expo/vector-icons';
 import  {SensorCard} from '../../components/SensorCard'; 
 import  {IrrigationPanel} from '../../components/IrrigationPanel'; 
 import  PlantDetailCard from '../../components/PlantDetailCard';
-import { SENSORS_DATA } from '../../scripts/DatosSensors';
 import { Link } from 'expo-router';
+import { SensorReadingsGrid } from '@/components/Planta/SensorsDataGrid';
 export default function PlantDetail() {
   const router = useRouter();
 
@@ -34,31 +34,10 @@ export default function PlantDetail() {
                           </View>
                       </View>
                   </View>
-                  {/* --- Sensor Readings Grid --- */}
-                  <View className="bg-white p-4 rounded-2xl shadow-sm">
-                      <View className="flex-row justify-between items-center mb-4">
-                          <Text className="text-lg font-bold text-gray-800">Lecturas Actuales</Text>
-                          <Link href="/AnalyticsScreen" className="text-brand text-sm font-medium">
-                              Ver Historial
-                          </Link>
-                      </View>
-
-                      <View className="flex-row  w-full">
-                          <View className="flex-row flex-wrap w-full">
-                              {SENSORS_DATA.map((sensor) => (
-                                  <View key={sensor.id} className="w-1/2 md:w-1/4 p-2">
-                                      <SensorCard
-                                          icon={sensor.icon}
-                                          label={sensor.label}  
-                                          value={sensor.value}
-                                          color={sensor.color}
-                                      />
-                                  </View>
-                              ))}
-
-                          </View>
-                      </View>
-                  </View>
+                    <SensorReadingsGrid 
+                        usuarioId="d196aced-b789-4bf4-8211-3fab2ba11846" 
+                        dispositivoId="53332e4c-c4d1-4d1e-8999-21c26ecbfa19" 
+                    />
 
                   {/* --- Irrigation Control (El footer verde) --- */}
                   <IrrigationPanel
