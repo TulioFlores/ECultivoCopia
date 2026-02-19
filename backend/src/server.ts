@@ -1,10 +1,17 @@
 // src/server.ts
 import express, { Request, Response } from 'express';
-import db from '../src/config/db.js'; // 👈 1. Importamos nuestra conexión
-
+import db from '../src/config/db.js'; 
+import cors from 'cors';
+import sensorRoutes from './routes/sensor.routes.js';
+import userRoutes from './routes/user.routes.js';
+import dispositivosRoutes from './routes/dispositivo.routes.js';
 const app = express();
 const port = process.env.PORT || 3000;
-
+app.use(express.json());
+app.use(cors());
+app.use('/api/usuarios', userRoutes);
+app.use('/api/sensores', sensorRoutes);
+app.use('/api/dispositivos', dispositivosRoutes);
 app.get('/', (req: Request, res: Response) => {
   res.json({ mensaje: "API de Smart ECultivo funcionando 🚀" });
 });

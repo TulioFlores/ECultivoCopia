@@ -5,7 +5,6 @@ import { Feather } from '@expo/vector-icons';
 import  {SensorCard} from '../../components/SensorCard'; 
 import  {IrrigationPanel} from '../../components/IrrigationPanel'; 
 import  PlantDetailCard from '../../components/PlantDetailCard';
-import {StatusBanner} from '../../components/StatusBanner';
 import { SENSORS_DATA } from '../../scripts/DatosSensors';
 import { Link } from 'expo-router';
 export default function PlantDetail() {
@@ -28,22 +27,11 @@ export default function PlantDetail() {
                   </View>
                     
                   {/* --- Main Info Card --- */}
-                  <View className="md:h-2/4  h-screen">
+                  <View className="">
                       <View className="flex-col md:flex-row gap-6 items-start md:h-full h-4/6">
                           <View className="w-full md:flex-1 h-full">
-                              <PlantDetailCard
-                                  name="Basil Plant #12"
-                                  species="Ocimum basilicum"
-                                  macAddress="A4:CF:12:8E:6F:2D"
-                                  registeredDate="Nov 14, 2024"
-                                  ImageUrl={require('../../assets/images/8.jpg')}
-                              />
+                              <PlantDetailCard dispositivoId='53332e4c-c4d1-4d1e-8999-21c26ecbfa19' usuarioId='d196aced-b789-4bf4-8211-3fab2ba11846'/>
                           </View>
-
-                          <View className="w-full md:w-1/4 md:h-full h-auto">
-                              <StatusBanner status="Healthy" />
-                          </View>
-
                       </View>
                   </View>
                   {/* --- Sensor Readings Grid --- */}

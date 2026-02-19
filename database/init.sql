@@ -18,7 +18,8 @@ CREATE TABLE dispositivos (
     alias TEXT,
     estado_activo BOOLEAN DEFAULT TRUE,
     usuario_id UUID REFERENCES usuarios(id), -- Referencia con UUID
-    fecha_vinculacion TIMESTAMPTZ DEFAULT NOW()
+    fecha_vinculacion TIMESTAMPTZ DEFAULT NOW(),
+    image_url TEXT 
 );
 
 -- 3. CATÁLOGO DE SENSORES
@@ -105,47 +106,48 @@ VALUES (
 
 -- ==========================================
 -- 📈 INYECCIÓN MASIVA DE DATOS PARA GRÁFICAS (TODOS LOS SENSORES)
--- Se generará 1 lectura cada hora durante los últimos 30 días para el Dispositivo 1
+-- Se generará 1 lectura CADA 15 MINUTOS durante los últimos 30 días para el Dispositivo 1
+-- (Aproximadamente 2,880 lecturas por sensor)
 -- ==========================================
 
 -- 1. HUMEDAD DE LA TIERRA (Rango: 40% - 85%)
 INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
 SELECT tiempo_generado, round((random() * (85 - 40) + 40)::numeric, 2), 
 (SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'HUM_TIERRA')
-FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '1 hour') AS tiempo_generado;
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
 
 -- 2. TEMPERATURA DE LA TIERRA (Rango: 18°C - 28°C, es más estable que el aire)
 INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
 SELECT tiempo_generado, round((random() * (28 - 18) + 18)::numeric, 2), 
 (SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'TEMP_TIERRA')
-FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '1 hour') AS tiempo_generado;
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
 
 -- 3. INTENSIDAD LUMÍNICA (Rango: 0 - 60,000 lux)
 INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
 SELECT tiempo_generado, round((random() * (60000 - 0) + 0)::numeric, 2), 
 (SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'LUZ')
-FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '1 hour') AS tiempo_generado;
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
 
 -- 4. DETECCIÓN DE LLUVIA (Rango: 0% - 100% de humedad en la placa)
 INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
 SELECT tiempo_generado, round((random() * (100 - 0) + 0)::numeric, 2), 
 (SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'LLUVIA')
-FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '1 hour') AS tiempo_generado;
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
 
 -- 5. TEMPERATURA DEL AIRE (Rango: 15°C - 35°C)
 INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
 SELECT tiempo_generado, round((random() * (35 - 15) + 15)::numeric, 2), 
 (SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'TEMP_AIRE')
-FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '1 hour') AS tiempo_generado;
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
 
 -- 6. HUMEDAD DEL AIRE (Rango: 30% - 90%)
 INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
 SELECT tiempo_generado, round((random() * (90 - 30) + 30)::numeric, 2), 
 (SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'HUM_AIRE')
-FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '1 hour') AS tiempo_generado;
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
 
 -- 7. SENSOR DE GAS / CALIDAD DE AIRE (Rango: 300 - 1000 ppm)
 INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
 SELECT tiempo_generado, round((random() * (1000 - 300) + 300)::numeric, 2), 
 (SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'GAS')
-FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '1 hour') AS tiempo_generado;
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
