@@ -43,24 +43,24 @@ export default function AnalyticsScreen() {
                 <View className="flex-row flex-wrap -mx-2">
 
                     {/* 1. HUMEDAD SUELO */}
-                    <View className="w-full lg:w-1/2 px-2 mb-4">
-                        {/* ¡Un solo componente que trae sus datos, dibuja la tarjeta y dibuja la gráfica! */}
-                        <MoistureCard macAddress={macAddress} rango={globalRange}/>
+                    {/* w-full (móvil: 100%), md:w-1/2 (tablet/PC: 50%), px-2 (espacio horizontal), mb-6 (espacio vertical) */}
+                    <View className="w-full md:w-1/2 px-2 mb-6">
+                        <MoistureCard macAddress={macAddress} rango={globalRange} />
                     </View>
 
                     {/* 2. TEMP SUELO */}
-                    <View className="w-full lg:w-1/2 px-2">
-                        <SoilTempCard macAddress={macAddress} rango={globalRange}/>
+                    <View className="w-full md:w-1/2 px-2 mb-6">
+                        <SoilTempCard macAddress={macAddress} rango={globalRange} />
                     </View>
 
                     {/* 3. LUZ (Barras) */}
-                    <View className="w-full lg:w-1/2 px-2">
-                        <Luminosidad macAddress={macAddress} rango={globalRange}/>
+                    <View className="w-full md:w-1/2 px-2 mb-6">
+                        <Luminosidad macAddress={macAddress} rango={globalRange} />
                     </View>
 
                     {/* 4. HUMEDAD AIRE*/}
-                    <View className="w-full lg:w-1/2 px-2">
-                        <HumAire macAddress={macAddress} rango={globalRange}/>
+                    <View className="w-full md:w-1/2 px-2 mb-6">
+                        <HumAire macAddress={macAddress} rango={globalRange} />
                     </View>
 
                 </View>

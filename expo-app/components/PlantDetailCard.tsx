@@ -22,9 +22,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
         const response = await fetch(
           `http://127.0.0.1:3000/api/dispositivos/usuario/${usuarioId}/detalle/${dispositivoId}`
         );
-        
         if (!response.ok) throw new Error('Error en la respuesta de la API');
-        
         const json = await response.json();
         // Guardamos el objeto "datos" que viene del backend
         setPlantData(json.datos); 

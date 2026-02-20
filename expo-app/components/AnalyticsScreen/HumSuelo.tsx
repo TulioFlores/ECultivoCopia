@@ -3,7 +3,7 @@ import { View, Text, ActivityIndicator, Platform } from 'react-native';
 import { Feather } from '@expo/vector-icons'; 
 import { LineChartComponent } from '../charts/LineChartComponent' 
 
-interface MoistureCardProps {
+interface MoistureCardProps {   
   macAddress: string;
   sensorCode?: string;
   rango?: '24h' | '7d' | '30d';

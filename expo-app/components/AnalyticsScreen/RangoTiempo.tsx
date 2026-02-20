@@ -13,7 +13,7 @@ export const RangoTiempo = ({ currentRange, onRangeChange }: TimeRangeSelectorPr
   const options: TimeRangeOption[] = ['24h', '7d', '30d'];
 
   return (
-      <View className="w-full flex-row justify-between items-center mb-6">
+      <View className="w-full md:flex-row justify-between items-center mb-6 flex-col gap-3">
 
           {/* Lado izquierdo: Textos */}
           <View>
