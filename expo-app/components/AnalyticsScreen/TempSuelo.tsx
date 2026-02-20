@@ -78,7 +78,7 @@ export const SoilTempCard = ({
 
   // 6. El Componente Principal
   return (
-    <View className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
+    <View className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 overflow-hidden">
       
       {/* --- ENCABEZADO DE LA TARJETA --- */}
       <View className="flex-row items-center justify-between mb-4">
