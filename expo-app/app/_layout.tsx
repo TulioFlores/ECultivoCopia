@@ -1,12 +1,13 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-
+import Navbar from "@/components/Navbar";
 // 1. IMPORTANTE: Aquí se cargan los estilos de NativeWind/Tailwind
 import "../global.css";
 
 export default function RootLayout() {
   return (
     <>
+      <Navbar/>
       {/* Configura la barra de estado (batería, hora) para que se vea bien */}
       <StatusBar style="dark" />
 

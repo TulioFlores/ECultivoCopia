@@ -18,10 +18,6 @@ export default function PlantDetail() {
                           <Feather name="arrow-left" size={24} color="#374151" />
                           <Text className="text-gray-700 ml-2 font-medium">Volver</Text>
                       </Pressable>
-                      <View className="flex-row items-center">
-                          <Feather name="box" size={20} color="#10B981" />
-                          <Text className="text-brand font-bold ml-1">PlantEar</Text>
-                      </View>
                   </View>
                   {/* --- Main Info Card --- */}
                   <View className="">
