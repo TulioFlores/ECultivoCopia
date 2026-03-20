@@ -20,23 +20,27 @@ export class SensorModel {
   // 📊 MÉTODO 1: Obtener las últimas lecturas en crudo
   // Ideal para mostrar el "Estado Actual" en la App
   // ==========================================
-  static async obtenerUltimasLecturas(macAddress: string, limite: number = 10): Promise<Lectura[]> {
-    // Usamos $1 y $2 para evitar inyecciones SQL (Seguridad nivel Pro)
+  static async obtenerUltimasPorDispositivo(dispositivoId: string, usuarioId: string) {
     const query = `
-      SELECT 
-        l.tiempo, 
-        l.valor, 
-        c.nombre AS sensor, 
-        c.unidad_medida AS unidad
+      SELECT DISTINCT ON (cs.id)
+        cs.nombre,
+        l.valor,
+        cs.unidad_medida,
+        l.tiempo
       FROM lecturas l
+      JOIN catalogo_sensores cs ON l.sensor_id = cs.id
       JOIN dispositivos d ON l.dispositivo_id = d.id
-      JOIN catalogo_sensores c ON l.sensor_id = c.id
-      WHERE d.mac_address = $1
-      ORDER BY l.tiempo DESC
-      LIMIT $2;
+      WHERE d.id = $1 
+        AND d.usuario_id = $2
+      ORDER BY cs.id, l.tiempo DESC;
     `;
 
-    const resultado = await db.query(query, [macAddress, limite]);
+    // 🧠 EXPLICACIÓN DEL SQL:
+    // 1. DISTINCT ON (s.id): "Para cada ID de sensor único..."
+    // 2. ORDER BY s.id, m.tiempo DESC: "...ordénalos por fecha descendente (el más nuevo primero) y quédate con ese."
+    // 3. JOIN dispositivos: Seguridad extra. Solo devuelve datos si el dispositivo coincide con el usuario_id.
+
+    const resultado = await db.query(query, [dispositivoId, usuarioId]);
     return resultado.rows;
   }
 

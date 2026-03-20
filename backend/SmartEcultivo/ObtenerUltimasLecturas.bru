@@ -1,0 +1,16 @@
+meta {
+  name: ObtenerUltimasLecturas
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://127.0.0.1:3000/api/sensores/usuario/d196aced-b789-4bf4-8211-3fab2ba11846/dispositivo/53332e4c-c4d1-4d1e-8999-21c26ecbfa19/ultimas
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

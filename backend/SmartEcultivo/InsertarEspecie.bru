@@ -1,0 +1,33 @@
+meta {
+  name: InsertarEspecie
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:3000/api/especies
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nombre_cientifico": "Solanum lycopersicum",
+    "nombre_comun": "Tomate Cherry",
+    "temp_aire_opt_min": 18.5,
+    "temp_aire_opt_max": 28.0,
+    "hum_suelo_opt_min": 60.0,
+    "hum_suelo_opt_max": 80.0,
+    "luz_opt_min": 400.0,
+    "luz_opt_max": 1000.0,
+    "lluvia_opt_min": 0.0,
+    "lluvia_opt_max": 50.0,
+    "ph_opt_min": 6.0,
+    "ph_opt_max": 6.8
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

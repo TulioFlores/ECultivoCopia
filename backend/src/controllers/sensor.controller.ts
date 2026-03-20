@@ -2,26 +2,30 @@
 import { Request, Response } from 'express';
 import { SensorModel } from '../models/Sensor.model.js'; 
 
-export const getUltimasLecturas = async (req: Request, res: Response) => {
+export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
   try {
-    // 1. Extraemos la MAC Address de los parámetros de la URL (ej. /api/sensores/24:0A:C4:00:01:10)
-    const {macAddress} = req.params;
+    const { usuario_id, dispositivo_id } = req.params;
 
-    // 2. Le pedimos al Modelo que busque en la base de datos (por defecto traerá 10)
-    const lecturas = await SensorModel.obtenerUltimasLecturas(macAddress as string);
+    if (!usuario_id || !dispositivo_id) {
+      return res.status(400).json({ 
+        error: 'Faltan parámetros requeridos (usuario_id o dispositivo_id)' 
+      });
+    }
 
-    // 3. Respondemos al cliente (App o Postman)
-    res.json({
-      success: true,
-      mensaje: `Últimas lecturas para el dispositivo ${macAddress}`,
+    // Llamamos al modelo
+    const lecturas = await SensorModel.obtenerUltimasPorDispositivo(dispositivo_id as string, usuario_id as string);
+
+    // Si el arreglo está vacío, puede ser que el dispositivo no tenga datos AÚN
+    // o que no pertenezca al usuario. Devolvemos un array vacío limpio.
+    return res.status(200).json({
+      mensaje: 'Últimas lecturas recuperadas con éxito',
       datos: lecturas
     });
 
   } catch (error) {
-    console.error('❌ Error obteniendo lecturas:', error);
-    res.status(500).json({
-      success: false,
-      mensaje: 'Error interno del servidor al consultar la base de datos'
+    console.error('Error obteniendo últimas lecturas:', error);
+    return res.status(500).json({ 
+      error: 'Error interno del servidor' 
     });
   }
 };

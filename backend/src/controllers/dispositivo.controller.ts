@@ -13,7 +13,7 @@ export const obtenerDetallesDispositivo = async (req: Request, res: Response) =>
     }
 
     // Llamamos a nuestro modelo
-    const dispositivo = await DispositivoModel.obtenerDetallePorUsuario(id as string, usuario_id as string);
+    const dispositivo = await DispositivoModel.obtenerDetallePorUsuario(id as string | number, usuario_id as string | number);
 
     // Si el modelo retorna undefined, es que no existe o no le pertenece
     if (!dispositivo) {

@@ -7,7 +7,7 @@ export class UserModel {
   static async buscarPorCorreo(email: string) {
     const query = `SELECT * FROM usuarios WHERE email = $1;`;
     const resultado = await db.query(query, [email]);
-    return resultado.rows[0]; // Devuelve el usuario si existe, o undefined si no
+    return resultado.rows[0]; // Trae todo, incluyendo el password_hash
   }
 
   // 2. Insertar el nuevo usuario de forma segura

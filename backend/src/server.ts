@@ -5,6 +5,9 @@ import cors from 'cors';
 import sensorRoutes from './routes/sensor.routes.js';
 import userRoutes from './routes/user.routes.js';
 import dispositivosRoutes from './routes/dispositivo.routes.js';
+import authRoutes from './routes/auth.routes.js';
+import especieRoutes from './routes/especie.routes.js';
+
 const app = express();
 const port = process.env.PORT || 3000;
 app.use(express.json());
@@ -12,11 +15,13 @@ app.use(cors());
 app.use('/api/usuarios', userRoutes);
 app.use('/api/sensores', sensorRoutes);
 app.use('/api/dispositivos', dispositivosRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/especies', especieRoutes);
 app.get('/', (req: Request, res: Response) => {
   res.json({ mensaje: "API de Smart ECultivo funcionando 🚀" });
 });
 
-// 👇 2. Ruta de prueba para verificar la base de datos
+//  2. Ruta de prueba para verificar la base de datos
 app.get('/test-db', async (req: Request, res: Response) => {
   try {
     // Le pedimos a la BD que nos devuelva la hora actual del servidor
