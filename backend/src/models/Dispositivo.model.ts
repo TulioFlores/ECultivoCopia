@@ -3,7 +3,7 @@ import db from '../config/db.js';
 export class DispositivoModel {
   
   // Buscar un dispositivo específico asegurándonos que pertenezca al usuario
-  static async obtenerDetallePorUsuario(idDispositivo: string | number, usuarioId: string | number) {
+  static async obtenerDetallePorUsuario(id: string | number, usuario_id: string | number) {
     const query = `
       SELECT 
         especie, 
@@ -18,7 +18,7 @@ export class DispositivoModel {
     // ☝️ OJO: Validar el usuario_id en la consulta es una excelente práctica de seguridad
     // para evitar que un usuario vea el cultivo de otro adivinando el ID.
 
-    const resultado = await db.query(query, [idDispositivo, usuarioId]);
+    const resultado = await db.query(query, [id, usuario_id]);
     return resultado.rows[0]; // Retorna el objeto si existe, o undefined
   }
 }

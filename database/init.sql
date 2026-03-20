@@ -9,7 +9,34 @@ CREATE TABLE usuarios (
     password_hash TEXT NOT NULL,
     fecha_registro TIMESTAMPTZ DEFAULT NOW()
 );
+CREATE TABLE especies (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
+    nombre_cientifico TEXT NOT NULL,
+    nombre_comun TEXT,
+
+    -- 🌡️ Temperatura del aire (°C)
+    temp_aire_opt_min DOUBLE PRECISION,
+    temp_aire_opt_max DOUBLE PRECISION,
+
+    -- 💧 Humedad del suelo (% volumétrica estimada)
+    hum_suelo_opt_min DOUBLE PRECISION,
+    hum_suelo_opt_max DOUBLE PRECISION,
+
+    -- ☀️ Luz (lux)
+    luz_opt_min DOUBLE PRECISION,
+    luz_opt_max DOUBLE PRECISION,
+
+    -- 🌧️ Lluvia diaria equivalente (mm/día)
+    lluvia_opt_min DOUBLE PRECISION,
+    lluvia_opt_max DOUBLE PRECISION,
+
+    -- 🧪 pH del suelo
+    ph_opt_min DOUBLE PRECISION,
+    ph_opt_max DOUBLE PRECISION,
+
+    fecha_registro TIMESTAMPTZ DEFAULT NOW()
+);
 -- 2. Tabla de DISPOSITIVOS
 -- OJO: Ahora el ID principal es un UUID, pero la MAC Address sigue siendo única
 CREATE TABLE dispositivos (
@@ -18,6 +45,7 @@ CREATE TABLE dispositivos (
     alias TEXT,
     estado_activo BOOLEAN DEFAULT TRUE,
     usuario_id UUID REFERENCES usuarios(id), -- Referencia con UUID
+    especie_id UUID REFERENCES especies(id),
     fecha_vinculacion TIMESTAMPTZ DEFAULT NOW(),
     image_url TEXT 
 );
