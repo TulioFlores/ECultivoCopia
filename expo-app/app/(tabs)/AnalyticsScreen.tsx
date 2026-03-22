@@ -16,13 +16,13 @@ export default function AnalyticsScreen() {
         <View className="flex-1 bg-gray-50">
 
             {/* HEADER FIJO */}
-            <View className="bg-white p-4 pt-12 border-b border-gray-200 shadow-sm flex-row justify-between items-center z-10">
+            <View className="bg-white p-4 border-b border-gray-200 shadow-sm flex-row justify-between items-center z-10">
                 <Pressable onPress={() => router.back()} className="flex-row items-center">
                     <Feather name="arrow-left" size={24} color="#374151" />
                     <Text className="text-gray-700 ml-2 font-medium">Volver</Text>
                 </Pressable>
                 <View>
-                    <Text className="text-xl font-bold text-gray-800">Sensor Analytics</Text>
+                    <Text className="text-xl font-bold text-gray-800 text-center">Datos de Sensores</Text>
                     <Text className="text-sm text-gray-500">Monstera Deliciosa</Text>
                 </View>
                 <View className="flex-row items-center">

@@ -7,7 +7,7 @@ interface NavbarProps {
   activeRoute?: 'Inicio' | 'Perfil';
 }
 
-export default function Navbar({ }: NavbarProps) {
+export default function Navbar() {
   return (
     <View className="flex-row justify-between items-center bg-white px-4 md:px-8 py-4 w-full shadow-sm border-b border-gray-100">
       
@@ -20,9 +20,9 @@ export default function Navbar({ }: NavbarProps) {
       <View className="hidden md:flex md:flex-row items-center gap-8">
         
         {/* Opción: Inicio (Activa según la imagen) */}
-        <TouchableOpacity className="flex-row items-center border-b-2 border-green-600 pb-1">
-          <Ionicons name="home" size={20} color="#16a34a" />
-          <Text className="ml-2 text-green-600 font-semibold text-base">
+        <TouchableOpacity className="flex-row items-center pb-1">
+          <Ionicons name="home" size={20} color="#6b7280" />
+          <Text className="ml-2  text-gray-500 font-semibold text-base">
             Inicio
           </Text>
         </TouchableOpacity>
