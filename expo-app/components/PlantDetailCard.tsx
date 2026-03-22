@@ -91,7 +91,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
                 <View className="flex-row items-center">
                   <Feather name="anchor" size={14} color="#10B981" style={{ marginRight: 6 }} /> 
                   <Text className="text-gray-500 italic text-sm">
-                    {plantData.especie} {/* 👈 Mapeado desde la BD */}
+                    {plantData.nombre_comun} {/* 👈 Mapeado desde la BD */}
                   </Text>
                 </View>
             </View>
