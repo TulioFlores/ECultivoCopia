@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "components/AnalyticsScreen"  ],
   "exclude": ["node_modules"]
 }

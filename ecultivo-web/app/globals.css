@@ -1,2 +1,136 @@
 @import "tailwindcss";
+@tailwind utilities;
 
+/* Define custom color palettes and utilities directly in CSS for Tailwind v4 */
+@layer base {
+  :root {
+    /* Define primary-green palette, standardized on `#228B22` */
+    --color-primary-green-50: #F1FAF1;
+    --color-primary-green-100: #E3F5E3;
+    --color-primary-green-200: #B7E3B7;
+    --color-primary-green-300: #89CF89;
+    --color-primary-green-400: #5CBA5C;
+    --color-primary-green-500: #44A944;
+    --color-primary-green-600: #228B22; /* Standardized Core vivid Green */
+    --color-primary-green-700: #1B6F1B;
+    --color-primary-green-800: #145314;
+    --color-primary-green-900: #0D370D;
+    --color-primary-green-950: #061906;
+
+    /* Define secondary-brand-green */
+    --color-brand-green: #1B5E20; /* Standardized Dark Green */
+
+    /* Define danger-red palette, standardized on `#D32F2F` */
+    --color-red-50: #FFEBEE;
+    --color-red-100: #FFCDD2;
+    --color-red-200: #EF9A9A;
+    --color-red-300: #E57373;
+    --color-red-400: #EF5350;
+    --color-red-500: #F44336;
+    --color-red-600: #D32F2F; /* Standardized Core Red */
+    --color-red-700: #C62828;
+    --color-red-800: #B71C1C;
+    --color-red-900: #8C1C1C;
+    --color-red-950: #4A1C1C;
+
+    /* Define warm-gray scale */
+    --color-gray-50: #F9FAFB;
+    --color-gray-100: #F3F4F6;
+    --color-gray-200: #E5E7EB;
+    --color-gray-300: #D1D5DB;
+    --color-gray-400: #9CA3AF;
+    --color-gray-500: #6B7280;
+    --color-gray-600: #4B5563;
+    --color-gray-700: #374151;
+    --color-gray-800: #1F2937;
+    --color-gray-900: #111827;
+    --color-gray-950: #030712;
+
+    /* Define subtle sensor color pairs (Bg / Text&Icon) */
+    --color-sensor-rain-bg: #E3F2FD;
+    --color-sensor-rain-icon: #1976D2;
+    --color-sensor-airtemp-bg: #FFE0B2;
+    --color-sensor-airtemp-icon: #F57C00;
+    --color-sensor-airhum-bg: #E0F7FA;
+    --color-sensor-airhum-icon: #0097A7;
+    --color-sensor-soiltemp-bg: #FFCDD2;
+    --color-sensor-soiltemp-icon: #D32F2F;
+    --color-sensor-gas-bg: #E1BEE7;
+    --color-sensor-gas-icon: #7B1FA2;
+    --color-sensor-light-bg: #FFF9C4;
+    --color-sensor-light-icon: #FBC02D;
+
+    /* Set default typography */
+    --font-sans: 'Inter', system-ui, sans-serif;
+    /* ... tus otros sensores ... */
+    --color-sensor-soilhum-bg: #E8F5E9;
+    --color-sensor-soilhum-icon: #2E7D32;
+    /* ... tus sensores ... */
+    
+    /* Define subtle tech info color pairs (Bg / Text&Icon) */
+    --color-tech-wifi-bg: #EFF6FF; /* Azul muy claro */
+    --color-tech-wifi-icon: #3B82F6; /* Azul vibrante */
+    --color-tech-date-bg: #FAF5FF; /* Morado muy claro */
+    --color-tech-date-icon: #9333EA; /* Morado vibrante */
+  }
+
+  body {
+    background-color: #F9FAFB; /* Use very light gray from design */
+    color: #111827; /* Gray-900 for main text */
+    font-family: var(--font-sans);
+  }
+
+  /* Utility classes for status badges based on palettes */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .badge-success {
+    background-color: #E3F5E3; /* primary-green-100 */
+    color: #1B6F1B; /* primary-green-700 */
+  }
+
+  .badge-warning {
+    background-color: #FFF9C4; /* Amber-50 (custom light yellow from design) */
+    color: #7D5100; /* Amber-700/800 type for text */
+  }
+
+  .badge-danger {
+    background-color: #FFCDD2; /* red-100 */
+    color: #C62828; /* red-700 */
+  }
+
+  /* Status bullet utility */
+  .status-bullet {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    margin-right: 0.375rem;
+  }
+}
+
+/* Custom components using established palettes */
+@layer components {
+  /* Brand title uses dark green */
+  .brand-title {
+    color: #1B5E20; /* brand-green */
+    font-weight: 800;
+    font-size: 1.5rem; /* 24px */
+    letter-spacing: -0.05em;
+  }
+
+  /* Main buttons use primary vivid green */
+  .btn-primary {
+    @apply bg-(--color-primary-green-600) text-white font-semibold py-2 px-4 rounded-md transition duration-150 hover:bg-(--color-primary-green-700);
+  }
+
+  /* active navigation links use primary vivid green with underline */
+  .nav-active {
+    @apply border-b-2 border-(--color-primary-green-600) text-(--color-primary-green-600);
+  }
+}
