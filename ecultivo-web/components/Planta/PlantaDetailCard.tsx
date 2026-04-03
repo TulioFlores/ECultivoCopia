@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-// Importamos los iconos web equivalentes
 import { Loader2, AlertCircle, Image as ImageIcon, Leaf, Wifi, Calendar } from 'lucide-react';
-import { StatusBanner } from './StatusBanner'; // Asumo que también lo pasarás a web
+import { StatusBanner } from './StatusBanner'; 
 
 interface PlantDetailCardProps {
   usuarioId: string;
@@ -37,96 +36,91 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
     }
   }, [usuarioId, dispositivoId]);
 
-  // 1. Vista de Carga
+  // Vistas de Carga y Error usando colores semánticos (surface, muted, brand)
   if (isLoading) {
     return (
-      <div className="bg-white rounded-3xl p-5 shadow-sm border border-(--color-gray-100) h-96 flex flex-col justify-center items-center">
-        <Loader2 className="animate-spin text-(--color-primary-green-500) mb-3" size={32} />
-        <p className="text-(--color-gray-400) font-medium">Cargando detalles...</p>
+      <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle h-96 flex flex-col justify-center items-center w-full transition-colors">
+        <Loader2 className="animate-spin text-brand-main mb-3" size={32} />
+        <p className="text-content-muted font-medium">Cargando detalles...</p>
       </div>
     );
   }
 
-  // 2. Vista si no hay datos
   if (!plantData) {
     return (
-      <div className="bg-white rounded-3xl p-5 shadow-sm border border-(--color-gray-100) h-96 flex flex-col justify-center items-center">
-        <AlertCircle className="text-(--color-gray-400) mb-3" size={36} />
-        <p className="text-(--color-gray-400) font-medium">No se encontró el dispositivo.</p>
+      <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle h-96 flex flex-col justify-center items-center w-full transition-colors">
+        <AlertCircle className="text-content-muted mb-3" size={36} />
+        <p className="text-content-muted font-medium">No se encontró el dispositivo.</p>
       </div>
     );
   }
 
-  // 3. Renderizado Principal
   return (
-    <div className="bg-white rounded-3xl p-5 shadow-sm border border-(--color-gray-100)">
+    <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle w-full flex flex-col transition-colors">
       
       {/* 1. Imagen Principal */}
-      <div className="h-48 md:h-64 rounded-2xl overflow-hidden bg-(--color-gray-50) relative mb-5 flex justify-center items-center">
+      <div className="h-48 md:h-64 rounded-2xl overflow-hidden bg-surface-hover mb-5 flex justify-center items-center">
         {plantData.image_url ? (
           <img
             src={plantData.image_url} 
             alt={`Foto de ${plantData.alias}`}
-            // object-cover hace que llene el espacio sin deformarse (lo que querías hacer en móvil)
-            className="w-full h-full object-cover" 
+            className="h-full " // object-cover y w-full para evitar deformaciones
           />
         ) : (
-          <ImageIcon className="text-(--color-gray-300)" size={48} />
+          <ImageIcon className="text-outline-strong" size={48} />
         )}
       </div>
         
       {/* 2. Título (Alias) y Especie */}
       <div className="mb-5">
-        <div className="flex justify-between items-start">
-            <div>
-                <h2 className="text-xl font-bold text-(--color-gray-900) mb-1">
-                  {plantData.alias}
-                </h2>
-                
-                <div className="flex items-center text-(--color-gray-500)">
-                  <Leaf size={16} className="text-(--color-primary-green-500) mr-2" /> 
-                  <span className="italic text-sm">
-                    {plantData.nombre_comun}
-                  </span>
-                </div>
-            </div>
+        <h2 className="text-xl font-bold text-content-main mb-1 truncate">
+          {plantData.alias}
+        </h2>
+        <div className="flex items-center text-content-muted">
+          <Leaf size={16} className="text-success-main mr-2 shrink-0" /> 
+          <span className="italic text-sm truncate">
+            {plantData.nombre_comun}
+          </span>
         </div>
       </div>
 
-      {/* Separador */}
-      <hr className="border-(--color-gray-100) w-full mb-5" />
+      <hr className="border-outline-subtle w-full mb-5" />
 
-      {/* 3. Información Técnica (Grid) */}
-      <div className="flex flex-col md:flex-row md:items-center gap-4 w-full">
+      {/* 3. Información Técnica */}
+      <div className="flex flex-col gap-4 w-full mt-auto">
         
-        {/* Fila MAC Address */}
-        <div className="flex items-center md:flex-1">
-          <div className="w-10 h-10 bg-(--color-tech-wifi-bg) rounded-xl flex items-center justify-center mr-3">
-            <Wifi size={20} className="text-(--color-tech-wifi-icon)" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Fila MAC Address */}
+          <div className="flex items-center">
+            {/* Clases generadas directamente de tus variables de tech */}
+            <div className="w-10 h-10 bg-tech-wifi-bg rounded-xl flex items-center justify-center mr-3 shrink-0">
+              <Wifi size={20} className="text-tech-wifi-icon" />
+            </div>
+            <div className="min-w-0"> 
+              <p className="text-xs text-content-muted font-medium">Dispositivo</p>
+              <p className="text-sm text-content-main font-semibold truncate">
+                {plantData.mac_address}
+              </p>
+            </div>
           </div>
-          <div>
-            <p className="text-xs text-(--color-gray-400) font-medium">Dispositivo</p>
-            <p className="text-sm text-(--color-gray-700) font-semibold">
-              {plantData.mac_address}
-            </p>
-          </div>
-        </div>
 
-        {/* Fila Fecha Registro */}
-        <div className="flex items-center md:flex-1">
-          <div className="w-10 h-10 bg-(--color-tech-date-bg) rounded-xl flex items-center justify-center mr-3">
-            <Calendar size={20} className="text-(--color-tech-date-icon)" />
-          </div>
-          <div>
-            <p className="text-xs text-(--color-gray-400) font-medium">Registrado</p>
-            <p className="text-sm text-(--color-gray-700) font-semibold">
-              {plantData.fecha_vinculacion}
-            </p>
+          {/* Fila Fecha Registro */}
+          <div className="flex items-center">
+            {/* Clases generadas directamente de tus variables de tech */}
+            <div className="w-10 h-10 bg-tech-date-bg rounded-xl flex items-center justify-center mr-3 shrink-0">
+              <Calendar size={20} className="text-tech-date-icon" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs text-content-muted font-medium">Registrado</p>
+              <p className="text-sm text-content-main font-semibold truncate">
+                {plantData.fecha_vinculacion}
+              </p>
+            </div>
           </div>
         </div>
 
         {/* Status Banner */}
-        <div className="md:flex-1">
+        <div className="w-full mt-2">
           <StatusBanner status='Saludable'/>
         </div>
         
@@ -135,5 +129,3 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
     </div>
   );
 };
-
-export default PlantDetailCard;

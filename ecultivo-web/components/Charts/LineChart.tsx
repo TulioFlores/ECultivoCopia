@@ -13,10 +13,10 @@ import {
 
 interface LineChartComponentProps {
   data: { value: number; label: string }[];
-  color: string;
+  color: string; // Recibirá algo como "var(--color-sensor-airhum-icon)"
   maxValue: number;
   stepValue: number;
-  suffix: string; // Puede ser "%" o "°C"
+  suffix: string;
 }
 
 export const LineChart = ({ 
@@ -27,22 +27,21 @@ export const LineChart = ({
   suffix 
 }: LineChartComponentProps) => {
   
-  // Generamos el ID del degradado dinámicamente
-  const gradientId = `grad_${color.replace('#', '')}`;
+  // Limpiamos la variable para generar un ID válido en SVG (sin paréntesis ni guiones)
+  // Ejemplo: "var(--color-...)" se convierte en "varcolor..."
+  const safeColorId = color.replace(/[^a-zA-Z0-9]/g, '');
+  const gradientId = `grad_${safeColorId}`;
   
-  // Calculamos el ancho mínimo para habilitar el scroll (igual que en las barras)
-  const minChartWidth = Math.max(data.length * 50, 400); // 50px de espacio por punto
-
-  // Calculamos cuántas secciones (ticks) tendrá el eje Y
-  // Le sumamos 1 porque Recharts cuenta el 0 como un tick
+  const minChartWidth = Math.max(data.length * 50, 400); 
   const ticksCount = Math.floor(maxValue / stepValue) + 1;
 
-  // --- TOOLTIP PERSONALIZADO (El "Pointer") ---
+  // --- TOOLTIP PERSONALIZADO ---
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-slate-800 px-3 py-2 rounded-lg items-center justify-center shadow-md">
-          <p className="text-white text-xs font-bold m-0">
+        // Usamos las clases de Tailwind conectadas a tus variables semánticas
+        <div className="bg-tooltip-bg px-3 py-2 rounded-lg items-center justify-center shadow-md border border-outline-subtle transition-colors">
+          <p className="text-tooltip-text text-xs font-bold m-0">
             {payload[0].value}{suffix}
           </p>
         </div>
@@ -52,62 +51,69 @@ export const LineChart = ({
   };
 
   return (
-    // Contenedor con scroll horizontal
     <div className="w-full overflow-x-auto overflow-y-hidden no-scrollbar pb-2">
       <div style={{ minWidth: minChartWidth, height: 200 }}>
         <ResponsiveContainer width="100%" height="100%">
           
-          {/* Usamos AreaChart en lugar de LineChart para poder pintar el degradado debajo */}
           <AreaChart
             data={data}
             margin={{ top: 20, right: 10, left: -20, bottom: 0 }}
           >
-            {/* --- DEFINICIÓN DEL DEGRADADO (MAGIA SVG NATIVA) --- */}
+            {/* --- DEGRADADO ADAPTATIVO --- */}
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor={color} stopOpacity={0.2} />
-                <stop offset="95%" stopColor="#ffffff" stopOpacity={0} />
+                {/* Se difumina hacia el color de la tarjeta (surface) */}
+                <stop offset="95%" stopColor="var(--color-surface)" stopOpacity={0} />
               </linearGradient>
             </defs>
 
-            {/* Cuadrícula punteada horizontal */}
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
+            {/* Cuadrícula semántica */}
+            <CartesianGrid 
+              strokeDasharray="3 3" 
+              vertical={false} 
+              stroke="var(--color-outline-subtle)" 
+            />
             
-            {/* Eje X */}
+            {/* Ejes semánticos */}
             <XAxis 
               dataKey="label" 
               axisLine={false} 
               tickLine={false} 
-              tick={{ fill: '#9ca3af', fontSize: 10 }}
+              tick={{ fill: 'var(--color-content-muted)', fontSize: 10 }}
               dy={10} 
             />
             
-            {/* Eje Y */}
             <YAxis 
               axisLine={false} 
               tickLine={false} 
-              tick={{ fill: '#9ca3af', fontSize: 10 }}
-              domain={[0, maxValue]} // Forzamos el valor máximo
-              tickCount={ticksCount} // Controlamos los saltos (steps)
-              tickFormatter={(val) => `${val}${suffix}`} // Agrega el sufijo al eje Y
+              tick={{ fill: 'var(--color-content-muted)', fontSize: 10 }}
+              domain={[0, maxValue]} 
+              tickCount={ticksCount} 
+              tickFormatter={(val) => `${val}${suffix}`} 
             />
             
-            {/* Tooltip y la línea vertical (Pointer) */}
+            {/* Tooltip con puntero semántico */}
             <Tooltip 
               content={<CustomTooltip />} 
-              cursor={{ stroke: 'lightgray', strokeWidth: 2 }} // Esto simula el pointerStripColor
+              cursor={{ stroke: 'var(--color-outline-strong)', strokeWidth: 2 }} 
             />
             
-            {/* --- LA LÍNEA Y EL ÁREA --- */}
+            {/* --- ÁREA PRINCIPAL --- */}
             <Area 
-              type="monotone" // Esto equivale a "curved"
+              type="monotone"
               dataKey="value" 
               stroke={color} 
-              strokeWidth={3} // thickness={3}
+              strokeWidth={3} 
               fillOpacity={1} 
-              fill={`url(#${gradientId})`} // Conectamos con el degradado
-              dot={false} // hideDataPoints (oculta los puntos por defecto)
-              activeDot={{ r: 6, fill: color, stroke: '#fff', strokeWidth: 2 }} // Muestra un punto bonito solo al hacer hover
+              fill={`url(#${gradientId})`} 
+              dot={false} 
+              activeDot={{ 
+                r: 6, 
+                fill: color, 
+                stroke: 'var(--color-surface)', // Borde blanco/oscuro según el tema
+                strokeWidth: 2 
+              }} 
             />
           </AreaChart>
           

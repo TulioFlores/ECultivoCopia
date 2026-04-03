@@ -21,25 +21,24 @@ export const RangoTiempo = ({ currentRange, onRangeChange }: TimeRangeSelectorPr
   };
 
   return (
-    // Agregamos `flex` base y ajustamos la alineación responsiva
     <div className="w-full flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-3">
 
       {/* Lado izquierdo: Textos */}
       <div>
-        <h3 className="font-bold text-(--color-gray-700)">Rango de Tiempo</h3>
-        <p className="text-xs text-(--color-gray-400)">Selecciona el periodo</p>
+        <h3 className="font-bold text-content-main">Rango de Tiempo</h3>
+        <p className="text-xs text-content-muted">Selecciona el periodo</p>
       </div>
 
       {/* Lado derecho: Contenedor de botones compactos */}
-      <div className="flex bg-white border border-(--color-gray-200) rounded-lg p-1 shadow-sm">
+      <div className="flex bg-surface border border-outline-strong rounded-lg p-1 shadow-sm transition-colors">
         {options.map((item) => (
           <button
             key={item}
             onClick={() => onRangeChange(item)}
             className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-150 cursor-pointer ${
               currentRange === item
-                ? 'bg-(--color-primary-green-50) text-(--color-primary-green-700)' // Estado activo con tu paleta
-                : 'bg-transparent text-(--color-gray-500) hover:bg-(--color-gray-50)' // Estado inactivo con hover
+                ? 'bg-brand-subtle text-brand-strong shadow-sm' // Estado activo con tu paleta semántica
+                : 'bg-transparent text-content-muted hover:bg-surface-hover' // Estado inactivo con hover semántico
             }`}
           >
             {getLabel(item)}

@@ -12,9 +12,7 @@ import {
 } from 'recharts';
 
 export const MultiLineChart = () => {
-  // 1. NUESTRA NUEVA ESTRUCTURA DE DATOS
-  // En Recharts, combinamos los puntos en un solo objeto por cada posición del eje X.
-  // Le agregué un "label" simulado (ej. tiempo o días) porque en web es vital para el XAxis.
+  // 1. ESTRUCTURA DE DATOS
   const chartData = [
     { label: 'Lun', temp: 20, hum: 60 },
     { label: 'Mar', temp: 22, hum: 65 },
@@ -23,18 +21,23 @@ export const MultiLineChart = () => {
     { label: 'Vie', temp: 21, hum: 62 },
   ];
 
-  // 2. TOOLTIP PERSONALIZADO (El Puntero)
-  // Recharts nos pasa un arreglo `payload` con los datos de TODAS las líneas activas en ese punto
+  // 2. EXTRACCIÓN DE VARIABLES CSS PARA RECHARTS
+  // Recharts necesita el string de la variable CSS para renderizar el SVG correctamente
+  const colorTemp = "var(--color-sensor-soiltemp-icon)"; // Usamos tu rojo de sensor
+  const colorHum = "var(--color-sensor-rain-icon)"; // Usamos tu azul de lluvia
+  const colorGrid = "var(--theme-outline-subtle)";
+  const colorText = "var(--theme-text-muted)";
+  const colorSurface = "var(--theme-surface)"; // Para el borde del punto activo
+
+  // 3. TOOLTIP PERSONALIZADO
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length >= 2) {
-      // payload[0] será Temperatura (la primera línea que renderizamos)
-      // payload[1] será Humedad (la segunda línea)
       return (
-        <div className="bg-white border border-(--color-gray-200) p-2 rounded shadow flex gap-2">
-          <span className="text-(--color-red-500) font-bold">
+        <div className="bg-surface border border-outline-strong p-2 rounded shadow-sm flex gap-2 transition-colors">
+          <span className="font-bold text-sensor-soiltemp-icon">
             {payload[0].value}°
           </span>
-          <span className="text-blue-500 font-bold">
+          <span className="font-bold text-sensor-rain-icon">
             {payload[1].value}%
           </span>
         </div>
@@ -44,72 +47,71 @@ export const MultiLineChart = () => {
   };
 
   return (
-    // Contenedor general
     <div className="w-full">
       
-      {/* Contenedor de la gráfica con altura fija (height={180}) */}
+      {/* Contenedor de la gráfica con altura fija */}
       <div className="h-[180px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
             data={chartData}
             margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
           >
-            {/* Cuadrícula (rules) */}
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
+            {/* Cuadrícula adaptada a tu paleta */}
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={colorGrid} />
             
-            {/* Ejes (transparentes) */}
+            {/* Ejes adaptados a tu texto muted */}
             <XAxis 
               dataKey="label" 
               axisLine={false} 
               tickLine={false} 
-              tick={{ fill: '#9ca3af', fontSize: 10 }}
+              tick={{ fill: colorText, fontSize: 10 }}
               dy={10} 
             />
             <YAxis 
               axisLine={false} 
               tickLine={false} 
-              tick={{ fill: '#9ca3af', fontSize: 10 }}
+              tick={{ fill: colorText, fontSize: 10 }}
             />
             
-            {/* Tooltip flotante */}
             <Tooltip 
               content={<CustomTooltip />} 
-              cursor={{ stroke: 'lightgray', strokeWidth: 2 }} 
+              cursor={{ stroke: colorGrid, strokeWidth: 2 }} 
             />
             
             {/* LÍNEA 1: Temperatura (Roja) */}
             <Line 
-              type="monotone" // curved: true
-              dataKey="temp"  // Conecta con el key "temp" de chartData
-              stroke="#EF4444" 
+              type="monotone"
+              dataKey="temp" 
+              stroke={colorTemp} 
               strokeWidth={3} 
-              dot={false}     // hideDataPoints
-              activeDot={{ r: 6, fill: '#EF4444', stroke: '#fff', strokeWidth: 2 }}
+              dot={false}
+              activeDot={{ r: 6, fill: colorTemp, stroke: colorSurface, strokeWidth: 2 }}
             />
             
             {/* LÍNEA 2: Humedad (Azul) */}
             <Line 
-              type="monotone" // curved: true
-              dataKey="hum"   // Conecta con el key "hum" de chartData
-              stroke="#3B82F6" 
+              type="monotone"
+              dataKey="hum" 
+              stroke={colorHum} 
               strokeWidth={3} 
-              dot={false}     // hideDataPoints
-              activeDot={{ r: 6, fill: '#3B82F6', stroke: '#fff', strokeWidth: 2 }}
+              dot={false}
+              activeDot={{ r: 6, fill: colorHum, stroke: colorSurface, strokeWidth: 2 }}
             />
           </LineChart>
         </ResponsiveContainer>
       </div>
 
-      {/* LEYENDA MANUAL */}
-      {/* Cambiamos View por div y agregamos items-center para centrar verticalmente los puntitos */}
+      {/* LEYENDA MANUAL SEMÁNTICA */}
       <div className="flex justify-center gap-4 mt-4">
          <div className="flex items-center gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-blue-500" />
-            <span className="text-xs text-(--color-gray-500)">Humedad</span>
+            {/* Usamos tu azul de sensor de lluvia para la humedad */}
+            <div className="w-2.5 h-2.5 rounded-full bg-sensor-rain-icon" />
+            <span className="text-xs text-content-muted">Humedad</span>
          </div>
          <div className="flex items-center gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-(--color-red-500)" />
-            <span className="text-xs text-(--color-gray-500)">Temperatura</span>
+            {/* Usamos tu rojo de sensor de temperatura para la temperatura */}
+            <div className="w-2.5 h-2.5 rounded-full bg-sensor-soiltemp-icon" />
+            <span className="text-xs text-content-muted">Temperatura</span>
          </div>
       </div>
 

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Droplet, Loader2 } from 'lucide-react';
-import { LineChart } from '../Charts/LineChart'; // Asegúrate de que la ruta sea correcta
+import { LineChart } from '../Charts/LineChart';
 
 interface MoistureCardProps {   
   macAddress: string;
@@ -20,9 +20,8 @@ export const MoistureCard = ({
   const [currentValue, setCurrentValue] = useState<string>("0");
   const [isLoading, setIsLoading] = useState(true);
 
-  // Usamos el color hexadecimal exacto de tu variable --color-sensor-soilhum-icon 
-  // para pasárselo a Recharts de forma segura
-  const chartColor = "#2E7D32";
+  // Pasamos la variable CSS directamente en lugar del Hex "#2E7D32"
+  const chartColor = "var(--color-sensor-soilhum-icon)";
 
   useEffect(() => {
     const fetchDatos = async () => {
@@ -50,53 +49,53 @@ export const MoistureCard = ({
     if (macAddress) fetchDatos();
   }, [macAddress, sensorCode, rango]);
 
-  // Estado de Carga
+  // ESTADO: CARGANDO
   if (isLoading) {
     return (
-      <div className="bg-white rounded-3xl p-5 shadow-sm border border-(--color-gray-100) h-64 flex flex-col justify-center items-center">
-        <Loader2 size={32} className="animate-spin text-(--color-sensor-soilhum-icon)" />
-        <p className="text-(--color-gray-400) mt-3 font-medium text-sm">Cargando datos del suelo...</p>
+      <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle h-64 flex flex-col justify-center items-center transition-colors">
+        <Loader2 size={32} className="animate-spin text-sensor-soilhum-icon" />
+        <p className="text-content-muted mt-3 font-medium text-sm">Cargando datos del suelo...</p>
       </div>
     );
   }
 
-  // Estado Vacío
+  // ESTADO: VACÍO
   if (chartData.length === 0) {
     return (
-      <div className="bg-white rounded-3xl p-5 shadow-sm border border-(--color-gray-100) h-64 flex flex-col justify-center items-center">
-        <Droplet size={32} className="text-(--color-gray-400)" />
-        <p className="text-(--color-gray-400) font-medium text-center mt-3 text-sm">
+      <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle h-64 flex flex-col justify-center items-center transition-colors">
+        <Droplet size={32} className="text-content-muted" />
+        <p className="text-content-muted font-medium text-center mt-3 text-sm">
           Aún no hay mediciones de humedad.
         </p>
       </div>
     );
   }
 
+  // ESTADO: PRINCIPAL
   return (
-    // overflow-hidden previene que la gráfica rompa los bordes redondeados
-    <div className="bg-white rounded-3xl p-5 shadow-sm border border-(--color-gray-100) overflow-hidden w-full">
+    <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle overflow-hidden w-full transition-colors">
       
       {/* --- ENCABEZADO DE LA TARJETA --- */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center flex-1">
-          {/* Icono de la gota usando el fondo y color específico de tu CSS */}
-          <div className="w-10 h-10 rounded-full flex items-center justify-center mr-3 bg-(--color-sensor-soilhum-bg) text-(--color-sensor-soilhum-icon)">
+          {/* Icono con clases conectadas a @theme automáticamente */}
+          <div className="w-10 h-10 rounded-full flex items-center justify-center mr-3 bg-sensor-soilhum-bg text-sensor-soilhum-icon">
             <Droplet size={20} />
           </div>
           <div>
-            <h3 className="text-(--color-gray-500) font-medium text-sm">Humedad del suelo</h3>
+            <h3 className="text-content-muted font-medium text-sm">Humedad del suelo</h3>
             <div className="flex items-center mt-0.5">
-              {/* Indicador de estado usando tu paleta primary-green */}
-              <div className="w-2 h-2 rounded-full bg-(--color-primary-green-500) mr-1.5" />
-              <span className="text-(--color-primary-green-700) font-medium text-xs">Óptimo</span>
+              {/* Indicador de estado usando tu paleta semántica de éxito */}
+              <div className="w-2 h-2 rounded-full bg-success-main mr-1.5" />
+              <span className="text-success-main font-medium text-xs">Óptimo</span>
             </div>
           </div>
         </div>
         
         {/* Valor actual */}
         <div className="flex items-baseline text-right">
-          <span className="text-3xl font-bold text-(--color-gray-800) tracking-tight">{currentValue}</span>
-          <span className="text-lg font-semibold text-(--color-gray-500) ml-1">%</span>
+          <span className="text-3xl font-bold text-content-main tracking-tight">{currentValue}</span>
+          <span className="text-lg font-semibold text-content-muted ml-1">%</span>
         </div>
       </div>
 
