@@ -432,5 +432,100 @@
   .navbar-mobile-link:hover {
     background-color: color-mix(in srgb, var(--navbar-text) 6%, transparent);
   }
+  /* =========================================
+     6. FOOTER PROFESIONAL MONOCROMÁTICO
+     ========================================= */
+  .footer-container {
+    background-color: var(--theme-surface);
+    border-top: 1px solid var(--theme-outline-subtle);
+    padding: 4rem 1.5rem 2rem 1.5rem;
+    width: 100%;
+  }
 
+  .footer-grid {
+    max-width: 72rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .footer-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  }
+
+  .footer-brand-desc {
+    color: var(--theme-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-top: 1rem;
+    max-width: 20rem;
+  }
+
+  .footer-heading {
+    color: var(--theme-text-main);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-link {
+    color: var(--theme-text-muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-flex;
+    width: fit-content;
+  }
+  .footer-link:hover {
+    color: var(--theme-text-main);
+    transform: translateX(2px);
+  }
+
+  .footer-social-link {
+    color: var(--theme-text-muted);
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .footer-social-link:hover {
+    color: var(--theme-text-main);
+    transform: translateY(-2px);
+  }
+
+  .footer-bottom {
+    max-width: 72rem;
+    margin: 3rem auto 0 auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--theme-outline-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  @media (min-width: 768px) {
+    .footer-bottom { flex-direction: row; }
+  }
+
+  .footer-copyright {
+    color: var(--theme-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 1.5rem;
+  }
 }
