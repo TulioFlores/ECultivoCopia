@@ -130,6 +130,30 @@
 
     --theme-tooltip-bg: var(--color-gray-800);
     --theme-tooltip-text: var(--color-gray-50);
+
+
+
+    /*nuevo*/
+      /* Navbar Glass */
+
+  --navbar-text: var(--color-gray-900);
+  --navbar-text-muted: var(--color-gray-500);
+  --navbar-btn-bg: var(--color-gray-900);
+  --navbar-btn-text: var(--color-gray-50);
+  --navbar-btn-hover: var(--color-gray-950);
+  --navbar-mobile-bg: color-mix(in srgb, var(--color-gray-50) 85%, transparent);
+
+  --navbar-glass-bg: color-mix(in srgb, #ffffff 18%, transparent);
+  --navbar-glass-border: color-mix(in srgb, #ffffff 55%, transparent);
+  --navbar-glass-highlight: color-mix(in srgb, #ffffff 30%, transparent);
+  --navbar-glass-shadow: 
+    0 0 0 0.5px color-mix(in srgb, #ffffff 30%, transparent),
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  --navbar-glass-shadow-scrolled:
+    0 0 0 0.5px color-mix(in srgb, #ffffff 30%, transparent),
+    0 12px 40px rgba(0, 0, 0, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
   }
 
   /* TEMA OSCURO */
@@ -156,6 +180,27 @@
     /* En modo oscuro, el tooltip se invierte para contrastar mejor */
     --theme-tooltip-bg: var(--color-gray-100); 
     --theme-tooltip-text: var(--color-gray-900);
+
+
+    /* Navbar Glass */
+    --navbar-glass-bg: color-mix(in srgb, #000000 20%, transparent);
+    --navbar-glass-border: color-mix(in srgb, #ffffff 20%, transparent);
+    --navbar-glass-highlight: color-mix(in srgb, #ffffff 10%, transparent);
+    --navbar-glass-shadow:
+      0 0 0 0.5px color-mix(in srgb, #ffffff 12%, transparent),
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      0 1px 0 rgba(255, 255, 255, 0.08) inset;
+    --navbar-glass-shadow-scrolled:
+      0 0 0 0.5px color-mix(in srgb, #ffffff 12%, transparent),
+      0 12px 40px rgba(0, 0, 0, 0.55),
+      0 1px 0 rgba(255, 255, 255, 0.08) inset;
+
+    --navbar-text: var(--color-gray-50);
+    --navbar-text-muted: var(--color-gray-400);
+    --navbar-btn-bg: var(--color-gray-50);
+    --navbar-btn-text: var(--color-gray-900);
+    --navbar-btn-hover: #ffffff;
+    --navbar-mobile-bg: color-mix(in srgb, var(--color-gray-900) 90%, transparent);
   }
 
   body {
@@ -214,4 +259,178 @@
     @apply border-b-2 border-brand-main text-brand-main;
   
   }
+  /* =========================================
+   NAVBAR GLASS
+   ========================================= */
+  .navbar-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .navbar-pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 56rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--navbar-glass-border);
+    background-color: var(--navbar-glass-bg);
+
+    /* Clear: blur mínimo, la clave es la transparencia alta */
+    backdrop-filter: blur(4px) saturate(120%);
+    -webkit-backdrop-filter: blur(4px) saturate(120%);
+
+    box-shadow: var(--navbar-glass-shadow);
+    transition: border-radius 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+
+    /* Highlight de borde superior como hilo de luz */
+    background-image: linear-gradient(
+      to bottom,
+      var(--navbar-glass-highlight) 0%,
+      transparent 40%
+    );
+  }
+
+  .navbar-pill--scrolled {
+    border-radius: 2rem;
+    transform: scale(0.98);
+    box-shadow: var(--navbar-glass-shadow-scrolled);
+  }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+  }
+  .navbar-brand:hover { opacity: 0.75; }
+
+  .navbar-logo {
+    filter: grayscale(1);
+    drop-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+
+  .navbar-brand-name {
+    font-size: 1.125rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--navbar-text);
+  }
+
+  .navbar-nav {
+    display: none;
+    align-items: center;
+    gap: 1.25rem;
+    z-index: 10;
+  }
+  @media (min-width: 768px) {
+    .navbar-nav { display: flex; }
+  }
+
+  .navbar-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--navbar-text-muted);
+    text-decoration: none;
+    transition: color 0.25s ease;
+    letter-spacing: 0.01em;
+  }
+  .navbar-link:hover { color: var(--navbar-text); }
+
+  .navbar-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    color: var(--navbar-btn-text);
+    background-color: var(--navbar-btn-bg);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15), 0 1px 0 rgba(255,255,255,0.08) inset;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .navbar-btn-primary:hover {
+    background-color: var(--navbar-btn-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  }
+  .navbar-btn-primary:active { transform: translateY(0); }
+  .navbar-btn-primary--full { width: 100%; }
+
+  .navbar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border: none;
+    background: transparent;
+    color: var(--navbar-text);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    z-index: 10;
+  }
+  .navbar-toggle:hover {
+    background-color: color-mix(in srgb, var(--navbar-text) 8%, transparent);
+  }
+  @media (min-width: 768px) {
+    .navbar-toggle { display: none; }
+  }
+
+  .navbar-mobile-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    border-radius: 1rem;
+    border: 1px solid var(--navbar-glass-border);
+    background-color: var(--navbar-mobile-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    opacity: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .navbar-mobile-menu--open {
+    opacity: 1;
+    transform: scaleY(1);
+    pointer-events: auto;
+  }
+
+  .navbar-mobile-link {
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    color: var(--navbar-text);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+  .navbar-mobile-link:hover {
+    background-color: color-mix(in srgb, var(--navbar-text) 6%, transparent);
+  }
+
 }

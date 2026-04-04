@@ -1,18 +1,21 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Loader2, AlertCircle, Image as ImageIcon, Leaf, Wifi, Calendar } from 'lucide-react';
-import { StatusBanner } from './StatusBanner'; 
+import { Loader2, AlertCircle, Image as ImageIcon, Leaf, Wifi, Calendar, ChevronRight } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+import { StatusBanner } from './StatusBanner';
 
 interface PlantDetailCardProps {
   usuarioId: string;
-  dispositivoId: string;  
+  dispositivoId: string;
 }
 
 export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardProps) => {
 
   const [plantData, setPlantData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const pathname = usePathname();
 
   useEffect(() => {
     const fetchPlantDetails = async () => {
@@ -23,7 +26,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
         );
         if (!response.ok) throw new Error('Error en la respuesta de la API');
         const json = await response.json();
-        setPlantData(json.datos); 
+        setPlantData(json.datos);
       } catch (error) {
         console.error('Error cargando detalles de la planta:', error);
       } finally {
@@ -57,12 +60,12 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
 
   return (
     <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle w-full flex flex-col transition-colors">
-      
+
       {/* 1. Imagen Principal */}
       <div className="h-48 md:h-64 rounded-2xl overflow-hidden bg-surface-hover mb-5 flex justify-center items-center">
         {plantData.image_url ? (
           <img
-            src={plantData.image_url} 
+            src={plantData.image_url}
             alt={`Foto de ${plantData.alias}`}
             className="h-full " // object-cover y w-full para evitar deformaciones
           />
@@ -70,14 +73,14 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
           <ImageIcon className="text-outline-strong" size={48} />
         )}
       </div>
-        
+
       {/* 2. Título (Alias) y Especie */}
       <div className="mb-5">
         <h2 className="text-xl font-bold text-content-main mb-1 truncate">
           {plantData.alias}
         </h2>
         <div className="flex items-center text-content-muted">
-          <Leaf size={16} className="text-success-main mr-2 shrink-0" /> 
+          <Leaf size={16} className="text-success-main mr-2 shrink-0" />
           <span className="italic text-sm truncate">
             {plantData.nombre_comun}
           </span>
@@ -88,7 +91,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
 
       {/* 3. Información Técnica */}
       <div className="flex flex-col gap-4 w-full mt-auto">
-        
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Fila MAC Address */}
           <div className="flex items-center">
@@ -96,7 +99,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
             <div className="w-10 h-10 bg-tech-wifi-bg rounded-xl flex items-center justify-center mr-3 shrink-0">
               <Wifi size={20} className="text-tech-wifi-icon" />
             </div>
-            <div className="min-w-0"> 
+            <div className="min-w-0">
               <p className="text-xs text-content-muted font-medium">Dispositivo</p>
               <p className="text-sm text-content-main font-semibold truncate">
                 {plantData.mac_address}
@@ -121,11 +124,20 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
 
         {/* Status Banner */}
         <div className="w-full mt-2">
-          <StatusBanner status='Saludable'/>
+          <StatusBanner status='Saludable' />
         </div>
-        
+
+        {/* Botón Ver Detalles (Solo en /home) */}
+        {pathname === '/home' && (
+          <>
+            <hr className="border-outline-subtle w-full my-1 mt-4" />
+            <Link href="/planta" className="flex items-center text-success-main font-medium hover:text-success-hover transition-colors">
+              Ver Detalles <ChevronRight size={18} className="ml-1" />
+            </Link>
+          </>
+        )}
       </div>
-      
+
     </div>
   );
 };
