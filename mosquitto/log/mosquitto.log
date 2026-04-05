@@ -708,3 +708,8 @@
 1775179138: Opening ipv4 listen socket on port 1883.
 1775179138: Opening ipv6 listen socket on port 1883.
 1775179138: mosquitto version 2.1.2 running
+1775180852: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1775182562: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1775184267: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1775184634: mosquitto version 2.1.2 terminating
+1775184634: Saving in-memory database to /mosquitto/data//mosquitto.db.
