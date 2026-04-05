@@ -6,40 +6,40 @@ import { ArrowRight, Sun, Wifi, Droplets } from "lucide-react";
 // Datos de prueba: Diferentes colores/acabados del módulo Smart ECultivo
 const designs = [
     {
-        id: "blanco-nieve",
-        name: "Edición Nieve",
+        id: "modelo-casa",
+        name: "Diseño Casita",
         badge: "Más Vendido",
-        description: "Acabado blanco mate que refleja el calor, ideal para huertos soleados.",
-        image: "/images/design-white.webp", // Reemplaza con tu imagen
+        description: "Un diseño clásico y acogedor en forma de cabaña. Se integra de manera hogareña y elegante en tu jardín o huerto familiar.",
+        image: "/productsimages/casa.jpg",
         price: "$2,499",
         specs: [
-            { icon: Sun, value: "100%", label: "Solar" },
+            { icon: Sun, value: "Energía", label: "Autónoma" },
             { icon: Wifi, value: "Wi-Fi", label: "IoT" },
             { icon: Droplets, value: "IP65", label: "Exterior" },
         ],
     },
     {
-        id: "gris-grafito",
-        name: "Edición Grafito",
+        id: "modelo-hongo",
+        name: "Diseño Hongo",
         badge: "Nuevo",
-        description: "Textura rugosa y oscura que se camufla perfectamente con la tierra y el entorno.",
-        image: "/images/design-gray.webp", // Reemplaza con tu imagen
+        description: "Su divertida silueta de seta se camufla a la perfección entre la tierra y tus plantas, dándole un toque mágico y orgánico a tu cultivo.",
+        image: "/productsimages/hongo.png",
         price: "$2,499",
         specs: [
-            { icon: Sun, value: "100%", label: "Solar" },
+            { icon: Sun, value: "Energía", label: "Autónoma" },
             { icon: Wifi, value: "Wi-Fi", label: "IoT" },
             { icon: Droplets, value: "IP65", label: "Exterior" },
         ],
     },
     {
-        id: "verde-eco",
-        name: "Edición Eco",
+        id: "modelo-rana",
+        name: "Diseño Ranita",
         badge: "Edición Limitada",
-        description: "Carcasa fabricada con plásticos reciclados en un tono verde natural.",
-        image: "/images/design-green.webp", // Reemplaza con tu imagen
+        description: "Un cuerpo amigable y vibrante en forma de rana, aportando vida y personalidad a tu huerto mientras monitorea todo silenciosamente.",
+        image: "/productsimages/rana.png",
         price: "$2,699",
         specs: [
-            { icon: Sun, value: "100%", label: "Solar" },
+            { icon: Sun, value: "Energía", label: "Autónoma" },
             { icon: Wifi, value: "Wi-Fi", label: "IoT" },
             { icon: Droplets, value: "IP65", label: "Exterior" },
         ],
@@ -54,10 +54,10 @@ export default function ProductDesigns() {
                 {/* Encabezado de la sección */}
                 <div className="mb-16 text-center md:text-left">
                     <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">
-                        Diseñado para tu entorno
+                        Un diseño para cada espacio
                     </h2>
                     <p className="text-lg text-gray-600 max-w-2xl">
-                        Descubre las diferentes variantes de carcasas de Smart ECultivo. Misma tecnología IoT y ahorro de agua, diferente estilo para tu huerto o cultivo.
+                        Elige la edición de Smart ECultivo que mejor se integre en tu entorno. Cada módulo cuenta con autonomía energética completa y conectividad inteligente para cuidar de tus plantas sin esfuerzo.
                     </p>
                 </div>
 
@@ -75,13 +75,12 @@ export default function ProductDesigns() {
                                     {design.badge}
                                 </div>
 
-                                {/* Nota: Reemplaza este div por el componente <Image /> cuando tengas tus renders.
-                  Ejemplo:
-                  <Image src={design.image} alt={design.name} fill className="object-cover" />
-                */}
-                                <div className="w-full h-full flex items-center justify-center text-gray-400 group-hover:scale-105 transition-transform duration-500">
-                                    [Imagen 3D {design.name}]
-                                </div>
+                                <Image
+                                    src={design.image}
+                                    alt={design.name}
+                                    fill
+                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                />
                             </div>
 
                             {/* Información Principal */}

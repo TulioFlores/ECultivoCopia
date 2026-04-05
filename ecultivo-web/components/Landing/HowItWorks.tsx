@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Cpu, Wifi, Smartphone, Droplets } from "lucide-react";
 
 const steps = [
@@ -9,7 +10,7 @@ const steps = [
         description: "Coloca el módulo central en tu huerto y entierra los sensores en la zona radicular. Gracias a su panel solar integrado, el sistema es 100% autónomo y no requiere de complejas instalaciones eléctricas.",
         icon: Cpu,
         features: ["Microcontrolador ESP32", "Energía solar continua", "Sensores de alta precisión"],
-        imageText: "[Render del dispositivo en la tierra con panel solar]"
+        media: { type: "image", src: "/HowWorks/instalacion.png", alt: "Instalación Plug & Play" }
     },
     {
         id: 2,
@@ -17,7 +18,7 @@ const steps = [
         description: "El módulo recopila datos críticos como humedad del suelo, temperatura y pH, enviándolos de forma segura a través de Wi-Fi a nuestros servidores. Los datos se almacenan y procesan en tiempo real.",
         icon: Wifi,
         features: ["Base de datos TimescaleDB", "Servidor seguro (VPS)", "Sincronización instantánea"],
-        imageText: "[Animación abstracta de datos subiendo a la nube]"
+        media: { type: "video", src: "/HowWorks/nube.mp4", poster: "/HowWorks/poster.webp" }
     },
     {
         id: 3,
@@ -25,7 +26,7 @@ const steps = [
         description: "Accede a la aplicación móvil desde cualquier lugar. Visualiza el estado de tus plantas mediante gráficas intuitivas, recibe alertas tempranas y toma decisiones informadas antes de que tus cultivos sufran estrés.",
         icon: Smartphone,
         features: ["App multiplataforma", "Gráficas históricas", "Alertas personalizables"],
-        imageText: "[Mockup del celular mostrando la App en React Native]"
+        media: { type: "image", src: "/HowWorks/app.png", alt: "App de Monitoreo", objectFit: "contain" }
     },
     {
         id: 4,
@@ -33,7 +34,7 @@ const steps = [
         description: "El sistema automatiza la apertura de válvulas solo cuando la tierra realmente lo necesita. Evita el desperdicio de agua, previene la pudrición de raíces y maximiza la eficiencia de tu huerto.",
         icon: Droplets,
         features: ["Ahorro hídrico significativo", "Prevención de enfermedades", "Crecimiento óptimo"],
-        imageText: "[Render de gotas de agua o plantas saludables]"
+        media: { type: "image", src: "/HowWorks/wateroptimization.png", alt: "Ahorro de Agua" }
     }
 ];
 
@@ -76,10 +77,26 @@ export default function HowItWorks() {
                                             {step.id}
                                         </div>
 
-                                        {/* Placeholder para la imagen real */}
-                                        <div className="absolute inset-0 flex items-center justify-center text-center p-8 text-gray-500 z-10 group-hover:scale-105 transition-transform duration-700">
-                                            {step.imageText}
-                                            {/* Aquí irá el componente <Image /> */}
+                                        {/* Media Content */}
+                                        <div className="absolute inset-0 z-10 group-hover:scale-105 transition-transform duration-700">
+                                            {step.media.type === "image" ? (
+                                                <Image 
+                                                    src={step.media.src!} 
+                                                    alt={step.media.alt || ""} 
+                                                    fill 
+                                                    className={step.media.objectFit === "contain" ? "object-contain p-4 drop-shadow-md" : "object-cover"} 
+                                                />
+                                            ) : (
+                                                <video 
+                                                    src={step.media.src} 
+                                                    poster={step.media.poster} 
+                                                    autoPlay 
+                                                    loop 
+                                                    muted 
+                                                    playsInline 
+                                                    className="w-full h-full object-cover"
+                                                />
+                                            )}
                                         </div>
                                     </div>
                                 </div>
