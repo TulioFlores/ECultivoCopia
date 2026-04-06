@@ -4,8 +4,8 @@ import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { BackgroundSequence } from './Landing/BackgroundSecuence';
-import { CardsLayer } from './Landing/CardLayer';
+import { BackgroundSequence } from './BackgroundSecuence';
+import { CardsLayer } from './CardLayer';
 import { stepsData } from '@/utils/data';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -20,13 +20,13 @@ export const HeroAnimation = () => {
       trigger: containerRef.current,
       start: "top top",
       // Asignamos 800px de scroll por cada tarjeta para que el usuario tenga buen espacio de lectura
-      end: `+=${stepsData.length * 800}`, 
+      end: `+=${stepsData.length * 800}`,
       pin: true, // Fija toda la sección en la pantalla
       onUpdate: (self) => {
         // self.progress va de 0.0 (inicio) a 1.0 (final).
         // Lo multiplicamos por el índice máximo para saber en qué tarjeta estamos.
         let step = Math.round(self.progress * (stepsData.length - 1));
-        
+
         // Medida de seguridad para no salirnos de los límites del arreglo
         if (step < 0) step = 0;
         if (step >= stepsData.length) step = stepsData.length - 1;
@@ -42,8 +42,8 @@ export const HeroAnimation = () => {
   }, { scope: containerRef });
 
   return (
-    <div 
-      ref={containerRef} 
+    <div
+      ref={containerRef}
       className="relative w-full h-screen overflow-hidden"
       style={{ background: "linear-gradient(to bottom, #c7cbce 0%, #cfd3d6 50%, #eeeff1 100%)" }}
     >
