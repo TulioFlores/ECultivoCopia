@@ -1,0 +1,150 @@
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import { Loader2, AlertCircle, Image as ImageIcon, Leaf, Wifi, Calendar, ChevronRight } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+import { StatusBanner } from './StatusBanner';
+
+interface PlantDetailCardProps {
+  usuarioId: string;
+  dispositivoId: string;
+}
+
+export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardProps) => {
+
+  const [plantData, setPlantData] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const fetchPlantDetails = async () => {
+      setIsLoading(true);
+      try {
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+        const response = await fetch(
+          `${apiUrl}/api/dispositivos/usuario/${usuarioId}/detalle/${dispositivoId}`,
+          { credentials: 'include' }
+        );
+        
+        const json = await response.json();
+        
+        if (!response.ok) {
+          throw new Error(json.message || json.mensaje || 'Error en la respuesta de la API');
+        }
+        
+        setPlantData(json.datos);
+      } catch (error: any) {
+        console.error('Error cargando detalles de la planta:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    if (usuarioId && dispositivoId) {
+      fetchPlantDetails();
+    }
+  }, [usuarioId, dispositivoId]);
+
+  // Vistas de Carga y Error usando colores semánticos (surface, muted, brand)
+  if (isLoading) {
+    return (
+      <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle h-96 flex flex-col justify-center items-center w-full transition-colors">
+        <Loader2 className="animate-spin text-brand-main mb-3" size={32} />
+        <p className="text-content-muted font-medium">Cargando detalles...</p>
+      </div>
+    );
+  }
+
+  if (!plantData) {
+    return (
+      <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle h-96 flex flex-col justify-center items-center w-full transition-colors">
+        <AlertCircle className="text-content-muted mb-3" size={36} />
+        <p className="text-content-muted font-medium">No se encontró el dispositivo.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle w-full flex flex-col transition-colors">
+
+      {/* 1. Imagen Principal */}
+      <div className="h-48 md:h-64 rounded-2xl overflow-hidden bg-surface-hover mb-5 flex justify-center items-center">
+        {plantData.image_url ? (
+          <img
+            src={plantData.image_url}
+            alt={`Foto de ${plantData.alias}`}
+            className="h-full " // object-cover y w-full para evitar deformaciones
+          />
+        ) : (
+          <ImageIcon className="text-outline-strong" size={48} />
+        )}
+      </div>
+
+      {/* 2. Título (Alias) y Especie */}
+      <div className="mb-5">
+        <h2 className="text-xl font-bold text-content-main mb-1 truncate">
+          {plantData.alias}
+        </h2>
+        <div className="flex items-center text-content-muted">
+          <Leaf size={16} className="text-success-main mr-2 shrink-0" />
+          <span className="italic text-sm truncate">
+            {plantData.nombre_comun}
+          </span>
+        </div>
+      </div>
+
+      <hr className="border-outline-subtle w-full mb-5" />
+
+      {/* 3. Información Técnica */}
+      <div className="flex flex-col gap-4 w-full mt-auto">
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Fila MAC Address */}
+          <div className="flex items-center">
+            {/* Clases generadas directamente de tus variables de tech */}
+            <div className="w-10 h-10 bg-tech-wifi-bg rounded-xl flex items-center justify-center mr-3 shrink-0">
+              <Wifi size={20} className="text-tech-wifi-icon" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs text-content-muted font-medium">Dispositivo</p>
+              <p className="text-sm text-content-main font-semibold truncate">
+                {plantData.mac_address}
+              </p>
+            </div>
+          </div>
+
+          {/* Fila Fecha Registro */}
+          <div className="flex items-center">
+            {/* Clases generadas directamente de tus variables de tech */}
+            <div className="w-10 h-10 bg-tech-date-bg rounded-xl flex items-center justify-center mr-3 shrink-0">
+              <Calendar size={20} className="text-tech-date-icon" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs text-content-muted font-medium">Registrado</p>
+              <p className="text-sm text-content-main font-semibold truncate">
+                {plantData.fecha_vinculacion}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Status Banner */}
+        <div className="w-full mt-2">
+          <StatusBanner status='Saludable' />
+        </div>
+
+        {/* Botón Ver Detalles (Solo en /home) */}
+        {pathname === '/home' && (
+          <>
+            <hr className="border-outline-subtle w-full my-1 mt-4" />
+            <Link href="/planta" className="flex items-center text-success-main font-medium hover:text-success-hover transition-colors">
+              Ver Detalles <ChevronRight size={18} className="ml-1" />
+            </Link>
+          </>
+        )}
+      </div>
+
+    </div>
+  );
+};

@@ -1,0 +1,24 @@
+"use client";
+
+import React from 'react';
+import { MoistureCard } from './MoistureCard';
+import { SoilTemp } from './SoilTemp';
+import { Luminosidad } from './Luminosidad';
+import { HumAire } from './HumAire';
+import { TimeRangeOption } from './RangoTiempo';
+
+interface AnalyticsGridProps {
+  macAddress: string;
+  rango: TimeRangeOption;
+}
+
+export const AnalyticsGrid = ({ macAddress, rango }: AnalyticsGridProps) => {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <MoistureCard macAddress={macAddress} rango={rango} />
+      <SoilTemp macAddress={macAddress} rango={rango} />
+      <Luminosidad macAddress={macAddress} rango={rango} />
+      <HumAire macAddress={macAddress} rango={rango} />
+    </div>
+  );
+};

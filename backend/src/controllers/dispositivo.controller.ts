@@ -1,0 +1,37 @@
+import { Request, Response } from 'express';
+import { DispositivoModel } from '../models/Dispositivo.model.js';
+
+export const obtenerDetallesDispositivo = async (req: Request, res: Response) => {
+  try {
+    // Obtenemos los parámetros desde la URL de la petición
+    const { usuario_id, id } = req.params;
+
+    if (!usuario_id || !id) {
+      return res.status(400).json({ 
+        error: 'Faltan parámetros requeridos (usuario_id o id del dispositivo)' 
+      });
+    }
+
+    // Llamamos a nuestro modelo
+    const dispositivo = await DispositivoModel.obtenerDetallePorUsuario(id as string | number, usuario_id as string | number);
+
+    // Si el modelo retorna undefined, es que no existe o no le pertenece
+    if (!dispositivo) {
+      return res.status(404).json({ 
+        error: 'Dispositivo no encontrado o no tienes permisos para verlo' 
+      });
+    }
+
+    // Si todo salió bien, devolvemos los datos
+    return res.status(200).json({
+      mensaje: 'Datos recuperados con éxito',
+      datos: dispositivo
+    });
+
+  } catch (error) {
+    console.error('Error en obtenerDetallesDispositivo:', error);
+    return res.status(500).json({ 
+      error: 'Error interno del servidor al obtener el dispositivo' 
+    });
+  }
+};

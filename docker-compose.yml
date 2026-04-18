@@ -1,0 +1,49 @@
+
+services:
+  # 1. Tu API Node.js
+  api:
+    build: ./backend             # Busca el Dockerfile en la carpeta backend
+    env_file:            #  Asegúrate de tener esto
+      - backend/.env             #  Le dice a Docker que inyecte tus variables
+    container_name: backend_node
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend:/app           # Sincroniza tu código en vivo
+      - /app/node_modules        # Evita borrar los módulos internos
+    environment:
+      - DB_HOST=timescaledb
+      - MQTT_HOST=mosquitto
+    depends_on:
+      - timescaledb
+      - mosquitto
+
+  # 2. Base de Datos TimescaleDB
+  timescaledb:
+    image: timescale/timescaledb:latest-pg14
+    container_name: db_timescale
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=1234
+      - POSTGRES_DB=smart_ecultivo
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # 3. MQTT Mosquitto
+  mosquitto:
+    image: eclipse-mosquitto
+    container_name: mqtt_broker
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+volumes:
+  timescale_data:

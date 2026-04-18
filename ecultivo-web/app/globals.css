@@ -1,0 +1,350 @@
+@import "tailwindcss";
+@tailwind utilities;
+
+@theme {
+  /* =========================================
+     1. PALETAS BASE (Colores puros absolutos)
+     ========================================= */
+  --color-primary-green-50: #F1FAF1;
+  --color-primary-green-100: #E3F5E3;
+  --color-primary-green-200: #B7E3B7;
+  --color-primary-green-300: #89CF89;
+  --color-primary-green-400: #5CBA5C;
+  --color-primary-green-500: #44A944;
+  --color-primary-green-600: #228B22; /* Vivid Green */
+  --color-primary-green-700: #1B6F1B;
+  --color-primary-green-800: #145314;
+  --color-primary-green-900: #0D370D;
+  --color-primary-green-950: #061906;
+
+  --color-brand-green: #1B5E20; /* Dark Green */
+
+  --color-red-50: #FFEBEE;
+  --color-red-100: #FFCDD2;
+  --color-red-200: #EF9A9A;
+  --color-red-300: #E57373;
+  --color-red-400: #EF5350;
+  --color-red-500: #F44336;
+  --color-red-600: #D32F2F; /* Core Red */
+  --color-red-700: #C62828;
+  --color-red-800: #B71C1C;
+  --color-red-900: #8C1C1C;
+  --color-red-950: #4A1C1C;
+
+  --color-gray-50: #F9FAFB;
+  --color-gray-100: #F3F4F6;
+  --color-gray-200: #E5E7EB;
+  --color-gray-300: #D1D5DB;
+  --color-gray-400: #9CA3AF;
+  --color-gray-500: #6B7280;
+  --color-gray-600: #4B5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1F2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+
+  /* =========================================
+     2. COLORES ESPECÍFICOS (Sensores y Tech)
+     ========================================= */
+  --color-sensor-rain-bg: #E3F2FD;
+  --color-sensor-rain-icon: #1976D2;
+  --color-sensor-airtemp-bg: #FFE0B2;
+  --color-sensor-airtemp-icon: #F57C00;
+  --color-sensor-airhum-bg: #E0F7FA;
+  --color-sensor-airhum-icon: #0097A7;
+  --color-sensor-soiltemp-bg: #FFCDD2;
+  --color-sensor-soiltemp-icon: #D32F2F;
+  --color-sensor-gas-bg: #E1BEE7;
+  --color-sensor-gas-icon: #7B1FA2;
+  --color-sensor-light-bg: #FFF9C4;
+  --color-sensor-light-icon: #FBC02D;
+  --color-sensor-soilhum-bg: #E8F5E9;
+  --color-sensor-soilhum-icon: #2E7D32;
+
+  --color-tech-wifi-bg: #EFF6FF;
+  --color-tech-wifi-icon: #3B82F6;
+  --color-tech-date-bg: #FAF5FF;
+  --color-tech-date-icon: #9333EA;
+
+  /* =========================================
+     3. VARIABLES SEMÁNTICAS (Lógica de Temas)
+     ========================================= */
+  --color-bg-main: var(--theme-bg);
+  --color-surface: var(--theme-surface);
+  --color-surface-hover: var(--theme-surface-hover);
+  
+  --color-outline-subtle: var(--theme-outline-subtle);
+  --color-outline-strong: var(--theme-outline-strong);
+  
+  --color-content-main: var(--theme-text-main);
+  --color-content-muted: var(--theme-text-muted);
+  
+  --color-brand-main: var(--theme-primary);
+  --color-brand-hover: var(--theme-primary-hover);
+  --color-brand-subtle: var(--theme-primary-subtle);
+  --color-brand-strong: var(--theme-primary-strong);
+  
+  --color-error-main: var(--theme-danger);
+  --color-error-hover: var(--theme-danger-hover);
+  --color-error-subtle: var(--theme-danger-subtle);
+
+  --color-success-main: var(--theme-success);
+  --color-success-subtle: var(--theme-success-subtle);
+  
+  --color-warning-main: var(--theme-warning);
+  --color-warning-subtle: var(--theme-warning-subtle);
+
+  --color-tooltip-bg: var(--theme-tooltip-bg);
+  --color-tooltip-text: var(--theme-tooltip-text);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  /* TEMA CLARO (Asignación por defecto) */
+  :root {
+    --theme-bg: var(--color-gray-50);
+    --theme-surface: #ffffff;
+    --theme-surface-hover: var(--color-gray-50);
+    
+    --theme-outline-subtle: var(--color-gray-100);
+    --theme-outline-strong: var(--color-gray-200);
+    
+    --theme-text-main: var(--color-gray-900);
+    --theme-text-muted: var(--color-gray-600);
+    
+    --theme-primary: var(--color-primary-green-600);
+    --theme-primary-hover: var(--color-primary-green-700);
+    --theme-primary-subtle: var(--color-primary-green-50);
+    --theme-primary-strong: var(--color-primary-green-700);
+
+    --theme-danger: var(--color-red-600);
+    --theme-danger-hover: var(--color-red-700);
+    --theme-danger-subtle: var(--color-red-50);
+
+    --theme-success: var(--color-primary-green-500);
+    --theme-success-subtle: var(--color-primary-green-50);
+    
+    --theme-warning: #F59E0B; /* O tu variable de amarillo */
+    --theme-warning-subtle: #FEF3C7;
+
+    --theme-tooltip-bg: var(--color-gray-800);
+    --theme-tooltip-text: var(--color-gray-50);
+
+
+
+    /*nuevo*/
+      /* Navbar Glass */
+
+  --navbar-text: var(--color-gray-900);
+  --navbar-text-muted: var(--color-gray-500);
+  --navbar-btn-bg: var(--color-gray-900);
+  --navbar-btn-text: var(--color-gray-50);
+  --navbar-btn-hover: var(--color-gray-950);
+  --navbar-mobile-bg: color-mix(in srgb, var(--color-gray-50) 85%, transparent);
+
+  --navbar-glass-bg: color-mix(in srgb, #ffffff 18%, transparent);
+  --navbar-glass-border: color-mix(in srgb, #ffffff 55%, transparent);
+  --navbar-glass-highlight: color-mix(in srgb, #ffffff 30%, transparent);
+  --navbar-glass-shadow: 
+    0 0 0 0.5px color-mix(in srgb, #ffffff 30%, transparent),
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  --navbar-glass-shadow-scrolled:
+    0 0 0 0.5px color-mix(in srgb, #ffffff 30%, transparent),
+    0 12px 40px rgba(0, 0, 0, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  }
+
+  /* TEMA OSCURO */
+  .dark {
+    --theme-bg: var(--color-gray-950);
+    --theme-surface: var(--color-gray-900);
+    --theme-surface-hover: var(--color-gray-800);
+    
+    --theme-outline-subtle: var(--color-gray-800);
+    --theme-outline-strong: var(--color-gray-700);
+    
+    --theme-text-main: var(--color-gray-50);
+    --theme-text-muted: var(--color-gray-400);
+    
+    --theme-primary: var(--color-primary-green-500);
+    --theme-primary-hover: var(--color-primary-green-400);
+    --theme-primary-subtle: var(--color-primary-green-950);
+    --theme-primary-strong: var(--color-primary-green-300);
+
+    --theme-danger: var(--color-red-400);
+    --theme-danger-hover: var(--color-red-300);
+    --theme-danger-subtle: var(--color-red-950);
+
+    /* En modo oscuro, el tooltip se invierte para contrastar mejor */
+    --theme-tooltip-bg: var(--color-gray-100); 
+    --theme-tooltip-text: var(--color-gray-900);
+
+
+    /* Navbar Glass */
+    --navbar-glass-bg: color-mix(in srgb, #000000 20%, transparent);
+    --navbar-glass-border: color-mix(in srgb, #ffffff 20%, transparent);
+    --navbar-glass-highlight: color-mix(in srgb, #ffffff 10%, transparent);
+    --navbar-glass-shadow:
+      0 0 0 0.5px color-mix(in srgb, #ffffff 12%, transparent),
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      0 1px 0 rgba(255, 255, 255, 0.08) inset;
+    --navbar-glass-shadow-scrolled:
+      0 0 0 0.5px color-mix(in srgb, #ffffff 12%, transparent),
+      0 12px 40px rgba(0, 0, 0, 0.55),
+      0 1px 0 rgba(255, 255, 255, 0.08) inset;
+
+    --navbar-text: var(--color-gray-50);
+    --navbar-text-muted: var(--color-gray-400);
+    --navbar-btn-bg: var(--color-gray-50);
+    --navbar-btn-text: var(--color-gray-900);
+    --navbar-btn-hover: #ffffff;
+    --navbar-mobile-bg: color-mix(in srgb, var(--color-gray-900) 90%, transparent);
+  }
+
+  body {
+    background-color: var(--color-bg-main);
+    color: var(--color-content-main);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  /* =========================================
+     4. CLASES DE COMPONENTES CUSTOM
+     ========================================= */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* Usamos las clases utilitarias de Tailwind gracias a @theme */
+  .badge-success {
+    @apply bg-primary-green-100 text-primary-green-700;
+  }
+
+  .badge-warning {
+    background-color: #FFF9C4; 
+    color: #7D5100;
+  }
+
+  .badge-danger {
+    @apply bg-red-100 text-red-700;
+  }
+
+  .status-bullet {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    margin-right: 0.375rem;
+  }
+
+  .brand-title {
+    color: var(--color-brand-main); 
+    font-weight: 800;
+    font-size: 1.5rem; 
+    letter-spacing: -0.05em;
+  }
+
+  .btn-primary {
+    @apply bg-brand-main text-white font-semibold py-2 px-4 rounded-md transition duration-150 hover:bg-brand-hover;
+  }
+
+  .nav-active {
+    @apply border-b-2 border-brand-main text-brand-main;
+  
+  }
+
+  /* =========================================
+     5. CLASES PARA COMPONENTES DE LOGIN/SIGNUP
+     ========================================= */
+  .text-content-main {
+    color: var(--color-content-main);
+  }
+
+  .text-content-muted {
+    color: var(--color-content-muted);
+  }
+
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+
+  .bg-bg-main {
+    background-color: var(--color-bg-main);
+  }
+
+  .border-outline-subtle {
+    border-color: var(--color-outline-subtle);
+  }
+
+  .border-outline-strong {
+    border-color: var(--color-outline-strong);
+  }
+
+  .bg-brand-main {
+    background-color: var(--color-brand-main);
+  }
+
+  .text-brand-main {
+    color: var(--color-brand-main);
+  }
+
+  .text-white {
+    color: var(--theme-tooltip-text);
+  }
+
+  .bg-success-subtle {
+    background-color: var(--color-success-subtle);
+  }
+
+  .bg-overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border placeholder-gray-500 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0;
+    background-color: var(--color-surface);
+    color: var(--color-content-main);
+    border-color: var(--color-outline-subtle);
+  }
+
+  .input-field:focus {
+    border-color: var(--color-brand-main);
+  }
+
+  .label-form {
+    @apply block text-sm font-semibold;
+    color: var(--color-content-main);
+  }
+
+  .btn-submit {
+    @apply w-full py-3 px-4 font-semibold rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90;
+    background-color: var(--color-brand-main);
+    color: var(--theme-tooltip-text);
+  }
+
+  .link-brand {
+    color: var(--color-brand-main);
+    @apply font-medium transition-colors hover:opacity-80;
+  }
+
+  .overlay-modal {
+    @apply fixed inset-0 z-40 flex items-center justify-center p-4;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .modal-card {
+    @apply relative w-full max-w-md rounded-2xl shadow-2xl p-8 max-h-[90vh] overflow-y-auto;
+    background-color: var(--color-surface);
+  }
+
+  .z-51 {
+    z-index: 51;
+  }
+}

@@ -1,0 +1,156 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Bell, User, LogOut, Menu, X } from "lucide-react";
+
+type NavbarProps = {
+  activeRoute?: "notificaciones" | "perfil";
+};
+
+export default function Navbar({ activeRoute }: NavbarProps) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [underlineStyle, setUnderlineStyle] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
+  const navRef = useRef<HTMLDivElement>(null);
+
+  const navItems = [
+    { id: "notificaciones", label: "Notificaciones", href: "/notifications", icon: Bell },
+    { id: "perfil", label: "Perfil", href: "/profile", icon: User },
+  ];
+
+  useEffect(() => {
+    if (navRef.current && activeRoute) {
+      let activeElement: HTMLElement | null = null;
+      
+      if (activeRoute === 'notificaciones') {
+        activeElement = navRef.current.querySelector('a[href*="notificaciones"]') as HTMLElement;
+      } else if (activeRoute === 'perfil') {
+        activeElement = navRef.current.querySelector('a[href*="profile"]') as HTMLElement;
+      }
+      
+      if (activeElement) {
+        setUnderlineStyle({
+          left: activeElement.offsetLeft,
+          width: activeElement.offsetWidth,
+        });
+      }
+    }
+  }, [activeRoute]);
+
+  const handleLogout = async () => {
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+      await fetch(`${apiUrl}/api/auth/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      });
+      localStorage.removeItem('user');
+      window.location.href = '/login';
+    } catch (error) {
+      console.error('Error al cerrar sesión:', error);
+      // Forzar salida aunque falle el servidor
+      localStorage.removeItem('user');
+      window.location.href = '/login';
+    }
+  };
+
+  return (
+    <header className="w-full bg-surface sticky top-0 z-50 border-b border-outline-subtle">
+      <div className="mx-auto flex max-w-300 items-center justify-between px-4 md:px-8 py-3 relative">
+
+        {/* LOGO */}
+        <Link href="/home" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <Image src="/logo_ecultivo.svg" alt="Logo ECultivo" width={32} height={32} />
+          <span className="brand-title hidden sm:block">ECultivo</span>
+        </Link>
+
+        {/* NAVEGACIÓN DESKTOP */}
+        <nav ref={navRef} className="hidden md:flex md:items-center gap-8 relative">
+          {navItems.map((item) => {
+            const isActive = activeRoute === item.id;
+            const Icon = item.icon;
+
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                className={`flex items-center gap-2 text-sm font-medium transition-colors ${isActive
+                    ? "text-brand-main"
+                    : "text-content-muted hover:text-brand-main"
+                  }`}
+              >
+                <Icon size={18} />
+                {item.label}
+              </Link>
+            );
+          })}
+
+          {/* BOTÓN SALIR */}
+          <button 
+            onClick={handleLogout}
+            className="flex items-center gap-2 text-sm font-medium text-error-main hover:text-error-hover transition-colors"
+          >
+            <LogOut size={18} />
+            Cerrar Sesión
+          </button>
+        </nav>
+
+        {/* UNDERLINE ACTIVO */}
+        {navRef.current && (
+          <div
+            className="absolute bottom-0 h-1 bg-brand-main hidden md:block transition-all duration-300 pointer-events-none"
+            style={{
+              left: `${navRef.current.offsetLeft + underlineStyle.left}px`,
+              width: `${underlineStyle.width}px`,
+            }}
+          ></div>
+        )}
+
+        {/* BOTÓN MENÚ MÓVIL */}
+        <button
+          className="md:hidden text-content-muted p-2 hover:bg-surface-hover rounded-md transition-colors"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label="Alternar menú"
+        >
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* MENÚ MÓVIL DESPLEGABLE */}
+      {isMenuOpen && (
+        <div className="md:hidden bg-surface border-b border-outline-subtle px-4 py-3 flex flex-col space-y-2 shadow-lg absolute w-full top-full left-0 z-40">
+          {navItems.map((item) => {
+            const isActive = activeRoute === item.id;
+            const Icon = item.icon;
+
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                onClick={() => setIsMenuOpen(false)}
+                className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${isActive
+                    ? "bg-brand-subtle text-brand-strong"
+                    : "text-content-muted hover:bg-surface-hover"
+                  }`}
+              >
+                <Icon size={20} />
+                <span className="font-medium">{item.label}</span>
+              </Link>
+            );
+          })}
+
+          <hr className="border-outline-subtle my-2" />
+
+          <button 
+            onClick={handleLogout}
+            className="flex items-center gap-3 p-3 rounded-lg text-error-main hover:bg-error-subtle transition-colors w-full text-left"
+          >
+            <LogOut size={20} />
+            <span className="font-medium">Cerrar Sesión</span>
+          </button>
+        </div>
+      )}
+    </header>
+  );
+}

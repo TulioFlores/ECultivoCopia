@@ -1,0 +1,101 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Input } from '../UI/Input';
+import { PasswordField } from '../UI/PasswordField';
+import { Button } from '../UI/Button';
+import { Alert } from '../UI/Alert';
+
+export default function LoginForm() {
+  const router = useRouter();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError('');
+
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+      const response = await fetch(`${apiUrl}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include', // Importante para enviar/recibir cookies
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Error al iniciar sesión');
+      }
+
+      // Ya no guardamos el token en localStorage, se maneja por cookies httpOnly
+      localStorage.setItem('user', JSON.stringify(data.user));
+      router.push('/home');
+    } catch (err: any) {
+      setError(err.message || 'Hubo un error de conexión');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="w-full space-y-6">
+      <Alert message={error} type="error" />
+
+      <Input
+        label="Correo electrónico"
+        id="email"
+        type="email"
+        placeholder="tu@ejemplo.com"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+      />
+
+      <PasswordField
+        label="Contraseña"
+        id="password"
+        placeholder="Ingresa tu contraseña"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+      />
+
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <input
+            id="remember"
+            type="checkbox"
+            className="w-4 h-4 rounded cursor-pointer border-outline-strong"
+            style={{ accentColor: 'var(--theme-primary)' }}
+          />
+          <label htmlFor="remember" className="text-sm text-content-main cursor-pointer">
+            Recuérdame
+          </label>
+        </div>
+        <a href="#" className="text-sm link-brand">
+          ¿Olvidaste tu contraseña?
+        </a>
+      </div>
+
+      <Button type="submit" isLoading={isLoading} loadingText="Iniciando sesión...">
+        Iniciar sesión
+      </Button>
+
+      <div className="text-center">
+        <p className="text-sm text-content-main">
+          ¿No tienes una cuenta?{' '}
+          <a href="/signup" className="link-brand">
+            Crear una cuenta
+          </a>
+        </p>
+      </div>
+    </form>
+  );
+}
