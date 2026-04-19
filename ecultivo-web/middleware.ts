@@ -1,35 +1,50 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-// 1. Define qué rutas son protegidas y cuáles son públicas
-const protectedRoutes = ['/home', '/planta', '/analytics', '/profile', '/notifications'];
-const publicRoutes = ['/login', '/signup', '/'];
-
 export function middleware(request: NextRequest) {
-  // 2. Intentar obtener el token de las cookies
-  const token = request.cookies.get('token')?.value;
+  try {
+    // 1. Obtener el token de forma segura
+    const token = request.cookies.get('token')?.value;
+    const { pathname } = request.nextUrl;
 
-  // 3. Obtener la ruta actual
-  const { pathname } = request.nextUrl;
+    // 2. Definir rutas
+    const protectedRoutes = ['/home', '/planta', '/analytics', '/profile', '/notifications'];
+    const authRoutes = ['/login', '/signup'];
 
-  // 4. Lógica de Redirección
-  
-  // Si la ruta es protegida y NO hay token, redirigir a login
-  const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route));
-  if (isProtectedRoute && !token) {
-    return NextResponse.redirect(new URL('/login', request.url));
+    const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route));
+    const isAuthRoute = authRoutes.includes(pathname);
+
+    // 3. Lógica de Redirección
+    if (isProtectedRoute && !token) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/login';
+      return NextResponse.redirect(url);
+    }
+
+    if (isAuthRoute && token) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/home';
+      return NextResponse.redirect(url);
+    }
+
+    return NextResponse.next();
+  } catch (error) {
+    console.error('Middleware Error:', error);
+    return NextResponse.next();
   }
-
-  // Si hay token e intenta entrar a login/signup, redirigir a home
-  const isPublicAuthRoute = ['/login', '/signup'].includes(pathname);
-  if (isPublicAuthRoute && token) {
-    return NextResponse.redirect(new URL('/home', request.url));
-  }
-
-  return NextResponse.next();
 }
 
-// Opcional: Configurar en qué rutas se debe ejecutar el middleware
+// Configuración del matcher optimizada
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|logo_ecultivo.svg).*)'],
+  matcher: [
+    /*
+     * Match all request paths except for the ones starting with:
+     * - api (API routes)
+     * - _next/static (static files)
+     * - _next/image (image optimization files)
+     * - favicon.ico (favicon file)
+     * - any file with an extension (svg, png, jpg, js, etc.)
+     */
+    '/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)',
+  ],
 };
