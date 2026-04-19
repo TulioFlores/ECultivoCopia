@@ -62,8 +62,7 @@ export default function SignupForm() {
     setIsLoading(true);
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
-      const response = await fetch(`${apiUrl}/api/usuarios/registro`, {
+      const response = await fetch(`/api/usuarios/registro`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

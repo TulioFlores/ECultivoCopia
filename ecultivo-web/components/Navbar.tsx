@@ -40,8 +40,7 @@ export default function Navbar({ activeRoute }: NavbarProps) {
 
   const handleLogout = async () => {
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
-      await fetch(`${apiUrl}/api/auth/logout`, {
+      await fetch(`/api/usuarios/logout`, {
         method: 'POST',
         credentials: 'include',
       });

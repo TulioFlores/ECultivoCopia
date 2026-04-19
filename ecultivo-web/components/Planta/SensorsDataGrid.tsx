@@ -31,8 +31,7 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
     const fetchLecturas = async () => {
       setIsLoading(true);
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
-        const response = await fetch(`${apiUrl}/api/sensores/usuario/${usuarioId}/dispositivo/${dispositivoId}/ultimas`, {
+        const response = await fetch(`/api/sensores/usuario/${usuarioId}/dispositivo/${dispositivoId}/ultimas`, {
           credentials: 'include'
         });
         const json = await response.json();

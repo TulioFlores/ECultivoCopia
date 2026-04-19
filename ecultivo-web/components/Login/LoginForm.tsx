@@ -20,8 +20,7 @@ export default function LoginForm() {
     setError('');
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
-      const response = await fetch(`${apiUrl}/api/auth/login`, {
+      const response = await fetch(`/api/usuarios/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include', // Importante para enviar/recibir cookies

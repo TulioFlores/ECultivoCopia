@@ -21,9 +21,8 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
     const fetchPlantDetails = async () => {
       setIsLoading(true);
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
         const response = await fetch(
-          `${apiUrl}/api/dispositivos/usuario/${usuarioId}/detalle/${dispositivoId}`,
+          `/api/dispositivos/usuario/${usuarioId}/detalle/${dispositivoId}`,
           { credentials: 'include' }
         );
         
