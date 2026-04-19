@@ -20,7 +20,7 @@ export default function LoginForm() {
     setError('');
 
     try {
-      const response = await fetch(`/api/usuarios/login`, {
+      const response = await fetch(`/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include', // Importante para enviar/recibir cookies
