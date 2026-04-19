@@ -47,10 +47,10 @@ export default function Footer() {
         <div>
           <h3 className="text-sm font-bold text-gray-900 tracking-wider uppercase mb-5">Producto</h3>
           <nav className="flex flex-col gap-3">
-            <Link href="/caracteristicas" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Características</Link>
-            <Link href="/sensores" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Sensores</Link>
-            <Link href="/precios" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Precios</Link>
-            <Link href="/casos-de-uso" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Casos de Uso</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Características</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Sensores</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Precios</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Casos de Uso</Link>
           </nav>
         </div>
 
@@ -58,10 +58,10 @@ export default function Footer() {
         <div>
           <h3 className="text-sm font-bold text-gray-900 tracking-wider uppercase mb-5">Recursos</h3>
           <nav className="flex flex-col gap-3">
-            <Link href="/documentacion" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Documentación</Link>
-            <Link href="/blog" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Blog</Link>
-            <Link href="/soporte" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Soporte</Link>
-            <Link href="/api" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">API Referencia</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Documentación</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Blog</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Soporte</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">API Referencia</Link>
           </nav>
         </div>
 
@@ -69,10 +69,10 @@ export default function Footer() {
         <div>
           <h3 className="text-sm font-bold text-gray-900 tracking-wider uppercase mb-5">Compañía</h3>
           <nav className="flex flex-col gap-3">
-            <Link href="/nosotros" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Sobre Nosotros</Link>
-            <Link href="/contacto" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Contacto</Link>
-            <Link href="/privacidad" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Privacidad</Link>
-            <Link href="/terminos" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Términos</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Sobre Nosotros</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Contacto</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Privacidad</Link>
+            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Términos</Link>
           </nav>
         </div>
       </div>
