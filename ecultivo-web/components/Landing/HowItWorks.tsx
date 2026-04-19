@@ -3,7 +3,24 @@
 import Image from "next/image";
 import { Cpu, Wifi, Smartphone, Droplets } from "lucide-react";
 
-const steps = [
+interface StepMedia {
+    type: "image" | "video";
+    src: string;
+    alt?: string;
+    poster?: string;
+    objectFit?: "cover" | "contain";
+}
+
+interface Step {
+    id: number;
+    title: string;
+    description: string;
+    icon: React.ElementType;
+    features: string[];
+    media: StepMedia;
+}
+
+const steps: Step[] = [
     {
         id: 1,
         title: "Instalación Plug & Play",

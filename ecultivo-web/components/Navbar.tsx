@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Bell, User, LogOut, Menu, X } from "lucide-react";
 
 type NavbarProps = {
-  activeRoute?: "notificaciones" | "perfil";
+  activeRoute?: "notificaciones" | "perfil" | "inicio" | "planta";
 };
 
 export default function Navbar({ activeRoute }: NavbarProps) {
