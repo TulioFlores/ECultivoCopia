@@ -4,8 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import Navbar from "@/components/Landing/LandingNavbar"; 
 
+declare global {
+  interface Window {
+    lottie: any;
+  }
+}
+
 export default function NotFound() {
-  const lottieRef = useRef(null);
+  const lottieRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const loadAnimation = async () => {
