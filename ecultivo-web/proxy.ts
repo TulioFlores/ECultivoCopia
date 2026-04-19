@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   try {
     // 1. Obtener el token de forma segura
     const token = request.cookies.get('token')?.value;
