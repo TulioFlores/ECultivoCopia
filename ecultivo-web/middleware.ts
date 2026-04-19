@@ -5,7 +5,7 @@ import type { NextRequest } from 'next/server';
 const protectedRoutes = ['/home', '/planta', '/analytics', '/profile', '/notifications'];
 const publicRoutes = ['/login', '/signup', '/'];
 
-export function proxy(request: NextRequest) {
+export function middleware(request: NextRequest) {
   // 2. Intentar obtener el token de las cookies
   const token = request.cookies.get('token')?.value;
 
