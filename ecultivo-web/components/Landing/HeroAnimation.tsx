@@ -44,7 +44,7 @@ export const HeroAnimation = () => {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-screen overflow-hidden"
+      className="relative w-full h-[600px] md:h-screen overflow-hidden"
       style={{ background: "linear-gradient(to bottom, #c7cbce 0%, #cfd3d6 50%, #eeeff1 100%)" }}
     >
       <BackgroundSequence />

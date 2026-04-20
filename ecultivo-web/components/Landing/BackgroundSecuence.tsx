@@ -60,7 +60,7 @@ export const BackgroundSequence = () => {
       <img
         src="/images/frame_000001.webp"
         alt="Fondo base"
-        className="absolute inset-0 w-full h-full z-0"
+        className="absolute inset-0 w-full h-full z-0 object-cover"
       />
 
       {/* Secuencia animada (desplazada) con una máscara para fundir los bordes */}
@@ -68,14 +68,7 @@ export const BackgroundSequence = () => {
         ref={imgRef}
         src={imagePaths[0]}
         alt="Modelo 3D en rotación"
-        className={`relative z-10 w-full h-full md:translate-x-[20%] lg:translate-x-[25%] xl:translate-x-[17%] transition-transform duration-1000 ${imagesLoaded ? 'opacity-100' : 'opacity-0'}`}
-        style={{
-          /* Magia negra de CSS: 
-             Difumina el lado izquierdo de esta capa móvil gradualmente (un 15%) 
-             para que se "derrita" sobre el fondo base sin dejar esa línea dura de corte */
-          maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 100%)',
-          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 100%)'
-        }}
+        className={`relative z-10 w-full h-full object-cover lg:translate-x-[25%] xl:translate-x-[17%] transition-transform duration-1000 lg:[mask-image:linear-gradient(to_right,transparent_0%,black_15%,black_100%)] lg:[WebkitMaskImage:linear-gradient(to_right,transparent_0%,black_15%,black_100%)] ${imagesLoaded ? 'opacity-100' : 'opacity-0'}`}
       />
 
       {/* Capa de opacidad general */}
