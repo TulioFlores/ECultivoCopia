@@ -6,6 +6,8 @@ import AddPlantModal from "@/components/Home/AddPlantModal";
 import { HomeHeader } from "./HomeHeader";
 import { PlantGrid } from "./PlantGrid";
 
+import { Chatbot } from "./Chatbot";
+
 export const HomeContainer = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -14,7 +16,7 @@ export const HomeContainer = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-bg-main">
+    <div className="min-h-screen bg-bg-main relative">
       <Navbar activeRoute="inicio" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -30,6 +32,8 @@ export const HomeContainer = () => {
           onClose={() => setIsModalOpen(false)} 
         />
       </main>
+
+      <Chatbot />
     </div>
   );
 };

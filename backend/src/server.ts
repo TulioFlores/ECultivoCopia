@@ -7,6 +7,7 @@ import userRoutes from './routes/user.routes.js';
 import dispositivosRoutes from './routes/dispositivo.routes.js';
 import authRoutes from './routes/auth.routes.js';
 import especieRoutes from './routes/especie.routes.js';
+import aiRoutes from './routes/ai.routes.js';
 import cookieParser from 'cookie-parser';
 
 const app = express();
@@ -25,6 +26,7 @@ app.use('/api/sensores', sensorRoutes);
 app.use('/api/dispositivos', dispositivosRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/especies', especieRoutes);
+app.use('/api/ai', aiRoutes);
 app.get('/', (req: Request, res: Response) => {
   res.json({ mensaje: "API de Smart ECultivo funcionando 🚀" });
 });
