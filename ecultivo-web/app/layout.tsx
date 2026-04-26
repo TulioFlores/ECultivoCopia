@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   description: "Control de cultivos",
 };
 
+import { Chatbot } from "@/components/Home/Chatbot";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -28,6 +30,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <Chatbot />
         <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
       </body>
     </html>

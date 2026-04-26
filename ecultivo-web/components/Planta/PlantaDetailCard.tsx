@@ -29,7 +29,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
         const json = await response.json();
         
         if (!response.ok) {
-          throw new Error(json.message || json.mensaje || 'Error en la respuesta de la API');
+          throw new Error(json.error || json.message || json.mensaje || 'Error en la respuesta de la API');
         }
         
         setPlantData(json.datos);
@@ -137,7 +137,10 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
         {pathname === '/home' && (
           <>
             <hr className="border-outline-subtle w-full my-1 mt-4" />
-            <Link href="/planta" className="flex items-center text-success-main font-medium hover:text-success-hover transition-colors">
+            <Link 
+              href={`/planta?usuarioId=${usuarioId}&dispositivoId=${dispositivoId}`} 
+              className="flex items-center text-success-main font-medium hover:text-success-hover transition-colors"
+            >
               Ver Detalles <ChevronRight size={18} className="ml-1" />
             </Link>
           </>

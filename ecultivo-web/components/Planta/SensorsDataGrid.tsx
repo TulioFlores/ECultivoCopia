@@ -37,7 +37,7 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
         const json = await response.json();
         
         if (!response.ok) {
-          throw new Error(json.message || 'Error cargando sensores');
+          throw new Error(json.error || json.message || 'Error cargando sensores');
         }
 
         if (json.datos) setReadings(json.datos);

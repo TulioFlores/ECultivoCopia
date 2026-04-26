@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+sqlalchemy
+psycopg2-binary
+pandas
+scikit-learn
+paho-mqtt
+python-dotenv

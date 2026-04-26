@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Send, X, Minus, User, Bot, Loader2, MessageSquare } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 
 interface Message {
   id: string;
@@ -11,12 +12,13 @@ interface Message {
 }
 
 export const Chatbot = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const [viewState, setViewState] = useState<'closed' | 'minimized' | 'open'>('closed');
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
       role: 'assistant',
-      content: '¡Hola! Soy tu asistente virtual de ECultivo. ¿Cómo puedo ayudarte hoy con tus plantas?',
+      content: '¡Hola! Soy BeeHelper. ¿Cómo puedo ayudarte hoy con tus cultivos?',
       timestamp: new Date(),
     }
   ]);
@@ -29,8 +31,8 @@ export const Chatbot = () => {
   };
 
   useEffect(() => {
-    if (isOpen) scrollToBottom();
-  }, [messages, isOpen]);
+    if (viewState === 'open') scrollToBottom();
+  }, [messages, viewState]);
 
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
@@ -52,6 +54,10 @@ export const Chatbot = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: input,
+          context: {
+            pathname: pathname,
+            // Aquí se podrían agregar más datos si hubiera un context global de plantas
+          },
           history: messages.map(m => ({ role: m.role, content: m.content }))
         }),
       });
@@ -68,7 +74,7 @@ export const Chatbot = () => {
         content: data.response,
         timestamp: new Date(),
       };
-      
+
       setMessages(prev => [...prev, assistantMessage]);
     } catch (error: any) {
       console.error('Error:', error);
@@ -85,75 +91,86 @@ export const Chatbot = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans">
-      {/* Ventana de Chat */}
-      {isOpen && (
-        <div className="mb-4 w-[350px] sm:w-[400px] h-[550px] bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] flex flex-col overflow-hidden border border-zinc-100 animate-in fade-in slide-in-from-bottom-8 duration-500">
-          
-          {/* Header estilizado */}
-          <div className="p-5 flex items-center justify-between border-b border-zinc-50">
+    <div className="fixed bottom-6 right-6 z-50 font-sans flex flex-col items-end gap-4 pointer-events-none">
+
+      {/* 1. ESTADO: ABIERTO (Panel Completo) */}
+      {viewState === 'open' && (
+        <div className="w-[350px] sm:w-[400px] h-[550px] bg-white/95 backdrop-blur-sm rounded-[1.5rem] shadow-[0_10px_40px_rgba(0,0,0,0.08)] flex flex-col overflow-hidden border border-zinc-100 animate-in fade-in slide-in-from-bottom-4 duration-300 pointer-events-auto">
+
+          {/* Header del Widget */}
+          <div className="p-4 flex items-center justify-between border-b border-zinc-50 bg-white/50">
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className="w-12 h-12 bg-zinc-100 rounded-full flex items-center justify-center overflow-hidden border border-zinc-200">
-                   <img 
-                    src="https://cdn-icons-png.flaticon.com/512/4140/4140037.png" 
-                    alt="Assistant" 
+                <div className="w-10 h-10 bg-zinc-50 rounded-full flex items-center justify-center overflow-hidden border border-zinc-100 p-1">
+                  <img
+                    src="/abeja.svg"
+                    alt="Assistant"
                     className="w-8 h-8 object-contain"
                   />
                 </div>
-                <div className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-white rounded-full"></div>
+                <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-white rounded-full"></div>
               </div>
               <div>
-                <h3 className="font-bold text-zinc-800 text-lg leading-tight">Assistant</h3>
-                <p className="text-xs text-zinc-400">Always here to help</p>
+                <h3 className="font-bold text-zinc-800 text-base leading-tight">EBee</h3>
+                <p className="text-[10px] text-emerald-500 font-medium flex items-center gap-1">
+                  <span className="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
+                  En línea
+                </p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <button onClick={() => setIsOpen(false)} className="p-1.5 text-zinc-400 hover:bg-zinc-50 rounded-full transition-colors">
+            <div className="flex items-center gap-1">
+              <button
+                onClick={(e) => { e.stopPropagation(); setViewState('minimized'); }}
+                className="p-1.5 text-zinc-400 hover:bg-zinc-100 rounded-lg transition-colors"
+                title="Minimizar"
+              >
                 <Minus size={18} />
               </button>
-              <button onClick={() => setIsOpen(false)} className="p-1.5 text-zinc-400 hover:bg-zinc-50 rounded-full transition-colors">
+              <button
+                onClick={(e) => { e.stopPropagation(); setViewState('closed'); }}
+                className="p-1.5 text-zinc-400 hover:bg-red-50 hover:text-red-400 rounded-lg transition-colors"
+                title="Cerrar"
+              >
                 <X size={18} />
               </button>
             </div>
           </div>
 
-          {/* Área de Mensajes */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-white custom-scrollbar">
+          {/* Área de Conversación */}
+          <div className="flex-1 overflow-y-auto p-5 space-y-5 bg-white/30 custom-scrollbar">
             {messages.map((m) => (
-              <div 
-                key={m.id} 
-                className={`flex items-start gap-3 ${m.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
+              <div
+                key={m.id}
+                className={`flex items-start gap-2.5 ${m.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
               >
                 {m.role === 'assistant' && (
-                  <div className="w-8 h-8 rounded-full bg-zinc-100 flex-shrink-0 flex items-center justify-center border border-zinc-200">
-                    <img 
-                      src="https://cdn-icons-png.flaticon.com/512/4140/4140037.png" 
-                      alt="AI" 
-                      className="w-5 h-5 opacity-80"
+                  <div className="w-7 h-7 rounded-full bg-white flex-shrink-0 flex items-center justify-center border border-zinc-100 p-0.5 shadow-sm">
+                    <img
+                      src="/abeja.svg"
+                      alt="AI"
+                      className="w-5 h-5 object-contain"
                     />
                   </div>
                 )}
-                <div className={`p-4 rounded-[1.5rem] text-[15px] leading-relaxed shadow-sm max-w-[80%] ${
-                  m.role === 'user' 
-                    ? 'bg-[#fff0f3] text-[#d66a7a] rounded-tr-none border border-[#ffe0e6]' 
-                    : 'bg-white text-zinc-600 border border-zinc-200 rounded-tl-none'
-                }`}>
+                <div className={`p-3.5 rounded-[1.2rem] text-[14px] leading-relaxed shadow-sm max-w-[85%] ${m.role === 'user'
+                    ? 'bg-[#fef9c3] text-[#854d0e] rounded-tr-none border border-[#fef08a]'
+                    : 'bg-white text-zinc-600 border border-zinc-100 rounded-tl-none'
+                  }`}>
                   {m.content}
                 </div>
               </div>
             ))}
-            
+
             {isLoading && (
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center border border-zinc-200">
-                  <Loader2 size={16} className="animate-spin text-zinc-400" />
+              <div className="flex items-start gap-2.5">
+                <div className="w-7 h-7 rounded-full bg-white flex items-center justify-center border border-zinc-100 shadow-sm">
+                  <Loader2 size={14} className="animate-spin text-zinc-400" />
                 </div>
-                <div className="p-4 bg-white border border-zinc-100 rounded-[1.5rem] rounded-tl-none shadow-sm">
+                <div className="p-4 bg-white/80 border border-zinc-50 rounded-[1.2rem] rounded-tl-none shadow-sm">
                   <div className="flex gap-1">
-                    <span className="w-1.5 h-1.5 bg-zinc-300 rounded-full animate-bounce"></span>
-                    <span className="w-1.5 h-1.5 bg-zinc-300 rounded-full animate-bounce [animation-delay:0.2s]"></span>
-                    <span className="w-1.5 h-1.5 bg-zinc-300 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                    <span className="w-1 h-1 bg-zinc-300 rounded-full animate-bounce"></span>
+                    <span className="w-1 h-1 bg-zinc-300 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                    <span className="w-1 h-1 bg-zinc-300 rounded-full animate-bounce [animation-delay:0.4s]"></span>
                   </div>
                 </div>
               </div>
@@ -161,14 +178,13 @@ export const Chatbot = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Footer e Input */}
-          <div className="p-6 pt-2 bg-white">
-            {/* Botones sugeridos rápidos (estilo imagen) */}
+          {/* Input del Widget */}
+          <div className="p-5 pt-0 bg-white/50">
             <div className="flex gap-2 mb-4 overflow-x-auto pb-1 no-scrollbar">
-              <button className="px-4 py-2 bg-white border border-[#ffe0e6] text-[#d66a7a] rounded-full text-xs font-medium whitespace-nowrap hover:bg-[#fff0f3] transition-colors">
+              <button className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm">
                 ¿Cómo va mi planta?
               </button>
-              <button className="px-4 py-2 bg-white border border-[#ffe0e6] text-[#d66a7a] rounded-full text-xs font-medium whitespace-nowrap hover:bg-[#fff0f3] transition-colors">
+              <button className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm">
                 Consejos de riego
               </button>
             </div>
@@ -176,45 +192,67 @@ export const Chatbot = () => {
             <div className="relative flex items-center">
               <input
                 type="text"
-                placeholder="Type a message..."
+                placeholder="Escribe un mensaje..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-                className="w-full px-6 py-4 bg-white border border-zinc-200 rounded-full text-sm focus:outline-none focus:border-[#f8b4bc] focus:ring-1 focus:ring-[#f8b4bc] transition-all placeholder:text-zinc-300 shadow-inner"
+                className="w-full px-5 py-3.5 bg-white border border-zinc-100 rounded-2xl text-[14px] focus:outline-none focus:border-[#fbbf10] focus:ring-2 focus:ring-[#fbbf10]/10 transition-all placeholder:text-zinc-300 shadow-sm"
               />
-              <button 
+              <button
                 onClick={handleSend}
                 disabled={!input.trim() || isLoading}
-                className="absolute right-2 p-2.5 bg-[#f8b4bc] text-white rounded-full hover:bg-[#f2a0a9] active:scale-95 disabled:opacity-30 transition-all shadow-md"
+                className="absolute right-2 p-2 bg-[#fbbf10] text-white rounded-xl hover:bg-[#f2ac09] active:scale-95 disabled:opacity-30 transition-all shadow-md"
               >
-                <Send size={18} fill="currentColor" className="mr-0.5" />
+                <Send size={16} fill="currentColor" />
               </button>
             </div>
-            
-            <div className="mt-4 flex flex-col items-center gap-1">
-              <div className="flex gap-4 text-[10px] text-zinc-300 uppercase tracking-widest font-semibold">
-                <a href="#" className="hover:text-zinc-500">Privacy</a>
-                <a href="#" className="hover:text-zinc-500">Help</a>
-              </div>
-              <p className="text-[10px] text-zinc-300">
-                Powered by <span className="text-[#f8b4bc] font-bold">ECultivo Guidance</span>
-              </p>
-            </div>
+
+            <p className="mt-3 text-[10px] text-center text-zinc-300">
+              Powered by <span className="text-[#fbbf10] font-bold">ECultivo AI</span>
+            </p>
           </div>
         </div>
       )}
 
-      {/* Botón flotante inicial */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className={`w-16 h-16 rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.15)] flex items-center justify-center transition-all duration-500 transform hover:scale-110 active:scale-95 ${
-          isOpen 
-            ? 'bg-white text-zinc-400 rotate-90' 
-            : 'bg-[#f8b4bc] text-white'
-        }`}
-      >
-        {isOpen ? <X size={28} /> : <MessageSquare size={28} fill="currentColor" />}
-      </button>
+      {/* 2. ESTADO: MINIMIZADO (Barra inferior) */}
+      {viewState === 'minimized' && (
+        <div
+          onClick={() => setViewState('open')}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === 'Enter' && setViewState('open')}
+          className="w-[300px] bg-white/95 backdrop-blur-sm border border-zinc-100 shadow-[0_4px_20px_rgba(0,0,0,0.06)] rounded-xl p-3 flex items-center justify-between hover:bg-zinc-50 transition-all animate-in slide-in-from-bottom-2 duration-300 pointer-events-auto group cursor-pointer"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 bg-zinc-50 rounded-full flex items-center justify-center border border-zinc-100 p-1">
+              <img src="/abeja.svg" alt="Bee" className="w-6 h-6 object-contain" />
+            </div>
+            <span className="text-sm font-bold text-zinc-700">BeeHelper — ¿Necesitas ayuda?</span>
+          </div>
+          <div className="flex gap-1">
+            <div className="p-1 text-zinc-400 group-hover:text-[#fbbf10] transition-colors">
+              <MessageSquare size={16} fill="currentColor" />
+            </div>
+            <button
+              onClick={(e) => { e.stopPropagation(); setViewState('closed'); }}
+              className="p-1 text-zinc-300 hover:text-red-400 rounded transition-colors"
+            >
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 3. ESTADO: CERRADO (Launcher) */}
+      {viewState === 'closed' && (
+        <button
+          onClick={() => setViewState('open')}
+          className="w-14 h-14 rounded-full bg-[#fbbf10] text-white shadow-[0_8px_25px_rgba(251,191,16,0.3)] flex items-center justify-center transition-all duration-300 transform hover:scale-105 active:scale-95 animate-in fade-in zoom-in duration-300 pointer-events-auto relative group"
+        >
+          <img src="/abeja.svg" alt="Bee" className="w-8 h-8 object-contain group-hover:rotate-12 transition-transform" />
+          <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 border-2 border-white rounded-full animate-bounce"></div>
+        </button>
+      )}
 
       <style jsx>{`
         .no-scrollbar::-webkit-scrollbar { display: none; }

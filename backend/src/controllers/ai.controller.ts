@@ -6,7 +6,7 @@ import { Request, Response } from 'express';
  */
 export const chatWithAI = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { message, history } = req.body;
+    const { message, history, context } = req.body;
 
     if (!message) {
       res.status(400).json({ message: 'El mensaje es requerido' });
@@ -20,11 +20,26 @@ export const chatWithAI = async (req: Request, res: Response): Promise<void> => 
       return;
     }
 
+    // Construir información de contexto
+    let contextInfo = "";
+    if (context?.pathname) {
+      contextInfo = `\n[CONTEXTO ACTUAL]: El usuario está en la página: ${context.pathname}.`;
+      if (context.pathname.includes('/planta/')) {
+        contextInfo += " Está viendo los detalles de una planta específica.";
+      } else if (context.pathname === '/home') {
+        contextInfo += " Está en su panel principal de cultivos.";
+      }
+    }
+
     // Configuración de mensajes para Groq
     const messages = [
       {
         role: "system",
-        content: "Eres el asistente inteligente de ECultivo. Tu propósito es EXCLUSIVAMENTE ayudar con temas de agricultura urbana, hidroponía, cuidado de plantas y el uso de la plataforma ECultivo. REGLAS: 1. Si te preguntan algo NO relacionado con plantas, botánica o ECultivo, responde educadamente que tu especialidad se limita a la agricultura y el cuidado de cultivos. 2. No des consejos fuera de este ámbito (política, entretenimiento, etc.). 3. Mantén un tono profesional y experto."
+        content: `Eres BeeHelper, el asistente inteligente de ECultivo. Tu propósito es EXCLUSIVAMENTE ayudar con temas de agricultura urbana, hidroponía, cuidado de plantas y el uso de la plataforma ECultivo. ${contextInfo}
+REGLAS:
+1. Si te preguntan algo NO relacionado con plantas o ECultivo, responde educadamente que tu especialidad se limita a la agricultura.
+2. Mantén un tono profesional, experto y amigable (como una abeja laboriosa).
+3. Utiliza el contexto proporcionado para dar respuestas más precisas.`
       },
       ...(history || []).map((m: any) => ({
         role: m.role,
