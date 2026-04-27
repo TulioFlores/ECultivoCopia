@@ -47,8 +47,27 @@ export const HeroAnimation = () => {
       className="relative w-full h-[600px] md:h-screen overflow-hidden"
       style={{ background: "linear-gradient(to bottom, #c7cbce 0%, #cfd3d6 50%, #eeeff1 100%)" }}
     >
-      <BackgroundSequence />
+      {/* 
+        Comentado por cambio a video:
+        <BackgroundSequence /> 
+      */}
+
+      {/* Nuevo Video de Fondo */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover z-0"
+      >
+        <source src="/video_hero.mp4" type="video/mp4" />
+        Tu navegador no soporta videos.
+      </video>
+
+      {/* Capa de oscurecimiento para legibilidad (Opcional, similar a la que tenía BackgroundSequence) */}
+      <div className="absolute inset-0 z-10 bg-black/40 pointer-events-none" />
+
       <CardsLayer currentStep={currentStep} />
     </div>
   );
-};
+};

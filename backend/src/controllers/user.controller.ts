@@ -2,6 +2,7 @@
 import { Request, Response } from 'express';
 import bcrypt from 'bcrypt';
 import { UserModel } from '../models/User.model.js';
+import { sendWelcomeEmail } from '../services/mailer.service.js';
 
 const isValidPassword = (password: string): boolean => {
   if (password.length < 10) return false;
@@ -72,6 +73,9 @@ export const registrarUsuario = async (req: Request, res: Response): Promise<voi
       email,
       passwordHashed
     );
+
+    // Enviar correo de bienvenida (sin bloquear la respuesta)
+    sendWelcomeEmail(email, nombre).catch(err => console.error('Error enviando mail de bienvenida:', err));
 
     res.status(201).json({ success: true, mensaje: 'Usuario creado exitosamente', datos: nuevoUsuario });
   } catch (error) {
