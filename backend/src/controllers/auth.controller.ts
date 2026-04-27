@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { UserModel } from '../models/User.model.js';
+import { DispositivoModel } from '../models/Dispositivo.model.js';
 
 export const loginUsuario = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -29,21 +30,34 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
       { expiresIn: '24h' }
     );
 
-    // 4. Establecer Cookie
-    res.cookie('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      maxAge: 24 * 60 * 60 * 1000 // 1 día
-    });
+    // 4. Buscar dispositivo (para la cookie inicial)
+    const dispositivos = await DispositivoModel.listarPorUsuario(user.id);
+    const firstDeviceId = dispositivos.length > 0 ? dispositivos[0].id : null;
 
-    // 5. Enviar respuesta al frontend
+    // 5. Establecer Cookies
+    const cookieOptions = {
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict' as const,
+      maxAge: 24 * 60 * 60 * 1000 // 1 día
+    };
+
+    // Cookie de sesión (HttpOnly)
+    res.cookie('token', token, { ...cookieOptions, httpOnly: true });
+
+    // Cookies de utilidad para el frontend (NO HttpOnly para que JS las lea)
+    res.cookie('usuarioId', user.id, { ...cookieOptions, httpOnly: false });
+    if (firstDeviceId) {
+      res.cookie('dispositivoId', firstDeviceId, { ...cookieOptions, httpOnly: false });
+    }
+
+    // 6. Enviar respuesta al frontend
     res.status(200).json({
       message: 'Inicio de sesión exitoso',
       user: {
         id: user.id,
         nombre: user.nombre,
-        email: user.email
+        email: user.email,
+        dispositivoId: firstDeviceId
       }
     });
 
@@ -55,5 +69,7 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
 
 export const logoutUsuario = (req: Request, res: Response): void => {
   res.clearCookie('token');
+  res.clearCookie('usuarioId');
+  res.clearCookie('dispositivoId');
   res.status(200).json({ message: 'Sesión cerrada exitosamente' });
 };

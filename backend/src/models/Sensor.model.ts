@@ -1,97 +1,75 @@
 // src/models/Sensor.model.ts
-import db from '../config/db.js'; // Recuerda el .js al final
-
-// 1. Definimos las interfaces (La magia de TypeScript)
-export interface Lectura {
-  tiempo: Date;
-  valor: number;
-  sensor: string;
-  unidad: string;
-}
-
-export interface PromedioDiario {
-  dia: Date;
-  promedio: number;
-}
+import db from '../config/db.js';
 
 export class SensorModel {
   
   // ==========================================
-  // 📊 MÉTODO 1: Obtener las últimas lecturas en crudo
-  // Ideal para mostrar el "Estado Actual" en la App
+  // 📊 MÉTODO 1: Obtener las últimas lecturas (Wide Format)
   // ==========================================
   static async obtenerUltimasPorDispositivo(dispositivoId: string, usuarioId: string) {
     const query = `
-      SELECT DISTINCT ON (cs.id)
-        cs.nombre,
-        l.valor,
-        cs.unidad_medida,
-        l.tiempo
-      FROM lecturas l
-      JOIN catalogo_sensores cs ON l.sensor_id = cs.id
-      JOIN dispositivos d ON l.dispositivo_id = d.id
+      SELECT 
+        pm.tiempo,
+        pm.hum_tierra,
+        pm.temp_tierra,
+        pm.luz,
+        pm.lluvia,
+        pm.temp_aire,
+        pm.hum_aire,
+        pm.gas
+      FROM perfiles_medicion pm
+      JOIN dispositivos d ON pm.dispositivo_id = d.id
       WHERE d.id = $1 
         AND d.usuario_id = $2
-      ORDER BY cs.id, l.tiempo DESC;
+      ORDER BY pm.tiempo DESC
+      LIMIT 1;
     `;
 
-    // 🧠 EXPLICACIÓN DEL SQL:
-    // 1. DISTINCT ON (s.id): "Para cada ID de sensor único..."
-    // 2. ORDER BY s.id, m.tiempo DESC: "...ordénalos por fecha descendente (el más nuevo primero) y quédate con ese."
-    // 3. JOIN dispositivos: Seguridad extra. Solo devuelve datos si el dispositivo coincide con el usuario_id.
-
     const resultado = await db.query(query, [dispositivoId, usuarioId]);
-    return resultado.rows;
+    return resultado.rows[0];
   }
 
   // ==========================================
-  // 📈 MÉTODO 2: Gráficas dinámicas (24h, 7d, 30d)
+  // 📈 MÉTODO 2: Gráficas dinámicas usando el vector de perfiles
   // ==========================================
-static async obtenerPromediosParaGrafica(
-    macAddress: string, 
-    codigoSensor: string, 
+  static async obtenerPromediosParaGrafica(
+    dispositivoId: string, 
+    columnaSensor: string, 
     rango: '24h' | '7d' | '30d' = '7d'
   ): Promise<any[]> {
     
-    // 1. Configuramos el tamaño de agrupación, el filtro de tiempo y el formato de la etiqueta
     let bucket = '1 day';
     let filtroTiempo = '7 days';
-    let formatoLabel = 'DD/MM'; // Formato por defecto para 7 y 30 días (ej. "18/02")
+    let formatoLabel = 'DD/MM';
 
     if (rango === '24h') {
       bucket = '1 hour';     
       filtroTiempo = '24 hours';
-      formatoLabel = 'HH24:MI'; // Para 24h, mostramos solo la hora (ej. "14:00")
+      formatoLabel = 'HH24:MI';
     } else if (rango === '30d') {
       bucket = '1 day';      
       filtroTiempo = '30 days';
-      formatoLabel = 'DD/MM';   // Para 30d, mostramos día y mes (ej. "18/02")
+      formatoLabel = 'DD/MM';
     }
 
-    // 2. Construimos la consulta inyectando la configuración
+    // Validamos que la columna sea una de las permitidas para evitar SQL Injection manual
+    const columnasPermitidas = ['hum_tierra', 'temp_tierra', 'luz', 'lluvia', 'temp_aire', 'hum_aire', 'gas'];
+    if (!columnasPermitidas.includes(columnaSensor)) {
+      throw new Error("Columna de sensor no válida");
+    }
+
     const query = `
       SELECT 
-        -- Transformamos el bucket de tiempo en texto con el formato deseado
-        TO_CHAR(time_bucket('${bucket}', l.tiempo), '${formatoLabel}') AS label,
-        
-        -- Calculamos el promedio, lo redondeamos a 2 decimales y lo forzamos a ser FLOAT (Número)
-        ROUND(AVG(l.valor)::numeric, 2)::float AS value
-      FROM lecturas l
-      JOIN dispositivos d ON l.dispositivo_id = d.id
-      JOIN catalogo_sensores c ON l.sensor_id = c.id
-      WHERE d.mac_address = $1 
-        AND c.codigo = $2
-        AND l.tiempo > NOW() - INTERVAL '${filtroTiempo}'
-      
-      -- OJO: Agrupamos y ordenamos usando el valor real del tiempo (no el texto) 
-      -- para asegurar que la gráfica conserve un orden cronológico perfecto.
-      GROUP BY time_bucket('${bucket}', l.tiempo)
-      ORDER BY time_bucket('${bucket}', l.tiempo) ASC;
+        TO_CHAR(time_bucket('${bucket}', pm.tiempo), '${formatoLabel}') AS label,
+        ROUND(AVG(pm.${columnaSensor})::numeric, 2)::float AS value
+      FROM perfiles_medicion pm
+      WHERE pm.dispositivo_id = $1 
+        AND pm.tiempo > NOW() - INTERVAL '${filtroTiempo}'
+      GROUP BY time_bucket('${bucket}', pm.tiempo)
+      ORDER BY time_bucket('${bucket}', pm.tiempo) ASC;
     `;
 
-    const resultado = await db.query(query, [macAddress, codigoSensor]);
-    
-    // Devolvemos los datos ya masticados y listos para Gifted Charts
+    const resultado = await db.query(query, [dispositivoId]);
     return resultado.rows; 
   }
-}
+}
