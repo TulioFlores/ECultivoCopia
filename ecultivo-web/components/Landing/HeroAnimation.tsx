@@ -52,17 +52,18 @@ export const HeroAnimation = () => {
         <BackgroundSequence /> 
       */}
 
-      {/* Nuevo Video de Fondo */}
+      {/* Nuevo Video de Fondo desplazado a la derecha */}
       <video
         autoPlay
         loop
         muted
         playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0"
+        className="absolute inset-0 w-full h-full object-cover z-0 lg:translate-x-[20%] xl:translate-x-[15%] transition-transform duration-1000 lg:[mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_100%)] lg:[WebkitMaskImage:linear-gradient(to_right,transparent_0%,black_20%,black_100%)]"
       >
         <source src="/video_hero.mp4" type="video/mp4" />
         Tu navegador no soporta videos.
       </video>
+
 
       {/* Capa de oscurecimiento para legibilidad (Opcional, similar a la que tenía BackgroundSequence) */}
       <div className="absolute inset-0 z-10 bg-black/40 pointer-events-none" />
