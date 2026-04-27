@@ -13,7 +13,9 @@ const SENSOR_STYLES: Record<string, { icon: React.ElementType; colorClass: strin
   'Intensidad Lumínica': { icon: Sun, colorClass: 'text-sensor-light-icon', bgClass: 'bg-sensor-light-bg' },
   'Temperatura de la Tierra': { icon: Activity, colorClass: 'text-sensor-soiltemp-icon', bgClass: 'bg-sensor-soiltemp-bg' },
   'Sensor de Gas (Calidad del Aire)': { icon: Wind, colorClass: 'text-sensor-gas-icon', bgClass: 'bg-sensor-gas-bg' },
+  'Humedad del Aire': { icon: CloudOff, colorClass: 'text-brand-main', bgClass: 'bg-brand-light' },
 };
+
 
 // Usamos colores semánticos por defecto para mantener consistencia con el tema
 const DEFAULT_STYLE = { icon: Cpu, colorClass: 'text-content-muted', bgClass: 'bg-outline-subtle' };

@@ -33,7 +33,7 @@ export class SensorModel {
   // 📈 MÉTODO 2: Gráficas dinámicas usando el vector de perfiles
   // ==========================================
   static async obtenerPromediosParaGrafica(
-    dispositivoId: string, 
+    macAddress: string, 
     columnaSensor: string, 
     rango: '24h' | '7d' | '30d' = '7d'
   ): Promise<any[]> {
@@ -63,13 +63,15 @@ export class SensorModel {
         TO_CHAR(time_bucket('${bucket}', pm.tiempo), '${formatoLabel}') AS label,
         ROUND(AVG(pm.${columnaSensor})::numeric, 2)::float AS value
       FROM perfiles_medicion pm
-      WHERE pm.dispositivo_id = $1 
+      JOIN dispositivos d ON pm.dispositivo_id = d.id
+      WHERE d.mac_address = $1 
         AND pm.tiempo > NOW() - INTERVAL '${filtroTiempo}'
       GROUP BY time_bucket('${bucket}', pm.tiempo)
       ORDER BY time_bucket('${bucket}', pm.tiempo) ASC;
     `;
 
-    const resultado = await db.query(query, [dispositivoId]);
+    const resultado = await db.query(query, [macAddress]);
     return resultado.rows; 
   }
-}
+}
+

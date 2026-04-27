@@ -10,7 +10,7 @@ export default function PreferencesSection() {
     <div className="space-y-6">
       <div>
         <h2 className="text-lg font-semibold text-content-main mb-1">Preferencias</h2>
-        <p className="text-sm text-content-muted">Personaliza la experiencia en PlantEar</p>
+        <p className="text-sm text-content-muted">Personaliza la experiencia en ECultivo</p>
       </div>
 
       <div className="bg-surface border border-outline-subtle rounded-lg p-6 space-y-4">

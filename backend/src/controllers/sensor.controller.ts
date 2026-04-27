@@ -12,15 +12,32 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
       });
     }
 
-    // Llamamos al modelo
-    const lecturas = await SensorModel.obtenerUltimasPorDispositivo(dispositivo_id as string, usuario_id as string);
+    // Llamamos al modelo (ahora devuelve un objeto único con el perfil wide)
+    const perfil = await SensorModel.obtenerUltimasPorDispositivo(dispositivo_id as string, usuario_id as string);
 
-    // Si el arreglo está vacío, puede ser que el dispositivo no tenga datos AÚN
-    // o que no pertenezca al usuario. Devolvemos un array vacío limpio.
+    if (!perfil) {
+      return res.status(200).json({
+        mensaje: 'Sin lecturas recientes',
+        datos: []
+      });
+    }
+
+    // Transformamos el formato "Wide" a un Array de objetos que el front pueda mapear
+    const datosMapeados = [
+      { nombre: 'Temperatura del Aire', valor: perfil.temp_aire, unidad_medida: '°C' },
+      { nombre: 'Humedad del Aire', valor: perfil.hum_aire, unidad_medida: '%' },
+      { nombre: 'Humedad de la Tierra', valor: perfil.hum_tierra, unidad_medida: '%' },
+      { nombre: 'Temperatura de la Tierra', valor: perfil.temp_tierra, unidad_medida: '°C' },
+      { nombre: 'Intensidad Lumínica', valor: perfil.luz, unidad_medida: 'lux' },
+      { nombre: 'Detección de Lluvia', valor: perfil.lluvia, unidad_medida: '%' },
+      { nombre: 'Sensor de Gas (Calidad del Aire)', valor: perfil.gas, unidad_medida: 'ppm' }
+    ].filter(s => s.valor !== null && s.valor !== undefined);
+
     return res.status(200).json({
       mensaje: 'Últimas lecturas recuperadas con éxito',
-      datos: lecturas
+      datos: datosMapeados
     });
+
 
   } catch (error) {
     console.error('Error obteniendo últimas lecturas:', error);
@@ -47,12 +64,26 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
       console.warn(`⚠️ Rango inválido solicitado: ${rangoSolicitado}. Usando 7d por defecto.`);
     }
 
-    // 4. Le pedimos al Modelo que calcule la gráfica con el rango validado
+    // 4. Mapeo de Código de Sensor a Columna de la Base de Datos
+    const mapeoColumnas: Record<string, string> = {
+      'TEMP_TIERRA': 'temp_tierra',
+      'HUM_TIERRA':  'hum_tierra',
+      'LUZ':         'luz',
+      'HUM_AIRE':    'hum_aire',
+      'TEMP_AIRE':   'temp_aire',
+      'LLUVIA':      'lluvia',
+      'GAS':         'gas'
+    };
+
+    const columnaReal = mapeoColumnas[codigoSensor.toUpperCase()] || codigoSensor;
+
+    // 5. Le pedimos al Modelo que calcule la gráfica con el rango validado
     const datosGrafica = await SensorModel.obtenerPromediosParaGrafica(
       macAddress as string, 
-      codigoSensor as string, 
+      columnaReal, 
       rangoValido
     );
+
 
     // 5. Respondemos con éxito
     res.json({

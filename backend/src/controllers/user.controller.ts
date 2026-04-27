@@ -4,24 +4,23 @@ import bcrypt from 'bcrypt';
 import { UserModel } from '../models/User.model.js';
 
 const isValidPassword = (password: string): boolean => {
-  // Longitud minima de 10 caracteres
   if (password.length < 10) return false;
-  // Contenga al menos una mayuscula
   if (!/[A-Z]/.test(password)) return false;
-  // Contener al menos una minuscula
   if (!/[a-z]/.test(password)) return false;
-  // Contener al menos un numero
   if (!/[0-9]/.test(password)) return false;
-  // Contener al menos un caracter especial
   if (!/[^A-Za-z0-9]/.test(password)) return false;
-  // Que un caracter no se repita mas de 3 veces consecutivas
   if (/(.)\1{3,}/.test(password)) return false;
   return true;
 };
 
+const isValidName = (name: string): boolean => {
+  // Permite letras (incluyendo acentos y ñ) y espacios. Bloquea números, símbolos y emojis.
+  const regex = /^[a-zA-ZÀ-ÿ\s]+$/;
+  return regex.test(name);
+};
+
 export const registrarUsuario = async (req: Request, res: Response): Promise<void> => {
   try {
-    // 1. Extraemos los campos (incluyendo apellidos) que vienen del frontend
     const {
       nombre,
       apellido_paterno,
@@ -30,45 +29,42 @@ export const registrarUsuario = async (req: Request, res: Response): Promise<voi
       password_hash
     } = req.body;
 
-    // 2. Validación: Verificamos que no falte ningún dato esencial
     if (!nombre || !email || !password_hash) {
-      res.status(400).json({
-        success: false,
-        mensaje: 'El nombre, correo y contraseña son obligatorios'
-      });
+      res.status(400).json({ success: false, mensaje: 'El nombre, correo y contraseña son obligatorios' });
       return;
     }
 
-    // 2.1 Validación de fortaleza de contraseña
+    // Validación de nombres y apellidos
+    if (!isValidName(nombre)) {
+      res.status(400).json({ success: false, mensaje: 'El nombre solo puede contener letras y espacios.' });
+      return;
+    }
+    if (apellido_paterno && !isValidName(apellido_paterno)) {
+      res.status(400).json({ success: false, mensaje: 'El apellido paterno solo puede contener letras y espacios.' });
+      return;
+    }
+    if (apellido_materno && !isValidName(apellido_materno)) {
+      res.status(400).json({ success: false, mensaje: 'El apellido materno solo puede contener letras y espacios.' });
+      return;
+    }
+
     if (!isValidPassword(password_hash)) {
       res.status(400).json({
         success: false,
-        mensaje: 'La contraseña no cumple con los requisitos mínimos de seguridad: al menos 10 caracteres, una mayúscula, una minúscula, un número, un carácter especial y no repetir caracteres más de 3 veces seguidas.'
+        mensaje: 'La contraseña no cumple con los requisitos mínimos de seguridad.'
       });
       return;
     }
 
-    // 3. Verificamos duplicados
     const usuarioExistente = await UserModel.buscarPorCorreo(email);
-
     if (usuarioExistente) {
-      // ⚠️ Aquí es donde (más adelante) conectarás tu servicio de correos
-      // para enviarle un email diciendo: "Ya tienes una cuenta con nosotros".
-      // enviarCorreoDeCuentaExistente(email);
-
-      // Respondemos al frontend simulando un éxito para no revelar información
-      res.status(200).json({
-        success: true,
-        mensaje: 'Si el correo es válido, recibirás instrucciones para continuar.'
-      });
+      res.status(200).json({ success: true, mensaje: 'Si el correo es válido, recibirás instrucciones.' });
       return;
     }
 
-    // 4. Encriptación de contraseña
     const saltRounds = 10;
     const passwordHashed = await bcrypt.hash(password_hash, saltRounds);
 
-    // 5. Guardamos en la base de datos pasando los 5 parámetros requeridos
     const nuevoUsuario = await UserModel.crearUsuario(
       nombre,
       apellido_paterno,
@@ -77,13 +73,7 @@ export const registrarUsuario = async (req: Request, res: Response): Promise<voi
       passwordHashed
     );
 
-    // 6. Respondemos con éxito
-    res.status(201).json({
-      success: true,
-      mensaje: 'Usuario creado exitosamente',
-      datos: nuevoUsuario
-    });
-
+    res.status(201).json({ success: true, mensaje: 'Usuario creado exitosamente', datos: nuevoUsuario });
   } catch (error) {
     console.error('❌ Error registrando usuario:', error);
     res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
@@ -105,6 +95,20 @@ export const actualizarPerfil = async (req: Request, res: Response): Promise<voi
       return;
     }
 
+    // Validación de nombres y apellidos
+    if (!isValidName(nombre)) {
+      res.status(400).json({ success: false, mensaje: 'El nombre solo puede contener letras y espacios.' });
+      return;
+    }
+    if (apellido_paterno && !isValidName(apellido_paterno)) {
+      res.status(400).json({ success: false, mensaje: 'El apellido paterno solo puede contener letras y espacios.' });
+      return;
+    }
+    if (apellido_materno && !isValidName(apellido_materno)) {
+      res.status(400).json({ success: false, mensaje: 'El apellido materno solo puede contener letras y espacios.' });
+      return;
+    }
+
     const usuarioActualizado = await UserModel.actualizarUsuario(
       userId,
       nombre,
@@ -113,12 +117,7 @@ export const actualizarPerfil = async (req: Request, res: Response): Promise<voi
       email
     );
 
-    res.status(200).json({
-      success: true,
-      mensaje: 'Perfil actualizado exitosamente',
-      datos: usuarioActualizado
-    });
-
+    res.status(200).json({ success: true, mensaje: 'Perfil actualizado exitosamente', datos: usuarioActualizado });
   } catch (error) {
     console.error('❌ Error actualizando perfil:', error);
     res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
@@ -127,30 +126,21 @@ export const actualizarPerfil = async (req: Request, res: Response): Promise<voi
 
 export const obtenerPerfil = async (req: Request, res: Response): Promise<void> => {
   try {
-    // 1. Obtener el ID del usuario desde req.user (adjuntado por el middleware)
     const userId = (req as any).user?.id;
-
     if (!userId) {
       res.status(401).json({ success: false, mensaje: 'No autorizado' });
       return;
     }
 
-    // 2. Buscar al usuario en la base de datos
     const usuario = await UserModel.buscarPorId(userId);
-
     if (!usuario) {
       res.status(404).json({ success: false, mensaje: 'Usuario no encontrado' });
       return;
     }
 
-    // 3. Responder con los datos del perfil
-    res.status(200).json({
-      success: true,
-      datos: usuario
-    });
-
+    res.status(200).json({ success: true, datos: usuario });
   } catch (error) {
     console.error('❌ Error obteniendo perfil:', error);
     res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
   }
-};
+};

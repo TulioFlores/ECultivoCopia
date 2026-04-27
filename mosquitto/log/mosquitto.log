@@ -1055,3 +1055,5 @@
 1777247587: mosquitto version 2.1.2 running
 1777247593: New connection from 172.18.0.4:42477 on port 1883.
 1777247593: New client connected from 172.18.0.4:42477 as auto-D94E0F72-75C2-1A5D-9262-6570D5A40DD3 (p4, c1, k60).
+1777249387: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777251188: Saving in-memory database to /mosquitto/data//mosquitto.db.

@@ -47,7 +47,27 @@ export default function UserInfo({
     });
   };
 
+  const validateName = (name: string): boolean => {
+    // Permite letras (incluyendo acentos y ñ) y espacios. Bloquea números, símbolos y emojis.
+    const regex = /^[a-zA-ZÀ-ÿ\s]+$/;
+    return regex.test(name);
+  };
+
   const handleSave = async () => {
+    // Validaciones
+    if (!validateName(formData.nombre)) {
+      setMessage({ type: 'error', text: 'El nombre solo puede contener letras y espacios.' });
+      return;
+    }
+    if (formData.apellido_paterno && !validateName(formData.apellido_paterno)) {
+      setMessage({ type: 'error', text: 'El apellido paterno solo puede contener letras y espacios.' });
+      return;
+    }
+    if (formData.apellido_materno && !validateName(formData.apellido_materno)) {
+      setMessage({ type: 'error', text: 'El apellido materno solo puede contener letras y espacios.' });
+      return;
+    }
+
     setLoading(true);
     setMessage(null);
     try {
@@ -75,6 +95,7 @@ export default function UserInfo({
       setLoading(false);
     }
   };
+
 
   const handleCancel = () => {
     if (user) {
