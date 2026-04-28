@@ -1,15 +1,32 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
+    /* Estándares de Lenguaje */
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    
+    /* Rutas de Archivos */
     "outDir": "./dist",
     "rootDir": "./src",
+    
+    /* Rigurosidad y Seguridad */
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    
+    /* Configuración de salida */
+    "sourceMap": true,
+    "removeComments": true
   },
-  "include": ["src/**/*"]
+  
+  /* Configuración para ejecución directa con ts-node/tsx */
+  "ts-node": {
+    "esm": true,
+    "experimentalSpecifierResolution": "node",
+    "transpileOnly": true
+  },
+  
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "**/*.spec.ts"]
 }

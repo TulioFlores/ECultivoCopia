@@ -18,7 +18,18 @@ services:
     depends_on:
       - timescaledb
       - mosquitto
-
+  # --- EL BRIDGE (Nuevo) ---
+  bridge:
+    build: ./backend
+    container_name: bridge_worker
+    restart: always
+    command: npx tsx src/bridge.ts
+    environment:
+      - MQTT_HOST=mosquitto
+      - API_URL=http://api:3000/api/mediciones
+    depends_on:
+      - mosquitto
+      - api
   # 2. Base de Datos TimescaleDB
   timescaledb:
     image: timescale/timescaledb:latest-pg14
@@ -32,7 +43,6 @@ services:
     volumes:
       - timescale_data:/var/lib/postgresql/data
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
-
   # 3. MQTT Mosquitto
   mosquitto:
     image: eclipse-mosquitto
