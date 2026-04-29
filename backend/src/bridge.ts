@@ -37,7 +37,7 @@ client.on('message', async (topic, message) => {
 
         // Enviamos los datos a la API
         const response = await axios.post(API_URL, payload);
-        
+
         console.log('🚀 API respondió:', response.data.message || response.data);
 
     } catch (error: any) {

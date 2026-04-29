@@ -1,6 +1,7 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import mqtt from 'mqtt';
 import db from '../src/config/db.js'; // Tu conexión original
 import type { SensorData } from './types.js';
 
@@ -25,6 +26,14 @@ app.use(express.json());
 app.use(cookieParser());
 
 dotenv.config();
+
+// --- Configuración de MQTT (Escritura/Comandos) ---
+const MQTT_HOST = process.env.MQTT_HOST || 'localhost';
+const mqttClient = mqtt.connect(`mqtt://${MQTT_HOST}:1883`);
+
+mqttClient.on('connect', () => {
+    console.log('📡 Backend conectado a MQTT para enviar comandos');
+});
 
 
 // Usamos el puerto 3000 por defecto
@@ -85,6 +94,28 @@ app.post('/test', (req: Request, res: Response) => {
 });
 
 // --- NUEVA LÓGICA: Procesamiento de Mediciones MQTT/Bridge ---
+
+// Ruta para activar la bomba de agua
+app.post('/api/dispositivos/bomba', (req: Request, res: Response) => {
+    const { estado, mac_address } = req.body;
+
+    if (!mac_address) {
+        return res.status(400).json({ error: "Falta mac_address del dispositivo" });
+    }
+
+    const topic = `cultivo/bomba/${mac_address}`;
+    const mensaje = JSON.stringify({ bomba: estado });
+
+    mqttClient.publish(topic, mensaje, (err) => {
+        if (err) {
+            console.error('Error al enviar comando MQTT:', err);
+            return res.status(500).json({ error: "Error al enviar el comando a la bomba" });
+        }
+        console.log(`💧 Comando de bomba enviado: ${mensaje} al tópico ${topic}`);
+        res.json({ message: `Comando ${estado} enviado a la bomba exitosamente` });
+    });
+});
+
 // CORREGIDO: Inserción explícita de 'tiempo' para compatibilidad con TimescaleDB
 app.post('/api/mediciones', async (req: Request, res: Response) => {
     const { mac_address, ...sensores } = req.body as SensorData;
