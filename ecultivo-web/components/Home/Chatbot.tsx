@@ -13,15 +13,23 @@ interface Message {
 
 export const Chatbot = () => {
   const pathname = usePathname();
-  const [viewState, setViewState] = useState<'closed' | 'minimized' | 'open'>('closed');
+  const isLanding = pathname === '/';
+
+  const [viewState, setViewState] = useState<'closed' | 'minimized' | 'open'>(
+    isLanding ? 'minimized' : 'closed'
+  );
+
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
       role: 'assistant',
-      content: '¡Hola! Soy BeeHelper. ¿Cómo puedo ayudarte hoy con tus cultivos?',
+      content: isLanding 
+        ? '¡Bienvenido a ECultivo! 🌱 Soy BeeHelper. ¿Te gustaría saber cómo nuestra tecnología puede transformar tu jardín en un espacio inteligente?'
+        : '¡Hola! Soy BeeHelper. ¿Cómo puedo ayudarte hoy con tus cultivos?',
       timestamp: new Date(),
     }
   ]);
+
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -181,13 +189,39 @@ export const Chatbot = () => {
           {/* Input del Widget */}
           <div className="p-5 pt-0 bg-white/50">
             <div className="flex gap-2 mb-4 overflow-x-auto pb-1 no-scrollbar">
-              <button className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm">
-                ¿Cómo va mi planta?
-              </button>
-              <button className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm">
-                Consejos de riego
-              </button>
+              {isLanding ? (
+                <>
+                  <button 
+                    onClick={() => setInput('¿Cómo funciona ECultivo?')}
+                    className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm"
+                  >
+                    ¿Cómo funciona?
+                  </button>
+                  <button 
+                    onClick={() => setInput('¿Qué sensores necesito?')}
+                    className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm"
+                  >
+                    ¿Qué sensores necesito?
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button 
+                    onClick={() => setInput('¿Cómo va mi planta?')}
+                    className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm"
+                  >
+                    ¿Cómo va mi planta?
+                  </button>
+                  <button 
+                    onClick={() => setInput('Consejos de riego')}
+                    className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm"
+                  >
+                    Consejos de riego
+                  </button>
+                </>
+              )}
             </div>
+
 
             <div className="relative flex items-center">
               <input

@@ -1100,3 +1100,22 @@
 1777255990: mosquitto version 2.1.2 running
 1777255995: New connection from 172.18.0.4:48311 on port 1883.
 1777255995: New client connected from 172.18.0.4:48311 as auto-F079CE11-0FE7-E6AB-750D-7CEF43718845 (p4, c1, k60).
+1777257439: Client auto-F079CE11-0FE7-E6AB-750D-7CEF43718845 [172.18.0.4:48311] disconnected: connection closed by client.
+1777257439: mosquitto version 2.1.2 terminating
+1777257439: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777402349: mosquitto version 2.1.2 starting
+1777402349: Config loaded from /mosquitto/config/mosquitto.conf.
+1777402349: Bridge support available.
+1777402349: Persistence support available.
+1777402349: TLS support available.
+1777402349: TLS-PSK support available.
+1777402349: Websockets support available.
+1777402349: Opening ipv4 listen socket on port 1883.
+1777402349: Opening ipv6 listen socket on port 1883.
+1777402349: mosquitto version 2.1.2 running
+1777402354: New connection from 172.18.0.4:46877 on port 1883.
+1777402354: New client connected from 172.18.0.4:46877 as auto-30C623FE-18C8-C46B-359D-56ED852946EE (p4, c1, k60).
+1777404149: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777405750: Client auto-30C623FE-18C8-C46B-359D-56ED852946EE [172.18.0.4:46877] disconnected: connection closed by client.
+1777405750: mosquitto version 2.1.2 terminating
+1777405750: Saving in-memory database to /mosquitto/data//mosquitto.db.
