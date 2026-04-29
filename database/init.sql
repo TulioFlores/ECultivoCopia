@@ -73,7 +73,11 @@ CREATE TABLE perfiles_medicion (
     lluvia DOUBLE PRECISION,
     temp_aire DOUBLE PRECISION,
     hum_aire DOUBLE PRECISION,
-    gas DOUBLE PRECISION
+    gas DOUBLE PRECISION,
+    ph DOUBLE PRECISION,
+    nitrogeno DOUBLE PRECISION,
+    fosforo DOUBLE PRECISION,
+    potasio DOUBLE PRECISION
 );
 
 SELECT create_hypertable('perfiles_medicion', 'tiempo');
@@ -112,13 +116,17 @@ INSERT INTO usuarios (nombre, apellido_paterno, apellido_materno, email, passwor
 VALUES ('Guillermo', 'García', 'López', 'guillermo@smartecultivo.com', '$2b$10$simulatedhashedpassword1234567890');
 
 INSERT INTO catalogo_sensores (codigo, nombre, unidad_medida, magnitud) VALUES
-    ('HUM_TIERRA',  'Humedad de la Tierra',           '%',   'humedad'),
-    ('TEMP_TIERRA', 'Temperatura de la Tierra',        '°C',  'temperatura'),
-    ('LUZ',         'Intensidad Lumínica',             'lux', 'luz'),
-    ('LLUVIA',      'Detección de Lluvia',             '%',   'lluvia'),
-    ('TEMP_AIRE',   'Temperatura del Aire',            '°C',  'temperatura'),
-    ('HUM_AIRE',    'Humedad del Aire',                '%',   'humedad'),
-    ('GAS',         'Sensor de Gas (Calidad del Aire)','ppm', 'gas');
+    ('HUM_TIERRA',  'Humedad de la Tierra',           '%',     'humedad'),
+    ('TEMP_TIERRA', 'Temperatura de la Tierra',        '°C',    'temperatura'),
+    ('LUZ',         'Intensidad Lumínica',             'lux',   'luz'),
+    ('LLUVIA',      'Detección de Lluvia',             '%',     'lluvia'),
+    ('TEMP_AIRE',   'Temperatura del Aire',            '°C',    'temperatura'),
+    ('HUM_AIRE',    'Humedad del Aire',                '%',     'humedad'),
+    ('GAS',         'Sensor de Gas (Calidad del Aire)','ppm',   'gas'),
+    ('PH',          'Acidez del Suelo',                'pH',    'quimica'),
+    ('NITROGENO',   'Nitrógeno (N)',                   'mg/kg', 'nutrientes'),
+    ('FOSFORO',     'Fósforo (P)',                     'mg/kg', 'nutrientes'),
+    ('POTASIO',     'Potasio (K)',                     'mg/kg', 'nutrientes');
 
 INSERT INTO especies (nombre_cientifico) VALUES
     ('Solanum lycopersicum'),
@@ -203,7 +211,8 @@ VALUES
 
 INSERT INTO perfiles_medicion (
     tiempo, dispositivo_id,
-    hum_tierra, temp_tierra, luz, lluvia, temp_aire, hum_aire, gas
+    hum_tierra, temp_tierra, luz, lluvia, temp_aire, hum_aire, gas,
+    ph, nitrogeno, fosforo, potasio
 )
 SELECT
     t,
@@ -214,5 +223,9 @@ SELECT
     round((random()*(100-0)+0)::numeric,2),
     round((random()*(35-15)+15)::numeric,2),
     round((random()*(90-30)+30)::numeric,2),
-    round((random()*(1000-300)+300)::numeric,2)
+    round((random()*(1000-300)+300)::numeric,2),
+    round((random()*(8-5.5)+5.5)::numeric,2), -- PH
+    round((random()*(50-10)+10)::numeric,2),  -- N
+    round((random()*(30-5)+5)::numeric,2),    -- P
+    round((random()*(40-10)+10)::numeric,2)   -- K
 FROM generate_series(NOW()-INTERVAL'30 days', NOW(), INTERVAL'15 minutes') t;

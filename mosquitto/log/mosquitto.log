@@ -1048,3 +1048,139 @@
 1777502372: Client mqttjs_6a5abefc [172.18.0.5:32994] disconnected: connection closed by client.
 1777502374: New connection from 172.18.0.5:51952 on port 1883.
 1777502374: New client connected from 172.18.0.5:51952 as mqttjs_62f60e01 (p4, c1, k60).
+1777502650: Client mqttjs_62f60e01 [172.18.0.5:51952] disconnected: connection closed by client.
+1777502652: New connection from 172.18.0.5:52632 on port 1883.
+1777502652: New client connected from 172.18.0.5:52632 as mqttjs_d7e03738 (p4, c1, k60).
+1777502679: Client mqttjs_d7e03738 [172.18.0.5:52632] disconnected: connection closed by client.
+1777502681: New connection from 172.18.0.5:44494 on port 1883.
+1777502681: New client connected from 172.18.0.5:44494 as mqttjs_b7356025 (p4, c1, k60).
+1777502699: Client mqttjs_b7356025 [172.18.0.5:44494] disconnected: connection closed by client.
+1777502704: New connection from 172.18.0.5:49758 on port 1883.
+1777502704: New connection from 172.18.0.5:49764 on port 1883.
+1777502704: New client connected from 172.18.0.5:49758 as mqttjs_57ada1b2 (p4, c1, k60).
+1777502704: New client connected from 172.18.0.5:49764 as mqttjs_f953e16e (p4, c1, k60).
+1777502714: Client mqttjs_f953e16e [172.18.0.5:49764] disconnected: connection closed by client.
+1777502714: Client mqttjs_57ada1b2 [172.18.0.5:49758] disconnected: connection closed by client.
+1777502719: New connection from 172.18.0.5:45286 on port 1883.
+1777502719: New connection from 172.18.0.5:45288 on port 1883.
+1777502719: New client connected from 172.18.0.5:45286 as mqttjs_fbda1730 (p4, c1, k60).
+1777502719: New client connected from 172.18.0.5:45288 as mqttjs_b09bb1c6 (p4, c1, k60).
+1777502749: Client mqttjs_b09bb1c6 [172.18.0.5:45288] disconnected: connection closed by client.
+1777502749: Client mqttjs_fbda1730 [172.18.0.5:45286] disconnected: connection closed by client.
+1777502752: New connection from 172.18.0.5:34642 on port 1883.
+1777502752: New client connected from 172.18.0.5:34642 as mqttjs_a079dc78 (p4, c1, k60).
+1777503144: Client mqttjs_a079dc78 [172.18.0.5:34642] disconnected: connection closed by client.
+1777503146: New connection from 172.18.0.5:54234 on port 1883.
+1777503146: New client connected from 172.18.0.5:54234 as mqttjs_74771cd8 (p4, c1, k60).
+1777503634: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777503783: New connection from 172.18.0.1:33832 on port 1883.
+1777503783: New client connected from 172.18.0.1:33832 as mqttjs_3828a5ab (p4, c1, k60).
+1777503783: Client mqttjs_3828a5ab [172.18.0.1:33832] disconnected.
+1777503817: New connection from 172.18.0.1:35170 on port 1883.
+1777503817: New client connected from 172.18.0.1:35170 as mqttjs_45c27496 (p4, c1, k60).
+1777503817: Client mqttjs_45c27496 [172.18.0.1:35170] disconnected.
+1777504399: New connection from 172.18.0.1:54256 on port 1883.
+1777504399: New client connected from 172.18.0.1:54256 as mqttjs_c4fbf0ad (p4, c1, k60).
+1777504399: Client mqttjs_c4fbf0ad [172.18.0.1:54256] disconnected.
+1777504700: Client mqttjs_74771cd8 [172.18.0.5:54234] disconnected: connection closed by client.
+1777504703: New connection from 172.18.0.5:45094 on port 1883.
+1777504703: New client connected from 172.18.0.5:45094 as mqttjs_65925354 (p4, c1, k60).
+1777504960: Client mqttjs_65925354 [172.18.0.5:45094] disconnected: connection closed by client.
+1777504962: New connection from 172.18.0.5:56214 on port 1883.
+1777504962: New client connected from 172.18.0.5:56214 as mqttjs_7d670ee1 (p4, c1, k60).
+1777505297: Client mqttjs_7d670ee1 [172.18.0.5:56214] disconnected: connection closed by client.
+1777505299: New connection from 172.18.0.5:45230 on port 1883.
+1777505299: New client connected from 172.18.0.5:45230 as mqttjs_16f561a1 (p4, c1, k60).
+1777505331: Client mqttjs_fc2702d5 [172.18.0.6:47790] disconnected: connection closed by client.
+1777505332: Client mqttjs_16f561a1 [172.18.0.5:45230] disconnected: connection closed by client.
+1777505333: Client auto-E2EEE368-12C1-77A4-B964-68353E77248F [172.18.0.4:41577] disconnected: connection closed by client.
+1777505334: mosquitto version 2.1.2 terminating
+1777505334: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777505371: mosquitto version 2.1.2 starting
+1777505371: Config loaded from /mosquitto/config/mosquitto.conf.
+1777505371: Bridge support available.
+1777505371: Persistence support available.
+1777505371: TLS support available.
+1777505371: TLS-PSK support available.
+1777505371: Websockets support available.
+1777505371: Opening ipv4 listen socket on port 1883.
+1777505371: Opening ipv6 listen socket on port 1883.
+1777505371: mosquitto version 2.1.2 running
+1777505375: New connection from 172.18.0.5:54622 on port 1883.
+1777505375: New client connected from 172.18.0.5:54622 as mqttjs_f1e2190f (p4, c1, k60).
+1777505376: New connection from 172.18.0.4:46643 on port 1883.
+1777505376: New client connected from 172.18.0.4:46643 as auto-BB7D1473-056E-2758-0670-0432504BB798 (p4, c1, k60).
+1777505386: Client mqttjs_f1e2190f [172.18.0.5:54622] disconnected: connection closed by client.
+1777505388: Client auto-BB7D1473-056E-2758-0670-0432504BB798 [172.18.0.4:46643] disconnected: connection closed by client.
+1777505388: mosquitto version 2.1.2 terminating
+1777505388: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777505393: mosquitto version 2.1.2 starting
+1777505393: Config loaded from /mosquitto/config/mosquitto.conf.
+1777505393: Bridge support available.
+1777505393: Persistence support available.
+1777505393: TLS support available.
+1777505393: TLS-PSK support available.
+1777505393: Websockets support available.
+1777505393: Opening ipv4 listen socket on port 1883.
+1777505393: Opening ipv6 listen socket on port 1883.
+1777505393: mosquitto version 2.1.2 running
+1777505398: New connection from 172.18.0.5:48290 on port 1883.
+1777505398: New client connected from 172.18.0.5:48290 as mqttjs_4a02c47c (p4, c1, k60).
+1777505399: New connection from 172.18.0.4:51365 on port 1883.
+1777505399: New client connected from 172.18.0.4:51365 as auto-E47C9A41-0004-21C6-1DA4-9496E16FF474 (p4, c1, k60).
+1777505425: Client mqttjs_4a02c47c [172.18.0.5:48290] disconnected: connection closed by client.
+1777505426: Client auto-E47C9A41-0004-21C6-1DA4-9496E16FF474 [172.18.0.4:51365] disconnected: connection closed by client.
+1777505427: mosquitto version 2.1.2 terminating
+1777505427: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777505482: mosquitto version 2.1.2 starting
+1777505482: Config loaded from /mosquitto/config/mosquitto.conf.
+1777505482: Bridge support available.
+1777505482: Persistence support available.
+1777505482: TLS support available.
+1777505482: TLS-PSK support available.
+1777505482: Websockets support available.
+1777505482: Opening ipv4 listen socket on port 1883.
+1777505482: Opening ipv6 listen socket on port 1883.
+1777505482: mosquitto version 2.1.2 running
+1777505487: New connection from 172.18.0.5:49434 on port 1883.
+1777505487: New client connected from 172.18.0.5:49434 as mqttjs_efa71823 (p4, c1, k60).
+1777505488: New connection from 172.18.0.4:48041 on port 1883.
+1777505488: New client connected from 172.18.0.4:48041 as auto-695B9FE3-8FD2-EBE5-04CE-D19001FA4619 (p4, c1, k60).
+1777505557: Client mqttjs_efa71823 [172.18.0.5:49434] disconnected: connection closed by client.
+1777505559: Client auto-695B9FE3-8FD2-EBE5-04CE-D19001FA4619 [172.18.0.4:48041] disconnected: connection closed by client.
+1777505559: mosquitto version 2.1.2 terminating
+1777505559: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777506008: mosquitto version 2.1.2 starting
+1777506008: Config loaded from /mosquitto/config/mosquitto.conf.
+1777506008: Bridge support available.
+1777506008: Persistence support available.
+1777506008: TLS support available.
+1777506008: TLS-PSK support available.
+1777506008: Websockets support available.
+1777506008: Opening ipv4 listen socket on port 1883.
+1777506008: Opening ipv6 listen socket on port 1883.
+1777506008: mosquitto version 2.1.2 running
+1777506013: New connection from 172.18.0.4:59215 on port 1883.
+1777506013: New client connected from 172.18.0.4:59215 as auto-48B8960A-72B4-A8B7-C005-11C0AD2E3A1A (p4, c1, k60).
+1777506013: New connection from 172.18.0.5:47032 on port 1883.
+1777506013: New client connected from 172.18.0.5:47032 as mqttjs_7bd263a3 (p4, c1, k60).
+1777506237: Client mqttjs_7bd263a3 [172.18.0.5:47032] disconnected: connection closed by client.
+1777506240: Client auto-48B8960A-72B4-A8B7-C005-11C0AD2E3A1A [172.18.0.4:59215] disconnected: connection closed by client.
+1777506240: mosquitto version 2.1.2 terminating
+1777506240: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777506266: mosquitto version 2.1.2 starting
+1777506266: Config loaded from /mosquitto/config/mosquitto.conf.
+1777506266: Bridge support available.
+1777506266: Persistence support available.
+1777506266: TLS support available.
+1777506266: TLS-PSK support available.
+1777506266: Websockets support available.
+1777506266: Opening ipv4 listen socket on port 1883.
+1777506266: Opening ipv6 listen socket on port 1883.
+1777506266: mosquitto version 2.1.2 running
+1777506271: New connection from 172.18.0.5:53854 on port 1883.
+1777506271: New client connected from 172.18.0.5:53854 as mqttjs_7d1839e1 (p4, c1, k60).
+1777506271: New connection from 172.18.0.4:35021 on port 1883.
+1777506271: New client connected from 172.18.0.4:35021 as auto-686DDF49-BB4E-D8B0-4F71-7287AF62C541 (p4, c1, k60).
+1777506407: New connection from 172.18.0.6:50788 on port 1883.
+1777506407: New client connected from 172.18.0.6:50788 as mqttjs_ac89dfe3 (p4, c1, k60).

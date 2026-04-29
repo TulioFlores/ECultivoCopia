@@ -37,7 +37,7 @@ services:
     build: ./backend
     container_name: bridge_worker
     restart: always
-    command: npx tsx src/bridge.ts
+    command: npx tsx src/services/bridge.service.ts
     environment:
       - MQTT_HOST=mosquitto
       - API_URL=http://api:3000/api/mediciones
