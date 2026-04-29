@@ -4,19 +4,19 @@ import React, { useState, useEffect } from 'react';
 import { Droplet, Loader2 } from 'lucide-react';
 import { LineChart } from '../Charts/LineChart';
 
-interface MoistureCardProps {   
+interface MoistureCardProps {
   macAddress: string;
   sensorCode?: string;
   rango?: '24h' | '7d' | '30d';
 }
 
-export const MoistureCard = ({ 
-  macAddress, 
-  sensorCode = 'HUM_TIERRA', 
-  rango = '30d' 
+export const MoistureCard = ({
+  macAddress,
+  sensorCode = 'HUM_TIERRA',
+  rango = '30d'
 }: MoistureCardProps) => {
-  
-  const [chartData, setChartData] = useState<{value: number, label: string}[]>([]);
+
+  const [chartData, setChartData] = useState<{ value: number, label: string }[]>([]);
   const [currentValue, setCurrentValue] = useState<string>("0");
   const [isLoading, setIsLoading] = useState(true);
 
@@ -31,13 +31,13 @@ export const MoistureCard = ({
           `/api/sensores/${macAddress}/grafica/${sensorCode}?rango=${rango}`,
           { credentials: 'include' }
         );
-        
+
         const json = await response.json();
 
         if (!response.ok) {
           throw new Error(json.message || 'Error en la API');
         }
-        
+
         const data = json.datos;
         if (data && data.length > 0) {
           setChartData(data);
@@ -78,7 +78,7 @@ export const MoistureCard = ({
   // ESTADO: PRINCIPAL
   return (
     <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle overflow-hidden w-full transition-colors">
-      
+
       {/* --- ENCABEZADO DE LA TARJETA --- */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center flex-1">
@@ -95,7 +95,7 @@ export const MoistureCard = ({
             </div>
           </div>
         </div>
-        
+
         {/* Valor actual */}
         <div className="flex items-baseline text-right">
           <span className="text-3xl font-bold text-content-main tracking-tight">{currentValue}</span>
@@ -106,11 +106,11 @@ export const MoistureCard = ({
       {/* --- EL ÁREA DE LA GRÁFICA --- */}
       <div className="mt-2 -mx-2">
         <LineChart
-          data={chartData} 
-          color={chartColor} 
-          maxValue={100} 
-          stepValue={20} 
-          suffix="%" 
+          data={chartData}
+          color={chartColor}
+          maxValue={100}
+          stepValue={20}
+          suffix="%"
         />
       </div>
 

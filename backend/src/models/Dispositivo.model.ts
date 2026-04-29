@@ -1,7 +1,7 @@
 import db from '../config/db.js';
 
 export class DispositivoModel {
-  
+
   // Buscar un dispositivo específico asegurándonos que pertenezca al usuario
   static async obtenerDetallePorUsuario(id: string | number, usuario_id: string | number) {
     const query = `
@@ -26,9 +26,9 @@ export class DispositivoModel {
       LEFT JOIN especies e ON d.especie_id = e.id
       WHERE d.id = $1 AND d.usuario_id = $2;
     `;
-    
+
     const resultado = await db.query(query, [id, usuario_id]);
-    return resultado.rows[0]; 
+    return resultado.rows[0];
   }
 
   // Listar todos los dispositivos de un usuario
@@ -38,4 +38,4 @@ export class DispositivoModel {
     return resultado.rows;
   }
 }
-
+

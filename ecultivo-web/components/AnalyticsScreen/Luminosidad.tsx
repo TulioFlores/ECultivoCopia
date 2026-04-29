@@ -10,20 +10,20 @@ interface LuminosidadProps {
   rango?: '24h' | '7d' | '30d';
 }
 
-export const Luminosidad = ({ 
-  macAddress, 
-  sensorCode = 'LUZ', 
-  rango = '30d' 
+export const Luminosidad = ({
+  macAddress,
+  sensorCode = 'LUZ',
+  rango = '30d'
 }: LuminosidadProps) => {
-  
+
   // 1. Estados
-  const [chartData, setChartData] = useState<{value: number, label: string}[]>([]);
+  const [chartData, setChartData] = useState<{ value: number, label: string }[]>([]);
   const [currentValue, setCurrentValue] = useState<string>("0");
   const [isLoading, setIsLoading] = useState(true);
 
   // 2. Configuración Visual usando variables nativas
   // Pasamos la variable CSS directamente en lugar del Hex "#FBC02D"
-  const chartColor = "var(--color-sensor-light-icon)"; 
+  const chartColor = "var(--color-sensor-light-icon)";
 
   // 3. Fetch de datos
   useEffect(() => {
@@ -34,13 +34,13 @@ export const Luminosidad = ({
           `/api/sensores/${macAddress}/grafica/${sensorCode}?rango=${rango}`,
           { credentials: 'include' }
         );
-        
+
         const json = await response.json();
-        
+
         if (!response.ok) {
           throw new Error(json.message || 'Error en la API');
         }
-        
+
         const data = json.datos;
         if (data && data.length > 0) {
           setChartData(data);
@@ -81,7 +81,7 @@ export const Luminosidad = ({
   // 5. ESTADO: PRINCIPAL
   return (
     <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle overflow-hidden w-full transition-colors">
-      
+
       {/* --- ENCABEZADO DE LA TARJETA --- */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center flex-1">
@@ -98,7 +98,7 @@ export const Luminosidad = ({
             </div>
           </div>
         </div>
-        
+
         {/* Valor actual */}
         <div className="flex items-baseline text-right">
           <span className="text-3xl font-bold text-content-main tracking-tight">{currentValue}</span>
@@ -108,10 +108,10 @@ export const Luminosidad = ({
 
       {/* --- EL ÁREA DE LA GRÁFICA --- */}
       <div className="mt-2 -mx-2">
-        <BaseBarChart 
-          data={chartData} 
-          color={chartColor} 
-          suffix=" lux" 
+        <BaseBarChart
+          data={chartData}
+          color={chartColor}
+          suffix=" lux"
         />
       </div>
 

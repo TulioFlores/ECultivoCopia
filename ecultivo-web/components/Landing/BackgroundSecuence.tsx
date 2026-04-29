@@ -35,7 +35,6 @@ export const BackgroundSequence = () => {
     if (!imagesLoaded) return;
 
     const playhead = { frame: 0 };
-
     gsap.to(playhead, {
       frame: totalImages - 1,
       snap: "frame",

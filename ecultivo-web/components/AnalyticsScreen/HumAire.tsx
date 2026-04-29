@@ -10,19 +10,19 @@ interface HumAireProps {
   rango?: '24h' | '7d' | '30d';
 }
 
-export const HumAire = ({ 
-  macAddress, 
-  sensorCode = 'HUM_AIRE', 
-  rango = '30d' 
+export const HumAire = ({
+  macAddress,
+  sensorCode = 'HUM_AIRE',
+  rango = '30d'
 }: HumAireProps) => {
-  
-  const [chartData, setChartData] = useState<{value: number, label: string}[]>([]);
+
+  const [chartData, setChartData] = useState<{ value: number, label: string }[]>([]);
   const [currentValue, setCurrentValue] = useState<string>("0");
   const [isLoading, setIsLoading] = useState(true);
 
   // Le pasamos directamente la variable CSS al gráfico en lugar de un HEX duro.
   // La mayoría de las librerías modernas de gráficos (Recharts, Chart.js) lo soportan.
-  const chartColor = "var(--color-sensor-airhum-icon)"; 
+  const chartColor = "var(--color-sensor-airhum-icon)";
 
   useEffect(() => {
     const fetchDatos = async () => {
@@ -32,13 +32,13 @@ export const HumAire = ({
           `/api/sensores/${macAddress}/grafica/${sensorCode}?rango=${rango}`,
           { credentials: 'include' }
         );
-        
+
         const json = await response.json();
-        
+
         if (!response.ok) {
           throw new Error(json.message || 'Error en la API');
         }
-        
+
         const data = json.datos;
         if (data && data.length > 0) {
           setChartData(data);
@@ -79,7 +79,7 @@ export const HumAire = ({
   // ESTADO: PRINCIPAL
   return (
     <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle overflow-hidden w-full transition-colors">
-      
+
       {/* --- ENCABEZADO DE LA TARJETA --- */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center flex-1">
@@ -96,7 +96,7 @@ export const HumAire = ({
             </div>
           </div>
         </div>
-        
+
         {/* Valor grande actual */}
         <div className="flex items-baseline text-right">
           <span className="text-3xl font-bold text-content-main tracking-tight">{currentValue}</span>
@@ -107,11 +107,11 @@ export const HumAire = ({
       {/* --- EL ÁREA DE LA GRÁFICA --- */}
       <div className="mt-2 -mx-2">
         <LineChart
-          data={chartData} 
-          color={chartColor} 
-          maxValue={100} 
-          stepValue={20} 
-          suffix="%" 
+          data={chartData}
+          color={chartColor}
+          maxValue={100}
+          stepValue={20}
+          suffix="%"
         />
       </div>
 

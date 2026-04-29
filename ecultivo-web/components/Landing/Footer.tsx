@@ -12,20 +12,20 @@ export default function Footer() {
         {/* Columna 1: Marca y Descripción */}
         <div className="flex flex-col">
           <Link href="/" className="flex items-center gap-2 mb-4">
-            <Image 
-              src="/logo_ecultivo.svg" 
-              alt="Logo ECultivo" 
-              width={32} 
-              height={32} 
-              className="object-contain" 
+            <Image
+              src="/logo_ecultivo.svg"
+              alt="Logo ECultivo"
+              width={32}
+              height={32}
+              className="object-contain"
             />
             <span className="font-extrabold text-2xl tracking-tighter uppercase text-gray-900">ECultivo</span>
           </Link>
           <p className="text-sm text-gray-600 leading-relaxed max-w-xs">
-            Monitorización inteligente y precisa para el cuidado de tus cultivos. 
+            Monitorización inteligente y precisa para el cuidado de tus cultivos.
             Tecnología y datos en tiempo real al alcance de tu mano.
           </p>
-          
+
           {/* Redes Sociales */}
           <div className="flex gap-4 mt-6">
             <a href="#" aria-label="X (Twitter)" className="text-gray-600 hover:text-gray-900 hover:-translate-y-1 transition-all duration-200 flex items-center justify-center">
@@ -82,7 +82,7 @@ export default function Footer() {
         <p className="text-sm text-gray-600">
           &copy; {currentYear} ECultivo. Todos los derechos reservados.
         </p>
-        
+
         <div className="flex gap-6">
           <Link href="/privacidad" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">
             Aviso de Privacidad

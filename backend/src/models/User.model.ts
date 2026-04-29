@@ -33,7 +33,7 @@ export class UserModel {
     ]);
     return resultado.rows[0];
   }
-  
+
   // 3. Buscar un usuario por ID
   static async buscarPorId(id: number) {
     const query = `SELECT id, nombre, apellido_paterno, apellido_materno, email FROM usuarios WHERE id = $1;`;

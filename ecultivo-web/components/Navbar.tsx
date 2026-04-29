@@ -22,13 +22,13 @@ export default function Navbar({ activeRoute }: NavbarProps) {
   useEffect(() => {
     if (navRef.current && activeRoute) {
       let activeElement: HTMLElement | null = null;
-      
+
       if (activeRoute === 'notificaciones') {
         activeElement = navRef.current.querySelector('a[href*="notificaciones"]') as HTMLElement;
       } else if (activeRoute === 'perfil') {
         activeElement = navRef.current.querySelector('a[href*="profile"]') as HTMLElement;
       }
-      
+
       if (activeElement) {
         setUnderlineStyle({
           left: activeElement.offsetLeft,
@@ -75,8 +75,8 @@ export default function Navbar({ activeRoute }: NavbarProps) {
                 key={item.id}
                 href={item.href}
                 className={`flex items-center gap-2 text-sm font-medium transition-colors ${isActive
-                    ? "text-brand-main"
-                    : "text-content-muted hover:text-brand-main"
+                  ? "text-brand-main"
+                  : "text-content-muted hover:text-brand-main"
                   }`}
               >
                 <Icon size={18} />
@@ -86,7 +86,7 @@ export default function Navbar({ activeRoute }: NavbarProps) {
           })}
 
           {/* BOTÓN SALIR */}
-          <button 
+          <button
             onClick={handleLogout}
             className="flex items-center gap-2 text-sm font-medium text-error-main hover:text-error-hover transition-colors"
           >
@@ -129,8 +129,8 @@ export default function Navbar({ activeRoute }: NavbarProps) {
                 href={item.href}
                 onClick={() => setIsMenuOpen(false)}
                 className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${isActive
-                    ? "bg-brand-subtle text-brand-strong"
-                    : "text-content-muted hover:bg-surface-hover"
+                  ? "bg-brand-subtle text-brand-strong"
+                  : "text-content-muted hover:bg-surface-hover"
                   }`}
               >
                 <Icon size={20} />
@@ -141,7 +141,7 @@ export default function Navbar({ activeRoute }: NavbarProps) {
 
           <hr className="border-outline-subtle my-2" />
 
-          <button 
+          <button
             onClick={handleLogout}
             className="flex items-center gap-3 p-3 rounded-lg text-error-main hover:bg-error-subtle transition-colors w-full text-left"
           >

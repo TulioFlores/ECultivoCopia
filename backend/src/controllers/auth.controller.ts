@@ -25,8 +25,8 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
     // 3. Generar el Token (JWT)
     const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
     const token = jwt.sign(
-      { id: user.id, email: user.email }, 
-      secret, 
+      { id: user.id, email: user.email },
+      secret,
       { expiresIn: '24h' }
     );
 

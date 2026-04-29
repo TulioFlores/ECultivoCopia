@@ -13,6 +13,6 @@ export class EspecieModel {
     ];
 
     const resultado = await db.query(query, valores);
-    return resultado.rows[0]; 
+    return resultado.rows[0];
   }
-}
+}

@@ -10,20 +10,20 @@ interface SoilTempCardProps {
   rango?: '24h' | '7d' | '30d';
 }
 
-export const SoilTemp = ({ 
-  macAddress, 
-  sensorCode = 'TEMP_TIERRA', 
-  rango = '7d' 
+export const SoilTemp = ({
+  macAddress,
+  sensorCode = 'TEMP_TIERRA',
+  rango = '7d'
 }: SoilTempCardProps) => {
-  
+
   // 1. Estados
-  const [chartData, setChartData] = useState<{value: number, label: string}[]>([]);
+  const [chartData, setChartData] = useState<{ value: number, label: string }[]>([]);
   const [currentValue, setCurrentValue] = useState<string>("0");
   const [isLoading, setIsLoading] = useState(true);
 
   // 2. Variables de Color Dinámicas
   // Pasamos la variable CSS directamente en lugar de usar el Hex fijo "#D32F2F"
-  const chartColor = "var(--color-sensor-soiltemp-icon)"; 
+  const chartColor = "var(--color-sensor-soiltemp-icon)";
 
   // 3. Fetch de datos
   useEffect(() => {
@@ -34,13 +34,13 @@ export const SoilTemp = ({
           `/api/sensores/${macAddress}/grafica/${sensorCode}?rango=${rango}`,
           { credentials: 'include' }
         );
-        
+
         const json = await response.json();
-        
+
         if (!response.ok) {
           throw new Error(json.message || 'Error en la API');
         }
-        
+
         const data = json.datos;
         if (data && data.length > 0) {
           setChartData(data);
@@ -82,7 +82,7 @@ export const SoilTemp = ({
   // 6. ESTADO: PRINCIPAL
   return (
     <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle overflow-hidden w-full transition-colors">
-      
+
       {/* --- ENCABEZADO DE LA TARJETA --- */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center flex-1">
@@ -100,7 +100,7 @@ export const SoilTemp = ({
             </div>
           </div>
         </div>
-        
+
         {/* Valor grande actual con °C */}
         <div className="flex items-baseline text-right">
           <span className="text-3xl font-bold text-content-main tracking-tight">{currentValue}</span>
@@ -110,13 +110,13 @@ export const SoilTemp = ({
 
       {/* --- EL ÁREA DE LA GRÁFICA --- */}
       <div className="mt-2 -mx-2">
-        <LineChart 
-          data={chartData} 
-          color={chartColor} 
-          maxValue={50} 
-          stepValue={10} 
-          suffix="°C"  
-        />      
+        <LineChart
+          data={chartData}
+          color={chartColor}
+          maxValue={50}
+          stepValue={10}
+          suffix="°C"
+        />
       </div>
 
     </div>

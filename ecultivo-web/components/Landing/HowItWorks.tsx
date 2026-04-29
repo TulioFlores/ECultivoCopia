@@ -97,20 +97,20 @@ export default function HowItWorks() {
                                         {/* Media Content */}
                                         <div className="absolute inset-0 z-10 group-hover:scale-105 transition-transform duration-700">
                                             {step.media.type === "image" ? (
-                                                <Image 
-                                                    src={step.media.src!} 
-                                                    alt={step.media.alt || ""} 
-                                                    fill 
-                                                    className={step.media.objectFit === "contain" ? "object-contain p-4 drop-shadow-md" : "object-cover"} 
+                                                <Image
+                                                    src={step.media.src!}
+                                                    alt={step.media.alt || ""}
+                                                    fill
+                                                    className={step.media.objectFit === "contain" ? "object-contain p-4 drop-shadow-md" : "object-cover"}
                                                 />
                                             ) : (
-                                                <video 
-                                                    src={step.media.src} 
-                                                    poster={step.media.poster} 
-                                                    autoPlay 
-                                                    loop 
-                                                    muted 
-                                                    playsInline 
+                                                <video
+                                                    src={step.media.src}
+                                                    poster={step.media.poster}
+                                                    autoPlay
+                                                    loop
+                                                    muted
+                                                    playsInline
                                                     className="w-full h-full object-cover"
                                                 />
                                             )}

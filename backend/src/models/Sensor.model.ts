@@ -2,7 +2,7 @@
 import db from '../config/db.js';
 
 export class SensorModel {
-  
+
   // ==========================================
   // 📊 MÉTODO 1: Obtener las últimas lecturas (Wide Format)
   // ==========================================
@@ -33,21 +33,21 @@ export class SensorModel {
   // 📈 MÉTODO 2: Gráficas dinámicas usando el vector de perfiles
   // ==========================================
   static async obtenerPromediosParaGrafica(
-    macAddress: string, 
-    columnaSensor: string, 
+    macAddress: string,
+    columnaSensor: string,
     rango: '24h' | '7d' | '30d' = '7d'
   ): Promise<any[]> {
-    
+
     let bucket = '1 day';
     let filtroTiempo = '7 days';
     let formatoLabel = 'DD/MM';
 
     if (rango === '24h') {
-      bucket = '1 hour';     
+      bucket = '1 hour';
       filtroTiempo = '24 hours';
       formatoLabel = 'HH24:MI';
     } else if (rango === '30d') {
-      bucket = '1 day';      
+      bucket = '1 day';
       filtroTiempo = '30 days';
       formatoLabel = 'DD/MM';
     }
@@ -71,7 +71,7 @@ export class SensorModel {
     `;
 
     const resultado = await db.query(query, [macAddress]);
-    return resultado.rows; 
+    return resultado.rows;
   }
 }
-
+

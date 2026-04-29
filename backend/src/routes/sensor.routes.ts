@@ -10,10 +10,9 @@ router.use(authMiddleware);
 
 // GET /api/sensores/usuario/:usuario_id/dispositivo/:dispositivo_id/ultimas
 router.get(
-  '/usuario/:usuario_id/dispositivo/:dispositivo_id/ultimas', 
+  '/usuario/:usuario_id/dispositivo/:dispositivo_id/ultimas',
   obtenerUltimasLecturas
 );
-
 // GET /api/sensores/:macAddress/grafica/:codigoSensor
 router.get('/:macAddress/grafica/:codigoSensor', getGraficaPromedios);
 

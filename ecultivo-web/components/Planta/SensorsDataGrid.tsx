@@ -37,7 +37,7 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
           credentials: 'include'
         });
         const json = await response.json();
-        
+
         if (!response.ok) {
           throw new Error(json.error || json.message || 'Error cargando sensores');
         }
@@ -75,19 +75,19 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
     <div className="bg-surface p-5 rounded-2xl shadow-sm border border-outline-subtle w-full h-full transition-colors">
       <div className="flex justify-between items-center mb-5">
         <h3 className="text-lg font-bold text-content-main">Lecturas Actuales</h3>
-        <Link 
-          href="/analytics" 
+        <Link
+          href="/analytics"
           className="text-brand-main text-sm font-semibold hover:text-brand-hover transition-colors"
         >
           Ver Historial
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"> 
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {readings.map((sensor, index) => {
           const style = SENSOR_STYLES[sensor.nombre] || DEFAULT_STYLE;
           const IconComponent = style.icon;
-          
+
           return (
             <SensorCard
               key={index}

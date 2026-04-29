@@ -1,218 +1,206 @@
--- 0. Extensión UUID
+-- 0. Habilitar extensión para generar UUIDs
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
--- 1. USUARIOS
+-- 1. Tabla de USUARIOS
 CREATE TABLE usuarios (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     nombre TEXT NOT NULL,
-    apellido_paterno TEXT NOT NULL,
-    apellido_materno TEXT,
     email TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
     fecha_registro TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 2. ESPECIES
+-- Tabla de ESPECIES
 CREATE TABLE especies (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    nombre_cientifico TEXT UNIQUE NOT NULL,
+
+    nombre_cientifico TEXT NOT NULL,
+    nombre_comun TEXT,
+
+    -- 🌡️ Temperatura del aire (°C)
+    temp_aire_opt_min DOUBLE PRECISION,
+    temp_aire_opt_max DOUBLE PRECISION,
+
+    -- 💧 Humedad del suelo (% volumétrica estimada)
+    hum_suelo_opt_min DOUBLE PRECISION,
+    hum_suelo_opt_max DOUBLE PRECISION,
+
+    -- ☀️ Luz (lux)
+    luz_opt_min DOUBLE PRECISION,
+    luz_opt_max DOUBLE PRECISION,
+
+    -- 🌧️ Lluvia diaria equivalente (mm/día)
+    lluvia_opt_min DOUBLE PRECISION,
+    lluvia_opt_max DOUBLE PRECISION,
+
+    -- 🧪 pH del suelo
+    ph_opt_min DOUBLE PRECISION,
+    ph_opt_max DOUBLE PRECISION,
+
+    -- 🧬 Nutrientes NPK (Nuevos)
+    nitrogeno_opt_min DOUBLE PRECISION,
+    fosforo_opt_min DOUBLE PRECISION,
+    potasio_opt_min DOUBLE PRECISION,
+
     fecha_registro TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 3. NOMBRES COMUNES (N:M con especies)
-CREATE TABLE nombres_comunes (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    nombre_comun TEXT NOT NULL,
-    region TEXT
-);
-
-CREATE TABLE especie_nombres (
-    especie_id UUID NOT NULL REFERENCES especies(id) ON DELETE CASCADE,
-    nombre_comun_id UUID NOT NULL REFERENCES nombres_comunes(id) ON DELETE CASCADE,
-    PRIMARY KEY (especie_id, nombre_comun_id)
-);
-
--- 4. CATÁLOGO DE SENSORES
-CREATE TABLE catalogo_sensores (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    codigo TEXT UNIQUE NOT NULL,
-    nombre TEXT NOT NULL,
-    unidad_medida TEXT NOT NULL,
-    magnitud TEXT NOT NULL
-);
-
--- 5. PARÁMETROS ÓPTIMOS POR ESPECIE Y SENSOR (1 valor óptimo aislado)
-CREATE TABLE especie_parametros (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    especie_id UUID NOT NULL REFERENCES especies(id) ON DELETE CASCADE,
-    sensor_id UUID NOT NULL REFERENCES catalogo_sensores(id) ON DELETE CASCADE,
-    valor_optimo DOUBLE PRECISION NOT NULL,
-    UNIQUE (especie_id, sensor_id)
-);
-
--- 6. DISPOSITIVOS
+-- 2. Tabla de DISPOSITIVOS
 CREATE TABLE dispositivos (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     mac_address TEXT UNIQUE NOT NULL,
     alias TEXT,
-    estado_activo BOOLEAN DEFAULT TRUE,
+    estado_active BOOLEAN DEFAULT TRUE,
     usuario_id UUID REFERENCES usuarios(id),
     especie_id UUID REFERENCES especies(id),
     fecha_vinculacion TIMESTAMPTZ DEFAULT NOW(),
-    image_url TEXT
+    image_url TEXT 
 );
 
--- 7. PERFILES DE MEDICIÓN (Wide Format + Hipertabla)
--- Cada fila es un vector de features listo para ML
-CREATE TABLE perfiles_medicion (
-    tiempo TIMESTAMPTZ NOT NULL,
-    dispositivo_id UUID NOT NULL REFERENCES dispositivos(id),
-    hum_tierra DOUBLE PRECISION,
-    temp_tierra DOUBLE PRECISION,
-    luz DOUBLE PRECISION,
-    lluvia DOUBLE PRECISION,
-    temp_aire DOUBLE PRECISION,
-    hum_aire DOUBLE PRECISION,
-    gas DOUBLE PRECISION
-);
-
-SELECT create_hypertable('perfiles_medicion', 'tiempo');
-
-CREATE INDEX ON perfiles_medicion (dispositivo_id, tiempo DESC);
-
--- 8. ETIQUETAS DE ENTRENAMIENTO (Labels para ML supervisado)
--- Vinculadas al momento exacto de la lectura para construir (X, y)
-CREATE TABLE etiquetas_entrenamiento (
+-- 3. CATÁLOGO DE SENSORES
+CREATE TABLE catalogo_sensores (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    tiempo TIMESTAMPTZ NOT NULL,
-    dispositivo_id UUID NOT NULL REFERENCES dispositivos(id),
-    label TEXT NOT NULL,
-    origen_alerta_id UUID
+    codigo TEXT UNIQUE NOT NULL,
+    nombre TEXT NOT NULL,
+    unidad_medida TEXT
 );
 
-CREATE INDEX ON etiquetas_entrenamiento (dispositivo_id, tiempo DESC);
+-- 4. TABLA DE LECTURAS (Hipertabla) 🚀
+CREATE TABLE lecturas (
+    tiempo TIMESTAMPTZ NOT NULL,
+    valor DOUBLE PRECISION NOT NULL,
+    dispositivo_id UUID REFERENCES dispositivos(id),
+    sensor_id UUID REFERENCES catalogo_sensores(id)
+);
 
--- 9. ALERTAS
+-- Convertir en Hipertabla
+SELECT create_hypertable('lecturas', 'tiempo');
+
+-- 5. Tabla de ALERTAS
 CREATE TABLE alertas (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     fecha_hora TIMESTAMPTZ DEFAULT NOW(),
-    tiempo_lectura_ref TIMESTAMPTZ NOT NULL,
     mensaje TEXT NOT NULL,
-    severidad TEXT NOT NULL CHECK (severidad IN ('baja', 'media', 'alta', 'critica')),
-    dispositivo_id UUID NOT NULL REFERENCES dispositivos(id),
-    sensor_codigo TEXT REFERENCES catalogo_sensores(codigo),
-    valor_lectura DOUBLE PRECISION
+    severidad TEXT NOT NULL,
+    dispositivo_id UUID REFERENCES dispositivos(id)
 );
 
 -- ==========================================
--- DATOS DE PRUEBA
+-- 🌱 DATOS DE PRUEBA: SMART ECULTIVO
 -- ==========================================
 
-INSERT INTO usuarios (nombre, apellido_paterno, apellido_materno, email, password_hash)
-VALUES ('Guillermo', 'García', 'López', 'guillermo@smartecultivo.com', '$2b$10$simulatedhashedpassword1234567890');
+-- 1. Insertar un Usuario de prueba
+INSERT INTO usuarios (nombre, email, password_hash) 
+VALUES (
+    'Guillermo Agricultor', 
+    'guillermo@smartecultivo.com', 
+    '$2b$10$simulatedhashedpassword1234567890' 
+);
 
-INSERT INTO catalogo_sensores (codigo, nombre, unidad_medida, magnitud) VALUES
-    ('HUM_TIERRA',  'Humedad de la Tierra',           '%',   'humedad'),
-    ('TEMP_TIERRA', 'Temperatura de la Tierra',        '°C',  'temperatura'),
-    ('LUZ',         'Intensidad Lumínica',             'lux', 'luz'),
-    ('LLUVIA',      'Detección de Lluvia',             '%',   'lluvia'),
-    ('TEMP_AIRE',   'Temperatura del Aire',            '°C',  'temperatura'),
-    ('HUM_AIRE',    'Humedad del Aire',                '%',   'humedad'),
-    ('GAS',         'Sensor de Gas (Calidad del Aire)','ppm', 'gas');
+-- 2. Insertar el Catálogo de Sensores (Original + Nuevos)
+INSERT INTO catalogo_sensores (codigo, nombre, unidad_medida) 
+VALUES 
+    ('HUM_TIERRA', 'Humedad de la Tierra', '%'),
+    ('TEMP_TIERRA', 'Temperatura de la Tierra', '°C'),
+    ('LUZ', 'Intensidad Lumínica', 'lux'),
+    ('LLUVIA', 'Detección de Lluvia', '%'),
+    ('TEMP_AIRE', 'Temperatura del Aire', '°C'),
+    ('HUM_AIRE', 'Humedad del Aire', '%'),
+    ('GAS', 'Sensor de Gas (Calidad del Aire)', 'ppm'),
+    ('PH', 'Acidez del Suelo', 'pH'),
+    ('NITROGENO', 'Nitrógeno (N)', 'mg/kg'),
+    ('FOSFORO', 'Fósforo (P)', 'mg/kg'),
+    ('POTASIO', 'Potasio (K)', 'mg/kg');
 
-INSERT INTO especies (nombre_cientifico) VALUES
-    ('Solanum lycopersicum'),
-    ('Capsicum annuum'),
-    ('Lactuca sativa');
+-- 3. Insertar Dispositivos
+INSERT INTO dispositivos (mac_address, alias, usuario_id) 
+VALUES 
+    (
+        '24:0A:C4:00:01:10', 
+        'Invernadero Principal', 
+        (SELECT id FROM usuarios WHERE email = 'guillermo@smartecultivo.com')
+    ),
+    (
+        '24:0A:C4:00:01:11', 
+        'Huerto Exterior', 
+        (SELECT id FROM usuarios WHERE email = 'guillermo@smartecultivo.com')
+    );
 
-INSERT INTO nombres_comunes (nombre_comun, region) VALUES
-    ('Jitomate',  'MX'),
-    ('Tomate',    'ES'),
-    ('Chile',     'MX'),
-    ('Pimiento',  'ES'),
-    ('Lechuga',   NULL);
-
-INSERT INTO especie_nombres (especie_id, nombre_comun_id) VALUES
-    ((SELECT id FROM especies WHERE nombre_cientifico = 'Solanum lycopersicum'),
-     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Jitomate')),
-    ((SELECT id FROM especies WHERE nombre_cientifico = 'Solanum lycopersicum'),
-     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Tomate')),
-    ((SELECT id FROM especies WHERE nombre_cientifico = 'Capsicum annuum'),
-     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Chile')),
-    ((SELECT id FROM especies WHERE nombre_cientifico = 'Capsicum annuum'),
-     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Pimiento')),
-    ((SELECT id FROM especies WHERE nombre_cientifico = 'Lactuca sativa'),
-     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Lechuga'));
-
-INSERT INTO especie_parametros (especie_id, sensor_id, valor_optimo)
-SELECT
-    (SELECT id FROM especies WHERE nombre_cientifico = 'Solanum lycopersicum'),
-    id,
-    CASE codigo
-        WHEN 'TEMP_AIRE'   THEN 23.0
-        WHEN 'TEMP_TIERRA' THEN 21.0
-        WHEN 'HUM_TIERRA'  THEN 65.0
-        WHEN 'HUM_AIRE'    THEN 65.0
-        WHEN 'LUZ'         THEN 35000.0
-        WHEN 'LLUVIA'      THEN 5.0
-        WHEN 'GAS'         THEN 450.0
-    END
-FROM catalogo_sensores;
-
-INSERT INTO especie_parametros (especie_id, sensor_id, valor_optimo)
-SELECT
-    (SELECT id FROM especies WHERE nombre_cientifico = 'Capsicum annuum'),
-    id,
-    CASE codigo
-        WHEN 'TEMP_AIRE'   THEN 26.0
-        WHEN 'TEMP_TIERRA' THEN 24.0
-        WHEN 'HUM_TIERRA'  THEN 60.0
-        WHEN 'HUM_AIRE'    THEN 60.0
-        WHEN 'LUZ'         THEN 40000.0
-        WHEN 'LLUVIA'      THEN 4.0
-        WHEN 'GAS'         THEN 450.0
-    END
-FROM catalogo_sensores;
-
-INSERT INTO especie_parametros (especie_id, sensor_id, valor_optimo)
-SELECT
-    (SELECT id FROM especies WHERE nombre_cientifico = 'Lactuca sativa'),
-    id,
-    CASE codigo
-        WHEN 'TEMP_AIRE'   THEN 18.0
-        WHEN 'TEMP_TIERRA' THEN 17.0
-        WHEN 'HUM_TIERRA'  THEN 70.0
-        WHEN 'HUM_AIRE'    THEN 70.0
-        WHEN 'LUZ'         THEN 20000.0
-        WHEN 'LLUVIA'      THEN 6.0
-        WHEN 'GAS'         THEN 450.0
-    END
-FROM catalogo_sensores;
-
-INSERT INTO dispositivos (mac_address, alias, usuario_id)
-VALUES
-    ('24:0A:C4:00:01:10', 'Invernadero Principal',
-     (SELECT id FROM usuarios WHERE email = 'guillermo@smartecultivo.com')),
-    ('24:0A:C4:00:01:11', 'Huerto Exterior',
-     (SELECT id FROM usuarios WHERE email = 'guillermo@smartecultivo.com'));
-
--- ==========================================
--- INYECCIÓN MASIVA: 30 días, intervalo 15 min, dispositivo 1
--- Vector completo por fila (Wide Format)
--- ==========================================
-
-INSERT INTO perfiles_medicion (
-    tiempo, dispositivo_id,
-    hum_tierra, temp_tierra, luz, lluvia, temp_aire, hum_aire, gas
-)
-SELECT
-    t,
+-- 🧪 Lectura de prueba manual
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+VALUES (
+    NOW(), 
+    24.5, 
     (SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'),
-    round((random()*(85-40)+40)::numeric,2),
-    round((random()*(28-18)+18)::numeric,2),
-    round((random()*(60000-0)+0)::numeric,2),
-    round((random()*(100-0)+0)::numeric,2),
-    round((random()*(35-15)+15)::numeric,2),
-    round((random()*(90-30)+30)::numeric,2),
-    round((random()*(1000-300)+300)::numeric,2)
-FROM generate_series(NOW()-INTERVAL'30 days', NOW(), INTERVAL'15 minutes') t;
+    (SELECT id FROM catalogo_sensores WHERE codigo = 'TEMP_AIRE')
+);
+
+-- ==========================================
+-- 📈 INYECCIÓN MASIVA DE DATOS PARA GRÁFICAS
+-- ==========================================
+
+-- 1. HUMEDAD DE LA TIERRA
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+SELECT tiempo_generado, round((random() * (85 - 40) + 40)::numeric, 2), 
+(SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'HUM_TIERRA')
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
+
+-- 2. TEMPERATURA DE LA TIERRA
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+SELECT tiempo_generado, round((random() * (28 - 18) + 18)::numeric, 2), 
+(SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'TEMP_TIERRA')
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
+
+-- 3. INTENSIDAD LUMÍNICA
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+SELECT tiempo_generado, round((random() * (60000 - 0) + 0)::numeric, 2), 
+(SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'LUZ')
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
+
+-- 4. DETECCIÓN DE LLUVIA
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+SELECT tiempo_generado, round((random() * (100 - 0) + 0)::numeric, 2), 
+(SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'LLUVIA')
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
+
+-- 5. TEMPERATURA DEL AIRE
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+SELECT tiempo_generado, round((random() * (35 - 15) + 15)::numeric, 2), 
+(SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'TEMP_AIRE')
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
+
+-- 6. HUMEDAD DEL AIRE
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+SELECT tiempo_generado, round((random() * (90 - 30) + 30)::numeric, 2), 
+(SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'HUM_AIRE')
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
+
+-- 7. SENSOR DE GAS
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+SELECT tiempo_generado, round((random() * (1000 - 300) + 300)::numeric, 2), 
+(SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'GAS')
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
+
+-- 8. PH (Nuevo)
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+SELECT tiempo_generado, round((random() * (7.5 - 5.5) + 5.5)::numeric, 2), 
+(SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'PH')
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
+
+-- 9. NITROGENO (Nuevo)
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+SELECT tiempo_generado, round((random() * (100 - 20) + 20)::numeric, 0), 
+(SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'NITROGENO')
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
+
+-- 10. FOSFORO (Nuevo)
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+SELECT tiempo_generado, round((random() * (50 - 10) + 10)::numeric, 0), 
+(SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'FOSFORO')
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;
+
+-- 11. POTASIO (Nuevo)
+INSERT INTO lecturas (tiempo, valor, dispositivo_id, sensor_id)
+SELECT tiempo_generado, round((random() * (300 - 100) + 100)::numeric, 0), 
+(SELECT id FROM dispositivos WHERE mac_address = '24:0A:C4:00:01:10'), (SELECT id FROM catalogo_sensores WHERE codigo = 'POTASIO')
+FROM generate_series(NOW() - INTERVAL '30 days', NOW(), INTERVAL '15 minutes') AS tiempo_generado;

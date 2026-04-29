@@ -1,14 +1,14 @@
 // src/controllers/sensor.controller.ts
 import { Request, Response } from 'express';
-import { SensorModel } from '../models/Sensor.model.js'; 
+import { SensorModel } from '../models/Sensor.model.js';
 
 export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
   try {
     const { usuario_id, dispositivo_id } = req.params;
 
     if (!usuario_id || !dispositivo_id) {
-      return res.status(400).json({ 
-        error: 'Faltan parámetros requeridos (usuario_id o dispositivo_id)' 
+      return res.status(400).json({
+        error: 'Faltan parámetros requeridos (usuario_id o dispositivo_id)'
       });
     }
 
@@ -41,8 +41,8 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
 
   } catch (error) {
     console.error('Error obteniendo últimas lecturas:', error);
-    return res.status(500).json({ 
-      error: 'Error interno del servidor' 
+    return res.status(500).json({
+      error: 'Error interno del servidor'
     });
   }
 };
@@ -51,7 +51,7 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
   try {
     // 1. Extraemos la MAC y el código del sensor de la URL
     const { macAddress, codigoSensor } = req.params;
-    
+
     // 2. Extraemos el rango del "query string" (ej. ?rango=24h)
     // Si no envían nada, por defecto usamos '7d'
     const rangoSolicitado = (req.query.rango as string) || '7d';
@@ -67,20 +67,20 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
     // 4. Mapeo de Código de Sensor a Columna de la Base de Datos
     const mapeoColumnas: Record<string, string> = {
       'TEMP_TIERRA': 'temp_tierra',
-      'HUM_TIERRA':  'hum_tierra',
-      'LUZ':         'luz',
-      'HUM_AIRE':    'hum_aire',
-      'TEMP_AIRE':   'temp_aire',
-      'LLUVIA':      'lluvia',
-      'GAS':         'gas'
+      'HUM_TIERRA': 'hum_tierra',
+      'LUZ': 'luz',
+      'HUM_AIRE': 'hum_aire',
+      'TEMP_AIRE': 'temp_aire',
+      'LLUVIA': 'lluvia',
+      'GAS': 'gas'
     };
 
     const columnaReal = mapeoColumnas[codigoSensor.toUpperCase()] || codigoSensor;
 
     // 5. Le pedimos al Modelo que calcule la gráfica con el rango validado
     const datosGrafica = await SensorModel.obtenerPromediosParaGrafica(
-      macAddress as string, 
-      columnaReal, 
+      macAddress as string,
+      columnaReal,
       rangoValido
     );
 
