@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
+import mqttClient from '../config/mqtt.js';
 
 export const obtenerDetallesDispositivo = async (req: Request, res: Response) => {
   try {
@@ -34,4 +35,24 @@ export const obtenerDetallesDispositivo = async (req: Request, res: Response) =>
       error: 'Error interno del servidor al obtener el dispositivo' 
     });
   }
+};
+
+export const activarBomba = async (req: Request, res: Response) => {
+  const { estado, mac_address } = req.body;
+
+  if (!mac_address) {
+      return res.status(400).json({ error: "Falta mac_address del dispositivo" });
+  }
+
+  const topic = `cultivo/bomba/${mac_address}`;
+  const mensaje = JSON.stringify({ bomba: estado });
+
+  mqttClient.publish(topic, mensaje, (err) => {
+      if (err) {
+          console.error('Error al enviar comando MQTT:', err);
+          return res.status(500).json({ error: "Error al enviar el comando a la bomba" });
+      }
+      console.log(`💧 Comando de bomba enviado: ${mensaje} al tópico ${topic}`);
+      return res.json({ message: `Comando ${estado} enviado a la bomba exitosamente` });
+  });
 };

@@ -51,6 +51,7 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
   try {
     // 1. Extraemos la MAC y el código del sensor de la URL
     const { macAddress, codigoSensor } = req.params;
+    const codigoSensorStr = String(codigoSensor);
 
     // 2. Extraemos el rango del "query string" (ej. ?rango=24h)
     // Si no envían nada, por defecto usamos '7d'
@@ -75,11 +76,11 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
       'GAS': 'gas'
     };
 
-    const columnaReal = mapeoColumnas[codigoSensor.toUpperCase()] || codigoSensor;
+    const columnaReal = mapeoColumnas[codigoSensorStr.toUpperCase()] || codigoSensorStr;
 
     // 5. Le pedimos al Modelo que calcule la gráfica con el rango validado
     const datosGrafica = await SensorModel.obtenerPromediosParaGrafica(
-      macAddress as string,
+      String(macAddress),
       columnaReal,
       rangoValido
     );

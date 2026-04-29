@@ -16,7 +16,11 @@ export class SensorModel {
         pm.lluvia,
         pm.temp_aire,
         pm.hum_aire,
-        pm.gas
+        pm.gas,
+        pm.ph,
+        pm.nitrogeno,
+        pm.fosforo,
+        pm.potasio
       FROM perfiles_medicion pm
       JOIN dispositivos d ON pm.dispositivo_id = d.id
       WHERE d.id = $1 
@@ -53,7 +57,7 @@ export class SensorModel {
     }
 
     // Validamos que la columna sea una de las permitidas para evitar SQL Injection manual
-    const columnasPermitidas = ['hum_tierra', 'temp_tierra', 'luz', 'lluvia', 'temp_aire', 'hum_aire', 'gas'];
+    const columnasPermitidas = ['hum_tierra', 'temp_tierra', 'luz', 'lluvia', 'temp_aire', 'hum_aire', 'gas', 'ph', 'nitrogeno', 'fosforo', 'potasio'];
     if (!columnasPermitidas.includes(columnaSensor)) {
       throw new Error("Columna de sensor no válida");
     }
