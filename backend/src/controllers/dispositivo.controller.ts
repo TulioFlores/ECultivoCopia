@@ -1,10 +1,12 @@
 import { Request, Response } from 'express';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
+import { EspecieModel } from '../models/Especie.model.js';
 import mqttClient from '../config/mqtt.js';
+import cloudinary from '../config/cloudinary.js';
+import fs from 'fs/promises';
 
 export const obtenerDetallesDispositivo = async (req: Request, res: Response) => {
   try {
-    // Obtenemos los parámetros desde la URL de la petición
     const { usuario_id, id } = req.params;
 
     if (!usuario_id || !id) {
@@ -13,17 +15,14 @@ export const obtenerDetallesDispositivo = async (req: Request, res: Response) =>
       });
     }
 
-    // Llamamos a nuestro modelo
     const dispositivo = await DispositivoModel.obtenerDetallePorUsuario(id as string | number, usuario_id as string | number);
 
-    // Si el modelo retorna undefined, es que no existe o no le pertenece
     if (!dispositivo) {
       return res.status(404).json({ 
         error: 'Dispositivo no encontrado o no tienes permisos para verlo' 
       });
     }
 
-    // Si todo salió bien, devolvemos los datos
     return res.status(200).json({
       mensaje: 'Datos recuperados con éxito',
       datos: dispositivo
@@ -34,6 +33,17 @@ export const obtenerDetallesDispositivo = async (req: Request, res: Response) =>
     return res.status(500).json({ 
       error: 'Error interno del servidor al obtener el dispositivo' 
     });
+  }
+};
+
+export const listarDispositivos = async (req: Request, res: Response) => {
+  try {
+    const { usuario_id } = req.params;
+    const dispositivos = await DispositivoModel.listarPorUsuario(usuario_id);
+    return res.status(200).json({ datos: dispositivos });
+  } catch (error) {
+    console.error('Error en listarDispositivos:', error);
+    return res.status(500).json({ error: 'Error interno' });
   }
 };
 
@@ -55,4 +65,71 @@ export const activarBomba = async (req: Request, res: Response) => {
       console.log(`💧 Comando de bomba enviado: ${mensaje} al tópico ${topic}`);
       return res.json({ message: `Comando ${estado} enviado a la bomba exitosamente` });
   });
+};
+
+export const registrarDispositivo = async (req: Request, res: Response) => {
+  try {
+    const { alias, especie_nombre, nombre_cientifico, mac_address } = req.body;
+    const usuario_id = (req as any).user.id;
+    let image_url = null;
+
+    if (!alias || !especie_nombre) {
+      return res.status(400).json({ error: 'Alias y nombre de especie son obligatorios' });
+    }
+
+    // 1. Manejar la imagen con Cloudinary si existe
+    // ... (bloque cloudinary omitido para brevedad en el match, pero se mantiene)
+    if (req.file) {
+      try {
+        const result = await cloudinary.uploader.upload(req.file.path, {
+          folder: 'ecultivo/plantas',
+        });
+        image_url = result.secure_url;
+      } catch (uploadError: any) {
+        console.error('Error al subir a Cloudinary:', uploadError);
+        // Intentar borrar archivo temporal antes de fallar
+        try { await fs.unlink(req.file!.path); } catch (e) {}
+        return res.status(401).json({ 
+          error: 'Error de autenticación con Cloudinary. Revisa tu cloud_name en el .env' 
+        });
+      } finally {
+        // Borrar archivo temporal siempre que exista
+        try {
+          if (req.file) await fs.unlink(req.file.path);
+        } catch (unlinkError) {
+          console.error('Error al borrar archivo temporal:', unlinkError);
+        }
+      }
+    }
+
+    // 2. Buscar o crear la especie
+    let especie = await EspecieModel.obtenerPorNombre(especie_nombre);
+    if (!especie) {
+      // Si la especie no existe, la creamos con los datos del frontend
+      especie = await EspecieModel.crearEspecie({ 
+        nombre_comun: especie_nombre,
+        nombre_cientifico: nombre_cientifico || especie_nombre 
+      });
+    }
+
+    // 3. Crear el dispositivo
+    const mac = mac_address || `XX:XX:XX:${Math.floor(Math.random()*100)}`;
+
+    const nuevoDispositivo = await DispositivoModel.crear({
+      mac_address: mac,
+      alias,
+      usuario_id,
+      especie_id: especie.id,
+      image_url
+    });
+
+    return res.status(201).json({
+      mensaje: 'Planta registrada exitosamente',
+      datos: nuevoDispositivo
+    });
+
+  } catch (error) {
+    console.error('Error en registrarDispositivo:', error);
+    return res.status(500).json({ error: 'Error interno al registrar la planta' });
+  }
 };

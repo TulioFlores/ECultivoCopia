@@ -164,6 +164,208 @@ INSERT INTO especie_nombres (especie_id, nombre_comun_id) VALUES
     ((SELECT id FROM especies WHERE nombre_cientifico = 'Lactuca sativa'),
      (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Lechuga'));
 
+-- 1. INSERTAR ESPECIES (Cultivos comunes e importantes en México)
+INSERT INTO especies (nombre_cientifico) VALUES
+    ('Zea mays'),
+    ('Phaseolus vulgaris'),
+    ('Cucurbita pepo'),
+    ('Persea americana'),
+    ('Physalis philadelphica'),
+    ('Opuntia ficus-indica'),
+    ('Citrus × aurantiifolia'),
+    ('Coriandrum sativum'),
+    ('Allium cepa'),
+    ('Cucumis sativus'),
+    ('Citrullus lanatus'),
+    ('Agave tequilana'),
+    ('Carica papaya');
+
+-- 2. INSERTAR NOMBRES COMUNES (Enfoque México 'MX')
+INSERT INTO nombres_comunes (nombre_comun, region) VALUES
+    ('Maíz', 'MX'),
+    ('Elote', 'MX'),
+    ('Frijol', 'MX'),
+    ('Calabacita', 'MX'),
+    ('Aguacate', 'MX'),
+    ('Tomate verde', 'MX'),
+    ('Tomatillo', 'MX'),
+    ('Nopal', 'MX'),
+    ('Limón', 'MX'),
+    ('Cilantro', 'MX'),
+    ('Cebolla', 'MX'),
+    ('Pepino', 'MX'),
+    ('Sandía', 'MX'),
+    ('Agave azul', 'MX'),
+    ('Papaya', 'MX');
+
+-- 3. VINCULAR ESPECIES CON NOMBRES COMUNES
+INSERT INTO especie_nombres (especie_id, nombre_comun_id) VALUES
+    -- Zea mays (Tiene dos nombres comunes muy usados)
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Zea mays'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Maíz')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Zea mays'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Elote')),
+
+    -- Phaseolus vulgaris
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Phaseolus vulgaris'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Frijol')),
+
+    -- Cucurbita pepo
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Cucurbita pepo'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Calabacita')),
+
+    -- Persea americana
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Persea americana'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Aguacate')),
+
+    -- Physalis philadelphica (Tiene variaciones regionales dentro de MX)
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Physalis philadelphica'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Tomate verde')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Physalis philadelphica'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Tomatillo')),
+
+    -- Opuntia ficus-indica
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Opuntia ficus-indica'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Nopal')),
+
+    -- Citrus × aurantiifolia
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Citrus × aurantiifolia'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Limón')),
+
+    -- Coriandrum sativum
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Coriandrum sativum'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Cilantro')),
+
+    -- Allium cepa
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Allium cepa'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Cebolla')),
+
+    -- Cucumis sativus
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Cucumis sativus'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Pepino')),
+
+    -- Citrullus lanatus
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Citrullus lanatus'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Sandía')),
+
+    -- Agave tequilana
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Agave tequilana'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Agave azul')),
+
+    -- Carica papaya
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Carica papaya'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Papaya'));
+
+-- 1. INSERTAR ESPECIES 
+INSERT INTO especies (nombre_cientifico) VALUES
+    ('Mangifera indica'),
+    ('Fragaria × ananassa'),
+    ('Sorghum bicolor'),
+    ('Saccharum officinarum'),
+    ('Coffea arabica'),
+    ('Theobroma cacao'),
+    ('Solanum tuberosum'),
+    ('Daucus carota'),
+    ('Brassica oleracea var. botrytis'),
+    ('Brassica oleracea var. italica'),
+    ('Spinacia oleracea'),
+    ('Raphanus sativus'),
+    ('Amaranthus hypochondriacus'),
+    ('Vanilla planifolia'),
+    ('Gossypium hirsutum'),
+    ('Medicago sativa'),
+    ('Avena sativa');
+
+-- 2. INSERTAR NOMBRES COMUNES (Enfoque México 'MX')
+INSERT INTO nombres_comunes (nombre_comun, region) VALUES
+    ('Mango', 'MX'),
+    ('Fresa', 'MX'),
+    ('Sorgo', 'MX'),
+    ('Caña de azúcar', 'MX'),
+    ('Café', 'MX'),
+    ('Cacao', 'MX'),
+    ('Papa', 'MX'),
+    ('Zanahoria', 'MX'),
+    ('Coliflor', 'MX'),
+    ('Brócoli', 'MX'),
+    ('Espinaca', 'MX'),
+    ('Rábano', 'MX'),
+    ('Amaranto', 'MX'),
+    ('Vainilla', 'MX'),
+    ('Algodón', 'MX'),
+    ('Alfalfa', 'MX'),
+    ('Avena', 'MX');
+
+-- 3. VINCULAR ESPECIES CON NOMBRES COMUNES
+INSERT INTO especie_nombres (especie_id, nombre_comun_id) VALUES
+    -- Mangifera indica
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Mangifera indica'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Mango')),
+
+    -- Fragaria × ananassa
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Fragaria × ananassa'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Fresa')),
+
+    -- Sorghum bicolor
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Sorghum bicolor'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Sorgo')),
+
+    -- Saccharum officinarum
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Saccharum officinarum'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Caña de azúcar')),
+
+    -- Coffea arabica
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Coffea arabica'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Café')),
+
+    -- Theobroma cacao
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Theobroma cacao'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Cacao')),
+
+    -- Solanum tuberosum
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Solanum tuberosum'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Papa')),
+
+    -- Daucus carota
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Daucus carota'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Zanahoria')),
+
+    -- Brassica oleracea var. botrytis
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Brassica oleracea var. botrytis'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Coliflor')),
+
+    -- Brassica oleracea var. italica
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Brassica oleracea var. italica'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Brócoli')),
+
+    -- Spinacia oleracea
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Spinacia oleracea'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Espinaca')),
+
+    -- Raphanus sativus
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Raphanus sativus'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Rábano')),
+
+    -- Amaranthus hypochondriacus
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Amaranthus hypochondriacus'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Amaranto')),
+
+    -- Vanilla planifolia
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Vanilla planifolia'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Vainilla')),
+
+    -- Gossypium hirsutum
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Gossypium hirsutum'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Algodón')),
+
+    -- Medicago sativa
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Medicago sativa'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Alfalfa')),
+
+    -- Avena sativa
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Avena sativa'),
+     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Avena'));
+         
 INSERT INTO especie_parametros (especie_id, sensor_id, valor_optimo)
 SELECT
     (SELECT id FROM especies WHERE nombre_cientifico = 'Solanum lycopersicum'),

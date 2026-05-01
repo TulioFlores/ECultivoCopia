@@ -28,3 +28,24 @@ export const crearEspecie = async (req: Request, res: Response): Promise<void> =
     });
   }
 };
+
+export const buscarEspecie = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { nombre } = req.query;
+
+    if (!nombre) {
+      res.status(400).json({ error: 'Falta el parámetro nombre' });
+      return;
+    }
+
+    const especies = await EspecieModel.sugerirEspecies(nombre as string);
+
+    res.status(200).json({
+      datos: especies
+    });
+
+  } catch (error) {
+    console.error('Error al buscar especie:', error);
+    res.status(500).json({ error: 'Error interno del servidor' });
+  }
+};

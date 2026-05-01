@@ -12,14 +12,27 @@ export const HomeContainer = () => {
   const [plants, setPlants] = useState<{ usuarioId: string; dispositivoId: string }[]>([]);
 
   useEffect(() => {
-    const usuarioId = getCookie("usuarioId");
-    const dispositivoId = getCookie("dispositivoId");
+    const fetchUserPlants = async () => {
+      const usuarioId = getCookie("usuarioId");
+      if (!usuarioId) return;
 
-    console.log("HomeContainer - IDs encontrados en cookies:", { usuarioId, dispositivoId });
+      try {
+        const response = await fetch(`/api/dispositivos/usuario/${usuarioId}`);
+        const json = await response.json();
+        
+        if (response.ok && json.datos) {
+          const formattedPlants = json.datos.map((d: any) => ({
+            usuarioId,
+            dispositivoId: d.id
+          }));
+          setPlants(formattedPlants);
+        }
+      } catch (error) {
+        console.error("Error cargando plantas en HomeContainer:", error);
+      }
+    };
 
-    if (usuarioId && dispositivoId) {
-      setPlants([{ usuarioId, dispositivoId }]);
-    }
+    fetchUserPlants();
   }, []);
 
 

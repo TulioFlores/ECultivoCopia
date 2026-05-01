@@ -33,9 +33,33 @@ export class DispositivoModel {
 
   // Listar todos los dispositivos de un usuario
   static async listarPorUsuario(usuario_id: string | number) {
-    const query = `SELECT id, alias, mac_address FROM dispositivos WHERE usuario_id = $1;`;
+    const query = `SELECT id, alias, mac_address, image_url FROM dispositivos WHERE usuario_id = $1;`;
     const resultado = await db.query(query, [usuario_id]);
     return resultado.rows;
+  }
+
+  // Crear un nuevo dispositivo
+  static async crear(datos: { 
+    mac_address: string; 
+    alias: string; 
+    usuario_id: string | number; 
+    especie_id?: string | number; 
+    image_url?: string 
+  }) {
+    const query = `
+      INSERT INTO dispositivos (mac_address, alias, usuario_id, especie_id, image_url)
+      VALUES ($1, $2, $3, $4, $5)
+      RETURNING *;
+    `;
+    const valores = [
+      datos.mac_address,
+      datos.alias,
+      datos.usuario_id,
+      datos.especie_id || null,
+      datos.image_url || null
+    ];
+    const resultado = await db.query(query, valores);
+    return resultado.rows[0];
   }
 }
 

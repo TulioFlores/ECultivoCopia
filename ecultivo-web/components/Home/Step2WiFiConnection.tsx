@@ -9,11 +9,18 @@ interface Step2Props {
     wifiPassword: string;
   };
   setFormData: (data: any) => void;
+  availableNetworks?: string[];
   onNext: () => void;
   onBack: () => void;
 }
 
-export default function Step2WiFiConnection({ formData, setFormData, onNext, onBack }: Step2Props) {
+export default function Step2WiFiConnection({ 
+  formData, 
+  setFormData, 
+  availableNetworks = [], 
+  onNext, 
+  onBack 
+}: Step2Props) {
   const [showPassword, setShowPassword] = useState(false);
 
   const isValid = formData.wifiName.trim() !== '' && formData.wifiPassword.trim() !== '';
@@ -37,26 +44,15 @@ export default function Step2WiFiConnection({ formData, setFormData, onNext, onB
 
       {/* Steps Indicator */}
       <div className="flex items-center justify-center gap-2">
-        <div
-          style={{ backgroundColor: 'var(--color-brand-main)' }}
-          className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold"
-        >
-          ✓
-        </div>
-        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-2 rounded" />
-        <div
-          style={{ backgroundColor: 'var(--color-brand-main)' }}
-          className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold"
-        >
-          2
-        </div>
-        <div style={{ backgroundColor: 'var(--color-outline-strong)' }} className="w-8 h-2 rounded" />
-        <div
-          style={{ backgroundColor: 'var(--color-outline-subtle)' }}
-          className="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 text-sm font-semibold"
-        >
-          3
-        </div>
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">4</div>
+        <div style={{ backgroundColor: 'var(--color-outline-subtle)' }} className="w-4 h-1 rounded" />
+        <div style={{ backgroundColor: 'var(--color-outline-subtle)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 text-sm font-semibold">5</div>
       </div>
 
       {/* Info Box */}
@@ -89,9 +85,14 @@ export default function Step2WiFiConnection({ formData, setFormData, onNext, onB
             }}
             className="w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-offset-0"
           >
-            <option value="">ej. Mi_Casa_WiFi</option>
-            <option value="Network1">Network1</option>
-            <option value="Network2">Network2</option>
+            <option value="">Selecciona una red...</option>
+            {availableNetworks.length > 0 ? (
+              availableNetworks.map((ssid, index) => (
+                <option key={index} value={ssid}>{ssid}</option>
+              ))
+            ) : (
+              <option value="" disabled>No se encontraron redes</option>
+            )}
           </select>
         </div>
 

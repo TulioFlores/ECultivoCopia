@@ -30,26 +30,15 @@ export default function Step3SuccessConfirmation({ formData, onBack, onSuccess }
 
       {/* Steps Indicator */}
       <div className="flex items-center justify-center gap-2">
-        <div
-          style={{ backgroundColor: 'var(--color-brand-main)' }}
-          className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold"
-        >
-          ✓
-        </div>
-        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-2 rounded" />
-        <div
-          style={{ backgroundColor: 'var(--color-brand-main)' }}
-          className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold"
-        >
-          ✓
-        </div>
-        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-2 rounded" />
-        <div
-          style={{ backgroundColor: 'var(--color-brand-main)' }}
-          className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold"
-        >
-          ✓
-        </div>
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
+        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
       </div>
 
       {/* Summary Box */}

@@ -17,14 +17,29 @@ export const PlantGrid = ({ plants: initialPlants }: PlantGridProps) => {
   const [plants, setPlants] = useState<Plant[]>(initialPlants || []);
 
   useEffect(() => {
-    // Si no se pasaron plantas por props, intentamos obtener la principal de las cookies
-    if (!initialPlants || initialPlants.length === 0) {
+    const fetchAllPlants = async () => {
       const usuarioId = getCookie("usuarioId");
-      const dispositivoId = getCookie("dispositivoId");
+      if (!usuarioId) return;
 
-      if (usuarioId && dispositivoId) {
-        setPlants([{ usuarioId, dispositivoId }]);
+      try {
+        const response = await fetch(`/api/dispositivos/usuario/${usuarioId}`);
+        const json = await response.json();
+        
+        if (response.ok && json.datos) {
+          // Mapeamos los datos para que coincidan con la interfaz Plant
+          const formattedPlants = json.datos.map((d: any) => ({
+            usuarioId,
+            dispositivoId: d.id
+          }));
+          setPlants(formattedPlants);
+        }
+      } catch (error) {
+        console.error("Error obteniendo lista de dispositivos:", error);
       }
+    };
+
+    if (!initialPlants || initialPlants.length === 0) {
+      fetchAllPlants();
     } else {
       setPlants(initialPlants);
     }

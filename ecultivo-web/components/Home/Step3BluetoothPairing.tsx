@@ -1,0 +1,178 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { Bluetooth, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+
+interface Step3Props {
+  onNext: (macAddress: string, networks: string[]) => void;
+  onBack: () => void;
+}
+
+export default function Step3BluetoothPairing({ onNext, onBack }: Step3Props) {
+  const [status, setStatus] = useState<'idle' | 'pairing' | 'connected' | 'error'>('idle');
+  const [error, setError] = useState('');
+
+  const startPairing = async () => {
+    setStatus('pairing');
+    setError('');
+
+    try {
+      if (!navigator.bluetooth) {
+        throw new Error('Tu navegador no soporta Bluetooth Web. Por favor usa Chrome o Edge.');
+      }
+
+      const SERVICE_UUID = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
+      const WIFI_LIST_CHAR_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
+
+      const device = await navigator.bluetooth.requestDevice({
+        filters: [{ namePrefix: 'ECultivo' }],
+        optionalServices: [SERVICE_UUID]
+      });
+
+      console.log('Iniciando conexión GATT...');
+      let server = null;
+      let retries = 3;
+
+      while (retries > 0 && (!server || !server.connected)) {
+        try {
+          console.log(`Intento de conexión ${4 - retries}...`);
+          server = await device.gatt?.connect();
+          if (server?.connected) break;
+        } catch (e) {
+          console.warn('Fallo en intento de conexión:', e);
+        }
+        retries--;
+        if (retries > 0) await new Promise(resolve => setTimeout(resolve, 1000));
+      }
+      
+      if (!server || !server.connected) {
+        throw new Error('No se pudo conectar al servidor GATT tras varios intentos. ¿Está el dispositivo cerca y en modo emparejamiento?');
+      }
+
+      console.log('Conexión establecida. Esperando estabilización...');
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      if (!server.connected) {
+        console.log('Se desconectó durante la espera. Reintentando conectar una última vez...');
+        server = await device.gatt?.connect();
+      }
+
+      console.log('Obteniendo servicio primario:', SERVICE_UUID);
+      const service = await server.getPrimaryService(SERVICE_UUID.toLowerCase());
+      
+      console.log('Obteniendo característica:', WIFI_LIST_CHAR_UUID);
+      const characteristic = await service.getCharacteristic(WIFI_LIST_CHAR_UUID.toLowerCase());
+      
+      console.log('Leyendo valor...');
+      const value = await characteristic.readValue();
+      
+      let networks: string[] = [];
+      if (value) {
+        const decoder = new TextDecoder('utf-8');
+        const wifiListStr = decoder.decode(value);
+        console.log('Lista WiFi recibida:', wifiListStr);
+        networks = wifiListStr.split(',').filter(s => s.length > 0);
+      }
+
+      setStatus('connected');
+      
+      // La MAC real no es accesible vía Web Bluetooth API por seguridad.
+      // Usaremos el ID del dispositivo o una genérica por ahora, 
+      // a menos que el ESP32 la exponga en otra característica.
+      const simulatedMac = device.id || 'AA:BB:CC:DD:EE:FF';
+
+      setTimeout(() => {
+        onNext(simulatedMac, networks);
+      }, 1500);
+
+    } catch (err: any) {
+      console.error(err);
+      setStatus('error');
+      if (err.name === 'NotFoundError') {
+        setError('Búsqueda cancelada. Haz clic en reintentar cuando estés listo.');
+      } else {
+        setError(err.message || 'No se pudo vincular el dispositivo.');
+      }
+    }
+  };
+
+  return (
+    <div className="space-y-6 py-4">
+      <div className="text-center space-y-4">
+        {status === 'idle' && (
+          <>
+            <div className="flex justify-center">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                <Bluetooth size={32} className="text-blue-600" />
+              </div>
+            </div>
+            <h2 className="text-xl font-bold text-content-main">Listo para Vincular</h2>
+            <p className="text-sm text-content-muted">Haz clic abajo para buscar tu dispositivo ECultivo.</p>
+            <button
+              onClick={startPairing}
+              className="w-full py-3 bg-brand-main text-white rounded-lg font-semibold shadow-lg hover:opacity-90 transition-all"
+            >
+              Iniciar Búsqueda
+            </button>
+          </>
+        )}
+
+        {status === 'pairing' && (
+          <>
+            <div className="flex justify-center">
+              <div className="relative">
+                <Bluetooth size={48} className="text-blue-500 animate-pulse" />
+                <Loader2 size={64} className="text-blue-200 animate-spin absolute -top-2 -left-2" />
+              </div>
+            </div>
+            <h2 className="text-xl font-bold text-content-main">Vinculando...</h2>
+            <p className="text-sm text-content-muted">Selecciona tu dispositivo en la ventana que apareció.</p>
+          </>
+        )}
+
+        {status === 'connected' && (
+          <>
+            <div className="flex justify-center">
+              <CheckCircle2 size={64} className="text-success-main" />
+            </div>
+            <h2 className="text-xl font-bold text-content-main">¡Conectado!</h2>
+            <p className="text-sm text-content-muted">Dispositivo vinculado correctamente vía Bluetooth.</p>
+          </>
+        )}
+
+        {status === 'error' && (
+          <>
+            <div className="flex justify-center">
+              <AlertCircle size={64} className="text-error-main" />
+            </div>
+            <h2 className="text-xl font-bold text-content-main">Error de Conexión</h2>
+            <p className="text-sm text-error-main font-medium">{error}</p>
+            <div className="pt-4 flex flex-col gap-2">
+              <button
+                onClick={startPairing}
+                className="w-full py-2 bg-brand-main text-white rounded-lg font-semibold"
+              >
+                Reintentar
+              </button>
+              <button
+                onClick={() => onNext('')} // Enviamos vacío para que handleSubmit genere una aleatoria
+                className="w-full py-2 text-content-muted text-xs underline"
+              >
+                Continuar sin Bluetooth (Simulado)
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+
+      {status !== 'pairing' && (
+        <button
+          onClick={onBack}
+          className="w-full py-3 text-content-muted font-medium hover:underline"
+        >
+          Volver atrás
+        </button>
+      )}
+    </div>
+  );
+}
