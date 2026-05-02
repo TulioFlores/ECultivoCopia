@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import { AnalyticsHeader } from "./AnalyticsHeader";
 import { AnalyticsTimeRange } from "./AnalyticsTimeRange";
@@ -9,8 +10,9 @@ import { AnalyticsFooter } from "./AnalyticsFooter";
 import { TimeRangeOption } from '@/components/AnalyticsScreen/RangoTiempo';
 
 export const AnalyticsContainer = () => {
+  const searchParams = useSearchParams();
   const [globalRange, setGlobalRange] = useState<TimeRangeOption>('30d');
-  const macAddress = '24:0A:C4:00:01:10';
+  const macAddress = searchParams.get('macAddress') || '24:0A:C4:00:01:10';
 
   return (
     <div className="min-h-screen bg-bg-main flex flex-col">

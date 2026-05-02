@@ -1,27 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { PlantaContainer } from "@/components/Planta/PlantaContainer";
-import { getCookie } from "@/lib/cookies";
 
-export default function PlantaPage() {
-  const [ids, setIds] = useState<{ dispositivoId: string; usuarioId: string } | null>(null);
+function PlantaContent() {
+  const searchParams = useSearchParams();
+  const dispositivoId = searchParams.get("dispositivoId");
+  const usuarioId = searchParams.get("usuarioId");
 
-  useEffect(() => {
-    const dispositivoId = getCookie("dispositivoId");
-    const usuarioId = getCookie("usuarioId");
-
-    if (dispositivoId && usuarioId) {
-      setIds({ dispositivoId, usuarioId });
-    }
-  }, []);
-
-  if (!ids) return null; // O un spinner de carga
+  if (!dispositivoId || !usuarioId) return null; // O un spinner de carga
 
   return (
     <PlantaContainer
-      dispositivoId={ids.dispositivoId}
-      usuarioId={ids.usuarioId}
+      dispositivoId={dispositivoId}
+      usuarioId={usuarioId}
     />
   );
 }
+
+export default function PlantaPage() {
+  return (
+    <Suspense fallback={null}>
+      <PlantaContent />
+    </Suspense>
+  );
+}
+

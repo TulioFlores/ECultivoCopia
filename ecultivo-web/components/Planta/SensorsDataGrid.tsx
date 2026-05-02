@@ -27,6 +27,7 @@ interface SensorReadingsGridProps {
 
 export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsGridProps) => {
   const [readings, setReadings] = useState<any[]>([]);
+  const [macAddress, setMacAddress] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -43,6 +44,7 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
         }
 
         if (json.datos) setReadings(json.datos);
+        if (json.mac_address) setMacAddress(json.mac_address);
       } catch (error: any) {
         console.error("Error cargando sensores:", error.message);
       } finally {
@@ -76,12 +78,13 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
       <div className="flex justify-between items-center mb-5">
         <h3 className="text-lg font-bold text-content-main">Lecturas Actuales</h3>
         <Link
-          href="/analytics"
+          href={`/analytics?macAddress=${macAddress}`}
           className="text-brand-main text-sm font-semibold hover:text-brand-hover transition-colors"
         >
           Ver Historial
         </Link>
       </div>
+
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {readings.map((sensor, index) => {

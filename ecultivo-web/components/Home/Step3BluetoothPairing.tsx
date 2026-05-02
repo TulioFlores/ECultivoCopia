@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { Bluetooth, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 
 interface Step3Props {
-  onNext: (macAddress: string, networks: string[]) => void;
+  onNext: (macAddress: string, networks: string[], device?: BluetoothDevice) => void;
   onBack: () => void;
 }
 
@@ -82,7 +82,7 @@ export default function Step3BluetoothPairing({ onNext, onBack }: Step3Props) {
       const simulatedMac = device.id || 'AA:BB:CC:DD:EE:FF';
 
       setTimeout(() => {
-        onNext(simulatedMac, networks);
+        onNext(simulatedMac, networks, device);
       }, 1500);
 
     } catch (err: any) {

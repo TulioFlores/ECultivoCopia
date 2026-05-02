@@ -20,7 +20,8 @@ export class SensorModel {
         pm.ph,
         pm.nitrogeno,
         pm.fosforo,
-        pm.potasio
+        pm.potasio,
+        d.mac_address
       FROM perfiles_medicion pm
       JOIN dispositivos d ON pm.dispositivo_id = d.id
       WHERE d.id = $1 

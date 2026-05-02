@@ -35,7 +35,8 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
 
     return res.status(200).json({
       mensaje: 'Últimas lecturas recuperadas con éxito',
-      datos: datosMapeados
+      datos: datosMapeados,
+      mac_address: perfil.mac_address
     });
 
 

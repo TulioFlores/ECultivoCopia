@@ -1,8 +1,11 @@
 "use client";
 
 import React from 'react';
+import { useState } from "react";
+import { Wifi } from "lucide-react";
 import { PlantDetailCard } from "./PlantaDetailCard";
 import { SensorReadingsGrid } from "./SensorsDataGrid";
+import ChangeWifiModal from "./ChangeWifiModal";
 
 interface PlantaContentProps {
   dispositivoId: string;
@@ -10,21 +13,40 @@ interface PlantaContentProps {
 }
 
 export const PlantaContent = ({ dispositivoId, usuarioId }: PlantaContentProps) => {
+  const [isWifiModalOpen, setIsWifiModalOpen] = useState(false);
+
   return (
-    <div className="grid gap-6 lg:grid-cols-3 items-start">
-      <div className="lg:col-span-1 min-w-0">
-        <PlantDetailCard
-          dispositivoId={dispositivoId}
-          usuarioId={usuarioId}
-        />
+    <>
+      <div className="mb-6 flex justify-end">
+        <button
+          onClick={() => setIsWifiModalOpen(true)}
+          className="flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg font-semibold hover:bg-blue-100 transition-all border border-blue-200 shadow-sm active:scale-95"
+        >
+          <Wifi size={18} />
+          Cambiar Red Wi-Fi
+        </button>
       </div>
 
-      <div className="lg:col-span-2 min-w-0">
-        <SensorReadingsGrid
-          usuarioId={usuarioId}
-          dispositivoId={dispositivoId}
-        />
+      <div className="grid gap-6 lg:grid-cols-3 items-start">
+        <div className="lg:col-span-1 min-w-0">
+          <PlantDetailCard
+            dispositivoId={dispositivoId}
+            usuarioId={usuarioId}
+          />
+        </div>
+
+        <div className="lg:col-span-2 min-w-0">
+          <SensorReadingsGrid
+            usuarioId={usuarioId}
+            dispositivoId={dispositivoId}
+          />
+        </div>
       </div>
-    </div>
+
+      <ChangeWifiModal 
+        isOpen={isWifiModalOpen} 
+        onClose={() => setIsWifiModalOpen(false)} 
+      />
+    </>
   );
 };

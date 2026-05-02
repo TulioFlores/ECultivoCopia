@@ -1,6 +1,6 @@
 'use client';
 
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 
 interface Step2Props {
@@ -12,6 +12,7 @@ interface Step2Props {
   availableNetworks?: string[];
   onNext: () => void;
   onBack: () => void;
+  isLoading?: boolean;
 }
 
 export default function Step2WiFiConnection({ 
@@ -19,11 +20,12 @@ export default function Step2WiFiConnection({
   setFormData, 
   availableNetworks = [], 
   onNext, 
-  onBack 
+  onBack,
+  isLoading = false
 }: Step2Props) {
   const [showPassword, setShowPassword] = useState(false);
 
-  const isValid = formData.wifiName.trim() !== '' && formData.wifiPassword.trim() !== '';
+  const isValid = formData.wifiName.trim() !== '' && formData.wifiPassword.trim() !== '' && !isLoading;
 
   return (
     <div className="space-y-6">
@@ -149,9 +151,16 @@ export default function Step2WiFiConnection({
             backgroundColor: 'var(--color-brand-main)',
             color: 'var(--theme-tooltip-text)',
           }}
-          className="flex-1 py-3 font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90"
+          className="flex-1 py-3 font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90 flex items-center justify-center gap-2"
         >
-          ✓ Vincular y Conectar
+          {isLoading ? (
+            <>
+              <Loader2 className="animate-spin" size={20} />
+              Conectando...
+            </>
+          ) : (
+            '✓ Vincular y Conectar'
+          )}
         </button>
       </div>
     </div>

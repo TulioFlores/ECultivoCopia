@@ -10,6 +10,8 @@ import Step3SuccessConfirmation from './Step3SuccessConfirmation';
 
 export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [currentStep, setCurrentStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [bleDevice, setBleDevice] = useState<BluetoothDevice | null>(null);
   const [formData, setFormData] = useState({
     plantName: '',
     plantSpecies: '',
@@ -44,13 +46,49 @@ export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; on
     onClose();
   };
 
-  const onBluetoothPaired = (mac: string, networks: string[]) => {
+  const onBluetoothPaired = (mac: string, networks: string[], device?: BluetoothDevice) => {
+    setBleDevice(device || null);
     setFormData(prev => ({ ...prev, macAddress: mac, availableNetworks: networks }));
     handleNext(); // Ir al paso 4 (WiFi)
   };
 
   const handleSubmit = async () => {
+    setIsSubmitting(true);
     try {
+      // --- NUEVO: Enviar credenciales al ESP32 vía Bluetooth ---
+      if (bleDevice) {
+        console.log('--- Iniciando envío BLE ---');
+        try {
+          // Asegurar que estamos conectados
+          const server = bleDevice.gatt?.connected 
+            ? bleDevice.gatt 
+            : await bleDevice.gatt?.connect();
+          
+          if (!server || !server.connected) throw new Error("No se pudo establecer servidor GATT");
+
+          console.log('Buscando Servicio...');
+          const service = await server.getPrimaryService("4fafc201-1fb5-459e-8fcc-c5c9c331914b");
+          
+          console.log('Buscando Característica de Credenciales...');
+          const characteristic = await service.getCharacteristic("a14b6279-d6eb-460e-927f-5a81e3a9fa0b");
+
+          // Preparar datos: "SSID,PASS"
+          const encoder = new TextEncoder();
+          const credentialString = `${formData.wifiName},${formData.wifiPassword}`;
+          const data = encoder.encode(credentialString);
+
+          console.log(`Enviando a ESP32: ${formData.wifiName}, ****`);
+          
+          // Usamos writeValueWithResponse para esperar confirmación del ESP32
+          await characteristic.writeValueWithResponse(data);
+          console.log('✅ Bluetooth: Credenciales aceptadas por el ESP32');
+          
+        } catch (bleError) {
+          console.error('❌ Error Bluetooth:', bleError);
+          // Opcional: Podrías decidir si detener el proceso o continuar
+        }
+      }
+
       const data = new FormData();
       data.append('alias', formData.plantName);
       data.append('especie_nombre', formData.plantSpecies);
@@ -83,6 +121,8 @@ export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; on
     } catch (error: any) {
       console.error('Error en el registro:', error);
       alert(`Hubo un error: ${error.message}`);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -145,6 +185,7 @@ export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; on
               availableNetworks={formData.availableNetworks}
               onNext={handleSubmit}
               onBack={handleBack}
+              isLoading={isSubmitting}
             />
           )}
 
