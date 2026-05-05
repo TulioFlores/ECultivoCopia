@@ -31,7 +31,7 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
       });
 
       console.log('Iniciando conexión GATT...');
-      let server = null;
+      let server: BluetoothRemoteGATTServer | undefined | null = null;
       let retries = 3;
 
       while (retries > 0 && (!server || !server.connected)) {
@@ -45,7 +45,7 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
         retries--;
         if (retries > 0) await new Promise(resolve => setTimeout(resolve, 1000));
       }
-      
+
       if (!server || !server.connected) {
         throw new Error('No se pudo conectar al servidor GATT tras varios intentos. ¿Está el dispositivo cerca y en modo emparejamiento?');
       }
@@ -56,17 +56,22 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
       if (!server.connected) {
         console.log('Se desconectó durante la espera. Reintentando conectar una última vez...');
         server = await device.gatt?.connect();
+        server = await device.gatt?.connect();
+
+        // AGREGA ESTO:
+        if (!server) throw new Error("No se pudo restablecer la conexión.");
+
       }
 
       console.log('Obteniendo servicio primario:', SERVICE_UUID);
       const service = await server.getPrimaryService(SERVICE_UUID.toLowerCase());
-      
+
       console.log('Obteniendo característica:', WIFI_LIST_CHAR_UUID);
       const characteristic = await service.getCharacteristic(WIFI_LIST_CHAR_UUID.toLowerCase());
-      
+
       console.log('Leyendo valor...');
       const value = await characteristic.readValue();
-      
+
       let networks: string[] = [];
       let realMac = '';
 
@@ -74,7 +79,7 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
         const decoder = new TextDecoder('utf-8');
         const rawData = decoder.decode(value);
         console.log('Datos BLE recibidos:', rawData);
-        
+
         if (rawData.includes('|')) {
           const [mac, wifiList] = rawData.split('|');
           realMac = mac.trim();
@@ -88,7 +93,7 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
       }
 
       setStatus('connected');
-      
+
       setTimeout(() => {
         onNext(realMac, networks, device);
       }, 1500);
@@ -170,12 +175,6 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
                 className="w-full py-2 bg-brand-main text-white rounded-lg font-semibold"
               >
                 Reintentar
-              </button>
-              <button
-                onClick={() => onNext('')} // Enviamos vacío para que handleSubmit genere una aleatoria
-                className="w-full py-2 text-content-muted text-xs underline"
-              >
-                Continuar sin Bluetooth (Simulado)
               </button>
             </div>
           </>
