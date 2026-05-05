@@ -59,9 +59,9 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
     const rangoSolicitado = (req.query.rango as string) || '7d';
 
     // 3. SEGURIDAD: Validamos que el rango sea válido. Si escriben basura, forzamos '7d'
-    let rangoValido: '24h' | '7d' | '30d' = '7d';
-    if (['24h', '7d', '30d'].includes(rangoSolicitado)) {
-      rangoValido = rangoSolicitado as '24h' | '7d' | '30d';
+    let rangoValido: 'realtime' | '24h' | '7d' | '30d' = '7d';
+    if (['realtime', '24h', '7d', '30d'].includes(rangoSolicitado)) {
+      rangoValido = rangoSolicitado as 'realtime' | '24h' | '7d' | '30d';
     } else {
       console.warn(`⚠️ Rango inválido solicitado: ${rangoSolicitado}. Usando 7d por defecto.`);
     }
@@ -79,11 +79,25 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
 
     const columnaReal = mapeoColumnas[codigoSensorStr.toUpperCase()] || codigoSensorStr;
 
-    // 5. Le pedimos al Modelo que calcule la gráfica con el rango validado
+    // 5. Caso especial: Tiempo Real (sin promedios)
+    if (rangoValido === 'realtime') {
+      const datosGrafica = await SensorModel.obtenerLecturasRecientes(
+        String(macAddress),
+        columnaReal,
+        20 // Pedimos los últimos 20 puntos para empezar
+      );
+      return res.json({
+        success: true,
+        mensaje: `Últimas 20 lecturas de ${codigoSensor} (Tiempo Real)`,
+        datos: datosGrafica
+      });
+    }
+
+    // 6. Caso normal: Promedios históricos
     const datosGrafica = await SensorModel.obtenerPromediosParaGrafica(
       String(macAddress),
       columnaReal,
-      rangoValido
+      rangoValido as '24h' | '7d' | '30d'
     );
 
 

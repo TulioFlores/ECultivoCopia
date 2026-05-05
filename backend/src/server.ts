@@ -14,10 +14,17 @@ import especieRoutes from './routes/especie.routes.js';
 import aiRoutes from './routes/ai.routes.js';
 import medicionesRoutes from './routes/mediciones.routes.js';
 
+import { createServer } from 'http';
+import { initSocket } from './socket.js';
+
 // Inicialización
 dotenv.config();
 const PORT = process.env.PORT || 3000;
 const app = express();
+const httpServer = createServer(app);
+
+// Inicializar Socket.io
+initSocket(httpServer);
 
 // --- Middlewares Globales ---
 app.use(cors({
@@ -60,7 +67,7 @@ db.on('error', (err) => {
     console.error('⚠️ Error inesperado en el pool de PostgreSQL', err);
 });
 
-const server = app.listen(PORT, () => {
+const server = httpServer.listen(PORT, () => {
     console.log(`🚀 Servidor Smart ECultivo corriendo en el puerto ${PORT}`);
 });
 

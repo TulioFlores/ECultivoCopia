@@ -67,22 +67,29 @@ export default function Step3BluetoothPairing({ onNext, onBack }: Step3Props) {
       const value = await characteristic.readValue();
       
       let networks: string[] = [];
+      let realMac = '';
+
       if (value) {
         const decoder = new TextDecoder('utf-8');
-        const wifiListStr = decoder.decode(value);
-        console.log('Lista WiFi recibida:', wifiListStr);
-        networks = wifiListStr.split(',').filter(s => s.length > 0);
+        const rawData = decoder.decode(value);
+        console.log('Datos BLE recibidos:', rawData);
+        
+        if (rawData.includes('|')) {
+          const [mac, wifiList] = rawData.split('|');
+          realMac = mac.trim();
+          networks = wifiList.split(',').filter(s => s.length > 0);
+          console.log('✅ MAC Real detectada:', realMac);
+        } else {
+          networks = rawData.split(',').filter(s => s.length > 0);
+          realMac = device.id || '00:00:00:00:00:00';
+          console.warn('⚠️ No se detectó el separador |. Usando ID de dispositivo como respaldo.');
+        }
       }
 
       setStatus('connected');
       
-      // La MAC real no es accesible vía Web Bluetooth API por seguridad.
-      // Usaremos el ID del dispositivo o una genérica por ahora, 
-      // a menos que el ESP32 la exponga en otra característica.
-      const simulatedMac = device.id || 'AA:BB:CC:DD:EE:FF';
-
       setTimeout(() => {
-        onNext(simulatedMac, networks, device);
+        onNext(realMac, networks, device);
       }, 1500);
 
     } catch (err: any) {

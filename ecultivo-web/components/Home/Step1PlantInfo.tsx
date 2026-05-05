@@ -34,6 +34,14 @@ export default function Step1PlantInfo({ formData, setFormData, onNext }: Step1P
   // Lógica para buscar sugerencias en la BD
   useEffect(() => {
     const fetchSuggestions = async () => {
+      // Si ya tenemos un nombre científico, significa que ya seleccionamos una especie
+      // de la lista, por lo tanto no debemos volver a mostrar sugerencias.
+      if (formData.scientificName) {
+        setSuggestions([]);
+        setShowSuggestions(false);
+        return;
+      }
+
       const term = formData.plantSpecies.trim();
       
       if (term.length < 1) {
@@ -60,7 +68,7 @@ export default function Step1PlantInfo({ formData, setFormData, onNext }: Step1P
 
     const timeoutId = setTimeout(fetchSuggestions, 300);
     return () => clearTimeout(timeoutId);
-  }, [formData.plantSpecies]);
+  }, [formData.plantSpecies, formData.scientificName]);
 
   const handleSelectSuggestion = (specie: any) => {
     setFormData({

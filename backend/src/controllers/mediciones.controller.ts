@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import db from '../config/db.js';
 import type { SensorData } from '../types/index.js';
+import { getIO } from '../socket.js';
 
 export const registrarMediciones = async (req: Request, res: Response) => {
     const { mac_address, ...sensores } = req.body as SensorData;
@@ -56,6 +57,21 @@ export const registrarMediciones = async (req: Request, res: Response) => {
         }
 
         console.log(`✅ Mediciones procesadas con éxito para: ${mac_address}`);
+
+        // --- EMISIÓN EN TIEMPO REAL VÍA SOCKET.IO ---
+        try {
+            const io = getIO();
+            const realTimeData = {
+                tiempo: new Date().toISOString(),
+                ...sensores,
+                mac_address
+            };
+            io.to(mac_address).emit('new-measurement', realTimeData);
+            console.log(`📡 Datos emitidos a la sala Socket: ${mac_address}`);
+        } catch (socketErr) {
+            console.warn('⚠️ No se pudo emitir por socket:', socketErr);
+        }
+
         return res.status(201).json({ message: "Lecturas registradas correctamente" });
 
     } catch (err: any) {
@@ -63,3 +79,4 @@ export const registrarMediciones = async (req: Request, res: Response) => {
         return res.status(500).json({ error: "Error en el servidor al procesar datos" });
     }
 };
+

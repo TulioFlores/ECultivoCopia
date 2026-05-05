@@ -2,18 +2,18 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Thermometer, CloudRain, Droplets, Sun, Activity, Wind, Cpu, CloudOff, Loader2 } from 'lucide-react';
+import { Thermometer, CloudRain, Droplets, Sun, Activity, Wind, Cpu, Cloud, Loader2 } from 'lucide-react';
 import { SensorCard } from './SensorCard';
 
 // Las clases ahora usan directamente los nombres definidos en tu @theme
 const SENSOR_STYLES: Record<string, { icon: React.ElementType; colorClass: string; bgClass: string }> = {
   'Temperatura del Aire': { icon: Thermometer, colorClass: 'text-sensor-airtemp-icon', bgClass: 'bg-sensor-airtemp-bg' },
-  'Detección de Lluvia': { icon: CloudRain, colorClass: 'text-sensor-rain-icon', bgClass: 'bg-sensor-rain-bg' },
+  'Humedad del Aire': { icon: Cloud, colorClass: 'text-sensor-airhum-icon', bgClass: 'bg-sensor-airhum-bg' },
   'Humedad de la Tierra': { icon: Droplets, colorClass: 'text-sensor-soilhum-icon', bgClass: 'bg-sensor-soilhum-bg' },
   'Intensidad Lumínica': { icon: Sun, colorClass: 'text-sensor-light-icon', bgClass: 'bg-sensor-light-bg' },
-  'Temperatura de la Tierra': { icon: Activity, colorClass: 'text-sensor-soiltemp-icon', bgClass: 'bg-sensor-soiltemp-bg' },
+  'Temperatura de la Tierra': { icon: Thermometer, colorClass: 'text-sensor-soiltemp-icon', bgClass: 'bg-sensor-soiltemp-bg' },
+  'Detección de Lluvia': { icon: CloudRain, colorClass: 'text-sensor-rain-icon', bgClass: 'bg-sensor-rain-bg' },
   'Sensor de Gas (Calidad del Aire)': { icon: Wind, colorClass: 'text-sensor-gas-icon', bgClass: 'bg-sensor-gas-bg' },
-  'Humedad del Aire': { icon: CloudOff, colorClass: 'text-brand-main', bgClass: 'bg-brand-light' },
 };
 
 

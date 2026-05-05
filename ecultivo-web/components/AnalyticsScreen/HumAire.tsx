@@ -3,11 +3,12 @@
 import React, { useState, useEffect } from 'react';
 import { Cloud, Loader2 } from 'lucide-react';
 import { LineChart } from '../Charts/LineChart';
+import { getSocket } from '@/lib/socket';
 
 interface HumAireProps {
   macAddress: string;
   sensorCode?: string;
-  rango?: '24h' | '7d' | '30d';
+  rango?: 'realtime' | '24h' | '7d' | '30d';
 }
 
 export const HumAire = ({
@@ -20,9 +21,8 @@ export const HumAire = ({
   const [currentValue, setCurrentValue] = useState<string>("0");
   const [isLoading, setIsLoading] = useState(true);
 
-  // Le pasamos directamente la variable CSS al gráfico en lugar de un HEX duro.
-  // La mayoría de las librerías modernas de gráficos (Recharts, Chart.js) lo soportan.
   const chartColor = "var(--color-sensor-airhum-icon)";
+  const socketProp = 'hum_aire';
 
   useEffect(() => {
     const fetchDatos = async () => {
@@ -32,26 +32,46 @@ export const HumAire = ({
           `/api/sensores/${macAddress}/grafica/${sensorCode}?rango=${rango}`,
           { credentials: 'include' }
         );
-
         const json = await response.json();
-
-        if (!response.ok) {
-          throw new Error(json.message || 'Error en la API');
-        }
-
-        const data = json.datos;
-        if (data && data.length > 0) {
-          setChartData(data);
-          setCurrentValue(data[data.length - 1].value.toString());
+        if (json.datos) {
+          setChartData(json.datos);
+          if (json.datos.length > 0) {
+            setCurrentValue(json.datos[json.datos.length - 1].value.toString());
+          }
         }
       } catch (error: any) {
-        console.error(`Error cargando gráfica de Humedad Ambiental:`, error.message);
+        console.error(`Error cargando datos:`, error.message);
       } finally {
         setIsLoading(false);
       }
     };
 
-    if (macAddress) fetchDatos();
+    fetchDatos();
+
+    if (rango === 'realtime') {
+      const socket = getSocket();
+      socket.emit('join-device', macAddress);
+
+      const handleNewMeasurement = (data: any) => {
+        if (data.mac_address === macAddress && data[socketProp] !== undefined) {
+          const newValue = {
+            value: data[socketProp],
+            label: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+          };
+
+          setChartData(prev => {
+            const newData = [...prev, newValue];
+            return newData.length > 20 ? newData.slice(newData.length - 20) : newData;
+          });
+          setCurrentValue(data[socketProp].toString());
+        }
+      };
+
+      socket.on('new-measurement', handleNewMeasurement);
+      return () => {
+        socket.off('new-measurement', handleNewMeasurement);
+      };
+    }
   }, [macAddress, sensorCode, rango]);
 
   // ESTADO: CARGANDO

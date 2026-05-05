@@ -3,7 +3,7 @@
 import React from 'react';
 
 // Exportamos el tipo para que puedas usarlo en otros archivos
-export type TimeRangeOption = '24h' | '7d' | '30d';
+export type TimeRangeOption = 'realtime' | '24h' | '7d' | '30d';
 
 interface TimeRangeSelectorProps {
   currentRange: TimeRangeOption;
@@ -11,10 +11,11 @@ interface TimeRangeSelectorProps {
 }
 
 export const RangoTiempo = ({ currentRange, onRangeChange }: TimeRangeSelectorProps) => {
-  const options: TimeRangeOption[] = ['24h', '7d', '30d'];
+  const options: TimeRangeOption[] = ['realtime', '24h', '7d', '30d'];
 
   // Una pequeña función de ayuda para limpiar los ternarios anidados en el JSX
   const getLabel = (item: TimeRangeOption) => {
+    if (item === 'realtime') return 'Real Time ⚡';
     if (item === '24h') return 'Last 24h';
     if (item === '7d') return 'Last 7 days';
     return 'Last 30 days';

@@ -94,9 +94,12 @@ export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; on
       data.append('especie_nombre', formData.plantSpecies);
       data.append('nombre_cientifico', formData.scientificName);
       
-      // Generar MAC aleatoria para pruebas si se omitió el Bluetooth
-      const finalMac = formData.macAddress || 
-        `00:1A:2B:${Math.floor(Math.random()*0xffffff).toString(16).padStart(6, '0').toUpperCase().match(/.{2}/g)?.join(':')}`;
+      // Usar la MAC real obtenida del dispositivo vía Bluetooth
+      const finalMac = formData.macAddress;
+      
+      if (!finalMac) {
+        throw new Error('No se ha detectado la dirección MAC del dispositivo. Por favor, realiza la vinculación Bluetooth.');
+      }
       
       data.append('mac_address', finalMac);
 

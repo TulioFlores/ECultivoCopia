@@ -10,16 +10,16 @@ export const obtenerDetallesDispositivo = async (req: Request, res: Response) =>
     const { usuario_id, id } = req.params;
 
     if (!usuario_id || !id) {
-      return res.status(400).json({ 
-        error: 'Faltan parámetros requeridos (usuario_id o id del dispositivo)' 
+      return res.status(400).json({
+        error: 'Faltan parámetros requeridos (usuario_id o id del dispositivo)'
       });
     }
 
     const dispositivo = await DispositivoModel.obtenerDetallePorUsuario(id as string | number, usuario_id as string | number);
 
     if (!dispositivo) {
-      return res.status(404).json({ 
-        error: 'Dispositivo no encontrado o no tienes permisos para verlo' 
+      return res.status(404).json({
+        error: 'Dispositivo no encontrado o no tienes permisos para verlo'
       });
     }
 
@@ -30,8 +30,8 @@ export const obtenerDetallesDispositivo = async (req: Request, res: Response) =>
 
   } catch (error) {
     console.error('Error en obtenerDetallesDispositivo:', error);
-    return res.status(500).json({ 
-      error: 'Error interno del servidor al obtener el dispositivo' 
+    return res.status(500).json({
+      error: 'Error interno del servidor al obtener el dispositivo'
     });
   }
 };
@@ -51,19 +51,19 @@ export const activarBomba = async (req: Request, res: Response) => {
   const { estado, mac_address } = req.body;
 
   if (!mac_address) {
-      return res.status(400).json({ error: "Falta mac_address del dispositivo" });
+    return res.status(400).json({ error: "Falta mac_address del dispositivo" });
   }
 
   const topic = `cultivo/bomba/${mac_address}`;
   const mensaje = JSON.stringify({ bomba: estado });
 
   mqttClient.publish(topic, mensaje, (err) => {
-      if (err) {
-          console.error('Error al enviar comando MQTT:', err);
-          return res.status(500).json({ error: "Error al enviar el comando a la bomba" });
-      }
-      console.log(`💧 Comando de bomba enviado: ${mensaje} al tópico ${topic}`);
-      return res.json({ message: `Comando ${estado} enviado a la bomba exitosamente` });
+    if (err) {
+      console.error('Error al enviar comando MQTT:', err);
+      return res.status(500).json({ error: "Error al enviar el comando a la bomba" });
+    }
+    console.log(`💧 Comando de bomba enviado: ${mensaje} al tópico ${topic}`);
+    return res.json({ message: `Comando ${estado} enviado a la bomba exitosamente` });
   });
 };
 
@@ -76,7 +76,7 @@ export const controlarLed = async (req: Request, res: Response) => {
 
   // Usamos un tópico específico por dispositivo para evitar prender todos los LEDs a la vez
   const topic = `cultivo/led/${mac_address}`;
-  
+
   mqttClient.publish(topic, estado, (err) => {
     if (err) {
       console.error('Error al publicar MQTT para LED:', err);
@@ -108,9 +108,9 @@ export const registrarDispositivo = async (req: Request, res: Response) => {
       } catch (uploadError: any) {
         console.error('Error al subir a Cloudinary:', uploadError);
         // Intentar borrar archivo temporal antes de fallar
-        try { await fs.unlink(req.file!.path); } catch (e) {}
-        return res.status(401).json({ 
-          error: 'Error de autenticación con Cloudinary. Revisa tu cloud_name en el .env' 
+        try { await fs.unlink(req.file!.path); } catch (e) { }
+        return res.status(401).json({
+          error: 'Error de autenticación con Cloudinary. Revisa tu cloud_name en el .env'
         });
       } finally {
         // Borrar archivo temporal siempre que exista
@@ -126,14 +126,14 @@ export const registrarDispositivo = async (req: Request, res: Response) => {
     let especie = await EspecieModel.obtenerPorNombre(especie_nombre);
     if (!especie) {
       // Si la especie no existe, la creamos con los datos del frontend
-      especie = await EspecieModel.crearEspecie({ 
+      especie = await EspecieModel.crearEspecie({
         nombre_comun: especie_nombre,
-        nombre_cientifico: nombre_cientifico || especie_nombre 
+        nombre_cientifico: nombre_cientifico || especie_nombre
       });
     }
 
     // 3. Crear el dispositivo
-    const mac = mac_address || `XX:XX:XX:${Math.floor(Math.random()*100)}`;
+    const mac = mac_address;
 
     const nuevoDispositivo = await DispositivoModel.crear({
       mac_address: mac,
@@ -177,7 +177,7 @@ export const actualizarImagenDispositivo = async (req: Request, res: Response) =
       // Borrar archivo temporal
       try {
         if (req.file) await fs.unlink(req.file.path);
-      } catch (e) {}
+      } catch (e) { }
     }
 
     // 2. Actualizar en BD

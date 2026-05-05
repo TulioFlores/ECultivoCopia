@@ -78,5 +78,31 @@ export class SensorModel {
     const resultado = await db.query(query, [macAddress]);
     return resultado.rows;
   }
+
+  // ==========================================
+  // ⚡ MÉTODO 3: Datos crudos para tiempo real (sin promedios)
+  // ==========================================
+  static async obtenerLecturasRecientes(macAddress: string, columnaSensor: string, limite: number = 20): Promise<any[]> {
+    // Validamos columna
+    const columnasPermitidas = ['hum_tierra', 'temp_tierra', 'luz', 'lluvia', 'temp_aire', 'hum_aire', 'gas', 'ph', 'nitrogeno', 'fosforo', 'potasio'];
+    if (!columnasPermitidas.includes(columnaSensor)) {
+      throw new Error("Columna de sensor no válida");
+    }
+
+    const query = `
+      SELECT 
+        TO_CHAR(pm.tiempo, 'HH24:MI:SS') AS label,
+        pm.${columnaSensor} AS value
+      FROM perfiles_medicion pm
+      JOIN dispositivos d ON pm.dispositivo_id = d.id
+      WHERE d.mac_address = $1 
+      ORDER BY pm.tiempo DESC
+      LIMIT $2;
+    `;
+
+    const resultado = await db.query(query, [macAddress, limite]);
+    // Revertimos para que el tiempo fluya de izquierda a derecha en el gráfico
+    return resultado.rows.reverse();
+  }
 }
 
