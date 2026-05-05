@@ -76,19 +76,32 @@ export default function LottieBee({ className, mouseX, mouseY, isSerious = false
       animationRef.current.addEventListener('data_ready', setupTracking);
     };
 
-    const loadTransition = () => {
+    const loadTransition = (reverse: boolean) => {
       const transitionAnimation = window.lottie.loadAnimation({
         container: lottieRef.current!,
         renderer: "svg",
         loop: false,
-        autoplay: true,
+        autoplay: false,
         path: "/animations/abeja/normalToSeria.json",
+      });
+
+      transitionAnimation.addEventListener('data_ready', () => {
+        if (reverse) {
+          transitionAnimation.setDirection(-1);
+          // Start at the last frame to play backward
+          transitionAnimation.goToAndPlay(transitionAnimation.totalFrames - 1, true);
+        } else {
+          transitionAnimation.setDirection(1);
+          transitionAnimation.play();
+        }
       });
 
       transitionAnimation.addEventListener('complete', () => {
         transitionAnimation.destroy();
         if (isSerious) {
           loadSerious();
+        } else {
+          loadNormal();
         }
       });
     };
@@ -101,7 +114,9 @@ export default function LottieBee({ className, mouseX, mouseY, isSerious = false
     }
 
     if (isSerious && !prevIsSeriousRef.current) {
-      loadTransition();
+      loadTransition(false); // Play forward
+    } else if (!isSerious && prevIsSeriousRef.current) {
+      loadTransition(true); // Play backward
     } else if (isSerious) {
       loadSerious();
     } else {
