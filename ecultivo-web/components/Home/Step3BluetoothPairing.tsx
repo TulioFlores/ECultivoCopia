@@ -6,9 +6,10 @@ import { Bluetooth, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 interface Step3Props {
   onNext: (macAddress: string, networks: string[], device?: BluetoothDevice) => void;
   onBack: () => void;
+  isConfigMode?: boolean;
 }
 
-export default function Step3BluetoothPairing({ onNext, onBack }: Step3Props) {
+export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = false }: Step3Props) {
   const [status, setStatus] = useState<'idle' | 'pairing' | 'connected' | 'error'>('idle');
   const [error, setError] = useState('');
 
@@ -108,13 +109,22 @@ export default function Step3BluetoothPairing({ onNext, onBack }: Step3Props) {
       <div className="text-center space-y-4">
         {status === 'idle' && (
           <>
-            <div className="flex justify-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
-                <Bluetooth size={32} className="text-blue-600" />
+            {!isConfigMode ? (
+              <>
+                <div className="flex justify-center">
+                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                    <Bluetooth size={32} className="text-blue-600" />
+                  </div>
+                </div>
+                <h2 className="text-xl font-bold text-content-main">Listo para Vincular</h2>
+                <p className="text-sm text-content-muted">Haz clic abajo para buscar tu dispositivo ECultivo.</p>
+              </>
+            ) : (
+              <div className="mb-4">
+                <h2 className="text-xl font-bold text-content-main">Ajustes de Bluetooth</h2>
+                <p className="text-sm text-content-muted">Busca tu dispositivo para actualizar la red</p>
               </div>
-            </div>
-            <h2 className="text-xl font-bold text-content-main">Listo para Vincular</h2>
-            <p className="text-sm text-content-muted">Haz clic abajo para buscar tu dispositivo ECultivo.</p>
+            )}
             <button
               onClick={startPairing}
               className="w-full py-3 bg-brand-main text-white rounded-lg font-semibold shadow-lg hover:opacity-90 transition-all"

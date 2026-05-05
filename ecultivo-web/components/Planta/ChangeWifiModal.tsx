@@ -7,13 +7,16 @@ import Step2WiFiConnection from '../Home/Step2WiFiConnection';
 interface ChangeWifiModalProps {
   isOpen: boolean;
   onClose: () => void;
+  mode?: 'registration' | 'change';
 }
 
-export default function ChangeWifiModal({ isOpen, onClose }: ChangeWifiModalProps) {
+export default function ChangeWifiModal({ isOpen, onClose, mode = 'change' }: ChangeWifiModalProps) {
   const [step, setStep] = useState(1); // 1: Bluetooth Pairing & Scanning, 2: Selection Form
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bleDevice, setBleDevice] = useState<BluetoothDevice | null>(null);
   
+  const isRegistration = mode === 'registration';
+
   const [formData, setFormData] = useState({
     wifiName: '',
     wifiPassword: '',
@@ -59,7 +62,7 @@ export default function ChangeWifiModal({ isOpen, onClose }: ChangeWifiModalProp
         await characteristic.writeValueWithResponse(data);
         console.log('✅ Credenciales enviadas con éxito');
         
-        alert("¡Configuración Wi-Fi actualizada con éxito! El dispositivo se reconectará.");
+        alert(isRegistration ? "¡Dispositivo configurado con éxito!" : "¡Configuración Wi-Fi actualizada con éxito!");
         onClose();
         handleReset();
       }
@@ -95,15 +98,12 @@ export default function ChangeWifiModal({ isOpen, onClose }: ChangeWifiModalProp
         >
           ✕
         </button>
-        
-        <div className="mb-2 text-center">
-          <h2 className="text-xl font-bold text-gray-800">Ajustes de Conectividad</h2>
-        </div>
 
         {step === 1 ? (
           <Step3BluetoothPairing 
             onNext={onBluetoothPaired} 
             onBack={handleClose} 
+            isConfigMode={true}
           />
         ) : (
           <div className="pt-2">
@@ -114,6 +114,7 @@ export default function ChangeWifiModal({ isOpen, onClose }: ChangeWifiModalProp
               onNext={handleSendCredentials}
               onBack={() => setStep(1)}
               isLoading={isSubmitting}
+              isConfigMode={true}
             />
           </div>
         )}

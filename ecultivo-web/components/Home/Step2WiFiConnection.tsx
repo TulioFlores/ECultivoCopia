@@ -13,6 +13,7 @@ interface Step2Props {
   onNext: () => void;
   onBack: () => void;
   isLoading?: boolean;
+  isConfigMode?: boolean;
 }
 
 export default function Step2WiFiConnection({ 
@@ -21,7 +22,8 @@ export default function Step2WiFiConnection({
   availableNetworks = [], 
   onNext, 
   onBack,
-  isLoading = false
+  isLoading = false,
+  isConfigMode = false
 }: Step2Props) {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -29,33 +31,42 @@ export default function Step2WiFiConnection({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="text-center space-y-2">
-        <div className="flex justify-center mb-4">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 8C15 8 11 10 8 13M20 14C16.5 14 13 15.5 11 17.5M20 20C17.5 20 15.5 21 14 22.5" stroke="#44A944" strokeWidth="2" />
-          </svg>
-        </div>
-        <h2 style={{ color: 'var(--color-content-main)' }} className="text-xl font-bold">
-          Conexión Wi-Fi
-        </h2>
-        <p style={{ color: 'var(--color-content-muted)' }} className="text-sm">
-          Conecta la planta con un dispositivo ECultivo para recibir información de cuidado en tiempo real
-        </p>
-      </div>
+      {/* Header & Stepper (Hidden in config mode) */}
+      {!isConfigMode ? (
+        <>
+          <div className="text-center space-y-2">
+            <div className="flex justify-center mb-4">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 8C15 8 11 10 8 13M20 14C16.5 14 13 15.5 11 17.5M20 20C17.5 20 15.5 21 14 22.5" stroke="#44A944" strokeWidth="2" />
+              </svg>
+            </div>
+            <h2 style={{ color: 'var(--color-content-main)' }} className="text-xl font-bold">
+              Conexión Wi-Fi
+            </h2>
+            <p style={{ color: 'var(--color-content-muted)' }} className="text-sm">
+              Conecta la planta con un dispositivo ECultivo para recibir información de cuidado en tiempo real
+            </p>
+          </div>
 
-      {/* Steps Indicator */}
-      <div className="flex items-center justify-center gap-2">
-        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
-        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
-        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
-        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
-        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
-        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
-        <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">4</div>
-        <div style={{ backgroundColor: 'var(--color-outline-subtle)' }} className="w-4 h-1 rounded" />
-        <div style={{ backgroundColor: 'var(--color-outline-subtle)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 text-sm font-semibold">5</div>
-      </div>
+          <div className="flex items-center justify-center gap-2">
+            <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+            <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
+            <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+            <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
+            <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">✓</div>
+            <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-4 h-1 rounded" />
+            <div style={{ backgroundColor: 'var(--color-brand-main)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold">4</div>
+            <div style={{ backgroundColor: 'var(--color-outline-subtle)' }} className="w-4 h-1 rounded" />
+            <div style={{ backgroundColor: 'var(--color-outline-subtle)' }} className="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 text-sm font-semibold">5</div>
+          </div>
+        </>
+      ) : (
+        <div className="text-center">
+          <h2 style={{ color: 'var(--color-content-main)' }} className="text-xl font-bold">
+            Ajustes de Wi-Fi
+          </h2>
+        </div>
+      )}
 
       {/* Info Box */}
       <div
