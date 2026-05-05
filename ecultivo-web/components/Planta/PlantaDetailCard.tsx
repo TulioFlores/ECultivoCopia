@@ -5,6 +5,7 @@ import { Loader2, AlertCircle, Image as ImageIcon, Leaf, Wifi, Calendar, Chevron
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { StatusBanner } from './StatusBanner';
+import { PlantaImageHandler } from './PlantaImageHandler';
 
 interface PlantDetailCardProps {
   usuarioId: string;
@@ -15,7 +16,46 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
 
   const [plantData, setPlantData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isUpdatingImage, setIsUpdatingImage] = useState(false);
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
   const pathname = usePathname();
+
+  const handleImageChangeClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append('photo', file);
+
+    setIsUpdatingImage(true);
+    try {
+      const response = await fetch(`/api/dispositivos/${dispositivoId}/imagen`, {
+        method: 'PATCH',
+        body: formData,
+      });
+
+      const json = await response.json();
+
+      if (!response.ok) {
+        throw new Error(json.error || 'Error al actualizar la imagen');
+      }
+
+      setPlantData((prev: any) => ({
+        ...prev,
+        image_url: json.image_url
+      }));
+
+    } catch (error: any) {
+      console.error('Error subiendo imagen:', error);
+    } finally {
+      setIsUpdatingImage(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
 
   useEffect(() => {
     const fetchPlantDetails = async () => {
@@ -66,19 +106,16 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
 
   return (
     <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle w-full flex flex-col transition-colors">
+      <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*" className="hidden" />
 
-      {/* 1. Imagen Principal */}
-      <div className="h-48 md:h-64 rounded-2xl overflow-hidden bg-surface-hover mb-5 flex justify-center items-center">
-        {plantData.image_url ? (
-          <img
-            src={plantData.image_url}
-            alt={`Foto de ${plantData.alias}`}
-            className="h-full " // object-cover y w-full para evitar deformaciones
-          />
-        ) : (
-          <ImageIcon className="text-outline-strong" size={48} />
-        )}
-      </div>
+      {/* 1. Imagen Principal con Controles */}
+      <PlantaImageHandler 
+        imageUrl={plantData.image_url}
+        alias={plantData.alias}
+        onViewImage={() => window.open(plantData.image_url, '_blank')}
+        onChangeImage={handleImageChangeClick}
+        isUpdating={isUpdatingImage}
+      />
 
       {/* 2. Título (Alias) y Especie */}
       <div className="mb-5">

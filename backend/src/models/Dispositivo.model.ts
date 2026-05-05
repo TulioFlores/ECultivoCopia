@@ -61,5 +61,16 @@ export class DispositivoModel {
     const resultado = await db.query(query, valores);
     return resultado.rows[0];
   }
+  // Actualizar la imagen de un dispositivo
+  static async actualizarImagen(id: string | number, usuario_id: string | number, image_url: string) {
+    const query = `
+      UPDATE dispositivos 
+      SET image_url = $1 
+      WHERE id = $2 AND usuario_id = $3 
+      RETURNING *;
+    `;
+    const resultado = await db.query(query, [image_url, id, usuario_id]);
+    return resultado.rows[0];
+  }
 }
 

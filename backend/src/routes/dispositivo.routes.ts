@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { obtenerDetallesDispositivo, activarBomba, registrarDispositivo, listarDispositivos, controlarLed } from '../controllers/dispositivo.controller.js';
+import { obtenerDetallesDispositivo, activarBomba, registrarDispositivo, listarDispositivos, controlarLed, actualizarImagenDispositivo } from '../controllers/dispositivo.controller.js';
 import { authMiddleware } from '../middlewares/auth.middleware.js';
 import multer from 'multer';
 
@@ -16,5 +16,8 @@ router.post('/led', controlarLed);
 
 // Endpoint: POST /api/dispositivos (Registro con imagen)
 router.post('/', authMiddleware, upload.single('photo'), registrarDispositivo);
+
+// Endpoint: PATCH /api/dispositivos/:id/imagen (Actualizar imagen)
+router.patch('/:id/imagen', authMiddleware, upload.single('photo'), actualizarImagenDispositivo);
 
 export default router;

@@ -153,3 +153,47 @@ export const registrarDispositivo = async (req: Request, res: Response) => {
     return res.status(500).json({ error: 'Error interno al registrar la planta' });
   }
 };
+
+export const actualizarImagenDispositivo = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const usuario_id = (req as any).user.id;
+    let image_url = null;
+
+    if (!req.file) {
+      return res.status(400).json({ error: 'No se proporcionó ninguna imagen' });
+    }
+
+    // 1. Subir a Cloudinary
+    try {
+      const result = await cloudinary.uploader.upload(req.file.path, {
+        folder: 'ecultivo/plantas',
+      });
+      image_url = result.secure_url;
+    } catch (uploadError: any) {
+      console.error('Error al subir a Cloudinary:', uploadError);
+      return res.status(500).json({ error: 'Error al subir la imagen a la nube' });
+    } finally {
+      // Borrar archivo temporal
+      try {
+        if (req.file) await fs.unlink(req.file.path);
+      } catch (e) {}
+    }
+
+    // 2. Actualizar en BD
+    const dispositivo = await DispositivoModel.actualizarImagen(id, usuario_id, image_url);
+
+    if (!dispositivo) {
+      return res.status(404).json({ error: 'Dispositivo no encontrado o no tienes permisos' });
+    }
+
+    return res.status(200).json({
+      mensaje: 'Imagen actualizada exitosamente',
+      image_url: dispositivo.image_url
+    });
+
+  } catch (error) {
+    console.error('Error en actualizarImagenDispositivo:', error);
+    return res.status(500).json({ error: 'Error interno del servidor al actualizar la imagen' });
+  }
+};
