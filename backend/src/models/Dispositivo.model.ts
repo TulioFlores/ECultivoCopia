@@ -33,7 +33,7 @@ export class DispositivoModel {
 
   // Listar todos los dispositivos de un usuario
   static async listarPorUsuario(usuario_id: string | number) {
-    const query = `SELECT id, alias, mac_address, image_url FROM dispositivos WHERE usuario_id = $1;`;
+    const query = `SELECT id, alias, mac_address, image_url FROM dispositivos WHERE usuario_id = $1 AND estado_activo = TRUE;`;
     const resultado = await db.query(query, [usuario_id]);
     return resultado.rows;
   }
