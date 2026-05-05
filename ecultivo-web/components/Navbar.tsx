@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Bell, User, LogOut, Menu, X } from "lucide-react";
 
 type NavbarProps = {
-  activeRoute?: "notificaciones" | "perfil" | "inicio" | "planta";
+  activeRoute?: "notificaciones" | "perfil";
 };
 
 export default function Navbar({ activeRoute }: NavbarProps) {
@@ -24,7 +24,7 @@ export default function Navbar({ activeRoute }: NavbarProps) {
       let activeElement: HTMLElement | null = null;
 
       if (activeRoute === 'notificaciones') {
-        activeElement = navRef.current.querySelector('a[href*="notificaciones"]') as HTMLElement;
+        activeElement = navRef.current.querySelector('a[href*="notifications"]') as HTMLElement;
       } else if (activeRoute === 'perfil') {
         activeElement = navRef.current.querySelector('a[href*="profile"]') as HTMLElement;
       }
