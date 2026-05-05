@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lottie Debug</title>
+  <script src="./ecultivo-web/public/lottie.js"></script>
+</head>
+<body>
+  <div id="container" style="width:600px;height:600px;background:#eee;"></div>
+  <script>
+    async function init() {
+      const response = await fetch('./ecultivo-web/public/animations/abeja/seriaAleteo.json');
+      const animationData = await response.json();
+      const anim = window.lottie.loadAnimation({
+        container: document.getElementById('container'),
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        animationData,
+      });
+      anim.addEventListener('DOMLoaded', () => {
+        const layers = anim.renderer.elements;
+        console.log('elements', layers);
+        const pupilLayer = layers.find(layer => layer.data && layer.data.nm === 'pupilas');
+        console.log('pupilLayer', pupilLayer);
+        if (pupilLayer) {
+          console.log('layerElement', pupilLayer.layerElement);
+          console.log('layerElement transform', pupilLayer.layerElement.getAttribute('transform'));
+          console.log('shapes', pupilLayer.shapes);
+          console.log('shape0', pupilLayer.shapes && pupilLayer.shapes[0]);
+          console.log('shape0 transform', pupilLayer.shapes && pupilLayer.shapes[0] && pupilLayer.shapes[0].transform);
+        }
+      });
+    }
+    init().catch(console.error);
+  </script>
+</body>
+</html>
