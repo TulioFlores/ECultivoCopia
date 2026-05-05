@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import LottieBee from './LottieBee';
 import LoginHeader from './LoginHeader';
@@ -8,6 +8,8 @@ import LoginForm from './LoginForm';
 import LoginFooter from './LoginFooter';
 
 export default function LoginContainer() {
+  const [isSerious, setIsSerious] = useState(false);
+
   // High-performance motion values (outside React state loop)
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -55,13 +57,16 @@ export default function LoginContainer() {
       <div className="absolute inset-0 z-10 bg-overlay/40" />
 
       {/* Main Split Card */}
-      <div className="w-full max-w-5xl h-full max-h-[700px] bg-surface rounded-[2.5rem] shadow-2xl relative z-20 flex flex-col md:flex-row overflow-hidden border border-outline-subtle">
+      <div className="w-full max-w-5xl h-full max-h-175 bg-surface rounded-[2.5rem] shadow-2xl relative z-20 flex flex-col md:flex-row overflow-hidden border border-outline-subtle">
         
         {/* Left Section: Login Form */}
         <div className="w-full md:w-1/2 p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-surface">
           <div className="w-full max-w-sm mx-auto">
             <LoginHeader />
-            <LoginForm />
+            <LoginForm 
+              onEmailFocus={() => setIsSerious(true)}
+              onEmailBlur={() => setIsSerious(false)}
+            />
             <LoginFooter />
           </div>
         </div>
@@ -89,7 +94,7 @@ export default function LoginContainer() {
 
           {/* Mascot Container: Subtle body movement */}
           <motion.div 
-            className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/4 w-[120%] max-w-[600px] aspect-square"
+            className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/4 w-[120%] max-w-150 aspect-square"
             style={{ 
               x: bodyX, 
               y: bodyY
@@ -98,7 +103,8 @@ export default function LoginContainer() {
             <LottieBee 
               className="w-full h-full" 
               mouseX={springX} 
-              mouseY={springY} 
+              mouseY={springY}
+              isSerious={isSerious}
             />
           </motion.div>
         </div>

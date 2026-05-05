@@ -1788,3 +1788,16 @@
 1777946519: New client connected from 172.18.0.5:53852 as mqttjs_13efce29 (p4, c1, k60).
 1777946519: New connection from 172.18.0.4:54001 on port 1883.
 1777946519: New client connected from 172.18.0.4:54001 as auto-0DBA926E-54B2-4746-E240-6CCE72902FBD (p4, c1, k60).
+1777948311: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777950112: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777951913: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777953031: Client mqttjs_13efce29 [172.18.0.5:53852] disconnected: connection closed by client.
+1777953046: Client ESP32_ECultivo [172.18.0.1:42774] disconnected: exceeded timeout.
+1777953714: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777955515: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777957316: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777959114: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777960915: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777962714: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777964515: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777966316: Saving in-memory database to /mosquitto/data//mosquitto.db.
