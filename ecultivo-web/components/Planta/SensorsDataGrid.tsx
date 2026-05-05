@@ -2,8 +2,20 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Thermometer, CloudRain, Droplets, Sun, Activity, Wind, Cpu, Cloud, Loader2 } from 'lucide-react';
+import { Thermometer, CloudRain, Droplets, Sun, Activity, Wind, Cpu, Cloud, Loader2, CloudOff } from 'lucide-react';
 import { SensorCard } from './SensorCard';
+import { getSocket } from '@/lib/socket';
+
+// Mapeo para convertir las llaves del Socket a nombres amigables del grid
+const SOCKET_TO_NAME: Record<string, string> = {
+  temp_aire: 'Temperatura del Aire',
+  hum_aire: 'Humedad del Aire',
+  hum_tierra: 'Humedad de la Tierra',
+  luz: 'Intensidad Lumínica',
+  temp_tierra: 'Temperatura de la Tierra',
+  lluvia: 'Detección de Lluvia',
+  gas: 'Sensor de Gas (Calidad del Aire)'
+};
 
 // Las clases ahora usan directamente los nombres definidos en tu @theme
 const SENSOR_STYLES: Record<string, { icon: React.ElementType; colorClass: string; bgClass: string }> = {
@@ -30,6 +42,7 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
   const [macAddress, setMacAddress] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
 
+  // 1. Efecto para la carga inicial vía API
   useEffect(() => {
     const fetchLecturas = async () => {
       setIsLoading(true);
@@ -55,6 +68,50 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
     if (usuarioId && dispositivoId) fetchLecturas();
   }, [usuarioId, dispositivoId]);
 
+  // 2. Efecto para actualizaciones en TIEMPO REAL vía Socket.io
+  useEffect(() => {
+    if (!macAddress) return;
+
+    const socket = getSocket();
+    socket.emit('join-device', macAddress);
+
+    const handleNewMeasurement = (data: any) => {
+      // Solo procesamos si es para este dispositivo
+      if (data.mac_address !== macAddress) return;
+
+      console.log("⚡ Actualización recibida en Grid:", data);
+
+      setReadings(prevReadings => {
+        // Creamos una copia de las lecturas actuales
+        const updatedReadings = [...prevReadings];
+
+        // Recorremos las propiedades del mensaje del socket
+        Object.keys(data).forEach(key => {
+          const friendlyName = SOCKET_TO_NAME[key];
+          if (friendlyName) {
+            // Buscamos el sensor en nuestro estado actual por su nombre
+            const sensorIndex = updatedReadings.findIndex(r => r.nombre === friendlyName);
+            if (sensorIndex !== -1) {
+              // Actualizamos el valor manteniendo el resto de propiedades (unidad, id, etc)
+              updatedReadings[sensorIndex] = {
+                ...updatedReadings[sensorIndex],
+                valor: data[key]
+              };
+            }
+          }
+        });
+
+        return updatedReadings;
+      });
+    };
+
+    socket.on('new-measurement', handleNewMeasurement);
+
+    return () => {
+      socket.off('new-measurement', handleNewMeasurement);
+    };
+  }, [macAddress]);
+
   if (isLoading) {
     return (
       <div className="bg-surface p-8 rounded-2xl shadow-sm border border-outline-subtle flex flex-col items-center justify-center w-full h-full min-h-75 transition-colors">
@@ -76,7 +133,13 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
   return (
     <div className="bg-surface p-5 rounded-2xl shadow-sm border border-outline-subtle w-full h-full transition-colors">
       <div className="flex justify-between items-center mb-5">
-        <h3 className="text-lg font-bold text-content-main">Lecturas Actuales</h3>
+        <div className="flex items-center">
+          <h3 className="text-lg font-bold text-content-main">Lecturas Actuales</h3>
+          {/* Badge de Tiempo Real */}
+          <span className="ml-3 px-2 py-0.5 rounded-full bg-brand-subtle text-brand-strong text-[10px] font-bold uppercase tracking-wider animate-pulse">
+            Live
+          </span>
+        </div>
         <Link
           href={`/analytics?macAddress=${macAddress}`}
           className="text-brand-main text-sm font-semibold hover:text-brand-hover transition-colors"
