@@ -67,6 +67,26 @@ export const activarBomba = async (req: Request, res: Response) => {
   });
 };
 
+export const controlarLed = async (req: Request, res: Response) => {
+  const { estado, mac_address } = req.body;
+
+  if (!mac_address || !['ON', 'OFF'].includes(estado)) {
+    return res.status(400).json({ error: 'Parámetros inválidos (mac_address o estado)' });
+  }
+
+  // Usamos un tópico específico por dispositivo para evitar prender todos los LEDs a la vez
+  const topic = `cultivo/led/${mac_address}`;
+  
+  mqttClient.publish(topic, estado, (err) => {
+    if (err) {
+      console.error('Error al publicar MQTT para LED:', err);
+      return res.status(500).json({ error: 'Error al publicar comando LED' });
+    }
+    console.log(`💡 LED ${estado} → ${mac_address} en tópico ${topic}`);
+    return res.status(200).json({ message: `LED ${estado} enviado con éxito` });
+  });
+};
+
 export const registrarDispositivo = async (req: Request, res: Response) => {
   try {
     const { alias, especie_nombre, nombre_cientifico, mac_address } = req.body;

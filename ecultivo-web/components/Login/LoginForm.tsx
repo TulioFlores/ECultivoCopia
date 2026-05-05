@@ -7,7 +7,13 @@ import { PasswordField } from '../UI/PasswordField';
 import { Button } from '../UI/Button';
 import { Alert } from '../UI/Alert';
 
-export default function LoginForm() {
+export default function LoginForm({ 
+  onEmailFocus, 
+  onEmailBlur 
+}: { 
+  onEmailFocus?: () => void; 
+  onEmailBlur?: () => void; 
+}) {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -23,7 +29,7 @@ export default function LoginForm() {
       const response = await fetch(`/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include', // Importante para enviar/recibir cookies
+        credentials: 'include',
         body: JSON.stringify({ email, password }),
       });
 
@@ -33,7 +39,6 @@ export default function LoginForm() {
         throw new Error(data.message || 'Error al iniciar sesión');
       }
 
-      // Ya no guardamos el token en localStorage, se maneja por cookies httpOnly
       localStorage.setItem('user', JSON.stringify(data.user));
       router.push('/home');
     } catch (err: any) {
@@ -54,6 +59,8 @@ export default function LoginForm() {
         placeholder="tu@ejemplo.com"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
+        onFocus={onEmailFocus}
+        onBlur={onEmailBlur}
         required
       />
 

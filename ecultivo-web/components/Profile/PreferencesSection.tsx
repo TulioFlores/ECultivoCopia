@@ -1,37 +1,40 @@
 'use client';
 
 import { useState } from 'react';
+import { Lightbulb } from 'lucide-react';
 
 export default function PreferencesSection() {
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [pushNotifications, setPushNotifications] = useState(false);
-  const [bombaActivada, setBombaActivada] = useState(false);
+  const [ledOn, setLedOn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   // MAC del ESP32 temporal. En el futuro puede venir como prop o de un endpoint.
-  const macAddressESP32 = "AA:BB:CC:DD:EE:FF"; 
+  const macAddressESP32 = "A0:B7:65:DD:F4:48";
 
-  const toggleBomba = async () => {
+  const toggleLed = async () => {
     setIsLoading(true);
-    const nuevoEstado = !bombaActivada ? 'ON' : 'OFF';
-    
+    const nuevoEstado = !ledOn ? 'ON' : 'OFF';
+
     try {
-      const response = await fetch('http://localhost:3000/api/dispositivos/bomba', {
+      const response = await fetch('/api/dispositivos/led', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
+        body: JSON.stringify({
           estado: nuevoEstado,
-          mac_address: macAddressESP32 
+          mac_address: macAddressESP32
         })
       });
 
       if (response.ok) {
-        setBombaActivada(!bombaActivada);
+        setLedOn(!ledOn);
       } else {
-        console.error("Error al accionar la bomba");
+        console.error("Error al accionar el LED");
+        alert('No se pudo controlar el LED');
       }
     } catch (error) {
       console.error("Error de red:", error);
+      alert('Error de conexión al servidor');
     } finally {
       setIsLoading(false);
     }
@@ -41,26 +44,26 @@ export default function PreferencesSection() {
     <div className="space-y-6">
       <div>
         <h2 className="text-lg font-semibold text-content-main mb-1">Control Remoto y Preferencias</h2>
-        <p className="text-sm text-content-muted">Administra el riego remoto y personaliza tu experiencia en ECultivo</p>
+        <p className="text-sm text-content-muted">Administra tus dispositivos y personaliza tu experiencia en ECultivo</p>
       </div>
 
       <div className="bg-surface border border-outline-subtle rounded-lg p-6 space-y-4">
-        {/* Control de Bomba de Agua */}
+        {/* Control de LED */}
         <div className="flex items-center justify-between pb-4 border-b border-outline-subtle">
           <div>
-            <h3 className="font-semibold text-content-main">Bomba de Agua Manual</h3>
-            <p className="text-sm text-content-muted mt-1">Activa o desactiva el riego de tus plantas remotamente</p>
+            <h3 className="font-semibold text-content-main">Control de Iluminación (LED)</h3>
+            <p className="text-sm text-content-muted mt-1">Enciende o apaga el LED de estado de tu dispositivo</p>
           </div>
           <button
-            onClick={toggleBomba}
+            onClick={toggleLed}
             disabled={isLoading}
-            className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-              bombaActivada 
-                ? 'bg-red-500 text-white hover:bg-red-600' 
-                : 'bg-brand-main text-white hover:bg-brand-dark'
-            } ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold transition-all disabled:opacity-50 ${ledOn
+                ? 'bg-yellow-400 text-yellow-900 shadow-lg shadow-yellow-100'
+                : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+              }`}
           >
-            {isLoading ? 'Enviando...' : bombaActivada ? 'Apagar Bomba' : 'Encender Bomba'}
+            <Lightbulb size={20} className={ledOn ? 'fill-yellow-600' : ''} />
+            {isLoading ? 'Enviando...' : ledOn ? 'LED Encendido' : 'LED Apagado'}
           </button>
         </div>
 

@@ -1576,3 +1576,118 @@
 1777690131: Client auto-47B459C5-3502-4265-7B35-3CE768381560 [172.18.0.4:46227] disconnected: connection closed by client.
 1777690132: mosquitto version 2.1.2 terminating
 1777690132: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777692311: mosquitto version 2.1.2 starting
+1777692311: Config loaded from /mosquitto/config/mosquitto.conf.
+1777692311: Bridge support available.
+1777692311: Persistence support available.
+1777692311: TLS support available.
+1777692311: TLS-PSK support available.
+1777692311: Websockets support available.
+1777692311: Opening ipv4 listen socket on port 1883.
+1777692311: Opening ipv6 listen socket on port 1883.
+1777692311: mosquitto version 2.1.2 running
+1777692315: New connection from 172.18.0.6:33710 on port 1883.
+1777692315: New client connected from 172.18.0.6:33710 as mqttjs_1ab44864 (p4, c1, k60).
+1777692315: New connection from 172.18.0.5:37968 on port 1883.
+1777692315: New client connected from 172.18.0.5:37968 as mqttjs_a347ff0c (p4, c1, k60).
+1777692316: New connection from 172.18.0.4:39339 on port 1883.
+1777692316: New client connected from 172.18.0.4:39339 as auto-390E0658-DA3F-77AC-11ED-0808DF1DAB85 (p4, c1, k60).
+1777694112: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777694928: New connection from 172.18.0.1:40676 on port 1883.
+1777694928: New client connected from 172.18.0.1:40676 as ESP32_ECultivo (p4, c1, k15).
+1777695287: New connection from 172.18.0.1:45402 on port 1883.
+1777695287: Protocol error from 172.18.0.1:45402: First packet not CONNECT (47).
+1777695287: Client 172.18.0.1 [172.18.0.1:45402] disconnected: protocol error.
+1777695287: New connection from 172.18.0.1:45412 on port 1883.
+1777695288: Protocol error from 172.18.0.1:45412: First packet not CONNECT (47).
+1777695288: Client 172.18.0.1 [172.18.0.1:45412] disconnected: protocol error.
+1777695288: New connection from 172.18.0.1:45418 on port 1883.
+1777695288: Protocol error from 172.18.0.1:45418: First packet not CONNECT (47).
+1777695288: Client 172.18.0.1 [172.18.0.1:45418] disconnected: protocol error.
+1777695913: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777695993: Client ESP32_ECultivo [172.18.0.1:40676] disconnected: exceeded timeout.
+1777696057: New connection from 172.18.0.1:55596 on port 1883.
+1777696058: New client connected from 172.18.0.1:55596 as ESP32_ECultivo (p4, c1, k15).
+1777696182: Client ESP32_ECultivo [172.18.0.1:55596] disconnected: exceeded timeout.
+1777696774: New connection from 172.18.0.1:44590 on port 1883.
+1777696774: New client connected from 172.18.0.1:44590 as ESP32_ECultivo (p4, c1, k15).
+1777696821: Client ESP32_ECultivo [172.18.0.1:44590] disconnected: exceeded timeout.
+1777696832: New connection from 172.18.0.1:49854 on port 1883.
+1777696833: New client connected from 172.18.0.1:49854 as ESP32_ECultivo (p4, c1, k15).
+1777697585: Client mqttjs_a347ff0c [172.18.0.5:37968] disconnected: connection closed by client.
+1777697587: New connection from 172.18.0.5:48092 on port 1883.
+1777697587: New client connected from 172.18.0.5:48092 as mqttjs_cd5cdb1d (p4, c1, k60).
+1777697590: Client mqttjs_cd5cdb1d [172.18.0.5:48092] disconnected: connection closed by client.
+1777697592: New connection from 172.18.0.5:49482 on port 1883.
+1777697592: New client connected from 172.18.0.5:49482 as mqttjs_a5d9fb0e (p4, c1, k60).
+1777697669: New connection from 172.18.0.1:37954 on port 1883.
+1777697669: Client ESP32_ECultivo [172.18.0.1:49854] disconnected: session taken over.
+1777697669: New client connected from 172.18.0.1:37954 as ESP32_ECultivo (p4, c1, k15).
+1777697714: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777697726: Client ESP32_ECultivo [172.18.0.1:37954] disconnected: exceeded timeout.
+1777697736: New connection from 172.18.0.1:38888 on port 1883.
+1777697736: New client connected from 172.18.0.1:38888 as ESP32_ECultivo (p4, c1, k15).
+1777697991: Client ESP32_ECultivo [172.18.0.1:38888] disconnected: exceeded timeout.
+1777698006: New connection from 172.18.0.1:34632 on port 1883.
+1777698006: New client connected from 172.18.0.1:34632 as ESP32_ECultivo (p4, c1, k15).
+1777698123: Client ESP32_ECultivo [172.18.0.1:34632] disconnected: exceeded timeout.
+1777698132: New connection from 172.18.0.1:52476 on port 1883.
+1777698152: New connection from 172.18.0.1:48972 on port 1883.
+1777698152: New client connected from 172.18.0.1:48972 as ESP32_ECultivo (p4, c1, k15).
+1777698163: Client 172.18.0.1 [172.18.0.1:52476] disconnected: exceeded timeout.
+1777698269: New connection from 172.18.0.1:45564 on port 1883.
+1777698269: Client ESP32_ECultivo [172.18.0.1:48972] disconnected: session taken over.
+1777698269: New client connected from 172.18.0.1:45564 as ESP32_ECultivo (p4, c1, k15).
+1777698328: Client ESP32_ECultivo [172.18.0.1:45564] disconnected: exceeded timeout.
+1777698341: New connection from 172.18.0.1:37152 on port 1883.
+1777698341: New client connected from 172.18.0.1:37152 as ESP32_ECultivo (p4, c1, k15).
+1777699514: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777699574: Client mqttjs_1ab44864 [172.18.0.6:33710] disconnected: connection closed by client.
+1777699575: Client mqttjs_a5d9fb0e [172.18.0.5:49482] disconnected: connection closed by client.
+1777699576: Client auto-390E0658-DA3F-77AC-11ED-0808DF1DAB85 [172.18.0.4:39339] disconnected: connection closed by client.
+1777699577: mosquitto version 2.1.2 terminating
+1777699577: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777831552: mosquitto version 2.1.2 starting
+1777831552: Config loaded from /mosquitto/config/mosquitto.conf.
+1777831552: Bridge support available.
+1777831552: Persistence support available.
+1777831552: TLS support available.
+1777831552: TLS-PSK support available.
+1777831552: Websockets support available.
+1777831552: Opening ipv4 listen socket on port 1883.
+1777831552: Opening ipv6 listen socket on port 1883.
+1777831552: mosquitto version 2.1.2 running
+1777831552: New connection from 172.18.0.2:33568 on port 1883.
+1777831552: New client connected from 172.18.0.2:33568 as mqttjs_82866759 (p4, c1, k60).
+1777831558: New connection from 172.18.0.6:56310 on port 1883.
+1777831558: New client connected from 172.18.0.6:56310 as mqttjs_4513715b (p4, c1, k60).
+1777831559: New connection from 172.18.0.5:33987 on port 1883.
+1777831559: New client connected from 172.18.0.5:33987 as auto-17FA2AC6-B908-88C1-969C-02036D06077B (p4, c1, k60).
+1777831808: New connection from 172.18.0.1:37348 on port 1883.
+1777831808: New client connected from 172.18.0.1:37348 as ESP32_ECultivo (p4, c1, k15).
+1777832188: Client mqttjs_82866759 [172.18.0.2:33568] disconnected: connection closed by client.
+1777832189: Client mqttjs_4513715b [172.18.0.6:56310] disconnected: connection closed by client.
+1777832190: Client auto-17FA2AC6-B908-88C1-969C-02036D06077B [172.18.0.5:33987] disconnected: connection closed by client.
+1777832190: mosquitto version 2.1.2 terminating
+1777832190: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1777839262: mosquitto version 2.1.2 starting
+1777839262: Config loaded from /mosquitto/config/mosquitto.conf.
+1777839262: Bridge support available.
+1777839262: Persistence support available.
+1777839262: TLS support available.
+1777839262: TLS-PSK support available.
+1777839262: Websockets support available.
+1777839262: Opening ipv4 listen socket on port 1883.
+1777839262: Opening ipv6 listen socket on port 1883.
+1777839262: mosquitto version 2.1.2 running
+1777839269: New connection from 172.18.0.6:45968 on port 1883.
+1777839269: New client connected from 172.18.0.6:45968 as mqttjs_56291891 (p4, c1, k60).
+1777839270: New connection from 172.18.0.5:35538 on port 1883.
+1777839270: New client connected from 172.18.0.5:35538 as mqttjs_dd9c2a6f (p4, c1, k60).
+1777839272: New connection from 172.18.0.4:59217 on port 1883.
+1777839272: New client connected from 172.18.0.4:59217 as auto-DA365248-A2FF-E495-5374-EF9D46874A72 (p4, c1, k60).
+1777839578: Client mqttjs_56291891 [172.18.0.6:45968] disconnected: connection closed by client.
+1777839579: Client mqttjs_dd9c2a6f [172.18.0.5:35538] disconnected: connection closed by client.
+1777839580: Client auto-DA365248-A2FF-E495-5374-EF9D46874A72 [172.18.0.4:59217] disconnected: connection closed by client.
+1777839580: mosquitto version 2.1.2 terminating
+1777839580: Saving in-memory database to /mosquitto/data//mosquitto.db.
