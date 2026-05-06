@@ -9,10 +9,12 @@ import { Alert } from '../UI/Alert';
 
 export default function LoginForm({ 
   onEmailFocus, 
-  onEmailBlur 
+  onEmailBlur,
+  onType
 }: { 
   onEmailFocus?: () => void; 
   onEmailBlur?: () => void; 
+  onType?: () => void;
 }) {
   const router = useRouter();
   const [email, setEmail] = useState('');
@@ -48,6 +50,16 @@ export default function LoginForm({
     }
   };
 
+  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setEmail(e.target.value);
+    if (onType) onType();
+  };
+
+  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPassword(e.target.value);
+    if (onType) onType();
+  };
+
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-6">
       <Alert message={error} type="error" />
@@ -58,7 +70,7 @@ export default function LoginForm({
         type="email"
         placeholder="tu@ejemplo.com"
         value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        onChange={handleEmailChange}
         onFocus={onEmailFocus}
         onBlur={onEmailBlur}
         required
@@ -69,7 +81,7 @@ export default function LoginForm({
         id="password"
         placeholder="Ingresa tu contraseña"
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        onChange={handlePasswordChange}
         required
       />
 

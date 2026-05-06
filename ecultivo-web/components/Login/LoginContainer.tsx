@@ -23,6 +23,15 @@ export default function LoginContainer() {
   const bodyX = useTransform(springX, (v) => v * 0.1);
   const bodyY = useTransform(springY, (v) => v * 0.1);
 
+  const [isTyping, setIsTyping] = useState(false);
+  const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleTyping = () => {
+    setIsTyping(true);
+    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+    typingTimeoutRef.current = setTimeout(() => setIsTyping(false), 150);
+  };
+
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       // Calculate normalized position (-1 to 1)
@@ -37,6 +46,7 @@ export default function LoginContainer() {
     window.addEventListener('mousemove', handleMouseMove);
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
     };
   }, [mouseX, mouseY]);
 
@@ -66,6 +76,7 @@ export default function LoginContainer() {
             <LoginForm 
               onEmailFocus={() => setIsSerious(true)}
               onEmailBlur={() => setIsSerious(false)}
+              onType={handleTyping}
             />
             <LoginFooter />
           </div>
@@ -100,12 +111,22 @@ export default function LoginContainer() {
               y: bodyY
             }}
           >
-            <LottieBee 
-              className="w-full h-full" 
-              mouseX={springX} 
-              mouseY={springY}
-              isSerious={isSerious}
-            />
+            <motion.div
+              className="w-full h-full"
+              animate={isTyping ? { y: [-15, 15] } : { y: 0 }}
+              transition={
+                isTyping 
+                  ? { repeat: Infinity, repeatType: "reverse", duration: 0.1 } 
+                  : { type: "spring", stiffness: 300, damping: 20 }
+              }
+            >
+              <LottieBee 
+                className="w-full h-full" 
+                mouseX={springX} 
+                mouseY={springY}
+                isSerious={isSerious}
+              />
+            </motion.div>
           </motion.div>
         </div>
       </div>
