@@ -24,6 +24,7 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
 
       const SERVICE_UUID = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
       const WIFI_LIST_CHAR_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
+      const MAC_CHAR_UUID = "c3a1b2d4-1234-5678-abcd-ef0123456789";
 
       const device = await navigator.bluetooth.requestDevice({
         filters: [{ namePrefix: 'ECultivo' }],
@@ -66,30 +67,49 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
       console.log('Obteniendo servicio primario:', SERVICE_UUID);
       const service = await server.getPrimaryService(SERVICE_UUID.toLowerCase());
 
-      console.log('Obteniendo característica:', WIFI_LIST_CHAR_UUID);
-      const characteristic = await service.getCharacteristic(WIFI_LIST_CHAR_UUID.toLowerCase());
+      console.log('Obteniendo característica de Wi-Fi:', WIFI_LIST_CHAR_UUID);
+      const wifiCharacteristic = await service.getCharacteristic(WIFI_LIST_CHAR_UUID.toLowerCase());
 
-      console.log('Leyendo valor...');
-      const value = await characteristic.readValue();
+      console.log('Leyendo valor de Wi-Fi...');
+      const wifiValue = await wifiCharacteristic.readValue();
 
       let networks: string[] = [];
       let realMac = '';
 
-      if (value) {
+      if (wifiValue) {
         const decoder = new TextDecoder('utf-8');
-        const rawData = decoder.decode(value);
-        console.log('Datos BLE recibidos:', rawData);
-
+        const rawData = decoder.decode(wifiValue);
+        console.log('Datos BLE recibidos (Wi-Fi):', rawData);
+        // Compatibilidad con el firmware anterior por si acaso
         if (rawData.includes('|')) {
           const [mac, wifiList] = rawData.split('|');
           realMac = mac.trim();
           networks = wifiList.split(',').filter(s => s.length > 0);
-          console.log('✅ MAC Real detectada:', realMac);
         } else {
-          networks = rawData.split(',').filter(s => s.length > 0);
-          realMac = device.id || '00:00:00:00:00:00';
-          console.warn('⚠️ No se detectó el separador |. Usando ID de dispositivo como respaldo.');
+          networks = rawData.split(',').filter(s => s.length > 0 && s !== 'Sin redes');
         }
+      }
+
+      console.log('Obteniendo característica de MAC:', MAC_CHAR_UUID);
+      try {
+        const macCharacteristic = await service.getCharacteristic(MAC_CHAR_UUID.toLowerCase());
+        console.log('Leyendo valor de MAC...');
+        const macValue = await macCharacteristic.readValue();
+        
+        if (macValue) {
+          const decoder = new TextDecoder('utf-8');
+          const rawMac = decoder.decode(macValue);
+          if (rawMac && rawMac.trim().length > 0) {
+            realMac = rawMac.trim();
+            console.log('✅ MAC Real detectada desde la característica:', realMac);
+          }
+        }
+      } catch (e) {
+        console.warn('⚠️ No se pudo obtener la característica de la MAC. Usando ID como respaldo.');
+      }
+      
+      if (!realMac) {
+        realMac = device.id || '00:00:00:00:00:00';
       }
 
       setStatus('connected');
