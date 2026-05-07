@@ -44,6 +44,21 @@ services:
     depends_on:
       - mosquitto
       - api
+
+  caddy:
+    image: caddy:latest
+    container_name: caddy_proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    command: caddy reverse-proxy --from api.ecultivo.xyz --to api:3000
+    depends_on:
+      - api
+
   timescaledb:
     image: timescale/timescaledb:latest-pg14
     container_name: db_timescale
@@ -69,3 +84,5 @@ services:
 
 volumes:
   timescale_data:
+  caddy_data:
+  caddy_config:
