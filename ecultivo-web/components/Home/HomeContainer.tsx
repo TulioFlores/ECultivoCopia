@@ -19,7 +19,7 @@ export const HomeContainer = () => {
       try {
         const response = await fetch(`/api/dispositivos/usuario/${usuarioId}`);
         const json = await response.json();
-        
+
         if (response.ok && json.datos) {
           const formattedPlants = json.datos.map((d: any) => ({
             usuarioId,
@@ -38,19 +38,19 @@ export const HomeContainer = () => {
 
   return (
     <div className="min-h-screen bg-bg-main relative">
-      <Navbar activeRoute="inicio" />
+      <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <HomeHeader 
-          plantCount={plants.length} 
-          onAddPlant={() => setIsModalOpen(true)} 
+        <HomeHeader
+          plantCount={plants.length}
+          onAddPlant={() => setIsModalOpen(true)}
         />
 
         <PlantGrid plants={plants} />
 
-        <AddPlantModal 
-          isOpen={isModalOpen} 
-          onClose={() => setIsModalOpen(false)} 
+        <AddPlantModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
         />
       </main>
     </div>

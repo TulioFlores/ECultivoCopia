@@ -1845,3 +1845,24 @@
 1778104994: Client auto-800E2649-4C60-BF3B-18BD-67B9B43AE0DF [172.18.0.4:57447] disconnected: connection closed by client.
 1778104994: mosquitto version 2.1.2 terminating
 1778104994: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778105102: mosquitto version 2.1.2 starting
+1778105102: Config loaded from /mosquitto/config/mosquitto.conf.
+1778105102: Bridge support available.
+1778105102: Persistence support available.
+1778105102: TLS support available.
+1778105102: TLS-PSK support available.
+1778105102: Websockets support available.
+1778105102: Opening ipv4 listen socket on port 1883.
+1778105102: mosquitto version 2.1.2 running
+1778105105: New connection from 172.18.0.6:51974 on port 1883.
+1778105105: New client connected from 172.18.0.6:51974 as mqttjs_74e297c9 (p4, c1, k60).
+1778105105: New connection from 172.18.0.5:59118 on port 1883.
+1778105105: New client connected from 172.18.0.5:59118 as mqttjs_ca357cbd (p4, c1, k60).
+1778105105: New connection from 172.18.0.4:47635 on port 1883.
+1778105105: New client connected from 172.18.0.4:47635 as auto-2902147E-E1D6-7AF6-8548-2D19B5CF0826 (p4, c1, k60).
+1778106903: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778107529: New connection from 172.18.0.1:57058 on port 1883.
+1778107529: New client connected from 172.18.0.1:57058 as ESP32_ECultivo (p4, c1, k15).
+1778108703: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778110106: Client ESP32_ECultivo [172.18.0.1:57058] disconnected: exceeded timeout.
+1778110712: Saving in-memory database to /mosquitto/data//mosquitto.db.
