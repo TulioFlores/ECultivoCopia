@@ -11,6 +11,11 @@ class PerfilMedicionInput(BaseModel):
     temp_aire: Optional[float] = None
     hum_aire: Optional[float] = None
     gas: Optional[float] = None
+    ph: Optional[float] = None
+    nitrogeno: Optional[float] = None
+    fosforo: Optional[float] = None
+    potasio: Optional[float] = None
+
 
 class PrediccionOutput(BaseModel):
     dispositivo_id: uuid.UUID

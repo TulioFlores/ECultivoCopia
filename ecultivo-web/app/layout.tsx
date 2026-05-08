@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 
 import { Chatbot } from "@/components/Home/Chatbot";
 
+
 export default function RootLayout({
   children,
 }: Readonly<{

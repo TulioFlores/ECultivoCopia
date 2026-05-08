@@ -30,13 +30,25 @@ class PredictorService:
         ]])
 
         if modelo:
+            features = np.array([[
+                perfil.hum_tierra if perfil.hum_tierra is not None else 50,
+                perfil.temp_tierra if perfil.temp_tierra is not None else 25,
+                perfil.luz if perfil.luz is not None else 1000,
+                perfil.lluvia if perfil.lluvia is not None else 0,
+                perfil.temp_aire if perfil.temp_aire is not None else 25,
+                perfil.hum_aire if perfil.hum_aire is not None else 50,
+                perfil.gas if perfil.gas is not None else 0,
+                perfil.ph if perfil.ph is not None else 7.0,
+                perfil.nitrogeno if perfil.nitrogeno is not None else 20,
+                perfil.fosforo if perfil.fosforo is not None else 20,
+                perfil.potasio if perfil.potasio is not None else 20
+            ]])
             prediccion = modelo.predict(features)[0]
             confianza  = float(modelo.predict_proba(features).max())
         else:
             # Lógica basada en reglas (Heurística) mientras no hay modelo
             hum = perfil.hum_tierra if perfil.hum_tierra is not None else 50
             luz = perfil.luz if perfil.luz is not None else 1000
-
             
             if hum < 30:
                 prediccion = "estres_hidrico"
@@ -49,14 +61,13 @@ class PredictorService:
             
             confianza = 1.0
 
+        # Mapeo de acciones sugeridas
         acciones = {
             "estres_hidrico": "Activar riego inmediatamente",
             "exceso_humedad": "Suspender riego 24h",
             "poca_luz":       "ENCENDER_LED",
             "normal":         "APAGAR_LED"
         }
-
-
 
         return PrediccionOutput(
             dispositivo_id=perfil.dispositivo_id,

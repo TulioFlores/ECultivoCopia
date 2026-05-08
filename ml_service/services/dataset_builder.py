@@ -16,8 +16,13 @@ class DatasetBuilder:
                 pm.temp_aire,
                 pm.hum_aire,
                 pm.gas,
+                pm.ph,
+                pm.nitrogeno,
+                pm.fosforo,
+                pm.potasio,
                 et.label
             FROM perfiles_medicion pm
+
             LEFT JOIN etiquetas_entrenamiento et
                 ON  pm.dispositivo_id = et.dispositivo_id
                 AND pm.tiempo = et.tiempo

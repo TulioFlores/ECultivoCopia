@@ -13,7 +13,23 @@ interface Message {
 
 export const Chatbot = () => {
   const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  
+  // Limitar visibilidad a rutas específicas
+  const allowedPaths = ['/', '/home', '/planta', '/analytics'];
+  const isAllowed = allowedPaths.some(path => 
+    pathname === path || pathname.startsWith(path + '/')
+  );
+
+
+
   const isLanding = pathname === '/';
+
+
 
   const [viewState, setViewState] = useState<'closed' | 'minimized' | 'open'>(
     isLanding ? 'minimized' : 'closed'
@@ -38,9 +54,10 @@ export const Chatbot = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  useEffect(() => {
-    if (viewState === 'open') scrollToBottom();
-  }, [messages, viewState]);
+
+  // EL RETURN CONDICIONAL DEBE IR AQUÍ, DESPUÉS DE TODOS LOS HOOKS
+  if (!mounted || !isAllowed) return null;
+
 
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
@@ -57,18 +74,23 @@ export const Chatbot = () => {
     setIsLoading(true);
 
     try {
+      const token = typeof window !== 'undefined' ? document.cookie.split('; ').find(row => row.startsWith('token='))?.split('=')[1] : null;
+
       const response = await fetch('/api/ai/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': token ? `Bearer ${token}` : ''
+        },
         body: JSON.stringify({
           message: input,
           context: {
             pathname: pathname,
-            // Aquí se podrían agregar más datos si hubiera un context global de plantas
           },
           history: messages.map(m => ({ role: m.role, content: m.content }))
         }),
       });
+
 
       const data = await response.json();
 
@@ -89,11 +111,12 @@ export const Chatbot = () => {
       const errorMessage: Message = {
         id: Date.now().toString(),
         role: 'assistant',
-        content: `Lo siento, ocurrió un error: ${error.message}`,
+        content: error.message || 'BeeHelper tuvo un problema. ¿Podemos intentar de nuevo en un momento? 🌿',
         timestamp: new Date(),
       };
       setMessages(prev => [...prev, errorMessage]);
     } finally {
+
       setIsLoading(false);
     }
   };
