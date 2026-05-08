@@ -1,11 +1,11 @@
 "use client";
 
-import React from 'react';
-import { useState } from "react";
+import React, { useState, useEffect } from 'react';
 import { Wifi } from "lucide-react";
 import { PlantDetailCard } from "./PlantaDetailCard";
 import { SensorReadingsGrid } from "./SensorsDataGrid";
 import ChangeWifiModal from "./ChangeWifiModal";
+import { IrrigationPanel } from "./IrrigationPanel";
 
 interface PlantaContentProps {
   dispositivoId: string;
@@ -14,6 +14,22 @@ interface PlantaContentProps {
 
 export const PlantaContent = ({ dispositivoId, usuarioId }: PlantaContentProps) => {
   const [isWifiModalOpen, setIsWifiModalOpen] = useState(false);
+  const [macAddress, setMacAddress] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchMac = async () => {
+      try {
+        const response = await fetch(`/api/dispositivos/usuario/${usuarioId}/detalle/${dispositivoId}`);
+        const json = await response.json();
+        if (response.ok && json.datos?.mac_address) {
+          setMacAddress(json.datos.mac_address);
+        }
+      } catch (error) {
+        console.error("Error obteniendo MAC:", error);
+      }
+    };
+    fetchMac();
+  }, [usuarioId, dispositivoId]);
 
   return (
     <>
@@ -28,11 +44,12 @@ export const PlantaContent = ({ dispositivoId, usuarioId }: PlantaContentProps) 
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3 items-start">
-        <div className="lg:col-span-1 min-w-0">
+        <div className="lg:col-span-1 flex flex-col gap-6 min-w-0">
           <PlantDetailCard
             dispositivoId={dispositivoId}
             usuarioId={usuarioId}
           />
+          {macAddress && <IrrigationPanel macAddress={macAddress} />}
         </div>
 
         <div className="lg:col-span-2 min-w-0">
@@ -50,3 +67,4 @@ export const PlantaContent = ({ dispositivoId, usuarioId }: PlantaContentProps) 
     </>
   );
 };
+

@@ -1,39 +1,69 @@
 "use client";
 
-import React from 'react';
-import { Droplet, Calendar, Power } from 'lucide-react';
+import React, { useState } from 'react';
+import { Droplet, Power, PowerOff, Loader2 } from 'lucide-react';
 
 interface IrrigationPanelProps {
-  lastIrrigated: string; // Ej: "Hace 2 horas"
-  onActivate: () => void; // Función que se ejecuta al presionar
+  macAddress: string;
 }
 
-export const IrrigationPanel = ({ lastIrrigated, onActivate }: IrrigationPanelProps) => {
-  return (
-    // Usamos la clase generada automáticamente por Tailwind para tu variable --color-brand-green
-    <div className="bg-brand-green rounded-2xl p-6 shadow-lg mt-2 transition-colors">
+export const IrrigationPanel = ({ macAddress }: IrrigationPanelProps) => {
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const handleControl = async (accion: 'ENCENDER_RIEGO' | 'APAGAR_RIEGO') => {
+    setIsProcessing(true);
+    try {
+      const response = await fetch('/api/dispositivos/control', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mac_address: macAddress, accion }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Error al controlar la bomba');
+      }
       
-      {/* Encabezado: Icono Gota + Título */}
-      <div className="flex items-center mb-4">
-        <Droplet size={24} className="text-white" />
-        <h3 className="text-white font-bold text-lg ml-3">Control de Riego</h3>
+      console.log(`Comando ${accion} enviado con éxito`);
+    } catch (error) {
+      console.error('Error:', error);
+      alert('No se pudo enviar el comando a la bomba');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  return (
+    <div className="bg-surface rounded-3xl p-6 shadow-sm border border-outline-subtle mt-4 transition-colors">
+      <div className="flex items-center mb-6">
+        <div className="w-10 h-10 bg-brand-main/10 rounded-xl flex items-center justify-center mr-3">
+          <Droplet size={22} className="text-brand-main" />
+        </div>
+        <h3 className="text-content-main font-bold text-lg">Control de Riego</h3>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        <button 
+          onClick={() => handleControl('ENCENDER_RIEGO')}
+          disabled={isProcessing}
+          className="flex flex-col items-center justify-center gap-2 bg-success-main/10 hover:bg-success-main/20 text-success-main p-4 rounded-2xl transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100"
+        >
+          {isProcessing ? <Loader2 size={24} className="animate-spin" /> : <Power size={24} />}
+          <span className="font-bold text-sm">Encender</span>
+        </button>
+
+        <button 
+          onClick={() => handleControl('APAGAR_RIEGO')}
+          disabled={isProcessing}
+          className="flex flex-col items-center justify-center gap-2 bg-error-main/10 hover:bg-error-main/20 text-error-main p-4 rounded-2xl transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100"
+        >
+          {isProcessing ? <Loader2 size={24} className="animate-spin" /> : <PowerOff size={24} />}
+          <span className="font-bold text-sm">Apagar</span>
+        </button>
       </div>
       
-      {/* Texto informativo: Última fecha */}
-      {/* Usamos el verde súper clarito para el texto secundario sobre el fondo oscuro */}
-      <p className="text-primary-green-100 flex items-center text-sm mb-6">
-        <Calendar size={14} className="mr-1.5" /> Último riego: {lastIrrigated}
+      <p className="text-[10px] text-content-muted mt-4 text-center italic">
+        * El comando se envía vía MQTT al dispositivo {macAddress}
       </p>
-
-      {/* Botón de Acción */}
-      <button 
-        onClick={onActivate}
-        className="w-full bg-white rounded-xl py-4 flex items-center justify-center transition-colors hover:bg-gray-50 active:bg-gray-100 cursor-pointer shadow-sm"
-      >
-        <Power size={20} className="text-primary-green-500" />
-        <span className="text-brand-green font-bold ml-2">Activar Riego Ahora</span>
-      </button>
-      
     </div>
   );
-};
+};

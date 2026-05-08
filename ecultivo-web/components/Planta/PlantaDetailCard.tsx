@@ -8,11 +8,13 @@ import { StatusBanner } from './StatusBanner';
 import { PlantaImageHandler } from './PlantaImageHandler';
 
 interface PlantDetailCardProps {
+
   usuarioId: string;
   dispositivoId: string;
 }
 
 export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardProps) => {
+
 
   const [plantData, setPlantData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -171,6 +173,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
         </div>
 
         {/* Botón Ver Detalles (Solo en /home) */}
+
         {pathname === '/home' && (
           <>
             <hr className="border-outline-subtle w-full my-1 mt-4" />
