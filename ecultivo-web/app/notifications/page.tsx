@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import NotificationCard, { NotificationType, NotificationSeverity } from "@/components/Notifications/NotificationCard";
 import NotificationFilters from "@/components/Notifications/NotificationFilters";
+import { getSocket } from "@/lib/socket";
 
 interface Notification {
   id: string;
@@ -15,57 +16,64 @@ interface Notification {
   isRead: boolean;
 }
 
-const mockNotifications: Notification[] = [
-  {
-    id: "1",
-    type: "riego",
-    severity: "critico",
-    title: "La Monstera necesita riego",
-    description: "La humedad del suelo ha bajado por debajo del 20%. Riega tu planta pronto.",
-    timestamp: "Hace 5 minutos",
-    isRead: false,
-  },
-  {
-    id: "2",
-    type: "humedad",
-    severity: "advertencia",
-    title: "Humedad del suelo muy alta",
-    description: "La humedad del suelo del Ficus Lira está al 85%. Revisa si hay exceso de riego.",
-    timestamp: "Hace 15 minutos",
-    isRead: false,
-  },
-  {
-    id: "3",
-    type: "temperatura",
-    severity: "critico",
-    title: "Alerta de temperatura",
-    description: "La temperatura de la sala es 15°C — por debajo del rango óptimo para la Sanseveria.",
-    timestamp: "Hace 1 hora",
-    isRead: false,
-  },
-  {
-    id: "4",
-    type: "dispositivo",
-    severity: "advertencia",
-    title: "Batería del dispositivo baja",
-    description: "El sensor #3 (Balcón) tiene un 15% de batería. Reemplazala pronto.",
-    timestamp: "Hace 2 horas",
-    isRead: false,
-  },
-  {
-    id: "5",
-    type: "sistema",
-    severity: "exito",
-    title: "Riego completado",
-    description: "La Monstera fue regada exitosamente. Se entregaron 250ml.",
-    timestamp: "Hace 5 horas",
-    isRead: true,
-  },
-];
-
 export default function NotificationsPage() {
-  const [notifications, setNotifications] = useState<Notification[]>(mockNotifications);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
   const [activeFilter, setActiveFilter] = useState("todas");
+  const [userId, setUserId] = useState<string | null>(null);
+
+  // 1. Obtener usuario y sus dispositivos
+  useEffect(() => {
+    const userStr = localStorage.getItem('user');
+    if (!userStr) return;
+    
+    const user = JSON.parse(userStr);
+    setUserId(user.id);
+
+    const fetchDevicesAndJoin = async () => {
+      try {
+        const response = await fetch(`/api/dispositivos/usuario/${user.id}`);
+        const json = await response.json();
+        
+        if (response.ok && json.datos) {
+          const socket = getSocket();
+          json.datos.forEach((device: any) => {
+            socket.emit('join-device', device.mac_address);
+          });
+        }
+      } catch (err) {
+        console.error("Error al unir a salas de dispositivos:", err);
+      }
+    };
+
+    fetchDevicesAndJoin();
+  }, []);
+
+  // 2. Escuchar notificaciones en tiempo real
+  useEffect(() => {
+    const socket = getSocket();
+
+    const handleNotification = (data: any) => {
+      console.log("🔔 Notificación recibida:", data);
+      
+      const newNotif: Notification = {
+        id: Date.now().toString(),
+        type: data.type === 'error' ? 'riego' : 'sistema', // Mapeo simple para el diseño actual
+        severity: data.type === 'error' ? 'critico' : 'advertencia',
+        title: data.title,
+        description: data.message,
+        timestamp: "Ahora mismo",
+        isRead: false
+      };
+
+      setNotifications(prev => [newNotif, ...prev]);
+    };
+
+    socket.on('notification', handleNotification);
+
+    return () => {
+      socket.off('notification', handleNotification);
+    };
+  }, []);
 
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
@@ -83,7 +91,6 @@ export default function NotificationsPage() {
     setActiveFilter(filter);
   };
 
-  // Filtrar notificaciones
   const filteredNotifications = notifications.filter((notif) => {
     if (activeFilter === "todas") return true;
     if (activeFilter === "criticos") return notif.severity === "critico";
@@ -97,7 +104,6 @@ export default function NotificationsPage() {
       <Navbar activeRoute="notificaciones" />
 
       <main className="max-w-4xl mx-auto px-4 md:px-8 py-8">
-        {/* Header */}
         <div className="mb-8">
           <div className="flex items-baseline justify-between mb-4">
             <div>
@@ -120,10 +126,8 @@ export default function NotificationsPage() {
           </div>
         </div>
 
-        {/* Filtros */}
         <NotificationFilters activeFilter={activeFilter} onFilterChange={handleFilterChange} unreadCount={unreadCount} />
 
-        {/* Lista de notificaciones */}
         <div className="mt-6 space-y-4">
           {filteredNotifications.length > 0 ? (
             filteredNotifications.map((notification) => (
@@ -135,7 +139,11 @@ export default function NotificationsPage() {
             ))
           ) : (
             <div className="text-center py-12">
-              <p style={{ color: "var(--color-content-muted)" }}>No hay notificaciones en esta categoría</p>
+              <p style={{ color: "var(--color-content-muted)" }}>
+                {notifications.length === 0 
+                  ? "Esperando nuevas notificaciones de tus plantas..." 
+                  : "No hay notificaciones en esta categoría"}
+              </p>
             </div>
           )}
         </div>
@@ -143,3 +151,4 @@ export default function NotificationsPage() {
     </div>
   );
 }
+

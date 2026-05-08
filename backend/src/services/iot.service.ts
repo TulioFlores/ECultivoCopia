@@ -1,6 +1,11 @@
 import db from '../config/db.js';
 import type { SensorData } from '../types/index.js';
 import { getIO } from '../socket.js';
+import axios from 'axios';
+import mqttClient from '../config/mqtt.js';
+
+const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://ml_service:8000';
+
 
 export const procesarMediciones = async (data: SensorData) => {
     const { mac_address, ...sensores } = data;
@@ -9,9 +14,9 @@ export const procesarMediciones = async (data: SensorData) => {
         throw new Error("Falta mac_address");
     }
 
-    // 1. Buscar el UUID del dispositivo por su MAC
+    // 1. Buscar el dispositivo en la BD para obtener su ID y MAC oficial (formateada)
     const deviceRes = await db.query(
-        'SELECT id FROM dispositivos WHERE mac_address = $1',
+        'SELECT id, mac_address FROM dispositivos WHERE mac_address = $1',
         [mac_address]
     );
 
@@ -19,7 +24,7 @@ export const procesarMediciones = async (data: SensorData) => {
         throw new Error(`MAC no registrada: ${mac_address}`);
     }
 
-    const dispositivo_id = deviceRes.rows[0].id;
+    const { id: dispositivo_id, mac_address: mac_oficial } = deviceRes.rows[0];
 
     // 2. Insertar en la hipertabla 'perfiles_medicion'
     const {
@@ -47,18 +52,77 @@ export const procesarMediciones = async (data: SensorData) => {
         potasio ?? null
     ]);
 
-    // 3. Emisión en tiempo real vía Socket.io
+    // 3. Emisión en tiempo real de datos crudos
+    const io = getIO();
     try {
-        const io = getIO();
         const realTimeData = {
             tiempo: new Date().toISOString(),
             ...sensores,
-            mac_address
+            mac_address: mac_oficial
         };
-        io.to(mac_address).emit('new-measurement', realTimeData);
+        io.to(mac_oficial).emit('new-measurement', realTimeData);
     } catch (socketErr) {
         console.warn('⚠️ No se pudo emitir por socket:', socketErr);
     }
 
+    // 4. Inferencia con ML y Acciones Automáticas
+    try {
+        const mlResponse = await axios.post(`${ML_SERVICE_URL}/predict/estres`, {
+            dispositivo_id,
+            ...sensores
+        });
+
+        const { prediccion, accion_sugerida } = mlResponse.data;
+
+        // Mapeo de predicciones a títulos amigables
+        const titulos: Record<string, string> = {
+            'estres_hidrico': 'Alerta: Estrés Hídrico',
+            'exceso_humedad': 'Aviso: Exceso de Humedad',
+            'poca_luz': 'Aviso: Iluminación Insuficiente',
+            'sin_modelo': 'ML: Modelo no entrenado'
+        };
+
+        // Procesar predicción y acciones
+        if (prediccion !== 'sin_modelo') {
+            // A. Notificación vía Socket.io (Solo para estados críticos/inusuales)
+            if (prediccion !== 'normal') {
+                io.to(mac_oficial).emit('notification', {
+                    title: titulos[prediccion] || 'Notificación de Cultivo',
+                    message: prediccion === 'poca_luz' ? 'La luz es inferior a 100 lux. Encendiendo luces LED...' : (accion_sugerida || `El sistema reporta estado: ${prediccion}`),
+                    type: prediccion === 'estres_hidrico' ? 'error' : 'warning',
+                    timestamp: new Date().toISOString()
+                });
+            }
+
+            // B. Acciones Automáticas (MQTT)
+            if (accion_sugerida === 'ENCENDER_LED') {
+                const topic = `cultivo/led/${mac_oficial}`;
+                mqttClient.publish(topic, 'ON', (err) => {
+                    if (err) console.error('❌ Error enviando MQTT:', err);
+                    else console.log(`💡 Automático: LED ON en ${mac_oficial}`);
+                });
+            } else if (accion_sugerida === 'APAGAR_LED') {
+                const topic = `cultivo/led/${mac_oficial}`;
+                mqttClient.publish(topic, 'OFF', (err) => {
+                    if (err) console.error('❌ Error enviando MQTT:', err);
+                    else console.log(`🌑 Automático: LED OFF en ${mac_oficial}`);
+                });
+            }
+
+            if (prediccion !== 'normal') {
+                console.log(`📢 Procesado ML completo para ${mac_oficial}: ${prediccion}`);
+            }
+        }
+
+
+
+
+
+
+    } catch (mlErr) {
+        console.error('❌ Error al conectar con ML Service:', (mlErr as Error).message);
+    }
+
     return { success: true, dispositivo_id };
 };
+

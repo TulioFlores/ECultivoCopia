@@ -33,15 +33,30 @@ class PredictorService:
             prediccion = modelo.predict(features)[0]
             confianza  = float(modelo.predict_proba(features).max())
         else:
-            # Placeholder hasta tener modelo entrenado
-            prediccion = "sin_modelo"
-            confianza  = 0.0
+            # Lógica basada en reglas (Heurística) mientras no hay modelo
+            hum = perfil.hum_tierra if perfil.hum_tierra is not None else 50
+            luz = perfil.luz if perfil.luz is not None else 1000
+
+            
+            if hum < 30:
+                prediccion = "estres_hidrico"
+            elif hum > 85:
+                prediccion = "exceso_humedad"
+            elif luz < 100:
+                prediccion = "poca_luz"
+            else:
+                prediccion = "normal"
+            
+            confianza = 1.0
 
         acciones = {
             "estres_hidrico": "Activar riego inmediatamente",
             "exceso_humedad": "Suspender riego 24h",
-            "normal":         None
+            "poca_luz":       "ENCENDER_LED",
+            "normal":         "APAGAR_LED"
         }
+
+
 
         return PrediccionOutput(
             dispositivo_id=perfil.dispositivo_id,
