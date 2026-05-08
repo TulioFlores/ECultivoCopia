@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { obtenerDetallesDispositivo, activarBomba, registrarDispositivo, listarDispositivos, controlarLed, actualizarImagenDispositivo } from '../controllers/dispositivo.controller.js';
+import { obtenerDetallesDispositivo, activarBomba, registrarDispositivo, listarDispositivos, controlarLed, actualizarImagenDispositivo, controlarDispositivoBridge } from '../controllers/dispositivo.controller.js';
 import { authMiddleware } from '../middlewares/auth.middleware.js';
 import multer from 'multer';
 
@@ -13,6 +13,7 @@ router.get('/usuario/:usuario_id', authMiddleware, listarDispositivos);
 // Endpoints de Control Remoto
 router.post('/bomba', activarBomba);
 router.post('/led', controlarLed);
+router.post('/control', authMiddleware, controlarDispositivoBridge);
 
 // Endpoint: POST /api/dispositivos (Registro con imagen)
 router.post('/', authMiddleware, upload.single('photo'), registrarDispositivo);

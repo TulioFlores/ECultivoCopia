@@ -13,6 +13,7 @@ import authRoutes from './routes/auth.routes.js';
 import especieRoutes from './routes/especie.routes.js';
 import aiRoutes from './routes/ai.routes.js';
 import medicionesRoutes from './routes/mediciones.routes.js';
+import './config/mqtt.js'; // Activa el listener MQTT
 
 import { createServer } from 'http';
 import { initSocket } from './socket.js';

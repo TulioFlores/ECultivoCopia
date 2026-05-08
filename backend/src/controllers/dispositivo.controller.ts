@@ -87,6 +87,26 @@ export const controlarLed = async (req: Request, res: Response) => {
   });
 };
 
+export const controlarDispositivoBridge = async (req: Request, res: Response) => {
+  const { mac_address, accion } = req.body; 
+
+  if (!mac_address || !accion) {
+    return res.status(400).json({ error: 'Faltan parámetros: mac_address o accion' });
+  }
+
+  const topic = `cultivo/actuadores/${mac_address}`;
+  
+  mqttClient.publish(topic, accion, (err) => {
+    if (err) {
+      console.error('Error al publicar MQTT:', err);
+      return res.status(500).json({ error: 'Error al enviar comando al dispositivo' });
+    }
+    console.log(`📤 Comando [${accion}] enviado a [${mac_address}] vía MQTT`);
+    return res.status(200).json({ mensaje: "Orden enviada exitosamente" });
+  });
+};
+
+
 export const registrarDispositivo = async (req: Request, res: Response) => {
   try {
     const { alias, especie_nombre, nombre_cientifico, mac_address } = req.body;
