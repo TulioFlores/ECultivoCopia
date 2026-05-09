@@ -62,7 +62,7 @@ export default function LoginForm({
 
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-6">
-      <Alert message={error} type="error" />
+      <Alert message={error} variant="error" />
 
       <Input
         label="Correo electrónico"

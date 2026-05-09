@@ -92,7 +92,7 @@ export default function SignupForm() {
 
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-4">
-      <Alert message={successMessage} type="success" />
+      <Alert message={successMessage} variant="success" />
 
       <Input
         label="Nombre(s)"
@@ -191,7 +191,7 @@ export default function SignupForm() {
         </label>
       </div>
 
-      <Alert message={error} type="error" />
+      <Alert message={error} variant="error" />
 
       <Button type="submit" isLoading={isLoading} loadingText="Creando cuenta..." className="mt-6">
         Crear cuenta

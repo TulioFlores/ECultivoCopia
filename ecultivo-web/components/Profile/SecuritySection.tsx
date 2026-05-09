@@ -1,6 +1,11 @@
 'use client';
 
+import { useState } from 'react';
+import ChangePasswordModal from './ChangePasswordModal';
+
 export default function SecuritySection() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <div className="space-y-6">
       <div>
@@ -14,12 +19,22 @@ export default function SecuritySection() {
           <div>
             <h3 className="font-semibold text-content-main">Contraseña</h3>
             <p className="text-sm text-content-muted mt-1">
-              Actualiza tu contraseña regularmente para mantener tu cuenta segura. Usa al menos 8 caracteres con letras, números y símbolos.
+              Actualiza tu contraseña regularmente para mantener tu cuenta segura. Usa al menos 10 caracteres con mayúsculas, minúsculas, números y símbolos.
             </p>
           </div>
-          <button className="text-sm link-brand whitespace-nowrap ml-4">Cambiar contraseña</button>
+          <button 
+            onClick={() => setIsModalOpen(true)}
+            className="text-sm link-brand whitespace-nowrap ml-4 hover:underline"
+          >
+            Cambiar contraseña
+          </button>
         </div>
       </div>
+
+      <ChangePasswordModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
     </div>
   );
 }
