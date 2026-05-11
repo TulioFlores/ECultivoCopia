@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Thermometer, CloudRain, Droplets, Sun, Activity, Wind, Cpu, Cloud, Loader2, CloudOff } from 'lucide-react';
+import { Thermometer, CloudRain, Droplets, Sun, Activity, Wind, Cpu, Cloud, Loader2, CloudOff, Zap, Waves } from 'lucide-react';
 import { SensorCard } from './SensorCard';
 import { getSocket } from '@/lib/socket';
 
@@ -14,7 +14,9 @@ const SOCKET_TO_NAME: Record<string, string> = {
   luz: 'Intensidad Lumínica',
   temp_tierra: 'Temperatura de la Tierra',
   lluvia: 'Detección de Lluvia',
-  gas: 'Sensor de Gas (Calidad del Aire)'
+  gas: 'Sensor de Gas (Calidad del Aire)',
+  conductividad: 'Conductividad Eléctrica',
+  salinidad: 'Salinidad'
 };
 
 // Las clases ahora usan directamente los nombres definidos en tu @theme
@@ -26,6 +28,8 @@ const SENSOR_STYLES: Record<string, { icon: React.ElementType; colorClass: strin
   'Temperatura de la Tierra': { icon: Thermometer, colorClass: 'text-sensor-soiltemp-icon', bgClass: 'bg-sensor-soiltemp-bg' },
   'Detección de Lluvia': { icon: CloudRain, colorClass: 'text-sensor-rain-icon', bgClass: 'bg-sensor-rain-bg' },
   'Sensor de Gas (Calidad del Aire)': { icon: Wind, colorClass: 'text-sensor-gas-icon', bgClass: 'bg-sensor-gas-bg' },
+  'Conductividad Eléctrica': { icon: Zap, colorClass: 'text-sensor-conductivity-icon', bgClass: 'bg-sensor-conductivity-bg' },
+  'Salinidad': { icon: Waves, colorClass: 'text-sensor-salinity-icon', bgClass: 'bg-sensor-salinity-bg' },
 };
 
 

@@ -60,6 +60,10 @@
   --color-sensor-light-icon: #FBC02D;
   --color-sensor-soilhum-bg: #E8F5E9;
   --color-sensor-soilhum-icon: #2E7D32;
+  --color-sensor-conductivity-bg: #FFFDE7;
+  --color-sensor-conductivity-icon: #F9A825;
+  --color-sensor-salinity-bg: #E0F7FA;
+  --color-sensor-salinity-icon: #00838F;
 
   --color-tech-wifi-bg: #EFF6FF;
   --color-tech-wifi-icon: #3B82F6;

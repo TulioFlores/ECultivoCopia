@@ -30,7 +30,9 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
       { nombre: 'Temperatura de la Tierra', valor: perfil.temp_tierra, unidad_medida: '°C' },
       { nombre: 'Intensidad Lumínica', valor: perfil.luz, unidad_medida: 'lux' },
       { nombre: 'Detección de Lluvia', valor: perfil.lluvia, unidad_medida: '%' },
-      { nombre: 'Sensor de Gas (Calidad del Aire)', valor: perfil.gas, unidad_medida: 'ppm' }
+      { nombre: 'Sensor de Gas (Calidad del Aire)', valor: perfil.gas, unidad_medida: 'ppm' },
+      { nombre: 'Conductividad Eléctrica', valor: perfil.conductividad, unidad_medida: 'us/cm' },
+      { nombre: 'Salinidad', valor: perfil.salinidad, unidad_medida: 'ppm' }
     ].filter(s => s.valor !== null && s.valor !== undefined);
 
     return res.status(200).json({
@@ -74,7 +76,9 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
       'HUM_AIRE': 'hum_aire',
       'TEMP_AIRE': 'temp_aire',
       'LLUVIA': 'lluvia',
-      'GAS': 'gas'
+      'GAS': 'gas',
+      'CONDUCTIVIDAD': 'conductividad',
+      'SALINIDAD': 'salinidad'
     };
 
     const columnaReal = mapeoColumnas[codigoSensorStr.toUpperCase()] || codigoSensorStr;

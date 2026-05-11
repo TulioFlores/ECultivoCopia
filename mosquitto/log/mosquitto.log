@@ -2135,3 +2135,30 @@
 1778305066: Client auto-D538A383-9540-E341-830B-BC84BAC8EE29 [172.18.0.4:50669] disconnected: connection closed by client.
 1778305067: mosquitto version 2.1.2 terminating
 1778305067: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778533317: mosquitto version 2.1.2 starting
+1778533317: Config loaded from /mosquitto/config/mosquitto.conf.
+1778533317: Bridge support available.
+1778533317: Persistence support available.
+1778533317: TLS support available.
+1778533317: TLS-PSK support available.
+1778533317: Websockets support available.
+1778533317: Opening ipv4 listen socket on port 1883.
+1778533317: mosquitto version 2.1.2 running
+1778533325: New connection from 172.18.0.5:51112 on port 1883.
+1778533325: New client connected from 172.18.0.5:51112 as mqttjs_080a84b6 (p4, c1, k60).
+1778533327: New connection from 172.18.0.4:34989 on port 1883.
+1778533327: New client connected from 172.18.0.4:34989 as auto-D5CD8925-C72F-623D-777E-0FF96ADC39C4 (p4, c1, k60).
+1778533547: Client mqttjs_080a84b6 [172.18.0.5:51112] disconnected: connection closed by client.
+1778533550: New connection from 172.18.0.5:34162 on port 1883.
+1778533550: New client connected from 172.18.0.5:34162 as mqttjs_f249fbbf (p4, c1, k60).
+1778536421: Client mqttjs_f249fbbf [172.18.0.5:34162] disconnected: connection closed by client.
+1778536425: New connection from 172.18.0.5:42450 on port 1883.
+1778536425: New client connected from 172.18.0.5:42450 as mqttjs_b7dd06aa (p4, c1, k60).
+1778536430: Client mqttjs_b7dd06aa [172.18.0.5:42450] disconnected: connection closed by client.
+1778536433: New connection from 172.18.0.5:44466 on port 1883.
+1778536433: New client connected from 172.18.0.5:44466 as mqttjs_f6852fc6 (p4, c1, k60).
+1778537619: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778538541: Client mqttjs_f6852fc6 [172.18.0.5:44466] disconnected: connection closed by client.
+1778538542: Client auto-D5CD8925-C72F-623D-777E-0FF96ADC39C4 [172.18.0.4:34989] disconnected: connection closed by client.
+1778538543: mosquitto version 2.1.2 terminating
+1778538543: Saving in-memory database to /mosquitto/data//mosquitto.db.

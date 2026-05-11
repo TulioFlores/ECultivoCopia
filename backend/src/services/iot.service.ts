@@ -28,13 +28,13 @@ export const procesarMediciones = async (data: SensorData) => {
 
     // 2. Insertar en la hipertabla 'perfiles_medicion'
     const {
-        temp_aire, hum_aire, hum_tierra, temp_tierra, luz, lluvia, gas, ph, nitrogeno, fosforo, potasio
+        temp_aire, hum_aire, hum_tierra, temp_tierra, luz, lluvia, gas, ph, nitrogeno, fosforo, potasio, conductividad, salinidad
     } = sensores;
 
     const insertQuery = `
         INSERT INTO perfiles_medicion (
-            tiempo, dispositivo_id, hum_tierra, temp_tierra, luz, lluvia, temp_aire, hum_aire, gas, ph, nitrogeno, fosforo, potasio
-        ) VALUES (NOW(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+            tiempo, dispositivo_id, hum_tierra, temp_tierra, luz, lluvia, temp_aire, hum_aire, gas, ph, nitrogeno, fosforo, potasio, conductividad, salinidad
+        ) VALUES (NOW(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
     `;
 
     await db.query(insertQuery, [
@@ -49,7 +49,9 @@ export const procesarMediciones = async (data: SensorData) => {
         ph ?? null,
         nitrogeno ?? null,
         fosforo ?? null,
-        potasio ?? null
+        potasio ?? null,
+        conductividad ?? null,
+        salinidad ?? null
     ]);
 
     // 3. Emisión en tiempo real de datos crudos

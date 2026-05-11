@@ -1,0 +1,153 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{fontawesome5}
+\usepackage[most]{tcolorbox}
+
+% Definición de colores premium (Basados en la identidad de ECultivo)
+\definecolor{ecultivo_green}{HTML}{2E7D32}
+\definecolor{ecultivo_dark}{HTML}{1B5E20}
+\definecolor{ebee_gold}{HTML}{FBC02D}
+\definecolor{soft_green}{HTML}{E8F5E9}
+\definecolor{tech_blue}{HTML}{1976D2}
+
+% Estilo de títulos
+\titleformat{\section}{\color{ecultivo_green}\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\color{ecultivo_dark}\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+% Configuración de tcolorbox
+\newtcolorbox{conceptbox}[2][]{
+    enhanced,
+    before skip=10pt,after skip=10pt,
+    colback=soft_green,
+    colframe=ecultivo_green,
+    boxrule=0.5mm,
+    arc=4mm,
+    fonttitle=\bfseries,
+    title=#2,
+    coltitle=white,
+    attach boxed title to top left={xshift=5mm,yshift=-3mm},
+    boxed title style={colback=ecultivo_green},
+    #1
+}
+
+\newtcolorbox{applicationbox}[2][]{
+    enhanced,
+    before skip=10pt,after skip=10pt,
+    colback=white,
+    colframe=tech_blue,
+    boxrule=0.5mm,
+    arc=4mm,
+    fonttitle=\bfseries,
+    title=#2,
+    coltitle=white,
+    attach boxed title to top left={xshift=5mm,yshift=-3mm},
+    boxed title style={colback=tech_blue},
+    #1
+}
+
+\title{
+    \vspace{-2cm}
+    \Huge \textbf{\color{ecultivo_green}ECultivo} \\
+    \large Algoritmos de Machine Learning y su Integración
+}
+\author{Equipo de Desarrollo ECultivo}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introducción}
+El Machine Learning (Aprendizaje Automático) es la base de la inteligencia en \textbf{ECultivo}. Nos permite transformar los datos crudos recolectados por nuestros 11 sensores en decisiones proactivas para el agricultor. Este documento detalla los algoritmos fundamentales y cómo se aplican específicamente a nuestro ecosistema.
+
+\section{Fundamentos de Machine Learning}
+El Machine Learning permite a los sistemas aprender de los datos para mejorar su rendimiento en una tarea específica. Se basa en modelos matemáticos que se ajustan mediante algoritmos de optimización.
+
+\subsection{Taxonomía del Aprendizaje}
+\begin{itemize}
+    \item \textbf{Aprendizaje Supervisado:} El modelo recibe pares de entrada-salida $(x, y)$.
+    \begin{itemize}
+        \item \textbf{Regresión:} Predicción de valores continuos (ej. temperatura).
+        \item \textbf{Clasificación:} Predicción de etiquetas discretas (ej. salud de la planta).
+    \end{itemize}
+    \item \textbf{Aprendizaje No Supervisado:} El modelo solo recibe entradas $x$ y debe encontrar una estructura oculta.
+    \begin{itemize}
+        \item \textbf{Clustering:} Agrupamiento de datos similares.
+        \item \textbf{Reducción de Dimensionalidad:} Simplificación de datos complejos sin perder información esencial.
+    \end{itemize}
+    \item \textbf{Aprendizaje por Refuerzo:} Un agente interactúa con un entorno y aprende mediante recompensas y penalizaciones.
+\end{itemize}
+
+\section{Regresión Lineal}
+\subsection{Teoría y Optimización}
+La Regresión Lineal asume que la variable de salida $Y$ es una combinación lineal de las variables de entrada $X$. En el caso multivariado (como en ECultivo con múltiples sensores), la ecuación se expande:
+
+\begin{conceptbox}{Modelo Multivariado}
+    $Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \dots + \beta_n X_n + \epsilon$
+\end{conceptbox}
+
+Para encontrar los mejores coeficientes $\beta$, el algoritmo minimiza una \textbf{Función de Costo}, generalmente el Error Cuadrático Medio (MSE):
+\[ J(\beta) = \frac{1}{2m} \sum_{i=1}^{m} (h_\beta(x^{(i)}) - y^{(i)})^2 \]
+
+El proceso de ajuste se realiza mediante el \textbf{Descenso del Gradiente}, un algoritmo de optimización iterativo que ajusta los parámetros en la dirección opuesta al gradiente de la función de costo para alcanzar el mínimo global.
+
+\subsection{Aplicación en ECultivo}
+\begin{applicationbox}{Predicción de Tendencias}
+    Utilizamos Regresión Lineal para \textbf{pronosticar el agotamiento de nutrientes}. Si el sensor NPK detecta una caída constante, el algoritmo puede predecir en cuántos días el suelo alcanzará un nivel crítico, permitiendo al agricultor planificar la fertilización antes de que la planta sufra.
+\end{applicationbox}
+
+\section{Algoritmo K-Means}
+\subsection{Mecánica del Agrupamiento}
+K-Means busca particionar $n$ observaciones en $K$ grupos donde cada observación pertenece al grupo con la media (centroide) más cercana.
+
+\begin{conceptbox}{Métrica de Distancia}
+    El algoritmo utiliza comúnmente la \textbf{Distancia Euclidiana} para medir la similitud:
+    \[ d(p, q) = \sqrt{\sum_{i=1}^{n} (q_i - p_i)^2} \]
+\end{conceptbox}
+
+\subsection{Selección de K: El Método del Codo}
+Uno de los desafíos es elegir el número óptimo de grupos ($K$). Se utiliza el \textbf{Método del Codo (Elbow Method)}, graficando la suma de los cuadrados dentro de cada grupo (WCSS) frente a $K$. El punto donde la tasa de disminución disminuye drásticamente indica el valor ideal de $K$.
+
+\subsection{Aplicación en ECultivo}
+\begin{applicationbox}{Zonificación de Cultivos}
+    Aplicamos K-Means para segmentar terrenos heterogéneos. Al analizar las 11 variables del sensor Kit Pro, el algoritmo identifica micro-climas dentro de un mismo invernadero, permitiendo una agricultura de precisión donde el riego y la nutrición son específicos por zona.
+\end{applicationbox}
+
+\section{Random Forest (Bosques Aleatorios)}
+\subsection{Teoría del Ensamble}
+Random Forest es un algoritmo de aprendizaje supervisado potente que combina múltiples árboles de decisión para obtener una predicción más precisa y estable.
+
+\begin{conceptbox}{Funcionamiento}
+    \begin{itemize}
+        \item \textbf{Bagging (Bootstrap Aggregating):} Crea múltiples subconjuntos de datos aleatorios con reemplazo.
+        \item \textbf{Selección de Atributos:} En cada nodo del árbol, solo se considera un subconjunto aleatorio de características.
+        \item \textbf{Votación:} La predicción final es el promedio (regresión) o la clase mayoritaria (clasificación) de todos los árboles.
+    \end{itemize}
+\end{conceptbox}
+
+Esta técnica reduce drásticamente el \textbf{Overfitting} (sobreajuste), permitiendo que el modelo generalice mejor ante nuevas condiciones climáticas no vistas durante el entrenamiento.
+
+\section{Estrategia de Implementación en ECultivo}
+Actualmente, nuestro servicio de ML (\texttt{ml\_service}) ya utiliza algoritmos avanzados para el bienestar del cultivo:
+
+\begin{itemize}
+    \item \textbf{Clasificación (Random Forest):} Detectamos estados como "Estrés Hídrico" o "Poca Luz" con alta precisión, cruzando datos de los 11 sensores.
+    \item \textbf{Ciclo Cerrado (Closed-Loop):} Las predicciones alimentan directamente a los actuadores. Si el modelo predice estrés, el sistema activa las bombas de agua de forma autónoma.
+    \item \textbf{IA Generativa (EBee):} Utilizamos los datos procesados para que nuestra mascota EBee pueda explicarle al agricultor, en lenguaje natural, qué está pasando y qué acciones tomar.
+\end{itemize}
+
+\section*{Conclusión}
+La integración de estos algoritmos no solo hace que la agricultura sea más eficiente, sino que transforma a \textbf{ECultivo} en una herramienta predictiva capaz de adelantarse a los problemas, garantizando una cosecha óptima con el mínimo uso de agua y fertilizantes.
+
+\end{document}

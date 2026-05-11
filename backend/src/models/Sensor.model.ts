@@ -21,6 +21,8 @@ export class SensorModel {
         pm.nitrogeno,
         pm.fosforo,
         pm.potasio,
+        pm.conductividad,
+        pm.salinidad,
         d.mac_address
       FROM perfiles_medicion pm
       JOIN dispositivos d ON pm.dispositivo_id = d.id
@@ -58,7 +60,7 @@ export class SensorModel {
     }
 
     // Validamos que la columna sea una de las permitidas para evitar SQL Injection manual
-    const columnasPermitidas = ['hum_tierra', 'temp_tierra', 'luz', 'lluvia', 'temp_aire', 'hum_aire', 'gas', 'ph', 'nitrogeno', 'fosforo', 'potasio'];
+    const columnasPermitidas = ['hum_tierra', 'temp_tierra', 'luz', 'lluvia', 'temp_aire', 'hum_aire', 'gas', 'ph', 'nitrogeno', 'fosforo', 'potasio', 'conductividad', 'salinidad'];
     if (!columnasPermitidas.includes(columnaSensor)) {
       throw new Error("Columna de sensor no válida");
     }
@@ -84,7 +86,7 @@ export class SensorModel {
   // ==========================================
   static async obtenerLecturasRecientes(macAddress: string, columnaSensor: string, limite: number = 20): Promise<any[]> {
     // Validamos columna
-    const columnasPermitidas = ['hum_tierra', 'temp_tierra', 'luz', 'lluvia', 'temp_aire', 'hum_aire', 'gas', 'ph', 'nitrogeno', 'fosforo', 'potasio'];
+    const columnasPermitidas = ['hum_tierra', 'temp_tierra', 'luz', 'lluvia', 'temp_aire', 'hum_aire', 'gas', 'ph', 'nitrogeno', 'fosforo', 'potasio', 'conductividad', 'salinidad'];
     if (!columnasPermitidas.includes(columnaSensor)) {
       throw new Error("Columna de sensor no válida");
     }

@@ -41,7 +41,9 @@ class PredictorService:
                 perfil.ph if perfil.ph is not None else 7.0,
                 perfil.nitrogeno if perfil.nitrogeno is not None else 20,
                 perfil.fosforo if perfil.fosforo is not None else 20,
-                perfil.potasio if perfil.potasio is not None else 20
+                perfil.potasio if perfil.potasio is not None else 20,
+                perfil.conductividad if perfil.conductividad is not None else 1500,
+                perfil.salinidad if perfil.salinidad is not None else 500
             ]])
             prediccion = modelo.predict(features)[0]
             confianza  = float(modelo.predict_proba(features).max())

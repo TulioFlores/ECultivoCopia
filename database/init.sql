@@ -89,7 +89,9 @@ CREATE TABLE perfiles_medicion (
     ph DOUBLE PRECISION,
     nitrogeno DOUBLE PRECISION,
     fosforo DOUBLE PRECISION,
-    potasio DOUBLE PRECISION
+    potasio DOUBLE PRECISION,
+    conductividad DOUBLE PRECISION,
+    salinidad DOUBLE PRECISION
 );
 
 SELECT create_hypertable('perfiles_medicion', 'tiempo');

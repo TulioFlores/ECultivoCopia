@@ -15,6 +15,8 @@ class PerfilMedicionInput(BaseModel):
     nitrogeno: Optional[float] = None
     fosforo: Optional[float] = None
     potasio: Optional[float] = None
+    conductividad: Optional[float] = None
+    salinidad: Optional[float] = None
 
 
 class PrediccionOutput(BaseModel):

@@ -8,6 +8,8 @@ import { HumAire } from './HumAire';
 import { AirTemp } from './AirTemp';
 import { RainDetection } from './RainDetection';
 import { GasQuality } from './GasQuality';
+import { ConductividadCard } from './ConductividadCard';
+import { SalinidadCard } from './SalinidadCard';
 import { TimeRangeOption } from './RangoTiempo';
 
 interface AnalyticsGridProps {
@@ -25,6 +27,8 @@ export const AnalyticsGrid = ({ macAddress, rango }: AnalyticsGridProps) => {
       <AirTemp macAddress={macAddress} rango={rango} />
       <RainDetection macAddress={macAddress} rango={rango} />
       <GasQuality macAddress={macAddress} rango={rango} />
+      <ConductividadCard macAddress={macAddress} rango={rango} />
+      <SalinidadCard macAddress={macAddress} rango={rango} />
     </div>
   );
 };
