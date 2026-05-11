@@ -10,10 +10,14 @@ import { Alert } from '../UI/Alert';
 export default function LoginForm({ 
   onEmailFocus, 
   onEmailBlur,
+  onPasswordFocus,
+  onPasswordBlur,
   onType
 }: { 
   onEmailFocus?: () => void; 
   onEmailBlur?: () => void; 
+  onPasswordFocus?: () => void;
+  onPasswordBlur?: () => void;
   onType?: () => void;
 }) {
   const router = useRouter();
@@ -82,6 +86,8 @@ export default function LoginForm({
         placeholder="Ingresa tu contraseña"
         value={password}
         onChange={handlePasswordChange}
+        onFocus={onPasswordFocus}
+        onBlur={onPasswordBlur}
         required
       />
 

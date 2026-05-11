@@ -9,6 +9,7 @@ import LoginFooter from './LoginFooter';
 
 export default function LoginContainer() {
   const [isSerious, setIsSerious] = useState(false);
+  const [isSleeping, setIsSleeping] = useState(false);
 
   // High-performance motion values (outside React state loop)
   const mouseX = useMotionValue(0);
@@ -76,6 +77,8 @@ export default function LoginContainer() {
             <LoginForm 
               onEmailFocus={() => setIsSerious(true)}
               onEmailBlur={() => setIsSerious(false)}
+              onPasswordFocus={() => setIsSleeping(true)}
+              onPasswordBlur={() => setIsSleeping(false)}
               onType={handleTyping}
             />
             <LoginFooter />
@@ -125,6 +128,7 @@ export default function LoginContainer() {
                 mouseX={springX} 
                 mouseY={springY}
                 isSerious={isSerious}
+                isSleeping={isSleeping}
               />
             </motion.div>
           </motion.div>

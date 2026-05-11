@@ -148,3 +148,53 @@ export const obtenerPerfil = async (req: Request, res: Response): Promise<void> 
     res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
   }
 };
+
+export const actualizarPassword = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = (req as any).user?.id;
+    if (!userId) {
+      res.status(401).json({ success: false, mensaje: 'No autorizado' });
+      return;
+    }
+
+    const { password_actual, password_nuevo } = req.body;
+
+    if (!password_actual || !password_nuevo) {
+      res.status(400).json({ success: false, mensaje: 'Ambas contraseñas son obligatorias' });
+      return;
+    }
+
+    // 1. Obtener usuario con su hash actual
+    const usuario = await UserModel.buscarPorIdFull(userId);
+    if (!usuario) {
+      res.status(404).json({ success: false, mensaje: 'Usuario no encontrado' });
+      return;
+    }
+
+    // 2. Verificar password actual
+    const passwordValido = await bcrypt.compare(password_actual, usuario.password_hash);
+    if (!passwordValido) {
+      res.status(400).json({ success: false, mensaje: 'La contraseña actual es incorrecta' });
+      return;
+    }
+
+    // 3. Validar seguridad del nuevo password
+    if (!isValidPassword(password_nuevo)) {
+      res.status(400).json({
+        success: false,
+        mensaje: 'La nueva contraseña no cumple con los requisitos de seguridad'
+      });
+      return;
+    }
+
+    // 4. Hashear y actualizar
+    const saltRounds = 10;
+    const passwordHashed = await bcrypt.hash(password_nuevo, saltRounds);
+    await UserModel.actualizarPassword(userId, passwordHashed);
+
+    res.status(200).json({ success: true, mensaje: 'Contraseña actualizada exitosamente' });
+  } catch (error) {
+    console.error('❌ Error actualizando contraseña:', error);
+    res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
+  }
+};

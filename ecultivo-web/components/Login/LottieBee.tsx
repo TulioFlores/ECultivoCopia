@@ -8,139 +8,155 @@ interface LottieBeeProps {
   mouseX: MotionValue<number>;
   mouseY: MotionValue<number>;
   isSerious?: boolean;
+  isSleeping?: boolean;
 }
 
-export default function LottieBee({ className, mouseX, mouseY, isSerious = false }: LottieBeeProps) {
+export default function LottieBee({ className, mouseX, mouseY, isSerious = false, isSleeping = false }: LottieBeeProps) {
   const lottieRef = useRef<HTMLDivElement>(null);
-  const animationRef = useRef<any>(null);
-  const prevIsSeriousRef = useRef(isSerious);
+  const animRef = useRef<any>(null);
+  const currentModeRef = useRef<string>('');
   const unsubscribeXRef = useRef<(() => void) | null>(null);
   const unsubscribeYRef = useRef<(() => void) | null>(null);
 
+  // Frames mapeados (Asumiendo 30fps)
+  // 4:10 -> 130
+  // 5:04 -> 154
+  // 7:03 -> 213 (Final aproximado según reporte)
+  const SEGMENTS = {
+    NORMAL: [0, 60],
+    TRANSITION_N_TO_S: [60, 70],
+    SERIOUS: [70, 130],
+    TRANSITION_TO_SLEEP: [130, 154],
+    SLEEPING_LOOP: [154, 213] 
+  };
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !(window as any).lottie || !lottieRef.current) return;
+
+    const anim = (window as any).lottie.loadAnimation({
+      container: lottieRef.current,
+      renderer: "svg",
+      loop: true,
+      autoplay: false,
+      path: "/animations/abeja/animacionCompleta.json",
+    });
+
+    animRef.current = anim;
+
+    anim.addEventListener('DOMLoaded', () => {
+      // Actualizar el frame final real del archivo
+      SEGMENTS.SLEEPING_LOOP[1] = anim.totalFrames - 1;
+      console.log(`🐝 Abeja lista. Total frames: ${anim.totalFrames} (Final en ${anim.totalFrames / anim.frameRate}s)`);
+      
+      updateAnimation();
+    });
+
+    return () => {
+      anim.destroy();
+      if (unsubscribeXRef.current) unsubscribeXRef.current();
+      if (unsubscribeYRef.current) unsubscribeYRef.current();
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const updateAnimation = () => {
+    const anim = animRef.current;
+    if (!anim) return;
+
+    // Limpiar cualquier callback de finalización previo
+    anim.onComplete = null;
+
+    if (isSleeping) {
+      if (currentModeRef.current !== 'sleeping') {
+        currentModeRef.current = 'sleeping';
+        anim.loop = false;
+        anim.playSegments(SEGMENTS.TRANSITION_TO_SLEEP, true);
+        anim.onComplete = () => {
+          anim.onComplete = null;
+          anim.loop = true;
+          anim.playSegments(SEGMENTS.SLEEPING_LOOP, true);
+        };
+      }
+    } else if (isSerious) {
+      if (currentModeRef.current !== 'serious') {
+        currentModeRef.current = 'serious';
+        anim.loop = false;
+        anim.playSegments(SEGMENTS.TRANSITION_N_TO_S, true);
+        anim.onComplete = () => {
+          anim.onComplete = null;
+          anim.loop = true;
+          anim.playSegments(SEGMENTS.SERIOUS, true);
+        };
+      }
+    } else {
+      if (currentModeRef.current !== 'normal') {
+        const prevMode = currentModeRef.current;
+        currentModeRef.current = 'normal';
+        
+        if (prevMode === 'serious') {
+          // Transición de regreso: Seria -> Normal (Reversa explícita [70, 60])
+          anim.loop = false;
+          anim.setDirection(1); // Mantener dirección normal pero con frames invertidos
+          anim.playSegments([SEGMENTS.TRANSITION_N_TO_S[1], SEGMENTS.TRANSITION_N_TO_S[0]], true);
+          anim.onComplete = () => {
+            anim.onComplete = null;
+            anim.loop = true;
+            anim.playSegments(SEGMENTS.NORMAL, true);
+          };
+        } else {
+          anim.setDirection(1);
+          anim.loop = true;
+          anim.playSegments(SEGMENTS.NORMAL, true);
+        }
+      }
+    }
+  };
+
+  // Escuchar cambios de estado externos
+  useEffect(() => {
+    updateAnimation();
+    setupTracking();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSerious, isSleeping]);
+
   const setupTracking = () => {
-    if (!animationRef.current) return;
+    const anim = animRef.current;
+    if (!anim || isSleeping) {
+      if (unsubscribeXRef.current) unsubscribeXRef.current();
+      if (unsubscribeYRef.current) unsubscribeYRef.current();
+      return;
+    }
 
-    // Function to update pupil and eye shine position directly in the DOM for zero lag
     const updatePupils = () => {
-      if (!animationRef.current?.renderer?.elements) return;
-
-      const elements = animationRef.current.renderer.elements;
+      if (!anim.renderer?.elements || isSleeping) return;
+      const elements = anim.renderer.elements;
       const tx = mouseX.get() * 0.45;
       const ty = mouseY.get() * 0.35;
 
-      // Move pupils
-      const pupilLayer = elements.find((el: any) => el.data && el.data.nm === "pupilas");
+      const pupilLayer = elements.find((el: any) => el && el.data && el.data.nm === "pupilas");
       if (pupilLayer && pupilLayer.layerElement) {
         pupilLayer.layerElement.style.transform = `translate(${tx}px, ${ty}px)`;
-        pupilLayer.layerElement.style.transition = 'none';
       }
 
-      // Move eye shine (brilloojos) at the same rate
-      const brilloLayer = elements.find((el: any) => el.data && el.data.nm === "brilloojos");
+      const brilloLayer = elements.find((el: any) => el && el.data && el.data.nm === "brilloojos");
       if (brilloLayer && brilloLayer.layerElement) {
         brilloLayer.layerElement.style.transform = `translate(${tx}px, ${ty}px)`;
-        brilloLayer.layerElement.style.transition = 'none';
       }
     };
 
-    // Clean up previous subscriptions
     if (unsubscribeXRef.current) unsubscribeXRef.current();
     if (unsubscribeYRef.current) unsubscribeYRef.current();
 
-    // Subscribe to motion value changes for zero-lag tracking
     unsubscribeXRef.current = mouseX.on("change", updatePupils);
     unsubscribeYRef.current = mouseY.on("change", updatePupils);
+    updatePupils();
   };
-
-  // Effect to load/reload animation based on isSerious state
-  useEffect(() => {
-    const loadNormal = () => {
-      animationRef.current = window.lottie.loadAnimation({
-        container: lottieRef.current!,
-        renderer: "svg",
-        loop: true,
-        autoplay: true,
-        path: "/animations/abeja/normal.json",
-      });
-      animationRef.current.addEventListener('data_ready', setupTracking);
-    };
-
-    const loadSerious = () => {
-      animationRef.current = window.lottie.loadAnimation({
-        container: lottieRef.current!,
-        renderer: "svg",
-        loop: true,
-        autoplay: true,
-        path: "/animations/abeja/seriaAleteo.json",
-      });
-      animationRef.current.addEventListener('data_ready', setupTracking);
-    };
-
-    const loadTransition = (reverse: boolean) => {
-      const transitionAnimation = window.lottie.loadAnimation({
-        container: lottieRef.current!,
-        renderer: "svg",
-        loop: false,
-        autoplay: false,
-        path: "/animations/abeja/normalToSeria.json",
-      });
-
-      transitionAnimation.addEventListener('data_ready', () => {
-        if (reverse) {
-          transitionAnimation.setDirection(-1);
-          // Start at the last frame to play backward
-          transitionAnimation.goToAndPlay(transitionAnimation.totalFrames - 1, true);
-        } else {
-          transitionAnimation.setDirection(1);
-          transitionAnimation.play();
-        }
-      });
-
-      transitionAnimation.addEventListener('complete', () => {
-        transitionAnimation.destroy();
-        if (isSerious) {
-          loadSerious();
-        } else {
-          loadNormal();
-        }
-      });
-    };
-
-    if (typeof window === "undefined" || !window.lottie || !lottieRef.current) return;
-
-    if (animationRef.current) {
-      animationRef.current.destroy();
-      animationRef.current = null;
-    }
-
-    if (isSerious && !prevIsSeriousRef.current) {
-      loadTransition(false); // Play forward
-    } else if (!isSerious && prevIsSeriousRef.current) {
-      loadTransition(true); // Play backward
-    } else if (isSerious) {
-      loadSerious();
-    } else {
-      loadNormal();
-    }
-
-    prevIsSeriousRef.current = isSerious;
-
-    return () => {
-      if (unsubscribeXRef.current) unsubscribeXRef.current();
-      if (unsubscribeYRef.current) unsubscribeYRef.current();
-      if (animationRef.current) {
-        animationRef.current.destroy();
-        animationRef.current = null;
-      }
-    };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSerious]);
 
   return (
     <div
       ref={lottieRef}
       className={className}
-      style={{ background: "transparent" }}
+      style={{ background: "transparent", width: '100%', height: '100%' }}
     />
   );
 }

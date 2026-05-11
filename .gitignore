@@ -14,3 +14,13 @@ mosquitto/log/
 # 4. Archivos de compilación
 build/
 dist/
+
+# 5. Documentación (LaTeX y archivos temporales)
+documentacion_*
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.pdf

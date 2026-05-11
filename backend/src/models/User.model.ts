@@ -41,6 +41,13 @@ export class UserModel {
     return resultado.rows[0];
   }
 
+  // 3b. Buscar un usuario por ID incluyendo password_hash
+  static async buscarPorIdFull(id: number) {
+    const query = `SELECT * FROM usuarios WHERE id = $1;`;
+    const resultado = await db.query(query, [id]);
+    return resultado.rows[0];
+  }
+
   // 4. Actualizar datos del usuario
   static async actualizarUsuario(
     id: number,
@@ -57,5 +64,15 @@ export class UserModel {
     `;
     const resultado = await db.query(query, [id, nombre, apellidoPaterno, apellidoMaterno, email]);
     return resultado.rows[0];
+  }
+
+  // 5. Actualizar contraseña del usuario
+  static async actualizarPassword(id: number, passwordHashed: string) {
+    const query = `
+      UPDATE usuarios 
+      SET password_hash = $2
+      WHERE id = $1;
+    `;
+    await db.query(query, [id, passwordHashed]);
   }
 }
