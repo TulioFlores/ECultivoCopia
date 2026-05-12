@@ -20,6 +20,7 @@ export default function PreferencesSection() {
       const response = await fetch('/api/dispositivos/led', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({
           estado: nuevoEstado,
           mac_address: macAddressESP32

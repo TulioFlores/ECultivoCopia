@@ -6,7 +6,7 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction):
   const token = req.cookies.token;
 
   if (!token) {
-    res.status(401).json({ message: 'No autorizado: Token no proporcionado' });
+    res.status(401).json({ success: false, mensaje: 'No autorizado: Token no proporcionado' });
     return;
   }
 
@@ -20,6 +20,6 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction):
 
     next();
   } catch (error) {
-    res.status(401).json({ message: 'No autorizado: Token inválido o expirado' });
+    res.status(401).json({ success: false, mensaje: 'No autorizado: Token inválido o expirado' });
   }
 };

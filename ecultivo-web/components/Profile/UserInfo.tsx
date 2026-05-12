@@ -24,6 +24,7 @@ export default function UserInfo({
     apellido_paterno: '',
     apellido_materno: '',
     email: '',
+    password: '',
   });
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error', text: string } | null>(null);
@@ -36,6 +37,7 @@ export default function UserInfo({
         apellido_paterno: initialUser.apellido_paterno || '',
         apellido_materno: initialUser.apellido_materno || '',
         email: initialUser.email,
+        password: '',
       });
     }
   }, [initialUser]);
@@ -68,6 +70,11 @@ export default function UserInfo({
       return;
     }
 
+    if (!formData.password) {
+      setMessage({ type: 'error', text: 'Debes ingresar tu contraseña actual para guardar los cambios.' });
+      return;
+    }
+
     setLoading(true);
     setMessage(null);
     try {
@@ -76,18 +83,20 @@ export default function UserInfo({
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: 'include',
         body: JSON.stringify(formData),
       });
 
       const result = await response.json();
 
-      if (response.ok && result.success) {
-        setUser(result.datos);
-        onUpdate(result.datos);
+      if (response.ok && (result.success || result.id)) {
+        const updatedData = result.datos || result;
+        setUser(updatedData);
+        onUpdate(updatedData);
         setIsEditing(false);
         setMessage({ type: 'success', text: 'Perfil actualizado correctamente' });
       } else {
-        throw new Error(result.mensaje || 'Error al actualizar el perfil');
+        throw new Error(result.mensaje || result.message || 'Error al actualizar el perfil');
       }
     } catch (error: any) {
       setMessage({ type: 'error', text: error.message });
@@ -104,6 +113,7 @@ export default function UserInfo({
         apellido_paterno: user.apellido_paterno || '',
         apellido_materno: user.apellido_materno || '',
         email: user.email,
+        password: '',
       });
     }
     setIsEditing(false);
@@ -205,6 +215,23 @@ export default function UserInfo({
             disabled={!isEditing}
           />
         </div>
+
+        {/* Password Confirmation Field (Only shown when editing) */}
+        {isEditing && (
+          <div className="pt-4 border-t border-outline-subtle mt-4">
+            <label className="label-form mb-2 block font-bold text-brand-dark">Confirmar con Contraseña Actual</label>
+            <p className="text-xs text-content-muted mb-2 italic">Para proteger tu cuenta, ingresa tu contraseña actual para confirmar los cambios.</p>
+            <input
+              name="password"
+              type="password"
+              placeholder="Ingresa tu contraseña"
+              value={formData.password}
+              onChange={handleChange}
+              className="input-field w-full border-brand-main focus:ring-brand-main"
+              required
+            />
+          </div>
+        )}
       </div>
     </div>
   );

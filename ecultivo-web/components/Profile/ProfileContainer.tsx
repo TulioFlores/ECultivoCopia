@@ -26,6 +26,7 @@ export default function ProfileContainer() {
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: 'include',
       });
 
       if (!response.ok) {
@@ -33,10 +34,10 @@ export default function ProfileContainer() {
       }
 
       const result = await response.json();
-      if (result.success) {
-        setUser(result.datos);
+      if (result.success || result.id) {
+        setUser(result.datos || result);
       } else {
-        throw new Error(result.mensaje || 'Error al recuperar el perfil');
+        throw new Error(result.mensaje || result.message || 'Error al recuperar el perfil');
       }
     } catch (err: any) {
       setError(err.message);

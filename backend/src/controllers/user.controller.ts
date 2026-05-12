@@ -92,10 +92,23 @@ export const actualizarPerfil = async (req: Request, res: Response): Promise<voi
       return;
     }
 
-    const { nombre, apellido_paterno, apellido_materno, email } = req.body;
+    const { nombre, apellido_paterno, apellido_materno, email, password } = req.body;
 
-    if (!nombre || !email) {
-      res.status(400).json({ success: false, mensaje: 'El nombre y correo son obligatorios' });
+    if (!nombre || !email || !password) {
+      res.status(400).json({ success: false, mensaje: 'El nombre, correo y contraseña son obligatorios' });
+      return;
+    }
+
+    // Verificar contraseña actual
+    const usuarioFull = await UserModel.buscarPorIdFull(userId);
+    if (!usuarioFull) {
+      res.status(404).json({ success: false, mensaje: 'Usuario no encontrado' });
+      return;
+    }
+
+    const passwordMatch = await bcrypt.compare(password, usuarioFull.password_hash);
+    if (!passwordMatch) {
+      res.status(401).json({ success: false, mensaje: 'La contraseña es incorrecta' });
       return;
     }
 
