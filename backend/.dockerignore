@@ -3,3 +3,7 @@ npm-debug.log
 .env
 Dockerfile
 .git
+.pnpm-store
+SmartEcultivo
+uploads
+dist
