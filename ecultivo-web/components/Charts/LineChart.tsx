@@ -39,10 +39,13 @@ export const LineChart = ({
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       return (
-        // Usamos las clases de Tailwind conectadas a tus variables semánticas
-        <div className="bg-tooltip-bg px-3 py-2 rounded-lg items-center justify-center shadow-md border border-outline-subtle transition-colors">
-          <p className="text-tooltip-text text-xs font-bold m-0">
-            {payload[0].value}{suffix}
+        <div className="bg-tooltip-bg px-4 py-3 rounded-xl shadow-xl border border-outline-subtle backdrop-blur-sm transition-all animate-in fade-in zoom-in duration-200">
+          <p className="text-white opacity-60 text-[10px] font-medium uppercase tracking-wider mb-1">
+            {payload[0].payload.label}
+          </p>
+          <p className="text-white text-lg font-bold m-0 flex items-baseline gap-1">
+            {payload[0].value}
+            <span className="text-xs font-normal opacity-70">{suffix}</span>
           </p>
         </div>
       );
@@ -51,52 +54,38 @@ export const LineChart = ({
   };
 
   return (
-    <div className="w-full overflow-x-auto overflow-y-hidden no-scrollbar pb-2">
-      <div style={{ minWidth: minChartWidth, height: 200 }}>
+    <div className="w-full overflow-hidden">
+      <div style={{ width: '100%', height: 200 }}>
         <ResponsiveContainer width="100%" height="100%">
           
           <AreaChart
             data={data}
-            margin={{ top: 20, right: 10, left: -20, bottom: 0 }}
+            margin={{ top: 10, right: 0, left: 0, bottom: 10 }}
           >
             {/* --- DEGRADADO ADAPTATIVO --- */}
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor={color} stopOpacity={0.2} />
-                {/* Se difumina hacia el color de la tarjeta (surface) */}
-                <stop offset="95%" stopColor="var(--color-surface)" stopOpacity={0} />
+                <stop offset="5%" stopColor={color} stopOpacity={0.3} />
+                <stop offset="95%" stopColor={color} stopOpacity={0} />
               </linearGradient>
             </defs>
 
-            {/* Cuadrícula semántica */}
+            {/* Cuadrícula semántica (opcionalmente oculta si quieres minimalismo total) */}
             <CartesianGrid 
               strokeDasharray="3 3" 
               vertical={false} 
               stroke="var(--color-outline-subtle)" 
+              opacity={0.3}
             />
             
-            {/* Ejes semánticos */}
-            <XAxis 
-              dataKey="label" 
-              axisLine={false} 
-              tickLine={false} 
-              tick={{ fill: 'var(--color-content-muted)', fontSize: 10 }}
-              dy={10} 
-            />
-            
-            <YAxis 
-              axisLine={false} 
-              tickLine={false} 
-              tick={{ fill: 'var(--color-content-muted)', fontSize: 10 }}
-              domain={[0, maxValue]} 
-              tickCount={ticksCount} 
-              tickFormatter={(val) => `${val}${suffix}`} 
-            />
+            {/* Ejes ocultos para minimalismo */}
+            <XAxis dataKey="label" hide={true} />
+            <YAxis hide={true} domain={[0, maxValue]} />
             
             {/* Tooltip con puntero semántico */}
             <Tooltip 
               content={<CustomTooltip />} 
-              cursor={{ stroke: 'var(--color-outline-strong)', strokeWidth: 2 }} 
+              cursor={{ stroke: color, strokeWidth: 1, strokeDasharray: '4 4' }} 
             />
             
             {/* --- ÁREA PRINCIPAL --- */}
