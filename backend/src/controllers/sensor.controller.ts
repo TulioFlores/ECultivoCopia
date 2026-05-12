@@ -31,6 +31,10 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
       { nombre: 'Intensidad Lumínica', valor: perfil.luz, unidad_medida: 'lux' },
       { nombre: 'Detección de Lluvia', valor: perfil.lluvia, unidad_medida: '%' },
       { nombre: 'Sensor de Gas (Calidad del Aire)', valor: perfil.gas, unidad_medida: 'ppm' },
+      { nombre: 'Nivel de pH', valor: perfil.ph, unidad_medida: 'pH' },
+      { nombre: 'Nitrógeno (N)', valor: perfil.nitrogeno, unidad_medida: 'mg/kg' },
+      { nombre: 'Fósforo (P)', valor: perfil.fosforo, unidad_medida: 'mg/kg' },
+      { nombre: 'Potasio (K)', valor: perfil.potasio, unidad_medida: 'mg/kg' },
       { nombre: 'Conductividad Eléctrica', valor: perfil.conductividad, unidad_medida: 'us/cm' },
       { nombre: 'Salinidad', valor: perfil.salinidad, unidad_medida: 'ppm' }
     ].filter(s => s.valor !== null && s.valor !== undefined);
@@ -50,7 +54,7 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
   }
 };
 
-export const getGraficaPromedios = async (req: Request, res: Response): Promise<void> => {
+export const getGraficaPromedios = async (req: Request, res: Response): Promise<any> => {
   try {
     // 1. Extraemos la MAC y el código del sensor de la URL
     const { macAddress, codigoSensor } = req.params;
@@ -77,6 +81,10 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
       'TEMP_AIRE': 'temp_aire',
       'LLUVIA': 'lluvia',
       'GAS': 'gas',
+      'PH': 'ph',
+      'NITROGENO': 'nitrogeno',
+      'FOSFORO': 'fosforo',
+      'POTASIO': 'potasio',
       'CONDUCTIVIDAD': 'conductividad',
       'SALINIDAD': 'salinidad'
     };

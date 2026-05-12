@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Thermometer, CloudRain, Droplets, Sun, Activity, Wind, Cpu, Cloud, Loader2, CloudOff, Zap, Waves } from 'lucide-react';
+import { Thermometer, CloudRain, Droplets, Sun, Activity, Wind, Cpu, Cloud, Loader2, CloudOff, Zap, Waves, FlaskConical, Beaker, Microscope, CircleDot } from 'lucide-react';
 import { SensorCard } from './SensorCard';
 import { getSocket } from '@/lib/socket';
 
@@ -16,7 +16,11 @@ const SOCKET_TO_NAME: Record<string, string> = {
   lluvia: 'Detección de Lluvia',
   gas: 'Sensor de Gas (Calidad del Aire)',
   conductividad: 'Conductividad Eléctrica',
-  salinidad: 'Salinidad'
+  salinidad: 'Salinidad',
+  ph: 'Nivel de pH',
+  nitrogeno: 'Nitrógeno (N)',
+  fosforo: 'Fósforo (P)',
+  potasio: 'Potasio (K)'
 };
 
 // Las clases ahora usan directamente los nombres definidos en tu @theme
@@ -30,6 +34,10 @@ const SENSOR_STYLES: Record<string, { icon: React.ElementType; colorClass: strin
   'Sensor de Gas (Calidad del Aire)': { icon: Wind, colorClass: 'text-sensor-gas-icon', bgClass: 'bg-sensor-gas-bg' },
   'Conductividad Eléctrica': { icon: Zap, colorClass: 'text-sensor-conductivity-icon', bgClass: 'bg-sensor-conductivity-bg' },
   'Salinidad': { icon: Waves, colorClass: 'text-sensor-salinity-icon', bgClass: 'bg-sensor-salinity-bg' },
+  'Nivel de pH': { icon: FlaskConical, colorClass: 'text-sensor-ph-icon', bgClass: 'bg-sensor-ph-bg' },
+  'Nitrógeno (N)': { icon: Beaker, colorClass: 'text-sensor-n-icon', bgClass: 'bg-sensor-n-bg' },
+  'Fósforo (P)': { icon: Microscope, colorClass: 'text-sensor-p-icon', bgClass: 'bg-sensor-p-bg' },
+  'Potasio (K)': { icon: CircleDot, colorClass: 'text-sensor-k-icon', bgClass: 'bg-sensor-k-bg' },
 };
 
 

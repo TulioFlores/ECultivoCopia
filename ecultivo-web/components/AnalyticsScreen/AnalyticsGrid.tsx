@@ -10,6 +10,8 @@ import { RainDetection } from './RainDetection';
 import { GasQuality } from './GasQuality';
 import { ConductividadCard } from './ConductividadCard';
 import { SalinidadCard } from './SalinidadCard';
+import { SoilChemicalCard } from './SoilChemicalCard';
+import { FlaskConical, Beaker, Microscope, CircleDot } from 'lucide-react';
 import { TimeRangeOption } from './RangoTiempo';
 
 interface AnalyticsGridProps {
@@ -29,6 +31,64 @@ export const AnalyticsGrid = ({ macAddress, rango }: AnalyticsGridProps) => {
       <GasQuality macAddress={macAddress} rango={rango} />
       <ConductividadCard macAddress={macAddress} rango={rango} />
       <SalinidadCard macAddress={macAddress} rango={rango} />
+      
+      {/* Sensores Químicos del Suelo */}
+      <SoilChemicalCard 
+        macAddress={macAddress} 
+        sensorCode="PH" 
+        label="Nivel de pH" 
+        unit="pH" 
+        icon={FlaskConical} 
+        socketProp="ph" 
+        colorVar="var(--color-sensor-ph-icon)" 
+        bgVar="bg-sensor-ph-bg" 
+        iconColorVar="text-sensor-ph-icon"
+        maxVal={14}
+        stepVal={2}
+        rango={rango}
+      />
+      <SoilChemicalCard 
+        macAddress={macAddress} 
+        sensorCode="NITROGENO" 
+        label="Nitrógeno (N)" 
+        unit="mg/kg" 
+        icon={Beaker} 
+        socketProp="nitrogeno" 
+        colorVar="var(--color-sensor-n-icon)" 
+        bgVar="bg-sensor-n-bg" 
+        iconColorVar="text-sensor-n-icon"
+        maxVal={100}
+        stepVal={20}
+        rango={rango}
+      />
+      <SoilChemicalCard 
+        macAddress={macAddress} 
+        sensorCode="FOSFORO" 
+        label="Fósforo (P)" 
+        unit="mg/kg" 
+        icon={Microscope} 
+        socketProp="fosforo" 
+        colorVar="var(--color-sensor-p-icon)" 
+        bgVar="bg-sensor-p-bg" 
+        iconColorVar="text-sensor-p-icon"
+        maxVal={100}
+        stepVal={20}
+        rango={rango}
+      />
+      <SoilChemicalCard 
+        macAddress={macAddress} 
+        sensorCode="POTASIO" 
+        label="Potasio (K)" 
+        unit="mg/kg" 
+        icon={CircleDot} 
+        socketProp="potasio" 
+        colorVar="var(--color-sensor-k-icon)" 
+        bgVar="bg-sensor-k-bg" 
+        iconColorVar="text-sensor-k-icon"
+        maxVal={250}
+        stepVal={50}
+        rango={rango}
+      />
     </div>
   );
 };

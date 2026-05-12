@@ -64,6 +64,14 @@
   --color-sensor-conductivity-icon: #F9A825;
   --color-sensor-salinity-bg: #E0F7FA;
   --color-sensor-salinity-icon: #00838F;
+  --color-sensor-ph-bg: #F3E5F5;
+  --color-sensor-ph-icon: #8E24AA;
+  --color-sensor-n-bg: #E8EAF6;
+  --color-sensor-n-icon: #3949AB;
+  --color-sensor-p-bg: #FBE9E7;
+  --color-sensor-p-icon: #D84315;
+  --color-sensor-k-bg: #EFEBE9;
+  --color-sensor-k-icon: #5D4037;
 
   --color-tech-wifi-bg: #EFF6FF;
   --color-tech-wifi-icon: #3B82F6;
