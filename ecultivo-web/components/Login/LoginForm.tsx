@@ -6,6 +6,8 @@ import { Input } from '../UI/Input';
 import { PasswordField } from '../UI/PasswordField';
 import { Button } from '../UI/Button';
 import { Alert } from '../UI/Alert';
+import Link from 'next/link';
+
 
 export default function LoginForm({ 
   onEmailFocus, 
@@ -103,9 +105,9 @@ export default function LoginForm({
             Recuérdame
           </label>
         </div>
-        <a href="#" className="text-sm link-brand">
+        <Link href="/forgot-password" className="text-sm link-brand">
           ¿Olvidaste tu contraseña?
-        </a>
+        </Link>
       </div>
 
       <Button type="submit" isLoading={isLoading} loadingText="Iniciando sesión...">
@@ -115,9 +117,9 @@ export default function LoginForm({
       <div className="text-center">
         <p className="text-sm text-content-main">
           ¿No tienes una cuenta?{' '}
-          <a href="/signup" className="link-brand">
+          <Link href="/signup" className="link-brand">
             Crear una cuenta
-          </a>
+          </Link>
         </p>
       </div>
     </form>

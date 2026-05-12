@@ -3,6 +3,7 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { UserModel } from '../models/User.model.js';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
+import { sendPasswordResetEmail } from '../services/mailer.service.js';
 
 export const loginUsuario = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -63,6 +64,70 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
 
   } catch (error) {
     console.error('Error en el login:', error);
+    res.status(500).json({ message: 'Error interno del servidor' });
+  }
+};
+
+export const solicitarCambioPassword = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { email } = req.body;
+    const user = await UserModel.buscarPorCorreo(email);
+    if (!user) {
+      res.status(200).json({ message: 'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.' });
+      return;
+    }
+    const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
+    const token = jwt.sign({ id: user.id, email: user.email, type: 'reset' }, secret, { expiresIn: '1h' });
+    await sendPasswordResetEmail(user.email, user.nombre, token);
+    res.status(200).json({ message: 'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.' });
+  } catch (error) {
+    console.error('Error en solicitarCambioPassword:', error);
+    res.status(500).json({ message: 'Error interno del servidor' });
+  }
+};
+
+export const restablecerPassword = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { token, newPassword } = req.body;
+    if (!token || !newPassword) {
+      res.status(400).json({ message: 'Token y nueva contraseña son requeridos' });
+      return;
+    }
+    const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
+    let decoded: any;
+    try {
+      decoded = jwt.verify(token, secret);
+    } catch (err) {
+      res.status(401).json({ message: 'Enlace inválido o expirado' });
+      return;
+    }
+    if (decoded.type !== 'reset') {
+      res.status(401).json({ message: 'Token inválido' });
+      return;
+    }
+
+    // Validar seguridad de la nueva contraseña (igual que en registro)
+    const isValidPassword = (password: string): boolean => {
+      if (password.length < 10) return false;
+      if (!/[A-Z]/.test(password)) return false;
+      if (!/[a-z]/.test(password)) return false;
+      if (!/[0-9]/.test(password)) return false;
+      if (!/[^A-Za-z0-9]/.test(password)) return false;
+      if (/(.)\1{3,}/.test(password)) return false;
+      return true;
+    };
+
+    if (!isValidPassword(newPassword)) {
+      res.status(400).json({ message: 'La nueva contraseña no cumple con los requisitos de seguridad' });
+      return;
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    const passwordHashed = await bcrypt.hash(newPassword, salt);
+    await UserModel.actualizarPassword(decoded.id, passwordHashed);
+    res.status(200).json({ message: 'Contraseña actualizada exitosamente' });
+  } catch (error) {
+    console.error('Error en restablecerPassword:', error);
     res.status(500).json({ message: 'Error interno del servidor' });
   }
 };
