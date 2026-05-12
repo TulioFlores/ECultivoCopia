@@ -3,6 +3,7 @@ import type { SensorData } from '../types/index.js';
 import { getIO } from '../socket.js';
 import axios from 'axios';
 import mqttClient from '../config/mqtt.js';
+import { DispositivoModel } from '../models/Dispositivo.model.js';
 
 const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://ml_service:8000';
 
@@ -53,12 +54,16 @@ export const procesarMediciones = async (data: SensorData) => {
         conductividad ?? null,
         salinidad ?? null
     ]);
+    
+    // 3. Actualizar última conexión del dispositivo
+    await DispositivoModel.actualizarConexion(dispositivo_id);
 
     // 3. Emisión en tiempo real de datos crudos
     const io = getIO();
     try {
         const realTimeData = {
             tiempo: new Date().toISOString(),
+            ultima_conexion: new Date().toISOString(), // Enviamos el timestamp actual como online
             ...sensores,
             mac_address: mac_oficial
         };

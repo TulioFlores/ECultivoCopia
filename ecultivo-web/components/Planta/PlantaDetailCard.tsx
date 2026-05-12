@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { StatusBanner } from './StatusBanner';
 import { PlantaImageHandler } from './PlantaImageHandler';
+import { getSocket } from '@/lib/socket';
 
 interface PlantDetailCardProps {
 
@@ -87,6 +88,29 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
     }
   }, [usuarioId, dispositivoId]);
 
+  // Suscribirse a actualizaciones en tiempo real para el estado de conexión
+  useEffect(() => {
+    if (!plantData?.mac_address) return;
+
+    const socket = getSocket();
+    socket.emit('join-device', plantData.mac_address);
+
+    const handleNewMeasurement = (data: any) => {
+      if (data.mac_address === plantData.mac_address) {
+        setPlantData((prev: any) => ({
+          ...prev,
+          ultima_conexion: data.ultima_conexion || new Date().toISOString()
+        }));
+      }
+    };
+
+    socket.on('new-measurement', handleNewMeasurement);
+
+    return () => {
+      socket.off('new-measurement', handleNewMeasurement);
+    };
+  }, [plantData?.mac_address]);
+
   // Vistas de Carga y Error usando colores semánticos (surface, muted, brand)
   if (isLoading) {
     return (
@@ -120,10 +144,33 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
       />
 
       {/* 2. Título (Alias) y Especie */}
-      <div className="mb-5">
-        <h2 className="text-xl font-bold text-content-main mb-1 truncate">
-          {plantData.alias}
-        </h2>
+      <div className="mb-5 relative">
+        <div className="flex justify-between items-start">
+          <h2 className="text-xl font-bold text-content-main mb-1 truncate pr-2">
+            {plantData.alias}
+          </h2>
+          {/* Indicador de Conexión */}
+          <div className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-surface border border-outline-subtle shadow-sm shrink-0">
+            <span className={`w-2 h-2 rounded-full ${
+              (() => {
+                if (!plantData.ultima_conexion) return 'bg-gray-400';
+                const lastSeen = new Date(plantData.ultima_conexion).getTime();
+                const now = new Date().getTime();
+                const diffMinutes = (now - lastSeen) / 1000 / 60;
+                return diffMinutes < 5 ? 'bg-green-500 animate-pulse' : 'bg-gray-400';
+              })()
+            }`} />
+            <span className="text-[10px] font-bold text-content-muted uppercase tracking-wider">
+              {(() => {
+                if (!plantData.ultima_conexion) return 'Desconectado';
+                const lastSeen = new Date(plantData.ultima_conexion).getTime();
+                const now = new Date().getTime();
+                const diffMinutes = (now - lastSeen) / 1000 / 60;
+                return diffMinutes < 5 ? 'En Línea' : 'Desconectado';
+              })()}
+            </span>
+          </div>
+        </div>
         <div className="flex items-center text-content-muted">
           <Leaf size={16} className="text-success-main mr-2 shrink-0" />
           <span className="italic text-sm truncate">

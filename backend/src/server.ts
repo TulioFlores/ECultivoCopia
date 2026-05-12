@@ -27,6 +27,20 @@ const httpServer = createServer(app);
 // Inicializar Socket.io
 initSocket(httpServer);
 
+// --- Migraciones Rápidas (Asegurar columnas) ---
+const ensureColumns = async () => {
+    try {
+        await db.query(`
+            ALTER TABLE dispositivos 
+            ADD COLUMN IF NOT EXISTS ultima_conexion TIMESTAMPTZ;
+        `);
+        console.log('✅ Base de datos verificada (columna ultima_conexion)');
+    } catch (err) {
+        console.error('⚠️ Error al verificar columnas:', err);
+    }
+};
+ensureColumns();
+
 // --- Middlewares Globales ---
 app.use(cors({
     origin: process.env.FRONTEND_URL || 'http://localhost:3001',
