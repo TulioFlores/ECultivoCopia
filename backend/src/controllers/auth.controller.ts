@@ -9,17 +9,23 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
   try {
     const { email, password } = req.body;
 
+    // 0. Validar campos obligatorios
+    if (!email || !password) {
+      res.status(400).json({ success: false, mensaje: 'El correo y la contraseña son obligatorios' });
+      return;
+    }
+
     // 1. Verificar si el usuario existe
     const user = await UserModel.buscarPorCorreo(email);
     if (!user) {
-      res.status(401).json({ message: 'Credenciales inválidas' });
+      res.status(401).json({ success: false, mensaje: 'Credenciales inválidas' });
       return;
     }
 
     // 2. Comparar la contraseña ingresada con el hash de la base de datos
     const isMatch = await bcrypt.compare(password, user.password_hash);
     if (!isMatch) {
-      res.status(401).json({ message: 'Credenciales inválidas' });
+      res.status(401).json({ success: false, mensaje: 'Credenciales inválidas' });
       return;
     }
 
@@ -53,7 +59,8 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
 
     // 6. Enviar respuesta al frontend
     res.status(200).json({
-      message: 'Inicio de sesión exitoso',
+      success: true,
+      mensaje: 'Inicio de sesión exitoso',
       user: {
         id: user.id,
         nombre: user.nombre,
@@ -64,7 +71,7 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
 
   } catch (error) {
     console.error('Error en el login:', error);
-    res.status(500).json({ message: 'Error interno del servidor' });
+    res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
   }
 };
 
@@ -73,16 +80,16 @@ export const solicitarCambioPassword = async (req: Request, res: Response): Prom
     const { email } = req.body;
     const user = await UserModel.buscarPorCorreo(email);
     if (!user) {
-      res.status(200).json({ message: 'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.' });
+      res.status(200).json({ success: true, mensaje: 'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.' });
       return;
     }
     const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
     const token = jwt.sign({ id: user.id, email: user.email, type: 'reset' }, secret, { expiresIn: '1h' });
     await sendPasswordResetEmail(user.email, user.nombre, token);
-    res.status(200).json({ message: 'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.' });
+    res.status(200).json({ success: true, mensaje: 'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.' });
   } catch (error) {
     console.error('Error en solicitarCambioPassword:', error);
-    res.status(500).json({ message: 'Error interno del servidor' });
+    res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
   }
 };
 
@@ -90,7 +97,7 @@ export const restablecerPassword = async (req: Request, res: Response): Promise<
   try {
     const { token, newPassword } = req.body;
     if (!token || !newPassword) {
-      res.status(400).json({ message: 'Token y nueva contraseña son requeridos' });
+      res.status(400).json({ success: false, mensaje: 'Token y nueva contraseña son requeridos' });
       return;
     }
     const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
@@ -98,11 +105,11 @@ export const restablecerPassword = async (req: Request, res: Response): Promise<
     try {
       decoded = jwt.verify(token, secret);
     } catch (err) {
-      res.status(401).json({ message: 'Enlace inválido o expirado' });
+      res.status(401).json({ success: false, mensaje: 'Enlace inválido o expirado' });
       return;
     }
     if (decoded.type !== 'reset') {
-      res.status(401).json({ message: 'Token inválido' });
+      res.status(401).json({ success: false, mensaje: 'Token inválido' });
       return;
     }
 
@@ -118,17 +125,17 @@ export const restablecerPassword = async (req: Request, res: Response): Promise<
     };
 
     if (!isValidPassword(newPassword)) {
-      res.status(400).json({ message: 'La nueva contraseña no cumple con los requisitos de seguridad' });
+      res.status(400).json({ success: false, mensaje: 'La nueva contraseña no cumple con los requisitos de seguridad' });
       return;
     }
 
     const salt = await bcrypt.genSalt(10);
     const passwordHashed = await bcrypt.hash(newPassword, salt);
     await UserModel.actualizarPassword(decoded.id, passwordHashed);
-    res.status(200).json({ message: 'Contraseña actualizada exitosamente' });
+    res.status(200).json({ success: true, mensaje: 'Contraseña actualizada exitosamente' });
   } catch (error) {
     console.error('Error en restablecerPassword:', error);
-    res.status(500).json({ message: 'Error interno del servidor' });
+    res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
   }
 };
 
@@ -136,5 +143,5 @@ export const logoutUsuario = (req: Request, res: Response): void => {
   res.clearCookie('token');
   res.clearCookie('usuarioId');
   res.clearCookie('dispositivoId');
-  res.status(200).json({ message: 'Sesión cerrada exitosamente' });
-};
+  res.status(200).json({ success: true, mensaje: 'Sesión cerrada exitosamente' });
+};

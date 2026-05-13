@@ -1,0 +1,27 @@
+import rateLimit from 'express-rate-limit';
+
+// Limitador para el inicio de sesión (prevenir fuerza bruta)
+export const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutos
+    max: 5, // Limitar cada IP a 5 intentos de login por 'window'
+    message: {
+        success: false,
+        mensaje: 'Demasiados intentos de inicio de sesión. Por favor, intenta de nuevo en 15 minutos.'
+    },
+    standardHeaders: true, // Retorna info del límite en los headers 'RateLimit-*'
+    legacyHeaders: false, // Desactiva los headers 'X-RateLimit-*'
+    statusCode: 429, // Código de estado explícito
+});
+
+// Limitador general para otras rutas (opcional, para evitar spam)
+export const apiLimiter = rateLimit({
+    windowMs: 1 * 60 * 1000, // 1 minuto
+    max: 100, // 100 peticiones por minuto
+    message: {
+        success: false,
+        mensaje: 'Demasiadas peticiones desde esta IP, por favor intenta más tarde.'
+    },
+    standardHeaders: true,
+    legacyHeaders: false,
+    statusCode: 429,
+});

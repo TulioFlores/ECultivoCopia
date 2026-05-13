@@ -44,7 +44,12 @@ export default function LoginForm({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || 'Error al iniciar sesión');
+        // Si es un error del servidor (500), mostramos un mensaje genérico
+        if (response.status === 500) {
+          throw new Error('Lo sentimos, hubo un problema en el servidor. Inténtalo más tarde.');
+        }
+        // Para errores 400, 401, etc., usamos el mensaje que viene del backend
+        throw new Error(data.mensaje || 'Error al iniciar sesión');
       }
 
       localStorage.setItem('user', JSON.stringify(data.user));
