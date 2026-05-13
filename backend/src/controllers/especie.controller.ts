@@ -8,7 +8,8 @@ export const crearEspecie = async (req: Request, res: Response): Promise<void> =
     // Validación básica: asegurarnos de que al menos manden los nombres
     if (!datos.nombre_cientifico || !datos.nombre_comun) {
       res.status(400).json({ 
-        error: 'Los campos nombre_cientifico y nombre_comun son obligatorios' 
+        success: false,
+        mensaje: 'Los campos nombre_cientifico y nombre_comun son obligatorios' 
       });
       return;
     }
@@ -17,6 +18,7 @@ export const crearEspecie = async (req: Request, res: Response): Promise<void> =
     const nuevaEspecie = await EspecieModel.crearEspecie(datos);
 
     res.status(201).json({
+      success: true,
       mensaje: 'Especie registrada con éxito',
       datos: nuevaEspecie
     });
@@ -24,7 +26,8 @@ export const crearEspecie = async (req: Request, res: Response): Promise<void> =
   } catch (error) {
     console.error('Error al crear la especie:', error);
     res.status(500).json({ 
-      error: 'Error interno del servidor al registrar la especie' 
+      success: false,
+      mensaje: 'Error interno del servidor al registrar la especie' 
     });
   }
 };
@@ -34,18 +37,19 @@ export const buscarEspecie = async (req: Request, res: Response): Promise<void> 
     const { nombre } = req.query;
 
     if (!nombre) {
-      res.status(400).json({ error: 'Falta el parámetro nombre' });
+      res.status(400).json({ success: false, mensaje: 'Falta el parámetro nombre' });
       return;
     }
 
     const especies = await EspecieModel.sugerirEspecies(nombre as string);
 
     res.status(200).json({
+      success: true,
       datos: especies
     });
 
   } catch (error) {
     console.error('Error al buscar especie:', error);
-    res.status(500).json({ error: 'Error interno del servidor' });
+    res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
   }
 };

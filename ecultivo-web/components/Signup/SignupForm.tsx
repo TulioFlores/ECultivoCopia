@@ -78,11 +78,14 @@ export default function SignupForm() {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
+        if (response.status === 500) {
+          throw new Error('Hubo un problema en el servidor. Inténtalo más tarde.');
+        }
         throw new Error(data.mensaje || 'Error al crear la cuenta');
       }
 
-      setSuccessMessage('¡Cuenta creada exitosamente! Redirigiendo al login...');
-      setTimeout(() => router.push('/login'), 2000);
+      setSuccessMessage(data.mensaje || '¡Solicitud procesada! Revisa tu correo.');
+      setTimeout(() => router.push('/login'), 4000);
     } catch (err: any) {
       setError(err.message || 'Hubo un error de conexión');
     } finally {

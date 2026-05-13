@@ -7,13 +7,13 @@ export const chatWithAI = async (req: Request, res: Response): Promise<void> => 
     const user = (req as any).user; // Obtenido del authMiddleware
 
     if (!message) {
-      res.status(400).json({ message: 'El mensaje es requerido' });
+      res.status(400).json({ success: false, mensaje: 'El mensaje es requerido' });
       return;
     }
 
     const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
-      res.status(500).json({ message: 'Error de configuración: API Key no encontrada' });
+      res.status(500).json({ success: false, mensaje: 'Error de configuración: API Key no encontrada' });
       return;
     }
 
@@ -66,8 +66,6 @@ ${plantContext}
       { role: "user", content: message }
     ];
 
-
-
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -85,10 +83,10 @@ ${plantContext}
     const data = await response.json();
 
     if (!response.ok) {
-      // Manejo específico de Rate Limit
       if (response.status === 429) {
         res.status(429).json({ 
-          message: '¡Vaya! He estado atendiendo a muchos agricultores a la vez. 🐝 Dame unos 10 segundos para recuperar el aliento y vuelve a intentarlo.' 
+          success: false,
+          mensaje: '¡Vaya! He estado atendiendo a muchos agricultores a la vez. 🐝 Dame unos 10 segundos para recuperar el aliento y vuelve a intentarlo.' 
         });
         return;
       }
@@ -98,16 +96,16 @@ ${plantContext}
     const aiResponse = data.choices[0].message.content;
 
     res.status(200).json({
+      success: true,
       response: aiResponse,
       timestamp: new Date()
     });
 
   } catch (error: any) {
     console.error('Error in AI Chat:', error);
-    // No enviamos el error técnico al frontend, solo un mensaje genérico
     res.status(500).json({ 
-      message: 'Lo siento, BeeHelper tuvo un pequeño tropiezo tecnológico. Inténtalo de nuevo en un momento. 🌿' 
+      success: false,
+      mensaje: 'Lo siento, BeeHelper tuvo un pequeño tropiezo tecnológico. Inténtalo de nuevo en un momento. 🌿' 
     });
   }
 };
-

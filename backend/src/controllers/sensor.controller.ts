@@ -8,7 +8,8 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
 
     if (!usuario_id || !dispositivo_id) {
       return res.status(400).json({
-        error: 'Faltan parámetros requeridos (usuario_id o dispositivo_id)'
+        success: false,
+        mensaje: 'Faltan parámetros requeridos (usuario_id o dispositivo_id)'
       });
     }
 
@@ -17,6 +18,7 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
 
     if (!perfil) {
       return res.status(200).json({
+        success: true,
         mensaje: 'Sin lecturas recientes',
         datos: []
       });
@@ -40,6 +42,7 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
     ].filter(s => s.valor !== null && s.valor !== undefined);
 
     return res.status(200).json({
+      success: true,
       mensaje: 'Últimas lecturas recuperadas con éxito',
       datos: datosMapeados,
       mac_address: perfil.mac_address
@@ -49,7 +52,8 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Error obteniendo últimas lecturas:', error);
     return res.status(500).json({
-      error: 'Error interno del servidor'
+      success: false,
+      mensaje: 'Error interno del servidor'
     });
   }
 };

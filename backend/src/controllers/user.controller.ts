@@ -59,7 +59,12 @@ export const registrarUsuario = async (req: Request, res: Response): Promise<voi
 
     const usuarioExistente = await UserModel.buscarPorCorreo(email);
     if (usuarioExistente) {
-      res.status(200).json({ success: true, mensaje: 'Si el correo es válido, recibirás instrucciones.' });
+      // Prevención de enumeración: Respondemos igual que si se hubiera creado
+      // En una implementación ideal, enviaríamos un correo al usuario avisando que intentaron registrarse de nuevo
+      res.status(200).json({ 
+        success: true, 
+        mensaje: 'Hemos procesado tu solicitud. Si el correo es válido, recibirás un mensaje con los siguientes pasos.' 
+      });
       return;
     }
 
@@ -77,7 +82,10 @@ export const registrarUsuario = async (req: Request, res: Response): Promise<voi
     // Enviar correo de bienvenida (sin bloquear la respuesta)
     sendWelcomeEmail(email, nombre).catch(err => console.error('Error enviando mail de bienvenida:', err));
 
-    res.status(201).json({ success: true, mensaje: 'Usuario creado exitosamente', datos: nuevoUsuario });
+    res.status(200).json({ 
+      success: true, 
+      mensaje: 'Hemos procesado tu solicitud. Si el correo es válido, recibirás un mensaje con los siguientes pasos.' 
+    });
   } catch (error) {
     console.error('❌ Error registrando usuario:', error);
     res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
