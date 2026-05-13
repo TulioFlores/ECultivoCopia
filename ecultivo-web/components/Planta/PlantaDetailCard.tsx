@@ -44,7 +44,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
       const json = await response.json();
 
       if (!response.ok) {
-        throw new Error(json.error || 'Error al actualizar la imagen');
+        throw new Error(json.mensaje || 'Error al actualizar la imagen');
       }
 
       setPlantData((prev: any) => ({
@@ -72,7 +72,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
         const json = await response.json();
         
         if (!response.ok) {
-          throw new Error(json.error || json.message || json.mensaje || 'Error en la respuesta de la API');
+          throw new Error(json.mensaje || 'Error en la respuesta de la API');
         }
         
         setPlantData(json.datos);

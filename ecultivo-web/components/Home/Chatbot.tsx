@@ -95,7 +95,7 @@ export const Chatbot = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || 'Error al conectar con la IA');
+        throw new Error(data.mensaje || 'Error al conectar con la IA');
       }
 
       const assistantMessage: Message = {

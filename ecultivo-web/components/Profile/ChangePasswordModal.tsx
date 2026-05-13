@@ -64,7 +64,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.mensaje || result.message || 'Error al cambiar la contraseña');
+        throw new Error(result.mensaje || 'Error al cambiar la contraseña');
       }
 
       setSuccess(true);

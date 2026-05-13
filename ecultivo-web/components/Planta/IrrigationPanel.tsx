@@ -22,11 +22,14 @@ export const IrrigationPanel = ({ macAddress }: IrrigationPanelProps) => {
         })
       });
 
-      if (!response.ok) throw new Error('Error al enviar comando');
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.mensaje || 'Error al enviar comando');
+      }
 
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error controlando bomba:", error);
-      alert('No se pudo establecer conexión con el servidor');
+      alert(error.message || 'No se pudo establecer conexión con el servidor');
     } finally {
       setLoadingAction(null);
     }

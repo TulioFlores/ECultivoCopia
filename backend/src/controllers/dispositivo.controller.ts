@@ -164,8 +164,17 @@ export const registrarDispositivo = async (req: Request, res: Response) => {
       datos: nuevoDispositivo
     });
 
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error en registrarDispositivo:', error);
+
+    // Manejar error de MAC duplicada (Unique Constraint en PostgreSQL)
+    if (error.code === '23505') {
+      return res.status(409).json({
+        success: false,
+        mensaje: 'Este dispositivo (MAC Address) ya se encuentra registrado en el sistema.'
+      });
+    }
+
     return res.status(500).json({ success: false, mensaje: 'Error interno al registrar la planta' });
   }
 };
@@ -209,5 +218,55 @@ export const actualizarImagenDispositivo = async (req: Request, res: Response) =
   } catch (error) {
     console.error('Error en actualizarImagenDispositivo:', error);
     return res.status(500).json({ success: false, mensaje: 'Error interno del servidor al actualizar la imagen' });
+  }
+};
+
+export const actualizarAliasDispositivo = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const { nuevoAlias } = req.body;
+    const usuario_id = (req as any).user.id;
+
+    if (!nuevoAlias) {
+      return res.status(400).json({ success: false, mensaje: 'El nuevo alias es obligatorio' });
+    }
+
+    const dispositivo = await DispositivoModel.actualizarAlias(id as string, usuario_id, nuevoAlias);
+
+    if (!dispositivo) {
+      return res.status(404).json({ success: false, mensaje: 'Dispositivo no encontrado o no tienes permisos' });
+    }
+
+    return res.status(200).json({
+      success: true,
+      mensaje: 'Alias actualizado exitosamente',
+      datos: dispositivo
+    });
+
+  } catch (error) {
+    console.error('Error en actualizarAliasDispositivo:', error);
+    return res.status(500).json({ success: false, mensaje: 'Error interno al actualizar el alias' });
+  }
+};
+
+export const eliminarDispositivo = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const usuario_id = (req as any).user.id;
+
+    const dispositivo = await DispositivoModel.eliminar(id as string, usuario_id);
+
+    if (!dispositivo) {
+      return res.status(404).json({ success: false, mensaje: 'Dispositivo no encontrado o no tienes permisos' });
+    }
+
+    return res.status(200).json({
+      success: true,
+      mensaje: 'Dispositivo eliminado exitosamente'
+    });
+
+  } catch (error) {
+    console.error('Error en eliminarDispositivo:', error);
+    return res.status(500).json({ success: false, mensaje: 'Error interno al eliminar el dispositivo' });
   }
 };

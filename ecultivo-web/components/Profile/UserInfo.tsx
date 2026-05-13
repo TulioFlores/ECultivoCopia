@@ -96,7 +96,7 @@ export default function UserInfo({
         setIsEditing(false);
         setMessage({ type: 'success', text: 'Perfil actualizado correctamente' });
       } else {
-        throw new Error(result.mensaje || result.message || 'Error al actualizar el perfil');
+        throw new Error(result.mensaje || 'Error al actualizar el perfil');
       }
     } catch (error: any) {
       setMessage({ type: 'error', text: error.message });

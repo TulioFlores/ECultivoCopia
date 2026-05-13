@@ -115,7 +115,7 @@ export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; on
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.error || 'Error al registrar la planta');
+        throw new Error(errorData.mensaje || 'Error al registrar la planta');
       }
 
       const result = await response.json();

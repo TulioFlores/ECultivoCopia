@@ -79,5 +79,29 @@ export class DispositivoModel {
     const query = `UPDATE dispositivos SET ultima_conexion = NOW() WHERE id = $1;`;
     await db.query(query, [id]);
   }
+
+  // Actualizar alias de un dispositivo
+  static async actualizarAlias(id: string | number, usuario_id: string | number, nuevoAlias: string) {
+    const query = `
+      UPDATE dispositivos 
+      SET alias = $1 
+      WHERE id = $2 AND usuario_id = $3 
+      RETURNING *;
+    `;
+    const resultado = await db.query(query, [nuevoAlias, id, usuario_id]);
+    return resultado.rows[0];
+  }
+
+  // Eliminar un dispositivo (Soft Delete)
+  static async eliminar(id: string | number, usuario_id: string | number) {
+    const query = `
+      UPDATE dispositivos 
+      SET estado_activo = FALSE 
+      WHERE id = $1 AND usuario_id = $2 
+      RETURNING *;
+    `;
+    const resultado = await db.query(query, [id, usuario_id]);
+    return resultado.rows[0];
+  }
 }
 
