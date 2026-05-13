@@ -43,7 +43,7 @@ export const obtenerDetallesDispositivo = async (req: Request, res: Response) =>
 export const listarDispositivos = async (req: Request, res: Response) => {
   try {
     const { usuario_id } = req.params;
-    const dispositivos = await DispositivoModel.listarPorUsuario(usuario_id);
+    const dispositivos = await DispositivoModel.listarPorUsuario(usuario_id as string);
     return res.status(200).json({ success: true, datos: dispositivos });
   } catch (error) {
     console.error('Error en listarDispositivos:', error);
@@ -114,7 +114,7 @@ export const registrarDispositivo = async (req: Request, res: Response) => {
   try {
     const { alias, especie_nombre, nombre_cientifico, mac_address } = req.body;
     const usuario_id = (req as any).user.id;
-    let image_url = null;
+    let image_url: string | undefined = undefined;
 
     if (!alias || !especie_nombre) {
       return res.status(400).json({ success: false, mensaje: 'Alias y nombre de especie son obligatorios' });
@@ -174,7 +174,7 @@ export const actualizarImagenDispositivo = async (req: Request, res: Response) =
   try {
     const { id } = req.params;
     const usuario_id = (req as any).user.id;
-    let image_url = null;
+    let image_url: string | undefined = undefined;
 
     if (!req.file) {
       return res.status(400).json({ success: false, mensaje: 'No se proporcionó ninguna imagen' });
@@ -194,7 +194,7 @@ export const actualizarImagenDispositivo = async (req: Request, res: Response) =
       } catch (e) { }
     }
 
-    const dispositivo = await DispositivoModel.actualizarImagen(id, usuario_id, image_url);
+    const dispositivo = await DispositivoModel.actualizarImagen(id as string, usuario_id, image_url);
 
     if (!dispositivo) {
       return res.status(404).json({ success: false, mensaje: 'Dispositivo no encontrado o no tienes permisos' });
@@ -209,8 +209,5 @@ export const actualizarImagenDispositivo = async (req: Request, res: Response) =
   } catch (error) {
     console.error('Error en actualizarImagenDispositivo:', error);
     return res.status(500).json({ success: false, mensaje: 'Error interno del servidor al actualizar la imagen' });
-  }
-};
-ar la imagen' });
   }
 };
