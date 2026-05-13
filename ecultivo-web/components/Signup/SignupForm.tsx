@@ -6,6 +6,7 @@ import { Input } from '../UI/Input';
 import { PasswordField } from '../UI/PasswordField';
 import { Button } from '../UI/Button';
 import { Alert } from '../UI/Alert';
+import { Modal } from '../UI/Modal';
 
 export default function SignupForm() {
   const router = useRouter();
@@ -20,7 +21,8 @@ export default function SignupForm() {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
+  const [showModal, setShowModal] = useState(false);
+  const [modalMessage, setModalMessage] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -33,7 +35,6 @@ export default function SignupForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    setSuccessMessage('');
 
     if (formData.password !== formData.confirmPassword) {
       setError('Las contraseñas no coinciden');
@@ -84,8 +85,8 @@ export default function SignupForm() {
         throw new Error(data.mensaje || 'Error al crear la cuenta');
       }
 
-      setSuccessMessage(data.mensaje || '¡Solicitud procesada! Revisa tu correo.');
-      setTimeout(() => router.push('/login'), 4000);
+      setModalMessage(data.mensaje || 'Hemos procesado tu solicitud. Por favor revisa tu correo electrónico.');
+      setShowModal(true);
     } catch (err: any) {
       setError(err.message || 'Hubo un error de conexión');
     } finally {
@@ -95,7 +96,6 @@ export default function SignupForm() {
 
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-4">
-      <Alert message={successMessage} variant="success" />
 
       <Input
         label="Nombre(s)"
@@ -206,6 +206,13 @@ export default function SignupForm() {
           <a href="/login" className="link-brand">Inicia sesión</a>
         </p>
       </div>
+      <Modal 
+        isOpen={showModal} 
+        onClose={() => router.push('/login')} 
+        title="¡Registro Procesado!" 
+        message={modalMessage}
+        buttonText="Ir al Login"
+      />
     </form>
   );
 }
