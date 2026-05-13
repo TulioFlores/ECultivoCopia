@@ -22,6 +22,7 @@ export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; on
     macAddress: '',
     availableNetworks: [] as string[],
   });
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const handleNext = () => {
     setCurrentStep((prev) => prev + 1);
@@ -50,6 +51,51 @@ export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; on
     setBleDevice(device || null);
     setFormData(prev => ({ ...prev, macAddress: mac, availableNetworks: networks }));
     handleNext(); // Ir al paso 4 (WiFi)
+  };
+
+  const handleRefreshNetworks = async () => {
+    if (!bleDevice) return;
+    
+    setIsRefreshing(true);
+    try {
+      console.log('🔄 Refrescando lista de redes (AddPlant)...');
+      const server = bleDevice.gatt?.connected 
+        ? bleDevice.gatt 
+        : await bleDevice.gatt?.connect();
+      
+      if (!server) throw new Error("No se pudo conectar al dispositivo");
+
+      const SERVICE_UUID = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
+      const WIFI_LIST_CHAR_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
+
+      const service = await server.getPrimaryService(SERVICE_UUID.toLowerCase());
+      const wifiCharacteristic = await service.getCharacteristic(WIFI_LIST_CHAR_UUID.toLowerCase());
+      
+      const wifiValue = await wifiCharacteristic.readValue();
+      const decoder = new TextDecoder('utf-8');
+      const rawData = decoder.decode(wifiValue);
+      
+      let networks: string[] = [];
+      if (rawData.includes('|')) {
+        const [_, wifiList] = rawData.split('|');
+        networks = wifiList.split(',').filter(s => s.length > 0);
+      } else {
+        networks = rawData.split(',').filter(s => s.length > 0 && s !== 'Sin redes');
+      }
+
+      setFormData(prev => ({ 
+        ...prev, 
+        availableNetworks: networks,
+        wifiName: networks.length > 0 ? networks[0] : prev.wifiName
+      }));
+      
+      console.log('✅ Redes actualizadas');
+    } catch (error) {
+      console.error('❌ Error al refrescar redes:', error);
+      alert("No se pudieron refrescar las redes.");
+    } finally {
+      setIsRefreshing(false);
+    }
   };
 
   const handleSubmit = async () => {
@@ -188,6 +234,8 @@ export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; on
               availableNetworks={formData.availableNetworks}
               onNext={handleSubmit}
               onBack={handleBack}
+              onRefresh={handleRefreshNetworks}
+              isRefreshing={isRefreshing}
               isLoading={isSubmitting}
             />
           )}

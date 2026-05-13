@@ -12,9 +12,13 @@ interface Step2Props {
   availableNetworks?: string[];
   onNext: () => void;
   onBack: () => void;
+  onRefresh?: () => void;
+  isRefreshing?: boolean;
   isLoading?: boolean;
   isConfigMode?: boolean;
 }
+
+import { RefreshCw } from 'lucide-react';
 
 export default function Step2WiFiConnection({ 
   formData, 
@@ -22,6 +26,8 @@ export default function Step2WiFiConnection({
   availableNetworks = [], 
   onNext, 
   onBack,
+  onRefresh,
+  isRefreshing = false,
   isLoading = false,
   isConfigMode = false
 }: Step2Props) {
@@ -85,9 +91,22 @@ export default function Step2WiFiConnection({
       <div className="space-y-4">
         {/* WiFi Name */}
         <div className="space-y-2">
-          <label style={{ color: 'var(--color-content-main)' }} className="block text-sm font-semibold">
-            Nombre de la Red Wi-Fi *
-          </label>
+          <div className="flex justify-between items-center">
+            <label style={{ color: 'var(--color-content-main)' }} className="block text-sm font-semibold">
+              Nombre de la Red Wi-Fi *
+            </label>
+            {onRefresh && (
+              <button
+                type="button"
+                onClick={onRefresh}
+                disabled={isRefreshing || isLoading}
+                className="flex items-center gap-1.5 text-xs font-bold text-brand-main hover:opacity-80 transition-all disabled:opacity-30"
+              >
+                <RefreshCw size={14} className={isRefreshing ? 'animate-spin' : ''} />
+                {isRefreshing ? 'Buscando...' : 'Refrescar'}
+              </button>
+            )}
+          </div>
           <select
             value={formData.wifiName}
             onChange={(e) => setFormData({ ...formData, wifiName: e.target.value })}

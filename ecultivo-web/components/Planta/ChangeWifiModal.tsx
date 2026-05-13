@@ -22,6 +22,7 @@ export default function ChangeWifiModal({ isOpen, onClose, mode = 'change' }: Ch
     wifiPassword: '',
     availableNetworks: [] as string[],
   });
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   if (!isOpen) return null;
 
@@ -33,6 +34,51 @@ export default function ChangeWifiModal({ isOpen, onClose, mode = 'change' }: Ch
       wifiName: networks.length > 0 ? networks[0] : '' 
     }));
     setStep(2);
+  };
+
+  const handleRefreshNetworks = async () => {
+    if (!bleDevice) return;
+    
+    setIsRefreshing(true);
+    try {
+      console.log('🔄 Refrescando lista de redes...');
+      const server = bleDevice.gatt?.connected 
+        ? bleDevice.gatt 
+        : await bleDevice.gatt?.connect();
+      
+      if (!server) throw new Error("No se pudo conectar al dispositivo");
+
+      const SERVICE_UUID = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
+      const WIFI_LIST_CHAR_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
+
+      const service = await server.getPrimaryService(SERVICE_UUID.toLowerCase());
+      const wifiCharacteristic = await service.getCharacteristic(WIFI_LIST_CHAR_UUID.toLowerCase());
+      
+      const wifiValue = await wifiCharacteristic.readValue();
+      const decoder = new TextDecoder('utf-8');
+      const rawData = decoder.decode(wifiValue);
+      
+      let networks: string[] = [];
+      if (rawData.includes('|')) {
+        const [_, wifiList] = rawData.split('|');
+        networks = wifiList.split(',').filter(s => s.length > 0);
+      } else {
+        networks = rawData.split(',').filter(s => s.length > 0 && s !== 'Sin redes');
+      }
+
+      setFormData(prev => ({ 
+        ...prev, 
+        availableNetworks: networks,
+        wifiName: networks.length > 0 ? networks[0] : prev.wifiName
+      }));
+      
+      console.log('✅ Redes actualizadas');
+    } catch (error) {
+      console.error('❌ Error al refrescar redes:', error);
+      alert("No se pudieron refrescar las redes. Asegúrate de que el dispositivo esté cerca.");
+    } finally {
+      setIsRefreshing(false);
+    }
   };
 
   const handleSendCredentials = async () => {
@@ -113,6 +159,8 @@ export default function ChangeWifiModal({ isOpen, onClose, mode = 'change' }: Ch
               availableNetworks={formData.availableNetworks}
               onNext={handleSendCredentials}
               onBack={() => setStep(1)}
+              onRefresh={handleRefreshNetworks}
+              isRefreshing={isRefreshing}
               isLoading={isSubmitting}
               isConfigMode={true}
             />
