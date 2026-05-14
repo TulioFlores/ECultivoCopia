@@ -17,63 +17,69 @@ class PredictorService:
 
     @classmethod
     def predecir(cls, perfil: PerfilMedicionInput) -> PrediccionOutput:
-        modelo = cls._cargar_modelo("estres_hidrico")
+        modelo = cls._cargar_modelo("modelo") # Cambiado de "estres_hidrico" a "modelo" para coincidir con entrenaminto.py
+        modelo_kmeans = cls._cargar_modelo("kmeans")
 
+        # Features para el modelo de clasificación (RandomForest)
         features = np.array([[
-            perfil.hum_tierra   or 0,
-            perfil.temp_tierra  or 0,
-            perfil.luz          or 0,
-            perfil.lluvia       or 0,
-            perfil.temp_aire    or 0,
-            perfil.hum_aire     or 0,
-            perfil.gas          or 0,
+            perfil.temp_aire if perfil.temp_aire is not None else 25,
+            perfil.hum_aire if perfil.hum_aire is not None else 50,
+            perfil.hum_tierra if perfil.hum_tierra is not None else 50,
+            perfil.ph if perfil.ph is not None else 7.0,
+            perfil.conductividad if perfil.conductividad is not None else 1500, # EC
+            perfil.luz if perfil.luz is not None else 1000,
+            perfil.gas if perfil.gas is not None else 400 # CO2
         ]])
 
         if modelo:
-            features = np.array([[
-                perfil.hum_tierra if perfil.hum_tierra is not None else 50,
-                perfil.temp_tierra if perfil.temp_tierra is not None else 25,
-                perfil.luz if perfil.luz is not None else 1000,
-                perfil.lluvia if perfil.lluvia is not None else 0,
-                perfil.temp_aire if perfil.temp_aire is not None else 25,
-                perfil.hum_aire if perfil.hum_aire is not None else 50,
-                perfil.gas if perfil.gas is not None else 0,
-                perfil.ph if perfil.ph is not None else 7.0,
-                perfil.nitrogeno if perfil.nitrogeno is not None else 20,
-                perfil.fosforo if perfil.fosforo is not None else 20,
-                perfil.potasio if perfil.potasio is not None else 20,
-                perfil.conductividad if perfil.conductividad is not None else 1500,
-                perfil.salinidad if perfil.salinidad is not None else 500
-            ]])
-            prediccion = modelo.predict(features)[0]
-            confianza  = float(modelo.predict_proba(features).max())
+            prediccion_raw = modelo.predict(features)[0]
+            # Si el modelo devuelve un número (label encoding), podrías necesitar un mapeo
+            prediccion = str(prediccion_raw)
+            try:
+                confianza = float(modelo.predict_proba(features).max())
+            except:
+                confianza = 1.0
         else:
-            # Lógica basada en reglas (Heurística) mientras no hay modelo
+            # Lógica basada en reglas (Heurística)
             hum = perfil.hum_tierra if perfil.hum_tierra is not None else 50
-            luz = perfil.luz if perfil.luz is not None else 1000
-            
+            luz = perfil.luz if perfil.luz is not None else 10000
+            ph = perfil.ph if perfil.ph is not None else 6.5
+            gas = perfil.gas if perfil.gas is not None else 400
+
             if hum < 30:
                 prediccion = "estres_hidrico"
             elif hum > 85:
                 prediccion = "exceso_humedad"
-            elif luz < 100:
+            elif luz < 2000:
                 prediccion = "poca_luz"
+            elif ph < 5.5 or ph > 7.5:
+                prediccion = "alerta_ph"
+            elif gas > 2000:
+                prediccion = "alerta_gas"
             else:
                 prediccion = "normal"
-            
-            confianza = 1.0
+            confianza = 0.5
+
+        # Clustering (opcional, para enriquecer la respuesta)
+        grupo = -1
+        if modelo_kmeans:
+            grupo = int(modelo_kmeans.predict(features)[0])
 
         # Mapeo de acciones sugeridas
         acciones = {
-            "estres_hidrico": "Activar riego inmediatamente",
-            "exceso_humedad": "Suspender riego 24h",
-            "poca_luz":       "ENCENDER_LED",
-            "normal":         "APAGAR_LED"
+            "estres_hidrico": "ACTIVAR_RIEGO",
+            "exceso_humedad": "DETENER_RIEGO",
+            "normal":         "DETENER_RIEGO"
         }
+
+        # Si hay clustering, podríamos ajustar la acción o el mensaje
+        accion = acciones.get(prediccion, "MANTENER")
+        if grupo == 0: # Ejemplo: Cluster 0 podría ser 'necesita nutrientes'
+            accion = "REVISAR_NUTRIENTES"
 
         return PrediccionOutput(
             dispositivo_id=perfil.dispositivo_id,
             prediccion=prediccion,
             confianza=confianza,
-            accion_sugerida=acciones.get(prediccion)
+            accion_sugerida=accion
         )

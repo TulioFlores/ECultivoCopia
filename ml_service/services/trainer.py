@@ -7,35 +7,55 @@ from sqlalchemy.orm import Session
 from core.config import settings
 from services.dataset_builder import DatasetBuilder
 
-FEATURES = ["hum_tierra","temp_tierra","luz","lluvia","temp_aire","hum_aire","gas"]
+from sklearn.cluster import KMeans
+
+FEATURES = ["temp_aire", "hum_aire", "hum_tierra", "ph", "conductividad", "luz", "gas"]
 
 class TrainerService:
 
     @staticmethod
     def entrenar(db: Session, dispositivo_id: str):
-        df = DatasetBuilder.build(db, dispositivo_id, dias=90)
-
-        # Solo filas etiquetadas
-        df = df.dropna(subset=["label"])
-
-        if len(df) < 50:
-            print(f"[TRAINER] Dataset insuficiente: {len(df)} filas etiquetadas")
+        # En lugar de usar la base de datos (que tiene datos falsos o incompletos),
+        # buscamos el archivo dataset.csv original que mencionaste en tus scripts.
+        import pandas as pd
+        ruta_csv = Path("ml/dataset.csv")
+        
+        if not ruta_csv.exists():
+            print(f"[TRAINER] Archivo {ruta_csv} no encontrado. Omitiendo reentrenamiento.")
             return
 
-        X = df[FEATURES].fillna(0)
-        y = df["label"]
+        print(f"[TRAINER] Cargando datos reales desde {ruta_csv}...")
+        df = pd.read_csv(ruta_csv)
 
-        X_train, X_test, y_train, y_test = train_test_split(
-            X, y, test_size=0.2, random_state=42
-        )
+        if len(df) < 20:
+            print(f"[TRAINER] Dataset insuficiente en CSV: {len(df)} filas")
+            return
 
-        modelo = RandomForestClassifier(n_estimators=100, random_state=42)
-        modelo.fit(X_train, y_train)
+        # 1. Entrenar Clasificador (Supervisado)
+        if "estado" in df.columns or "label" in df.columns:
+            columna_etiqueta = "estado" if "estado" in df.columns else "label"
+            df_label = df.dropna(subset=[columna_etiqueta])
+        if len(df_label) >= 10:
+            X = df_label[FEATURES].fillna(0)
+            y = df_label["label"]
+            
+            X_train, X_test, y_train, y_test = train_test_split(
+                X, y, test_size=0.2, random_state=42
+            )
 
-        reporte = classification_report(y_test, modelo.predict(X_test))
-        print(f"[TRAINER] Reporte:\n{reporte}")
+            modelo = RandomForestClassifier(n_estimators=100, random_state=42)
+            modelo.fit(X_train, y_train)
 
-        path = Path(settings.MODELS_PATH) / "estres_hidrico.pkl"
-        path.parent.mkdir(exist_ok=True)
-        joblib.dump(modelo, path)
-        print(f"[TRAINER] Modelo guardado en {path}")
+            path = Path(settings.MODELS_PATH) / "modelo.pkl"
+            path.parent.mkdir(exist_ok=True)
+            joblib.dump(modelo, path)
+            print(f"[TRAINER] Modelo Clasificación guardado en {path}")
+
+        # 2. Entrenar Clustering (No Supervisado)
+        X_cluster = df[FEATURES].fillna(0)
+        kmeans = KMeans(n_clusters=3, random_state=42)
+        kmeans.fit(X_cluster)
+        
+        path_km = Path(settings.MODELS_PATH) / "kmeans.pkl"
+        joblib.dump(kmeans, path_km)
+        print(f"[TRAINER] Modelo Clustering guardado en {path_km}")

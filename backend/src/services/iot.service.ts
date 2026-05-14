@@ -8,6 +8,9 @@ import { DispositivoModel } from '../models/Dispositivo.model.js';
 const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://ml_service:8000';
 
 
+// Búfer en memoria para suavizar los datos (Opción A)
+const dataBuffer: Record<string, SensorData[]> = {};
+
 export const procesarMediciones = async (data: SensorData) => {
     const { mac_address, ...sensores } = data;
 
@@ -15,7 +18,7 @@ export const procesarMediciones = async (data: SensorData) => {
         throw new Error("Falta mac_address");
     }
 
-    // 1. Buscar el dispositivo en la BD para obtener su ID y MAC oficial (formateada)
+    // 1. Buscar el dispositivo en la BD para obtener su ID y MAC oficial
     const deviceRes = await db.query(
         'SELECT id, mac_address FROM dispositivos WHERE mac_address = $1',
         [mac_address]
@@ -39,31 +42,19 @@ export const procesarMediciones = async (data: SensorData) => {
     `;
 
     await db.query(insertQuery, [
-        dispositivo_id,
-        hum_tierra ?? null,
-        temp_tierra ?? null,
-        luz ?? null,
-        lluvia ?? null,
-        temp_aire ?? null,
-        hum_aire ?? null,
-        gas ?? null,
-        ph ?? null,
-        nitrogeno ?? null,
-        fosforo ?? null,
-        potasio ?? null,
-        conductividad ?? null,
-        salinidad ?? null
+        dispositivo_id, hum_tierra ?? null, temp_tierra ?? null, luz ?? null, lluvia ?? null,
+        temp_aire ?? null, hum_aire ?? null, gas ?? null, ph ?? null, nitrogeno ?? null,
+        fosforo ?? null, potasio ?? null, conductividad ?? null, salinidad ?? null
     ]);
     
-    // 3. Actualizar última conexión del dispositivo
     await DispositivoModel.actualizarConexion(dispositivo_id);
 
-    // 3. Emisión en tiempo real de datos crudos
+    // 3. Emisión en tiempo real de datos crudos (Para las gráficas del frontend, no los retrasamos)
     const io = getIO();
     try {
         const realTimeData = {
             tiempo: new Date().toISOString(),
-            ultima_conexion: new Date().toISOString(), // Enviamos el timestamp actual como online
+            ultima_conexion: new Date().toISOString(),
             ...sensores,
             mac_address: mac_oficial
         };
@@ -72,62 +63,79 @@ export const procesarMediciones = async (data: SensorData) => {
         console.warn('⚠️ No se pudo emitir por socket:', socketErr);
     }
 
-    // 4. Inferencia con ML y Acciones Automáticas
-    try {
-        const mlResponse = await axios.post(`${ML_SERVICE_URL}/predict/estres`, {
-            dispositivo_id,
-            ...sensores
-        });
+    // --- OPCIÓN A: SUAVIZADO DE DATOS (Promedio Móvil) ---
+    if (!dataBuffer[mac_oficial]) dataBuffer[mac_oficial] = [];
+    dataBuffer[mac_oficial].push(sensores as SensorData);
 
-        const { prediccion, accion_sugerida } = mlResponse.data;
+    // Solo evaluar con IA cada 10 lecturas (aprox 20 segundos) para evitar espasmos
+    if (dataBuffer[mac_oficial].length >= 10) {
+        const lecturas = dataBuffer[mac_oficial];
+        
+        // Calcular promedio de cada sensor
+        const promedios: any = {};
+        const keys = ['temp_aire', 'hum_aire', 'hum_tierra', 'luz', 'gas', 'ph', 'conductividad'];
+        for (const key of keys) {
+            const sum = lecturas.reduce((acc, curr) => acc + (curr[key as keyof SensorData] as number || 0), 0);
+            promedios[key] = sum / lecturas.length;
+        }
 
-        // Mapeo de predicciones a títulos amigables
-        const titulos: Record<string, string> = {
-            'estres_hidrico': 'Alerta: Estrés Hídrico',
-            'exceso_humedad': 'Aviso: Exceso de Humedad',
-            'poca_luz': 'Aviso: Iluminación Insuficiente',
-            'sin_modelo': 'ML: Modelo no entrenado'
-        };
+        // Limpiar el búfer
+        dataBuffer[mac_oficial] = [];
 
-        // Procesar predicción y acciones
-        if (prediccion !== 'sin_modelo') {
-            // A. Notificación vía Socket.io (Solo para estados críticos/inusuales)
-            if (prediccion !== 'normal') {
+        // 4. Inferencia con ML usando los PROMEDIOS suavizados
+        try {
+            const mlResponse = await axios.post(`${ML_SERVICE_URL}/predict/estres`, {
+                dispositivo_id,
+                ...promedios
+            });
+
+            const { prediccion, accion_sugerida } = mlResponse.data;
+
+            // Mapeo de predicciones para todas las alertas
+            const titulos: Record<string, string> = {
+                'estres_hidrico': 'Alerta: Estrés Hídrico',
+                'exceso_humedad': 'Aviso: Exceso de Humedad',
+                'poca_luz': 'Aviso: Iluminación Insuficiente',
+                'alerta_ph': 'Alerta: Nivel de pH Anormal',
+                'alerta_gas': 'Peligro: Gases Detectados',
+                'sin_modelo': 'ML: Modelo no entrenado'
+            };
+
+            if (prediccion !== 'sin_modelo' && prediccion !== 'normal') {
+                // Notificación vía Socket.io
+                let mensajeUi = accion_sugerida || `El sistema reporta: ${prediccion}`;
+                if (prediccion === 'poca_luz') mensajeUi = 'Se recomienda reubicar la planta o encender iluminación artificial.';
+                if (prediccion === 'alerta_ph') mensajeUi = 'El pH está fuera del rango ideal. Revisa los nutrientes.';
+                if (prediccion === 'alerta_gas') mensajeUi = 'Niveles de gas tóxico altos. Ventila el área.';
+
                 io.to(mac_oficial).emit('notification', {
                     title: titulos[prediccion] || 'Notificación de Cultivo',
-                    message: prediccion === 'poca_luz' ? 'La luz es inferior a 100 lux. Encendiendo luces LED...' : (accion_sugerida || `El sistema reporta estado: ${prediccion}`),
-                    type: prediccion === 'estres_hidrico' ? 'error' : 'warning',
+                    message: mensajeUi,
+                    type: prediccion.includes('alerta') || prediccion.includes('estres') ? 'error' : 'warning',
                     timestamp: new Date().toISOString()
                 });
             }
 
-            // B. Acciones Automáticas (MQTT)
-            if (accion_sugerida === 'ENCENDER_LED') {
-                const topic = `cultivo/led/${mac_oficial}`;
-                mqttClient.publish(topic, 'ON', (err) => {
+            // B. Acciones Automáticas (MQTT) - Solo reaccionan a las alertas graves como Riego
+            if (accion_sugerida === 'ACTIVAR_RIEGO') {
+                const topic = `cultivo/bomba/${mac_oficial}`;
+                mqttClient.publish(topic, '{"bomba": "ON"}', (err) => {
                     if (err) console.error('❌ Error enviando MQTT:', err);
-                    else console.log(`💡 Automático: LED ON en ${mac_oficial}`);
+                    else console.log(`💡 Automático: BOMBA ON en ${mac_oficial} (Decisión Suavizada)`);
                 });
-            } else if (accion_sugerida === 'APAGAR_LED') {
-                const topic = `cultivo/led/${mac_oficial}`;
-                mqttClient.publish(topic, 'OFF', (err) => {
+            } else if (accion_sugerida === 'DETENER_RIEGO') {
+                const topic = `cultivo/bomba/${mac_oficial}`;
+                mqttClient.publish(topic, '{"bomba": "OFF"}', (err) => {
                     if (err) console.error('❌ Error enviando MQTT:', err);
-                    else console.log(`🌑 Automático: LED OFF en ${mac_oficial}`);
+                    else console.log(`🌑 Automático: BOMBA OFF en ${mac_oficial}`);
                 });
             }
 
-            if (prediccion !== 'normal') {
-                console.log(`📢 Procesado ML completo para ${mac_oficial}: ${prediccion}`);
-            }
+            console.log(`📢 Procesado ML suavizado para ${mac_oficial}: ${prediccion} (Humedad prom: ${promedios.hum_tierra.toFixed(1)})`);
+
+        } catch (mlErr) {
+            console.error('❌ Error al conectar con ML Service:', (mlErr as Error).message);
         }
-
-
-
-
-
-
-    } catch (mlErr) {
-        console.error('❌ Error al conectar con ML Service:', (mlErr as Error).message);
     }
 
     return { success: true, dispositivo_id };

@@ -4,6 +4,7 @@ import paho.mqtt.client as mqtt
 from core.config import settings
 from core.database import SessionLocal
 from services.predictor import PredictorService
+from services.actuadores import ActuatorService
 from api.schemas.perfil import PerfilMedicionInput
 from sqlalchemy import text
 
@@ -14,9 +15,30 @@ def on_message(client, userdata, message):
         perfil = PerfilMedicionInput(**payload)
         resultado = PredictorService.predecir(perfil)
 
+        db = SessionLocal()
+        
+        # Obtener MAC address para el envío MQTT
+        dispositivo = db.execute(text("SELECT mac_address FROM dispositivos WHERE id = :id"), {"id": str(resultado.dispositivo_id)}).fetchone()
+        
+        if not dispositivo:
+            print(f"[MQTT WORKER] Dispositivo {resultado.dispositivo_id} no encontrado")
+            db.close()
+            return
+
+        mac_address = dispositivo[0]
+
+        # Si hay riesgo alto o una acción sugerida clara, ejecutar actuador
+        if resultado.confianza > 0.70 and resultado.accion_sugerida:
+            ActuatorService.ejecutar_accion(
+                db, 
+                client, 
+                str(resultado.dispositivo_id), 
+                mac_address, 
+                resultado.accion_sugerida
+            )
+
         # Si hay riesgo alto, insertar alerta automáticamente
         if resultado.confianza > 0.85 and resultado.prediccion != "normal":
-            db = SessionLocal()
             db.execute(text("""
                 INSERT INTO alertas 
                     (tiempo_lectura_ref, mensaje, severidad, dispositivo_id, valor_lectura)
@@ -28,12 +50,13 @@ def on_message(client, userdata, message):
                 "confianza": resultado.confianza
             })
             db.commit()
-            db.close()
 
-        print(f"[MQTT WORKER] {resultado.dispositivo_id} → {resultado.prediccion} ({resultado.confianza:.2f})")
+        db.close()
+        print(f"[MQTT WORKER] {resultado.dispositivo_id} ({mac_address}) → {resultado.prediccion} → {resultado.accion_sugerida}")
 
     except Exception as e:
         print(f"[MQTT WORKER] Error: {e}")
+
 
 async def start_mqtt_worker():
     client = mqtt.Client()

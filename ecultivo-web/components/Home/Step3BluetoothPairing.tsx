@@ -51,25 +51,22 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
         throw new Error('No se pudo conectar al servidor GATT tras varios intentos. ¿Está el dispositivo cerca y en modo emparejamiento?');
       }
 
-      console.log('Conexión establecida. Esperando estabilización...');
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      console.log('Conexión establecida. Esperando estabilización (2s)...');
+      await new Promise(resolve => setTimeout(resolve, 2000));
 
       if (!server.connected) {
-        console.log('Se desconectó durante la espera. Reintentando conectar una última vez...');
+        console.log('Se desconectó durante la espera. Reintentando conectar...');
         server = await device.gatt?.connect();
-        server = await device.gatt?.connect();
-
-        // AGREGA ESTO:
         if (!server) throw new Error("No se pudo restablecer la conexión.");
-
       }
 
       console.log('Obteniendo servicio primario:', SERVICE_UUID);
       const service = await server.getPrimaryService(SERVICE_UUID.toLowerCase());
 
+      // --- LECTURA DE WI-FI ---
       console.log('Obteniendo característica de Wi-Fi:', WIFI_LIST_CHAR_UUID);
       const wifiCharacteristic = await service.getCharacteristic(WIFI_LIST_CHAR_UUID.toLowerCase());
-
+      
       console.log('Leyendo valor de Wi-Fi...');
       const wifiValue = await wifiCharacteristic.readValue();
 
@@ -79,8 +76,6 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
       if (wifiValue) {
         const decoder = new TextDecoder('utf-8');
         const rawData = decoder.decode(wifiValue);
-        console.log('Datos BLE recibidos (Wi-Fi):', rawData);
-        // Compatibilidad con el firmware anterior por si acaso
         if (rawData.includes('|')) {
           const [mac, wifiList] = rawData.split('|');
           realMac = mac.trim();
@@ -90,26 +85,37 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
         }
       }
 
+      // Pequeña espera entre lecturas para no saturar el bus BLE
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // --- LECTURA DE MAC CON REINTENTO ---
       console.log('Obteniendo característica de MAC:', MAC_CHAR_UUID);
-      try {
-        const macCharacteristic = await service.getCharacteristic(MAC_CHAR_UUID.toLowerCase());
-        console.log('Leyendo valor de MAC...');
-        const macValue = await macCharacteristic.readValue();
-        
-        if (macValue) {
-          const decoder = new TextDecoder('utf-8');
-          const rawMac = decoder.decode(macValue);
-          if (rawMac && rawMac.trim().length > 0) {
-            realMac = rawMac.trim();
-            console.log('✅ MAC Real detectada desde la característica:', realMac);
+      let macSuccess = false;
+      let macRetries = 2;
+
+      while (macRetries > 0 && !macSuccess) {
+        try {
+          const macCharacteristic = await service.getCharacteristic(MAC_CHAR_UUID.toLowerCase());
+          const macValue = await macCharacteristic.readValue();
+          
+          if (macValue) {
+            const decoder = new TextDecoder('utf-8');
+            const rawMac = decoder.decode(macValue);
+            if (rawMac && rawMac.trim().length > 0 && rawMac.trim() !== '00:00:00:00:00:00') {
+              realMac = rawMac.trim();
+              macSuccess = true;
+              console.log(`✅ MAC Real obtenida (Intento ${3-macRetries}):`, realMac);
+            }
           }
+        } catch (e) {
+          console.warn(`⚠️ Intento ${3-macRetries} de lectura de MAC falló:`, e);
+          await new Promise(resolve => setTimeout(resolve, 800)); // Esperar un poco antes de reintentar
         }
-      } catch (e) {
-        console.warn('⚠️ No se pudo obtener la característica de la MAC. Usando ID como respaldo.');
+        macRetries--;
       }
       
-      if (!realMac) {
-        realMac = device.id || '00:00:00:00:00:00';
+      if (!realMac || realMac === '00:00:00:00:00:00') {
+        throw new Error('No se pudo obtener la dirección MAC real del dispositivo. Por favor, asegúrate de que el ESP32 esté encendido y con el firmware correcto.');
       }
 
       setStatus('connected');

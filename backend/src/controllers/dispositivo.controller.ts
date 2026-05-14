@@ -78,15 +78,17 @@ export const controlarLed = async (req: Request, res: Response) => {
     return res.status(400).json({ success: false, mensaje: 'Parámetros inválidos (mac_address o estado)' });
   }
 
-  const topic = `cultivo/led/${mac_address}`;
+  // Modificado temporalmente para que el botón de LED del frontend encienda la bomba (LED en ESP32)
+  const topic = `cultivo/bomba/${mac_address}`;
+  const mensaje = JSON.stringify({ bomba: estado });
 
-  mqttClient.publish(topic, estado, (err) => {
+  mqttClient.publish(topic, mensaje, (err) => {
     if (err) {
-      console.error('Error al publicar MQTT para LED:', err);
-      return res.status(500).json({ success: false, mensaje: 'Error al publicar comando LED' });
+      console.error('Error al publicar MQTT para LED(Bomba):', err);
+      return res.status(500).json({ success: false, mensaje: 'Error al publicar comando' });
     }
-    console.log(`💡 LED ${estado} → ${mac_address} en tópico ${topic}`);
-    return res.status(200).json({ success: true, mensaje: `LED ${estado} enviado con éxito` });
+    console.log(`💡 Botón Perfil LED -> Bomba ${estado} → ${mac_address} en tópico ${topic}`);
+    return res.status(200).json({ success: true, mensaje: `Comando ${estado} enviado con éxito` });
   });
 };
 

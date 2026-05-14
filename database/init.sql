@@ -122,6 +122,17 @@ CREATE TABLE alertas (
     valor_lectura DOUBLE PRECISION
 );
 
+-- 10. ACTUADORES
+CREATE TABLE actuadores (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    nombre TEXT NOT NULL,
+    tipo TEXT NOT NULL, -- 'bomba', 'led', etc.
+    estado TEXT NOT NULL DEFAULT 'OFF',
+    dispositivo_id UUID NOT NULL REFERENCES dispositivos(id),
+    ultima_actualizacion TIMESTAMPTZ DEFAULT NOW(),
+    UNIQUE(nombre, dispositivo_id)
+);
+
 -- ==========================================
 -- DATOS DE PRUEBA
 -- ==========================================
