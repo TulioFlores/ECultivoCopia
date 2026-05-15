@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Loader2, AlertCircle, Image as ImageIcon, Leaf, Wifi, Calendar, ChevronRight } from 'lucide-react';
+import { Loader2, AlertCircle, Image as ImageIcon, Leaf, Wifi, Calendar, ChevronRight, Trash2 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { StatusBanner } from './StatusBanner';
 import { PlantaImageHandler } from './PlantaImageHandler';
+import { DeleteDeviceModal } from './DeleteDeviceModal';
 import { getSocket } from '@/lib/socket';
 
 interface PlantDetailCardProps {
@@ -21,8 +22,24 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
   const [currentStatus, setCurrentStatus] = useState<string>('Cargando...');
   const [isLoading, setIsLoading] = useState(true);
   const [isUpdatingImage, setIsUpdatingImage] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const pathname = usePathname();
+
+  const handleDeleteConfirm = async (password: string) => {
+    const response = await fetch(`/api/dispositivos/${dispositivoId}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password })
+    });
+
+    const json = await response.json();
+    if (response.ok) {
+      window.location.reload();
+    } else {
+      throw new Error(json.mensaje || 'Error al eliminar');
+    }
+  };
 
   // Mapeo de estados de la IA a etiquetas legibles
   const statusMapping: Record<string, string> = {
@@ -247,16 +264,32 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
         {pathname === '/home' && (
           <>
             <hr className="border-outline-subtle w-full my-1 mt-4" />
-            <Link 
-              href={`/planta?usuarioId=${usuarioId}&dispositivoId=${dispositivoId}`} 
-              className="flex items-center text-success-main font-medium hover:text-success-hover transition-colors"
-            >
-              Ver Detalles <ChevronRight size={18} className="ml-1" />
-            </Link>
+            <div className="flex justify-between items-center w-full">
+              <Link 
+                href={`/planta?usuarioId=${usuarioId}&dispositivoId=${dispositivoId}`} 
+                className="flex items-center text-success-main font-medium hover:text-success-hover transition-colors"
+              >
+                Ver Detalles <ChevronRight size={18} className="ml-1" />
+              </Link>
+
+              <button 
+                onClick={() => setIsDeleteModalOpen(true)}
+                className="p-2 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+                title="Eliminar dispositivo"
+              >
+                <Trash2 size={18} />
+              </button>
+            </div>
           </>
         )}
       </div>
 
+      <DeleteDeviceModal 
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onConfirm={handleDeleteConfirm}
+        deviceName={plantData.alias}
+      />
     </div>
   );
 };

@@ -1,9 +1,11 @@
 import { Request, Response } from 'express';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
 import { EspecieModel } from '../models/Especie.model.js';
+import { UserModel } from '../models/User.model.js';
 import mqttClient from '../config/mqtt.js';
 import cloudinary from '../config/cloudinary.js';
 import fs from 'fs/promises';
+import bcrypt from 'bcrypt';
 
 export const obtenerDetallesDispositivo = async (req: Request, res: Response) => {
   try {
@@ -254,12 +256,34 @@ export const actualizarAliasDispositivo = async (req: Request, res: Response) =>
 export const eliminarDispositivo = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const usuario_id = (req as any).user.id;
+    const { password } = req.body;
+    const usuario_id = (req as any).user?.id;
 
-    const dispositivo = await DispositivoModel.eliminar(id as string, usuario_id);
+    if (!id) {
+      return res.status(400).json({ success: false, mensaje: 'El ID del dispositivo es obligatorio' });
+    }
+
+    if (!password) {
+      return res.status(400).json({ success: false, mensaje: 'La contraseña es obligatoria para confirmar la eliminación' });
+    }
+
+    // 1. Obtener el usuario para verificar la contraseña
+    const user = await UserModel.buscarPorIdFull(usuario_id);
+    if (!user) {
+      return res.status(404).json({ success: false, mensaje: 'Usuario no encontrado' });
+    }
+
+    // 2. Verificar la contraseña
+    const isMatch = await bcrypt.compare(password, user.password_hash);
+    if (!isMatch) {
+      return res.status(401).json({ success: false, mensaje: 'La contraseña es incorrecta. No se pudo eliminar el dispositivo.' });
+    }
+
+    // 3. Proceder con la eliminación (Soft Delete)
+    const dispositivo = await DispositivoModel.eliminar(id, usuario_id);
 
     if (!dispositivo) {
-      return res.status(404).json({ success: false, mensaje: 'Dispositivo no encontrado o no tienes permisos' });
+      return res.status(404).json({ success: false, mensaje: 'Dispositivo no encontrado o no tienes permisos para eliminarlo' });
     }
 
     return res.status(200).json({
@@ -268,7 +292,7 @@ export const eliminarDispositivo = async (req: Request, res: Response) => {
     });
 
   } catch (error) {
-    console.error('Error en eliminarDispositivo:', error);
-    return res.status(500).json({ success: false, mensaje: 'Error interno al eliminar el dispositivo' });
+    console.error('❌ Error en eliminarDispositivo:', error);
+    return res.status(500).json({ success: false, mensaje: 'Error interno del servidor al intentar eliminar el dispositivo' });
   }
 };
