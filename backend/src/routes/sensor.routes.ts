@@ -13,7 +13,7 @@ router.get(
   '/usuario/:usuario_id/dispositivo/:dispositivo_id/ultimas',
   obtenerUltimasLecturas
 );
-// GET /api/sensores/:macAddress/grafica/:codigoSensor
-router.get('/:macAddress/grafica/:codigoSensor', getGraficaPromedios);
+// GET /api/sensores/:dispositivoId/grafica/:codigoSensor
+router.get('/:dispositivoId/grafica/:codigoSensor', getGraficaPromedios);
 
 export default router;

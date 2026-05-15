@@ -4,10 +4,10 @@ import React, { useState } from 'react';
 import { Droplets, Beaker, Power, PowerOff, Loader2 } from 'lucide-react';
 
 interface IrrigationPanelProps {
-  macAddress: string;
+  dispositivoId: string;
 }
 
-export const IrrigationPanel = ({ macAddress }: IrrigationPanelProps) => {
+export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
 
   const enviarOrden = async (accion: string) => {
@@ -17,7 +17,7 @@ export const IrrigationPanel = ({ macAddress }: IrrigationPanelProps) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          mac_address: macAddress,
+          dispositivo_id: dispositivoId,
           accion: accion
         })
       });
@@ -94,7 +94,7 @@ export const IrrigationPanel = ({ macAddress }: IrrigationPanelProps) => {
       </div>
 
       <p className="text-[9px] text-content-muted mt-6 text-center italic">
-        ID Dispositivo: {macAddress}
+        ID Registro: {dispositivoId}
       </p>
     </div>
   );

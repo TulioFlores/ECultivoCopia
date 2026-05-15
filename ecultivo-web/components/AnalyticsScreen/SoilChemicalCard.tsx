@@ -6,7 +6,7 @@ import { LineChart } from '../Charts/LineChart';
 import { getSocket } from '@/lib/socket';
 
 interface SoilChemicalCardProps {
-  macAddress: string;
+  dispositivoId: string;
   sensorCode: string; // PH, NITROGENO, FOSFORO, POTASIO
   label: string;
   unit: string;
@@ -21,7 +21,7 @@ interface SoilChemicalCardProps {
 }
 
 export const SoilChemicalCard = ({
-  macAddress,
+  dispositivoId,
   sensorCode,
   label,
   unit,
@@ -44,7 +44,7 @@ export const SoilChemicalCard = ({
       setIsLoading(true);
       try {
         const response = await fetch(
-          `/api/sensores/${macAddress}/grafica/${sensorCode}?rango=${rango}`,
+          `/api/sensores/${dispositivoId}/grafica/${sensorCode}?rango=${rango}`,
           { credentials: 'include' }
         );
         const json = await response.json();
@@ -66,10 +66,10 @@ export const SoilChemicalCard = ({
 
     if (rango === 'realtime') {
       const socket = getSocket();
-      socket.emit('join-device', macAddress);
+      socket.emit('join-device', dispositivoId);
 
       const handleNewMeasurement = (data: any) => {
-        if (data.mac_address === macAddress && data[socketProp] !== undefined) {
+        if (data.dispositivo_id === dispositivoId && data[socketProp] !== undefined) {
           const newValue = {
             value: data[socketProp],
             label: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
@@ -88,7 +88,7 @@ export const SoilChemicalCard = ({
         socket.off('new-measurement', handleNewMeasurement);
       };
     }
-  }, [macAddress, sensorCode, rango]);
+  }, [dispositivoId, sensorCode, rango, socketProp]);
 
   if (isLoading) {
     return (

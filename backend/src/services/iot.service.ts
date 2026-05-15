@@ -18,9 +18,9 @@ export const procesarMediciones = async (data: SensorData) => {
         throw new Error("Falta mac_address");
     }
 
-    // 1. Buscar el dispositivo en la BD para obtener su ID y MAC oficial
+    // 1. Buscar el dispositivo ACTIVO en la BD para obtener su ID real
     const deviceRes = await db.query(
-        'SELECT id, mac_address FROM dispositivos WHERE mac_address = $1',
+        'SELECT id, mac_address FROM dispositivos WHERE mac_address = $1 AND estado_activo = TRUE',
         [mac_address]
     );
 
@@ -56,20 +56,21 @@ export const procesarMediciones = async (data: SensorData) => {
             tiempo: new Date().toISOString(),
             ultima_conexion: new Date().toISOString(),
             ...sensores,
-            mac_address: mac_oficial
+            mac_address: mac_oficial,
+            dispositivo_id
         };
-        io.to(mac_oficial).emit('new-measurement', realTimeData);
+        io.to(dispositivo_id).emit('new-measurement', realTimeData);
     } catch (socketErr) {
         console.warn('⚠️ No se pudo emitir por socket:', socketErr);
     }
 
     // --- OPCIÓN A: SUAVIZADO DE DATOS (Promedio Móvil) ---
-    if (!dataBuffer[mac_oficial]) dataBuffer[mac_oficial] = [];
-    dataBuffer[mac_oficial].push(sensores as SensorData);
+    if (!dataBuffer[dispositivo_id]) dataBuffer[dispositivo_id] = [];
+    dataBuffer[dispositivo_id].push(sensores as SensorData);
 
     // Solo evaluar con IA cada 10 lecturas (aprox 20 segundos) para evitar espasmos
-    if (dataBuffer[mac_oficial].length >= 10) {
-        const lecturas = dataBuffer[mac_oficial];
+    if (dataBuffer[dispositivo_id].length >= 10) {
+        const lecturas = dataBuffer[dispositivo_id];
         
         // Calcular promedio de cada sensor
         const promedios: any = {};
@@ -80,7 +81,7 @@ export const procesarMediciones = async (data: SensorData) => {
         }
 
         // Limpiar el búfer
-        dataBuffer[mac_oficial] = [];
+        dataBuffer[dispositivo_id] = [];
 
         // 4. Inferencia con ML usando los PROMEDIOS suavizados
         try {
@@ -102,7 +103,7 @@ export const procesarMediciones = async (data: SensorData) => {
             };
 
             // --- NOTIFICACIÓN 1: MODELO CLASIFICADOR (Estado Actual) ---
-            io.to(mac_oficial).emit('notification', {
+            io.to(dispositivo_id).emit('notification', {
                 title: titulos[prediccion] || 'IA Diagnóstico de Cultivo',
                 message: prediccion === 'normal' ? 'Todos los parámetros están en rango óptimo.' : `Estado detectado: ${prediccion}. Accion sugerida: ${accion_sugerida}`,
                 type: prediccion === 'normal' ? 'success' : (prediccion.includes('alerta') || prediccion.includes('estres') ? 'error' : 'warning'),
@@ -111,7 +112,7 @@ export const procesarMediciones = async (data: SensorData) => {
 
             // --- NOTIFICACIÓN 2: MODELO FORECASTER (Predicción Futura) ---
             if (horas_para_estres !== undefined && horas_para_estres !== null) {
-                io.to(mac_oficial).emit('notification', {
+                io.to(dispositivo_id).emit('notification', {
                     title: '🔮 IA Predictiva (Futuro)',
                     message: horas_para_estres > 0 
                         ? `Estimación: La planta entrará en estrés hídrico en aproximadamente ${horas_para_estres.toFixed(1)} horas.` 
@@ -123,7 +124,7 @@ export const procesarMediciones = async (data: SensorData) => {
 
             // --- NOTIFICACIÓN 3: MODELO CLUSTERING (Patrones Ocultos) ---
             if (cluster_message) {
-                io.to(mac_oficial).emit('notification', {
+                io.to(dispositivo_id).emit('notification', {
                     title: '🧬 IA Analítica (Clustering)',
                     message: cluster_message,
                     type: 'info',
@@ -147,7 +148,8 @@ export const procesarMediciones = async (data: SensorData) => {
             }
 
             // --- EVENTO 4: ACTUALIZACIÓN DE ESTADO PARA CARDS ---
-            io.to(mac_oficial).emit('status-update', {
+            io.to(dispositivo_id).emit('status-update', {
+                dispositivo_id,
                 mac_address: mac_oficial,
                 prediccion,
                 horas_para_estres,

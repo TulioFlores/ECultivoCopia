@@ -15,10 +15,10 @@ export const initSocket = (server: HttpServer) => {
     io.on('connection', (socket) => {
         console.log(`🔌 Cliente Socket.io conectado: ${socket.id}`);
 
-        // Los clientes se unen a una sala basada en la MAC del dispositivo
-        socket.on('join-device', (macAddress: string) => {
-            socket.join(macAddress);
-            console.log(`📱 Cliente ${socket.id} unido a la sala: ${macAddress}`);
+        // Los clientes se unen a una sala basada en el ID único del registro (dispositivo_id)
+        socket.on('join-device', (dispositivoId: string) => {
+            socket.join(dispositivoId);
+            console.log(`📱 Cliente ${socket.id} unido a la sala de planta: ${dispositivoId}`);
         });
 
         socket.on('disconnect', () => {

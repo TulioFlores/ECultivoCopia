@@ -6,22 +6,22 @@ import { LineChart } from '../Charts/LineChart';
 import { getSocket } from '@/lib/socket';
 
 interface GasQualityProps {
-  macAddress: string;
+  dispositivoId: string;
   sensorCode?: string;
   rango?: 'realtime' | '24h' | '7d' | '30d';
 }
 
 export const GasQuality = ({
-  macAddress,
+  dispositivoId,
   sensorCode = 'GAS',
-  rango = '7d'
+  rango = '30d'
 }: GasQualityProps) => {
 
   const [chartData, setChartData] = useState<{ value: number, label: string }[]>([]);
   const [currentValue, setCurrentValue] = useState<string>("0");
   const [isLoading, setIsLoading] = useState(true);
 
-  const chartColor = "var(--color-sensor-gas-icon, #607D8B)";
+  const chartColor = "var(--color-sensor-gas-icon)";
   const socketProp = 'gas';
 
   useEffect(() => {
@@ -29,7 +29,7 @@ export const GasQuality = ({
       setIsLoading(true);
       try {
         const response = await fetch(
-          `/api/sensores/${macAddress}/grafica/${sensorCode}?rango=${rango}`,
+          `/api/sensores/${dispositivoId}/grafica/${sensorCode}?rango=${rango}`,
           { credentials: 'include' }
         );
         const json = await response.json();
@@ -50,10 +50,10 @@ export const GasQuality = ({
 
     if (rango === 'realtime') {
       const socket = getSocket();
-      socket.emit('join-device', macAddress);
+      socket.emit('join-device', dispositivoId);
 
       const handleNewMeasurement = (data: any) => {
-        if (data.mac_address === macAddress && data[socketProp] !== undefined) {
+        if (data.dispositivo_id === dispositivoId && data[socketProp] !== undefined) {
           const newValue = {
             value: data[socketProp],
             label: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
@@ -72,7 +72,7 @@ export const GasQuality = ({
         socket.off('new-measurement', handleNewMeasurement);
       };
     }
-  }, [macAddress, sensorCode, rango]);
+  }, [dispositivoId, sensorCode, rango]);
 
   if (isLoading) {
     return (

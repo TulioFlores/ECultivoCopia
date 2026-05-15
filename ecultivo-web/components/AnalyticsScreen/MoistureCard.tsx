@@ -6,13 +6,13 @@ import { LineChart } from '../Charts/LineChart';
 import { getSocket } from '@/lib/socket';
 
 interface MoistureCardProps {
-  macAddress: string;
+  dispositivoId: string;
   sensorCode?: string;
   rango?: 'realtime' | '24h' | '7d' | '30d';
 }
 
 export const MoistureCard = ({
-  macAddress,
+  dispositivoId,
   sensorCode = 'HUM_TIERRA',
   rango = '30d'
 }: MoistureCardProps) => {
@@ -32,7 +32,7 @@ export const MoistureCard = ({
       setIsLoading(true);
       try {
         const response = await fetch(
-          `/api/sensores/${macAddress}/grafica/${sensorCode}?rango=${rango}`,
+          `/api/sensores/${dispositivoId}/grafica/${sensorCode}?rango=${rango}`,
           { credentials: 'include' }
         );
         const json = await response.json();
@@ -54,10 +54,10 @@ export const MoistureCard = ({
     // 2. Si estamos en modo Realtime, nos conectamos al socket
     if (rango === 'realtime') {
       const socket = getSocket();
-      socket.emit('join-device', macAddress);
+      socket.emit('join-device', dispositivoId);
 
       const handleNewMeasurement = (data: any) => {
-        if (data.mac_address === macAddress && data[socketProp] !== undefined) {
+        if (data.dispositivo_id === dispositivoId && data[socketProp] !== undefined) {
           const newValue = {
             value: data[socketProp],
             label: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
@@ -76,7 +76,7 @@ export const MoistureCard = ({
         socket.off('new-measurement', handleNewMeasurement);
       };
     }
-  }, [macAddress, sensorCode, rango]);
+  }, [dispositivoId, sensorCode, rango]);
 
   // ESTADO: CARGANDO
   if (isLoading) {

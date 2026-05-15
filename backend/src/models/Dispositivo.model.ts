@@ -92,6 +92,13 @@ export class DispositivoModel {
     return resultado.rows[0];
   }
 
+  // Buscar por MAC Address (incluyendo inactivos)
+  static async buscarPorMac(mac_address: string) {
+    const query = `SELECT * FROM dispositivos WHERE mac_address = $1;`;
+    const resultado = await db.query(query, [mac_address]);
+    return resultado.rows[0];
+  }
+
   // Eliminar un dispositivo (Soft Delete)
   static async eliminar(id: string | number, usuario_id: string | number) {
     const query = `

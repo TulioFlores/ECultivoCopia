@@ -11,27 +11,27 @@ export const HomeContainer = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [plants, setPlants] = useState<{ usuarioId: string; dispositivoId: string }[]>([]);
 
-  useEffect(() => {
-    const fetchUserPlants = async () => {
-      const usuarioId = getCookie("usuarioId");
-      if (!usuarioId) return;
+  const fetchUserPlants = async () => {
+    const usuarioId = getCookie("usuarioId");
+    if (!usuarioId) return;
 
-      try {
-        const response = await fetch(`/api/dispositivos/usuario/${usuarioId}`);
-        const json = await response.json();
+    try {
+      const response = await fetch(`/api/dispositivos/usuario/${usuarioId}`);
+      const json = await response.json();
 
-        if (response.ok && json.datos) {
-          const formattedPlants = json.datos.map((d: any) => ({
-            usuarioId,
-            dispositivoId: d.id
-          }));
-          setPlants(formattedPlants);
-        }
-      } catch (error) {
-        console.error("Error cargando plantas en HomeContainer:", error);
+      if (response.ok && json.datos) {
+        const formattedPlants = json.datos.map((d: any) => ({
+          usuarioId,
+          dispositivoId: d.id
+        }));
+        setPlants(formattedPlants);
       }
-    };
+    } catch (error) {
+      console.error("Error cargando plantas en HomeContainer:", error);
+    }
+  };
 
+  useEffect(() => {
     fetchUserPlants();
   }, []);
 
@@ -51,6 +51,7 @@ export const HomeContainer = () => {
         <AddPlantModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
+          onSuccess={fetchUserPlants}
         />
       </main>
     </div>

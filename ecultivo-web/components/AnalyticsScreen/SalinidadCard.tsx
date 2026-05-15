@@ -6,13 +6,13 @@ import { LineChart } from '../Charts/LineChart';
 import { getSocket } from '@/lib/socket';
 
 interface SalinidadCardProps {
-  macAddress: string;
+  dispositivoId: string;
   sensorCode?: string;
   rango?: 'realtime' | '24h' | '7d' | '30d';
 }
 
 export const SalinidadCard = ({
-  macAddress,
+  dispositivoId,
   sensorCode = 'SALINIDAD',
   rango = '30d'
 }: SalinidadCardProps) => {
@@ -31,15 +31,14 @@ export const SalinidadCard = ({
       setIsLoading(true);
       try {
         const response = await fetch(
-          `/api/sensores/${macAddress}/grafica/${sensorCode}?rango=${rango}`,
+          `/api/sensores/${dispositivoId}/grafica/${sensorCode}?rango=${rango}`,
           { credentials: 'include' }
         );
         const json = await response.json();
         if (json.datos) {
           setChartData(json.datos);
           if (json.datos.length > 0) {
-            const lastValue = json.datos[json.datos.length - 1].value;
-            setCurrentValue(lastValue !== null && lastValue !== undefined ? lastValue.toString() : "0");
+            setCurrentValue(json.datos[json.datos.length - 1].value.toString());
           }
         }
       } catch (error: any) {
@@ -53,10 +52,10 @@ export const SalinidadCard = ({
 
     if (rango === 'realtime') {
       const socket = getSocket();
-      socket.emit('join-device', macAddress);
+      socket.emit('join-device', dispositivoId);
 
       const handleNewMeasurement = (data: any) => {
-        if (data.mac_address === macAddress && data[socketProp] !== undefined) {
+        if (data.dispositivo_id === dispositivoId && data[socketProp] !== undefined) {
           const newValue = {
             value: data[socketProp],
             label: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
@@ -66,7 +65,7 @@ export const SalinidadCard = ({
             const newData = [...prev, newValue];
             return newData.length > 20 ? newData.slice(newData.length - 20) : newData;
           });
-          setCurrentValue(data[socketProp] !== null ? data[socketProp].toString() : "0");
+          setCurrentValue(data[socketProp].toString());
         }
       };
 
@@ -75,7 +74,7 @@ export const SalinidadCard = ({
         socket.off('new-measurement', handleNewMeasurement);
       };
     }
-  }, [macAddress, sensorCode, rango]);
+  }, [dispositivoId, sensorCode, rango]);
 
   if (isLoading) {
     return (

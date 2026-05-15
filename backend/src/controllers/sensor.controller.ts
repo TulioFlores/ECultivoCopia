@@ -60,8 +60,8 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
 
 export const getGraficaPromedios = async (req: Request, res: Response): Promise<any> => {
   try {
-    // 1. Extraemos la MAC y el código del sensor de la URL
-    const { macAddress, codigoSensor } = req.params;
+    // 1. Extraemos el ID del dispositivo y el código del sensor de la URL
+    const { dispositivoId, codigoSensor } = req.params;
     const codigoSensorStr = String(codigoSensor);
 
     // 2. Extraemos el rango del "query string" (ej. ?rango=24h)
@@ -97,11 +97,23 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
 
     // 5. Caso especial: Tiempo Real (sin promedios)
     if (rangoValido === 'realtime') {
-      const datosGrafica = await SensorModel.obtenerLecturasRecientes(
-        String(macAddress),
+      const rawDatos = await SensorModel.obtenerLecturasRecientes(
+        String(dispositivoId),
         columnaReal,
-        20 // Pedimos los últimos 20 puntos para empezar
+        20
       );
+
+      // Formatear fechas a Local Time para el front
+      const datosGrafica = rawDatos.map(d => ({
+        ...d,
+        label: new Date(d.label).toLocaleTimeString('es-MX', { 
+          hour: '2-digit', 
+          minute: '2-digit', 
+          second: '2-digit',
+          timeZone: 'America/Mexico_City'
+        })
+      }));
+
       return res.json({
         success: true,
         mensaje: `Últimas 20 lecturas de ${codigoSensor} (Tiempo Real)`,
@@ -110,11 +122,33 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
     }
 
     // 6. Caso normal: Promedios históricos
-    const datosGrafica = await SensorModel.obtenerPromediosParaGrafica(
-      String(macAddress),
+    const rawDatos = await SensorModel.obtenerPromediosParaGrafica(
+      String(dispositivoId),
       columnaReal,
       rangoValido as '24h' | '7d' | '30d'
     );
+
+    // Formatear fechas según el rango
+    const datosGrafica = rawDatos.map(d => {
+      const fecha = new Date(d.label);
+      let labelFormateada = "";
+      
+      if (rangoValido === '24h') {
+        labelFormateada = fecha.toLocaleTimeString('es-MX', { 
+          hour: '2-digit', 
+          minute: '2-digit',
+          timeZone: 'America/Mexico_City'
+        });
+      } else {
+        labelFormateada = fecha.toLocaleDateString('es-MX', { 
+          day: '2-digit', 
+          month: '2-digit',
+          timeZone: 'America/Mexico_City'
+        });
+      }
+
+      return { ...d, label: labelFormateada };
+    });
 
 
     // 5. Respondemos con éxito

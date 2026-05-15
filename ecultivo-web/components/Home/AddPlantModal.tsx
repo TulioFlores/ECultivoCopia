@@ -8,7 +8,7 @@ import Step3BluetoothPairing from './Step3BluetoothPairing';
 import Step2WiFiConnection from './Step2WiFiConnection'; // Usaremos este como base para Step 4
 import Step3SuccessConfirmation from './Step3SuccessConfirmation';
 
-export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: boolean; onClose: () => void; onSuccess?: () => void }) {
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bleDevice, setBleDevice] = useState<BluetoothDevice | null>(null);
@@ -166,6 +166,12 @@ export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; on
 
       const result = await response.json();
       console.log('Planta registrada con éxito:', result);
+      
+      // --- NUEVO: Refrescar la lista de plantas en el Dashboard ---
+      if (onSuccess) {
+        onSuccess();
+      }
+      
       handleNext(); // Ir al paso 5 (Éxito)
     } catch (error: any) {
       console.error('Error en el registro:', error);
@@ -186,7 +192,6 @@ export default function AddPlantModal({ isOpen, onClose }: { isOpen: boolean; on
       <div
         style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
         className="fixed inset-0 z-50 flex items-center justify-center p-4"
-        onClick={handleClose}
       >
         <div
           style={{ backgroundColor: 'var(--color-surface)' }}

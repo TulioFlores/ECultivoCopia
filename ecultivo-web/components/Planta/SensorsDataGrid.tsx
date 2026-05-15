@@ -82,14 +82,14 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
 
   // 2. Efecto para actualizaciones en TIEMPO REAL vía Socket.io
   useEffect(() => {
-    if (!macAddress) return;
+    if (!dispositivoId) return;
 
     const socket = getSocket();
-    socket.emit('join-device', macAddress);
+    socket.emit('join-device', dispositivoId);
 
     const handleNewMeasurement = (data: any) => {
-      // Solo procesamos si es para este dispositivo
-      if (data.mac_address !== macAddress) return;
+      // Solo procesamos si es para este dispositivo/registro específico
+      if (data.dispositivo_id !== dispositivoId) return;
 
       console.log("⚡ Actualización recibida en Grid:", data);
 
@@ -122,7 +122,7 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
     return () => {
       socket.off('new-measurement', handleNewMeasurement);
     };
-  }, [macAddress]);
+  }, [dispositivoId]);
 
   if (isLoading) {
     return (
@@ -153,7 +153,7 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
           </span>
         </div>
         <Link
-          href={`/analytics?macAddress=${macAddress}`}
+          href={`/analytics?dispositivoId=${dispositivoId}`}
           className="text-brand-main text-sm font-semibold hover:text-brand-hover transition-colors"
         >
           Ver Historial

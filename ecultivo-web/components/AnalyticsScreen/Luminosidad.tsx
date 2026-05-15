@@ -6,13 +6,13 @@ import { BaseBarChart } from '../Charts/BaseBarChart';
 import { getSocket } from '@/lib/socket';
 
 interface LuminosidadProps {
-  macAddress: string;
+  dispositivoId: string;
   sensorCode?: string;
   rango?: 'realtime' | '24h' | '7d' | '30d';
 }
 
 export const Luminosidad = ({
-  macAddress,
+  dispositivoId,
   sensorCode = 'LUZ',
   rango = '30d'
 }: LuminosidadProps) => {
@@ -29,7 +29,7 @@ export const Luminosidad = ({
       setIsLoading(true);
       try {
         const response = await fetch(
-          `/api/sensores/${macAddress}/grafica/${sensorCode}?rango=${rango}`,
+          `/api/sensores/${dispositivoId}/grafica/${sensorCode}?rango=${rango}`,
           { credentials: 'include' }
         );
         const json = await response.json();
@@ -50,10 +50,10 @@ export const Luminosidad = ({
 
     if (rango === 'realtime') {
       const socket = getSocket();
-      socket.emit('join-device', macAddress);
+      socket.emit('join-device', dispositivoId);
 
       const handleNewMeasurement = (data: any) => {
-        if (data.mac_address === macAddress && data[socketProp] !== undefined) {
+        if (data.dispositivo_id === dispositivoId && data[socketProp] !== undefined) {
           const newValue = {
             value: data[socketProp],
             label: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
@@ -72,7 +72,7 @@ export const Luminosidad = ({
         socket.off('new-measurement', handleNewMeasurement);
       };
     }
-  }, [macAddress, sensorCode, rango]);
+  }, [dispositivoId, sensorCode, rango]);
 
   // 4. ESTADO: CARGANDO
   if (isLoading) {

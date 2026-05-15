@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
 import { EspecieModel } from '../models/Especie.model.js';
 import { UserModel } from '../models/User.model.js';
+import db from '../config/db.js';
 import mqttClient from '../config/mqtt.js';
 import cloudinary from '../config/cloudinary.js';
 import fs from 'fs/promises';
@@ -95,22 +96,39 @@ export const controlarLed = async (req: Request, res: Response) => {
 };
 
 export const controlarDispositivoBridge = async (req: Request, res: Response) => {
-  const { mac_address, accion } = req.body; 
+  const { dispositivo_id, accion } = req.body; 
 
-  if (!mac_address || !accion) {
-    return res.status(400).json({ success: false, mensaje: 'Faltan parámetros: mac_address o accion' });
+  if (!dispositivo_id || !accion) {
+    return res.status(400).json({ success: false, mensaje: 'Faltan parámetros: dispositivo_id o accion' });
   }
 
-  const topic = `cultivo/actuadores/${mac_address}`;
-  
-  mqttClient.publish(topic, accion, (err) => {
-    if (err) {
-      console.error('Error al publicar MQTT:', err);
-      return res.status(500).json({ success: false, mensaje: 'Error al enviar comando al dispositivo' });
+  try {
+    // 1. Buscamos el dispositivo por su ID único y verificamos que esté ACTIVO
+    const query = 'SELECT mac_address FROM dispositivos WHERE id = $1 AND estado_activo = TRUE';
+    const result = await db.query(query, [dispositivo_id]);
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ 
+        success: false, 
+        mensaje: 'No se puede controlar un dispositivo que ya ha sido eliminado o desactivado.' 
+      });
     }
-    console.log(`📤 Comando [${accion}] enviado a [${mac_address}] vía MQTT`);
-    return res.status(200).json({ success: true, mensaje: "Orden enviada exitosamente" });
-  });
+
+    const { mac_address } = result.rows[0];
+    const topic = `cultivo/actuadores/${mac_address}`;
+    
+    mqttClient.publish(topic, accion, (err) => {
+      if (err) {
+        console.error('Error al publicar MQTT:', err);
+        return res.status(500).json({ success: false, mensaje: 'Error al enviar comando al dispositivo' });
+      }
+      console.log(`📤 Comando [${accion}] enviado a [${mac_address}] vía MQTT (ID: ${dispositivo_id})`);
+      return res.status(200).json({ success: true, mensaje: "Orden enviada exitosamente" });
+    });
+  } catch (error) {
+    console.error('Error en controlarDispositivoBridge:', error);
+    return res.status(500).json({ success: false, mensaje: 'Error interno al procesar el comando' });
+  }
 };
 
 
@@ -154,7 +172,23 @@ export const registrarDispositivo = async (req: Request, res: Response) => {
       });
     }
 
-    const nuevoDispositivo = await DispositivoModel.crear({
+    // --- LÓGICA DE REUTILIZACIÓN E INTEGRIDAD ---
+    // 1. Verificar si hay un registro ACTIVO con esa MAC
+    const dispositivoActivo = await db.query(
+      'SELECT id FROM dispositivos WHERE mac_address = $1 AND estado_activo = TRUE',
+      [mac_address]
+    );
+
+    if (dispositivoActivo.rows.length > 0) {
+      return res.status(409).json({
+        success: false,
+        mensaje: 'Este dispositivo ya está registrado y activo con otra planta.'
+      });
+    }
+
+    // 2. Si no hay uno activo, creamos uno NUEVO (INSERT). 
+    // No importa si hay registros inactivos, se quedarán como historial.
+    const dispositivoFinal = await DispositivoModel.crear({
       mac_address,
       alias,
       usuario_id,
@@ -165,7 +199,7 @@ export const registrarDispositivo = async (req: Request, res: Response) => {
     return res.status(201).json({
       success: true,
       mensaje: 'Planta registrada exitosamente',
-      datos: nuevoDispositivo
+      datos: dispositivoFinal
     });
 
   } catch (error: any) {

@@ -40,7 +40,7 @@ export class SensorModel {
   // 📈 MÉTODO 2: Gráficas dinámicas usando el vector de perfiles
   // ==========================================
   static async obtenerPromediosParaGrafica(
-    macAddress: string,
+    dispositivoId: string,
     columnaSensor: string,
     rango: '24h' | '7d' | '30d' = '7d'
   ): Promise<any[]> {
@@ -67,24 +67,23 @@ export class SensorModel {
 
     const query = `
       SELECT 
-        TO_CHAR(time_bucket('${bucket}', pm.tiempo), '${formatoLabel}') AS label,
-        ROUND(AVG(pm.${columnaSensor})::numeric, 2)::float AS value
-      FROM perfiles_medicion pm
-      JOIN dispositivos d ON pm.dispositivo_id = d.id
-      WHERE d.mac_address = $1 
-        AND pm.tiempo > NOW() - INTERVAL '${filtroTiempo}'
-      GROUP BY time_bucket('${bucket}', pm.tiempo)
-      ORDER BY time_bucket('${bucket}', pm.tiempo) ASC;
+        time_bucket('${bucket}', tiempo) AS label,
+        ROUND(AVG(${columnaSensor})::numeric, 2)::float AS value
+      FROM perfiles_medicion
+      WHERE dispositivo_id = $1 
+        AND tiempo > NOW() - INTERVAL '${filtroTiempo}'
+      GROUP BY time_bucket('${bucket}', tiempo)
+      ORDER BY time_bucket('${bucket}', tiempo) ASC;
     `;
 
-    const resultado = await db.query(query, [macAddress]);
+    const resultado = await db.query(query, [dispositivoId]);
     return resultado.rows;
   }
 
   // ==========================================
   // ⚡ MÉTODO 3: Datos crudos para tiempo real (sin promedios)
   // ==========================================
-  static async obtenerLecturasRecientes(macAddress: string, columnaSensor: string, limite: number = 20): Promise<any[]> {
+  static async obtenerLecturasRecientes(dispositivoId: string, columnaSensor: string, limite: number = 20): Promise<any[]> {
     // Validamos columna
     const columnasPermitidas = ['hum_tierra', 'temp_tierra', 'luz', 'lluvia', 'temp_aire', 'hum_aire', 'gas', 'ph', 'nitrogeno', 'fosforo', 'potasio', 'conductividad', 'salinidad'];
     if (!columnasPermitidas.includes(columnaSensor)) {
@@ -93,16 +92,15 @@ export class SensorModel {
 
     const query = `
       SELECT 
-        TO_CHAR(pm.tiempo, 'HH24:MI:SS') AS label,
-        pm.${columnaSensor} AS value
-      FROM perfiles_medicion pm
-      JOIN dispositivos d ON pm.dispositivo_id = d.id
-      WHERE d.mac_address = $1 
-      ORDER BY pm.tiempo DESC
+        tiempo AS label,
+        ${columnaSensor} AS value
+      FROM perfiles_medicion
+      WHERE dispositivo_id = $1 
+      ORDER BY tiempo DESC
       LIMIT $2;
     `;
 
-    const resultado = await db.query(query, [macAddress, limite]);
+    const resultado = await db.query(query, [dispositivoId, limite]);
     // Revertimos para que el tiempo fluya de izquierda a derecha en el gráfico
     return resultado.rows.reverse();
   }

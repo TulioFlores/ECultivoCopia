@@ -65,7 +65,7 @@ CREATE TABLE especie_parametros (
 -- 6. DISPOSITIVOS
 CREATE TABLE dispositivos (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    mac_address TEXT UNIQUE NOT NULL,
+    mac_address TEXT NOT NULL,
     alias TEXT,
     estado_activo BOOLEAN DEFAULT TRUE,
     usuario_id UUID REFERENCES usuarios(id),
@@ -73,6 +73,11 @@ CREATE TABLE dispositivos (
     fecha_vinculacion TIMESTAMPTZ DEFAULT NOW(),
     image_url TEXT
 );
+
+-- Índice único parcial: Solo permite UNA mac_address activa a la vez.
+-- Esto permite que un dispositivo se pueda "eliminar" (estado_activo=false) y volver a registrar 
+-- como una nueva planta manteniendo historiales separados.
+CREATE UNIQUE INDEX idx_dispositivo_mac_activo ON dispositivos (mac_address) WHERE (estado_activo = TRUE);
 
 -- 7. PERFILES DE MEDICIÓN (Wide Format + Hipertabla)
 -- Cada fila es un vector de features listo para ML

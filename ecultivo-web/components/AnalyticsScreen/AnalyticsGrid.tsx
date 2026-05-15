@@ -15,26 +15,26 @@ import { FlaskConical, Beaker, Microscope, CircleDot } from 'lucide-react';
 import { TimeRangeOption } from './RangoTiempo';
 
 interface AnalyticsGridProps {
-  macAddress: string;
+  dispositivoId: string;
   rango: TimeRangeOption;
 }
 
-export const AnalyticsGrid = ({ macAddress, rango }: AnalyticsGridProps) => {
+export const AnalyticsGrid = ({ dispositivoId, rango }: AnalyticsGridProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <MoistureCard macAddress={macAddress} rango={rango} />
-      <SoilTemp macAddress={macAddress} rango={rango} />
-      <Luminosidad macAddress={macAddress} rango={rango} />
-      <HumAire macAddress={macAddress} rango={rango} />
-      <AirTemp macAddress={macAddress} rango={rango} />
-      <RainDetection macAddress={macAddress} rango={rango} />
-      <GasQuality macAddress={macAddress} rango={rango} />
-      <ConductividadCard macAddress={macAddress} rango={rango} />
-      <SalinidadCard macAddress={macAddress} rango={rango} />
+      <MoistureCard dispositivoId={dispositivoId} rango={rango} />
+      <SoilTemp dispositivoId={dispositivoId} rango={rango} />
+      <Luminosidad dispositivoId={dispositivoId} rango={rango} />
+      <HumAire dispositivoId={dispositivoId} rango={rango} />
+      <AirTemp dispositivoId={dispositivoId} rango={rango} />
+      <RainDetection dispositivoId={dispositivoId} rango={rango} />
+      <GasQuality dispositivoId={dispositivoId} rango={rango} />
+      <ConductividadCard dispositivoId={dispositivoId} rango={rango} />
+      <SalinidadCard dispositivoId={dispositivoId} rango={rango} />
       
       {/* Sensores Químicos del Suelo */}
       <SoilChemicalCard 
-        macAddress={macAddress} 
+        dispositivoId={dispositivoId} 
         sensorCode="PH" 
         label="Nivel de pH" 
         unit="pH" 
@@ -48,7 +48,7 @@ export const AnalyticsGrid = ({ macAddress, rango }: AnalyticsGridProps) => {
         rango={rango}
       />
       <SoilChemicalCard 
-        macAddress={macAddress} 
+        dispositivoId={dispositivoId} 
         sensorCode="NITROGENO" 
         label="Nitrógeno (N)" 
         unit="mg/kg" 
@@ -62,7 +62,7 @@ export const AnalyticsGrid = ({ macAddress, rango }: AnalyticsGridProps) => {
         rango={rango}
       />
       <SoilChemicalCard 
-        macAddress={macAddress} 
+        dispositivoId={dispositivoId} 
         sensorCode="FOSFORO" 
         label="Fósforo (P)" 
         unit="mg/kg" 
@@ -76,7 +76,7 @@ export const AnalyticsGrid = ({ macAddress, rango }: AnalyticsGridProps) => {
         rango={rango}
       />
       <SoilChemicalCard 
-        macAddress={macAddress} 
+        dispositivoId={dispositivoId} 
         sensorCode="POTASIO" 
         label="Potasio (K)" 
         unit="mg/kg" 

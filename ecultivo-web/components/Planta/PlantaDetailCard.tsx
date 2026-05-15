@@ -120,13 +120,13 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
 
   // Suscribirse a actualizaciones en tiempo real para el estado de conexión e IA
   useEffect(() => {
-    if (!plantData?.mac_address) return;
+    if (!dispositivoId) return;
 
     const socket = getSocket();
-    socket.emit('join-device', plantData.mac_address);
+    socket.emit('join-device', dispositivoId);
 
     const handleNewMeasurement = (data: any) => {
-      if (data.mac_address === plantData.mac_address) {
+      if (data.dispositivo_id === dispositivoId) {
         setPlantData((prev: any) => ({
           ...prev,
           ultima_conexion: data.ultima_conexion || new Date().toISOString()
@@ -136,7 +136,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
 
     // Escuchar cambios de estado de la IA
     const handleStatusUpdate = (data: any) => {
-      if (data.mac_address === plantData.mac_address && data.prediccion) {
+      if (data.dispositivo_id === dispositivoId && data.prediccion) {
         console.log("🟢 Actualización de estado IA:", data.prediccion);
         setCurrentStatus(statusMapping[data.prediccion] || data.prediccion);
       }
@@ -149,7 +149,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
       socket.off('new-measurement', handleNewMeasurement);
       socket.off('status-update', handleStatusUpdate);
     };
-  }, [plantData?.mac_address]);
+  }, [dispositivoId]);
 
   // Vistas de Carga y Error usando colores semánticos (surface, muted, brand)
   if (isLoading) {

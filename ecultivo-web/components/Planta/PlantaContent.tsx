@@ -49,7 +49,7 @@ export const PlantaContent = ({ dispositivoId, usuarioId }: PlantaContentProps) 
             dispositivoId={dispositivoId}
             usuarioId={usuarioId}
           />
-          {macAddress && <IrrigationPanel macAddress={macAddress} />}
+          <IrrigationPanel dispositivoId={dispositivoId} />
         </div>
 
         <div className="lg:col-span-2 min-w-0">
