@@ -18,10 +18,22 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
 
 
   const [plantData, setPlantData] = useState<any>(null);
+  const [currentStatus, setCurrentStatus] = useState<string>('Cargando...');
   const [isLoading, setIsLoading] = useState(true);
   const [isUpdatingImage, setIsUpdatingImage] = useState(false);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const pathname = usePathname();
+
+  // Mapeo de estados de la IA a etiquetas legibles
+  const statusMapping: Record<string, string> = {
+    'normal': 'Saludable',
+    'estres_hidrico': 'Estrés Hídrico',
+    'exceso_humedad': 'Exceso Humedad',
+    'poca_luz': 'Poca Luz',
+    'alerta_ph': 'pH Anormal',
+    'alerta_gas': 'Gases Altos',
+    'sin_modelo': 'Sin Modelo'
+  };
 
   const handleImageChangeClick = () => {
     fileInputRef.current?.click();
@@ -76,6 +88,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
         }
         
         setPlantData(json.datos);
+        setCurrentStatus('Saludable'); // Valor por defecto inicial
       } catch (error: any) {
         console.error('Error cargando detalles de la planta:', error);
       } finally {
@@ -88,7 +101,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
     }
   }, [usuarioId, dispositivoId]);
 
-  // Suscribirse a actualizaciones en tiempo real para el estado de conexión
+  // Suscribirse a actualizaciones en tiempo real para el estado de conexión e IA
   useEffect(() => {
     if (!plantData?.mac_address) return;
 
@@ -104,10 +117,20 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
       }
     };
 
+    // Escuchar cambios de estado de la IA
+    const handleStatusUpdate = (data: any) => {
+      if (data.mac_address === plantData.mac_address && data.prediccion) {
+        console.log("🟢 Actualización de estado IA:", data.prediccion);
+        setCurrentStatus(statusMapping[data.prediccion] || data.prediccion);
+      }
+    };
+
     socket.on('new-measurement', handleNewMeasurement);
+    socket.on('status-update', handleStatusUpdate);
 
     return () => {
       socket.off('new-measurement', handleNewMeasurement);
+      socket.off('status-update', handleStatusUpdate);
     };
   }, [plantData?.mac_address]);
 
@@ -216,7 +239,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
 
         {/* Status Banner */}
         <div className="w-full mt-2">
-          <StatusBanner status='Saludable' />
+          <StatusBanner status={currentStatus} />
         </div>
 
         {/* Botón Ver Detalles (Solo en /home) */}

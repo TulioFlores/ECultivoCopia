@@ -146,6 +146,14 @@ export const procesarMediciones = async (data: SensorData) => {
                 });
             }
 
+            // --- EVENTO 4: ACTUALIZACIÓN DE ESTADO PARA CARDS ---
+            io.to(mac_oficial).emit('status-update', {
+                mac_address: mac_oficial,
+                prediccion,
+                horas_para_estres,
+                cluster_message
+            });
+
             console.log(`📢 Multimodelo ML procesado para ${mac_oficial}: ${prediccion} | Futuro: ${horas_para_estres}h | Cluster: ${cluster_message}`);
 
         } catch (mlErr) {

@@ -2566,3 +2566,39 @@
 1778733418: New connection from 172.18.0.1:58310 on port 1883.
 1778733418: New client connected from 172.18.0.1:58310 as ESP32_ECultivo (p4, c1, k15).
 1778733530: Client ESP32_ECultivo [172.18.0.1:58310] disconnected: connection closed by client.
+1778804431: mosquitto version 2.1.2 starting
+1778804431: Config loaded from /mosquitto/config/mosquitto.conf.
+1778804431: Bridge support available.
+1778804431: Persistence support available.
+1778804431: TLS support available.
+1778804431: TLS-PSK support available.
+1778804431: Websockets support available.
+1778804431: Opening ipv4 listen socket on port 1883.
+1778804431: mosquitto version 2.1.2 running
+1778804437: New connection from 172.18.0.6:36974 on port 1883.
+1778804437: New client connected from 172.18.0.6:36974 as mqttjs_aca83722 (p4, c1, k60).
+1778804439: New connection from 172.18.0.5:41227 on port 1883.
+1778804439: New client connected from 172.18.0.5:41227 as auto-4FCE2990-1BE3-0229-7E70-F454392DAFE6 (p4, c1, k60).
+1778804463: New connection from 172.18.0.1:59508 on port 1883.
+1778804463: New client connected from 172.18.0.1:59508 as ESP32_ECultivo (p4, c1, k15).
+1778805033: Client ESP32_ECultivo [172.18.0.1:59508] disconnected: exceeded timeout.
+1778805043: New connection from 172.18.0.1:55390 on port 1883.
+1778805043: New client connected from 172.18.0.1:55390 as ESP32_ECultivo (p4, c1, k15).
+1778805198: Client auto-4FCE2990-1BE3-0229-7E70-F454392DAFE6 [172.18.0.5:41227] disconnected: connection closed by client.
+1778805202: New connection from 172.18.0.5:59591 on port 1883.
+1778805202: New client connected from 172.18.0.5:59591 as auto-1501691D-FE6D-1FD8-3CFA-755B2D9C8B31 (p4, c1, k60).
+1778805221: Client auto-1501691D-FE6D-1FD8-3CFA-755B2D9C8B31 [172.18.0.5:59591] disconnected: connection closed by client.
+1778805225: New connection from 172.18.0.5:47395 on port 1883.
+1778805225: New client connected from 172.18.0.5:47395 as auto-9ED9719A-F95A-B426-6FA2-C91652E7262D (p4, c1, k60).
+1778805229: Client auto-9ED9719A-F95A-B426-6FA2-C91652E7262D [172.18.0.5:47395] disconnected: connection closed by client.
+1778805234: New connection from 172.18.0.5:58005 on port 1883.
+1778805234: New client connected from 172.18.0.5:58005 as auto-17A3F5C4-26FB-84A6-DA45-B78B82BF9EFD (p4, c1, k60).
+1778805238: Client auto-17A3F5C4-26FB-84A6-DA45-B78B82BF9EFD [172.18.0.5:58005] disconnected: connection closed by client.
+1778805243: New connection from 172.18.0.5:52979 on port 1883.
+1778805243: New client connected from 172.18.0.5:52979 as auto-CEF5C306-81BA-CAD1-E1BB-E1E10BFA565B (p4, c1, k60).
+1778805249: Client mqttjs_aca83722 [172.18.0.6:36974] disconnected: connection closed by client.
+1778805260: New connection from 172.18.0.6:56556 on port 1883.
+1778805260: New client connected from 172.18.0.6:56556 as mqttjs_a4ea8d00 (p4, c1, k60).
+1778805352: Client auto-CEF5C306-81BA-CAD1-E1BB-E1E10BFA565B [172.18.0.5:52979] disconnected: connection closed by client.
+1778805361: New connection from 172.18.0.5:40217 on port 1883.
+1778805361: New client connected from 172.18.0.5:40217 as auto-9D2CDDBE-97AD-3A4C-6FCD-4441A2E4C361 (p4, c1, k60).
