@@ -88,7 +88,7 @@ export default function Navbar({ activeRoute }: NavbarProps) {
           {/* BOTÓN SALIR */}
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 text-sm font-medium text-error-main hover:text-error-hover transition-colors"
+            className="flex items-center gap-2 text-sm font-medium text-error-main hover:text-error-hover transition-colors cursor-pointer"
           >
             <LogOut size={18} />
             Cerrar Sesión
@@ -108,7 +108,7 @@ export default function Navbar({ activeRoute }: NavbarProps) {
 
         {/* BOTÓN MENÚ MÓVIL */}
         <button
-          className="md:hidden text-content-muted p-2 hover:bg-surface-hover rounded-md transition-colors"
+          className="md:hidden text-content-muted p-2 hover:bg-surface-hover rounded-md transition-colors cursor-pointer"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Alternar menú"
         >
@@ -128,7 +128,7 @@ export default function Navbar({ activeRoute }: NavbarProps) {
                 key={item.id}
                 href={item.href}
                 onClick={() => setIsMenuOpen(false)}
-                className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${isActive
+                className={`flex items-center gap-3 p-3 rounded-lg transition-colors cursor-pointer ${isActive
                   ? "bg-brand-subtle text-brand-strong"
                   : "text-content-muted hover:bg-surface-hover"
                   }`}
@@ -143,7 +143,7 @@ export default function Navbar({ activeRoute }: NavbarProps) {
 
           <button
             onClick={handleLogout}
-            className="flex items-center gap-3 p-3 rounded-lg text-error-main hover:bg-error-subtle transition-colors w-full text-left"
+            className="flex items-center gap-3 p-3 rounded-lg text-error-main hover:bg-error-subtle transition-colors w-full text-left cursor-pointer"
           >
             <LogOut size={20} />
             <span className="font-medium">Cerrar Sesión</span>

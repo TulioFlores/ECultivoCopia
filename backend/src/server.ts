@@ -13,6 +13,7 @@ import authRoutes from './routes/auth.routes.js';
 import especieRoutes from './routes/especie.routes.js';
 import aiRoutes from './routes/ai.routes.js';
 import medicionesRoutes from './routes/mediciones.routes.js';
+import alertaRoutes from './routes/alerta.routes.js';
 import './config/mqtt.js'; // Activa el listener MQTT
 
 import { createServer } from 'http';
@@ -34,7 +35,11 @@ const ensureColumns = async () => {
             ALTER TABLE dispositivos 
             ADD COLUMN IF NOT EXISTS ultima_conexion TIMESTAMPTZ;
         `);
-        console.log('✅ Base de datos verificada (columna ultima_conexion)');
+        await db.query(`
+            ALTER TABLE alertas 
+            ADD COLUMN IF NOT EXISTS leido BOOLEAN DEFAULT FALSE;
+        `);
+        console.log('✅ Base de datos verificada (columnas: ultima_conexion, leido)');
     } catch (err) {
         console.error('⚠️ Error al verificar columnas:', err);
     }
@@ -57,6 +62,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/especies', especieRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/mediciones', medicionesRoutes);
+app.use('/api/notificaciones', alertaRoutes);
 
 // --- Rutas de Prueba y Diagnóstico ---
 app.get('/', (req: Request, res: Response) => {

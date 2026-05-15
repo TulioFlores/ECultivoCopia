@@ -21,45 +21,68 @@ export default function NotificationsPage() {
   const [activeFilter, setActiveFilter] = useState("todas");
   const [userId, setUserId] = useState<string | null>(null);
 
-  // 1. Obtener usuario y sus dispositivos
+  // 1. Obtener notificaciones persistentes de la BD
   useEffect(() => {
-    const userStr = localStorage.getItem('user');
-    if (!userStr) return;
-    
-    const user = JSON.parse(userStr);
-    setUserId(user.id);
-
-    const fetchDevicesAndJoin = async () => {
+    const fetchNotifications = async () => {
       try {
-        const response = await fetch(`/api/dispositivos/usuario/${user.id}`);
+        const response = await fetch('/api/notificaciones', { 
+          credentials: 'include' 
+        });
         const json = await response.json();
         
         if (response.ok && json.datos) {
-          const socket = getSocket();
-          json.datos.forEach((device: any) => {
-            socket.emit('join-device', device.mac_address);
-          });
+          // Mapeamos el formato de la BD al formato que espera el componente
+          const mapped = json.datos.map((n: any) => ({
+            id: n.id,
+            type: n.severidad === 'critica' ? 'riego' : 'sistema',
+            severity: n.severidad === 'critica' ? 'critico' : (n.severidad === 'media' ? 'advertencia' : 'informacion'),
+            title: n.dispositivo_alias || 'Notificación de Planta',
+            description: n.mensaje,
+            timestamp: new Date(n.fecha_hora).toLocaleString('es-MX', {
+              day: '2-digit',
+              month: '2-digit',
+              hour: '2-digit',
+              minute: '2-digit'
+            }),
+            isRead: n.leido
+          }));
+          setNotifications(mapped);
         }
       } catch (err) {
-        console.error("Error al unir a salas de dispositivos:", err);
+        console.error("Error cargando notificaciones persistentes:", err);
       }
     };
 
+    fetchNotifications();
+
+    // También necesitamos unirnos a las salas para notificaciones en tiempo real
+    const fetchDevicesAndJoin = async () => {
+      try {
+        const response = await fetch(`/api/dispositivos`);
+        const json = await response.json();
+        if (response.ok && json.datos) {
+          const socket = getSocket();
+          json.datos.forEach((device: any) => {
+            socket.emit('join-device', device.id);
+          });
+        }
+      } catch (err) {}
+    };
     fetchDevicesAndJoin();
   }, []);
 
-  // 2. Escuchar notificaciones en tiempo real
+  // 2. Escuchar notificaciones en tiempo real vía Socket
   useEffect(() => {
     const socket = getSocket();
 
     const handleNotification = (data: any) => {
-      console.log("🔔 Notificación recibida:", data);
+      console.log("🔔 Notificación en tiempo real:", data);
       
       const newNotif: Notification = {
-        id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-        type: data.type === 'error' ? 'riego' : 'sistema', // Mapeo simple para el diseño actual
+        id: data.id || `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
+        type: data.type === 'error' ? 'riego' : 'sistema',
         severity: data.type === 'error' ? 'critico' : 'advertencia',
-        title: data.title,
+        title: data.title || "Nueva Alerta",
         description: data.message,
         timestamp: "Ahora mismo",
         isRead: false
@@ -69,22 +92,41 @@ export default function NotificationsPage() {
     };
 
     socket.on('notification', handleNotification);
-
-    return () => {
-      socket.off('notification', handleNotification);
-    };
+    return () => { socket.off('notification', handleNotification); };
   }, []);
 
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
-  const handleMarkAsRead = (id: string) => {
+  const handleMarkAsRead = async (id: string) => {
+    // Actualización optimista
     setNotifications((prev) =>
       prev.map((notif) => (notif.id === id ? { ...notif, isRead: true } : notif))
     );
+
+    // Sincronizar con el servidor
+    try {
+      await fetch(`/api/notificaciones/${id}/leido`, {
+        method: 'PATCH',
+        credentials: 'include'
+      });
+    } catch (err) {
+      console.error("Error al marcar como leída en servidor:", err);
+    }
   };
 
-  const handleMarkAllAsRead = () => {
+  const handleMarkAllAsRead = async () => {
+    // Actualización optimista
     setNotifications((prev) => prev.map((notif) => ({ ...notif, isRead: true })));
+
+    // Sincronizar con el servidor
+    try {
+      await fetch(`/api/notificaciones/marcar-todas`, {
+        method: 'PATCH',
+        credentials: 'include'
+      });
+    } catch (err) {
+      console.error("Error al marcar todas como leídas en servidor:", err);
+    }
   };
 
   const handleFilterChange = (filter: string) => {

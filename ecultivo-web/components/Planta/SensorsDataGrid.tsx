@@ -52,6 +52,7 @@ export const SensorReadingsGrid = ({ dispositivoId }: SensorReadingsGridProps) =
   const [readings, setReadings] = useState<any[]>([]);
   const [macAddress, setMacAddress] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
+  const [lastUpdate, setLastUpdate] = useState<Date | null>(null);
 
   // 1. Efecto para la carga inicial vía API
   useEffect(() => {
@@ -69,6 +70,7 @@ export const SensorReadingsGrid = ({ dispositivoId }: SensorReadingsGridProps) =
 
         if (json.datos) setReadings(json.datos);
         if (json.mac_address) setMacAddress(json.mac_address);
+        setLastUpdate(new Date());
       } catch (error: any) {
         console.error("Error cargando sensores:", error.message);
       } finally {
@@ -91,6 +93,7 @@ export const SensorReadingsGrid = ({ dispositivoId }: SensorReadingsGridProps) =
       if (data.dispositivo_id !== dispositivoId) return;
 
       console.log("⚡ Actualización recibida en Grid:", data);
+      setLastUpdate(new Date());
 
       setReadings(prevReadings => {
         // Creamos una copia de las lecturas actuales
@@ -123,6 +126,15 @@ export const SensorReadingsGrid = ({ dispositivoId }: SensorReadingsGridProps) =
     };
   }, [dispositivoId]);
 
+  // Forzar re-renderizado para actualizar el estado "En Vivo" cada 30 segundos
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const isOnline = lastUpdate && (Date.now() - lastUpdate.getTime() < 60000);
+
   if (isLoading) {
     return (
       <div className="bg-surface p-8 rounded-2xl shadow-sm border border-outline-subtle flex flex-col items-center justify-center w-full h-full min-h-75 transition-colors">
@@ -146,10 +158,16 @@ export const SensorReadingsGrid = ({ dispositivoId }: SensorReadingsGridProps) =
       <div className="flex justify-between items-center mb-5">
         <div className="flex items-center">
           <h3 className="text-lg font-bold text-content-main">Lecturas Actuales</h3>
-          {/* Badge de Tiempo Real */}
-          <span className="ml-3 px-2 py-0.5 rounded-full bg-brand-subtle text-brand-strong text-[10px] font-bold uppercase tracking-wider animate-pulse">
-            Live
-          </span>
+          {/* Badge de Tiempo Real dinámico */}
+          {isOnline ? (
+            <span className="ml-3 px-2 py-0.5 rounded-full bg-success-subtle text-success-main text-[10px] font-bold uppercase tracking-wider animate-pulse">
+              En Vivo
+            </span>
+          ) : (
+            <span className="ml-3 px-2 py-0.5 rounded-full bg-outline-subtle text-content-muted text-[10px] font-bold uppercase tracking-wider">
+              Desconectado
+            </span>
+          )}
         </div>
         <Link
           href={`/planta/${dispositivoId}/analytics`}

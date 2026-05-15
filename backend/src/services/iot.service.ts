@@ -4,6 +4,7 @@ import { getIO } from '../socket.js';
 import axios from 'axios';
 import mqttClient from '../config/mqtt.js';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
+import { AlertaModel } from '../models/Alerta.model.js';
 
 const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://ml_service:8000';
 
@@ -103,20 +104,39 @@ export const procesarMediciones = async (data: SensorData) => {
             };
 
             // --- NOTIFICACIÓN 1: MODELO CLASIFICADOR (Estado Actual) ---
+            const msg1 = prediccion === 'normal' ? 'Todos los parámetros están en rango óptimo.' : `Estado detectado: ${prediccion}. Accion sugerida: ${accion_sugerida}`;
+            const sev1 = prediccion === 'normal' ? 'baja' : (prediccion.includes('alerta') || prediccion.includes('estres') ? 'critica' : 'media');
+            
+            const alertaClasificador = await AlertaModel.crear({
+                mensaje: msg1,
+                severidad: sev1,
+                dispositivo_id
+            });
+
             io.to(dispositivo_id).emit('notification', {
+                id: alertaClasificador.id,
                 title: titulos[prediccion] || 'IA Diagnóstico de Cultivo',
-                message: prediccion === 'normal' ? 'Todos los parámetros están en rango óptimo.' : `Estado detectado: ${prediccion}. Accion sugerida: ${accion_sugerida}`,
-                type: prediccion === 'normal' ? 'success' : (prediccion.includes('alerta') || prediccion.includes('estres') ? 'error' : 'warning'),
+                message: msg1,
+                type: prediccion === 'normal' ? 'success' : (sev1 === 'critica' ? 'error' : 'warning'),
                 timestamp: new Date().toISOString()
             });
 
             // --- NOTIFICACIÓN 2: MODELO FORECASTER (Predicción Futura) ---
             if (horas_para_estres !== undefined && horas_para_estres !== null) {
+                const msg2 = horas_para_estres > 0 
+                    ? `Estimación: La planta entrará en estrés hídrico en aproximadamente ${horas_para_estres.toFixed(1)} horas.` 
+                    : 'Atención: La planta ya se encuentra en condiciones críticas.';
+                
+                const alertaForecaster = await AlertaModel.crear({
+                    mensaje: msg2,
+                    severidad: 'media',
+                    dispositivo_id
+                });
+
                 io.to(dispositivo_id).emit('notification', {
+                    id: alertaForecaster.id,
                     title: '🔮 IA Predictiva (Futuro)',
-                    message: horas_para_estres > 0 
-                        ? `Estimación: La planta entrará en estrés hídrico en aproximadamente ${horas_para_estres.toFixed(1)} horas.` 
-                        : 'Atención: La planta ya se encuentra en condiciones críticas.',
+                    message: msg2,
                     type: 'info',
                     timestamp: new Date().toISOString()
                 });
@@ -124,7 +144,14 @@ export const procesarMediciones = async (data: SensorData) => {
 
             // --- NOTIFICACIÓN 3: MODELO CLUSTERING (Patrones Ocultos) ---
             if (cluster_message) {
+                const alertaCluster = await AlertaModel.crear({
+                    mensaje: cluster_message,
+                    severidad: 'baja',
+                    dispositivo_id
+                });
+
                 io.to(dispositivo_id).emit('notification', {
+                    id: alertaCluster.id,
                     title: '🧬 IA Analítica (Clustering)',
                     message: cluster_message,
                     type: 'info',

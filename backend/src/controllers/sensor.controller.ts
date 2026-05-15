@@ -64,6 +64,7 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
     // 1. Extraemos el ID del dispositivo y el código del sensor de la URL
     const { dispositivoId, codigoSensor } = req.params;
     const codigoSensorStr = String(codigoSensor);
+    const usuario_id = (req as any).user.id;
 
     // 2. Extraemos el rango del "query string" (ej. ?rango=24h)
     // Si no envían nada, por defecto usamos '7d'
@@ -101,7 +102,8 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
       const rawDatos = await SensorModel.obtenerLecturasRecientes(
         String(dispositivoId),
         columnaReal,
-        20
+        20,
+        usuario_id
       );
 
       // Formatear fechas a Local Time para el front
@@ -126,7 +128,8 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
     const rawDatos = await SensorModel.obtenerPromediosParaGrafica(
       String(dispositivoId),
       columnaReal,
-      rangoValido as '24h' | '7d' | '30d'
+      rangoValido as '24h' | '7d' | '30d',
+      usuario_id
     );
 
     // Formatear fechas según el rango

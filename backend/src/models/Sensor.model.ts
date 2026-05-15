@@ -42,21 +42,22 @@ export class SensorModel {
   static async obtenerPromediosParaGrafica(
     dispositivoId: string,
     columnaSensor: string,
-    rango: '24h' | '7d' | '30d' = '7d'
+    rango: '24h' | '7d' | '30d' = '7d',
+    usuarioId: string
   ): Promise<any[]> {
 
     let bucket = '1 day';
     let filtroTiempo = '7 days';
-    let formatoLabel = 'DD/MM';
 
     if (rango === '24h') {
       bucket = '1 hour';
       filtroTiempo = '24 hours';
-      formatoLabel = 'HH24:MI';
+    } else if (rango === '7d') {
+      bucket = '7 hours';
+      filtroTiempo = '7 days';
     } else if (rango === '30d') {
       bucket = '1 day';
       filtroTiempo = '30 days';
-      formatoLabel = 'DD/MM';
     }
 
     // Validamos que la columna sea una de las permitidas para evitar SQL Injection manual
@@ -67,23 +68,24 @@ export class SensorModel {
 
     const query = `
       SELECT 
-        time_bucket('${bucket}', tiempo) AS label,
-        ROUND(AVG(${columnaSensor})::numeric, 2)::float AS value
-      FROM perfiles_medicion
-      WHERE dispositivo_id = $1 
-        AND tiempo > NOW() - INTERVAL '${filtroTiempo}'
-      GROUP BY time_bucket('${bucket}', tiempo)
-      ORDER BY time_bucket('${bucket}', tiempo) ASC;
+        time_bucket('${bucket}', pm.tiempo) AS label,
+        ROUND(AVG(pm.${columnaSensor})::numeric, 2)::float AS value
+      FROM perfiles_medicion pm
+      JOIN dispositivos d ON pm.dispositivo_id = d.id
+      WHERE d.id = $1 AND d.usuario_id = $2
+        AND pm.tiempo > NOW() - INTERVAL '${filtroTiempo}'
+      GROUP BY 1
+      ORDER BY 1 ASC;
     `;
 
-    const resultado = await db.query(query, [dispositivoId]);
+    const resultado = await db.query(query, [dispositivoId, usuarioId]);
     return resultado.rows;
   }
 
   // ==========================================
   // ⚡ MÉTODO 3: Datos crudos para tiempo real (sin promedios)
   // ==========================================
-  static async obtenerLecturasRecientes(dispositivoId: string, columnaSensor: string, limite: number = 20): Promise<any[]> {
+  static async obtenerLecturasRecientes(dispositivoId: string, columnaSensor: string, limite: number = 20, usuarioId: string): Promise<any[]> {
     // Validamos columna
     const columnasPermitidas = ['hum_tierra', 'temp_tierra', 'luz', 'lluvia', 'temp_aire', 'hum_aire', 'gas', 'ph', 'nitrogeno', 'fosforo', 'potasio', 'conductividad', 'salinidad'];
     if (!columnasPermitidas.includes(columnaSensor)) {
@@ -92,15 +94,16 @@ export class SensorModel {
 
     const query = `
       SELECT 
-        tiempo AS label,
-        ${columnaSensor} AS value
-      FROM perfiles_medicion
-      WHERE dispositivo_id = $1 
-      ORDER BY tiempo DESC
+        pm.tiempo AS label,
+        pm.${columnaSensor} AS value
+      FROM perfiles_medicion pm
+      JOIN dispositivos d ON pm.dispositivo_id = d.id
+      WHERE d.id = $1 AND d.usuario_id = $3
+      ORDER BY pm.tiempo DESC
       LIMIT $2;
     `;
 
-    const resultado = await db.query(query, [dispositivoId, limite]);
+    const resultado = await db.query(query, [dispositivoId, limite, usuarioId]);
     // Revertimos para que el tiempo fluya de izquierda a derecha en el gráfico
     return resultado.rows.reverse();
   }
