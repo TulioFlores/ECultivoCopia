@@ -50,6 +50,20 @@ export const Chatbot = () => {
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
+  const landingSuggestionsList = [
+    { id: 1, text: '¿Cómo funciona ECultivo?', label: '¿Cómo funciona?' },
+    { id: 2, text: '¿Qué mide el Kit Pro?', label: '¿Qué sensores incluye?' },
+    { id: 3, text: '¿Qué es el Cerebro Digital?', label: '¿Cerebro Digital?' },
+    { id: 4, text: '¿Cuánto cuesta?', label: 'Ver Precios' },
+    { id: 5, text: 'Quiero comprar el Kit Pro ahora', label: '¡Quiero mi Kit Pro!' },
+  ];
+  const [landingSuggestionIndex, setLandingSuggestionIndex] = useState(0);
+
+  const currentLandingSuggestions = landingSuggestionsList.slice(
+    landingSuggestionIndex, 
+    Math.min(landingSuggestionIndex + 2, landingSuggestionsList.length)
+  );
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
@@ -59,31 +73,30 @@ export const Chatbot = () => {
   if (!mounted || !isAllowed) return null;
 
 
-  const handleSend = async () => {
-    if (!input.trim() || isLoading) return;
+  const handleSend = async (textOverride?: string) => {
+    const textToSend = typeof textOverride === 'string' ? textOverride : input;
+    if (!textToSend.trim() || isLoading) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
       role: 'user',
-      content: input,
+      content: textToSend,
       timestamp: new Date(),
     };
 
     setMessages(prev => [...prev, userMessage]);
-    setInput('');
+    if (typeof textOverride !== 'string') setInput('');
     setIsLoading(true);
 
     try {
-      const token = typeof window !== 'undefined' ? document.cookie.split('; ').find(row => row.startsWith('token='))?.split('=')[1] : null;
-
       const response = await fetch('/api/ai/chat', {
         method: 'POST',
         headers: { 
-          'Content-Type': 'application/json',
-          'Authorization': token ? `Bearer ${token}` : ''
+          'Content-Type': 'application/json'
         },
+        credentials: 'include',
         body: JSON.stringify({
-          message: input,
+          message: textToSend,
           context: {
             pathname: pathname,
           },
@@ -143,10 +156,7 @@ export const Chatbot = () => {
               </div>
               <div>
                 <h3 className="font-bold text-zinc-800 text-base leading-tight">EBee</h3>
-                <p className="text-[10px] text-emerald-500 font-medium flex items-center gap-1">
-                  <span className="w-1 h-1 bg-emerald-500 rounded-full animate-pulse"></span>
-                  En línea
-                </p>
+                <p className="text-[10px] text-zinc-400 font-medium">Asistente Agrónomo</p>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -187,7 +197,18 @@ export const Chatbot = () => {
                     ? 'bg-[#fef9c3] text-[#854d0e] rounded-tr-none border border-[#fef08a]'
                     : 'bg-white text-zinc-600 border border-zinc-100 rounded-tl-none'
                   }`}>
-                  {m.content}
+                  {m.role === 'user' ? (
+                    m.content
+                  ) : (
+                    <div 
+                      dangerouslySetInnerHTML={{ 
+                        __html: m.content
+                          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                          .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                          .replace(/\n/g, '<br />') 
+                      }} 
+                    />
+                  )}
                 </div>
               </div>
             ))}
@@ -214,29 +235,33 @@ export const Chatbot = () => {
             <div className="flex gap-2 mb-4 overflow-x-auto pb-1 no-scrollbar">
               {isLanding ? (
                 <>
-                  <button 
-                    onClick={() => setInput('¿Cómo funciona ECultivo?')}
-                    className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm"
-                  >
-                    ¿Cómo funciona?
-                  </button>
-                  <button 
-                    onClick={() => setInput('¿Qué sensores necesito?')}
-                    className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm"
-                  >
-                    ¿Qué sensores necesito?
-                  </button>
+                  {currentLandingSuggestions.map(s => (
+                    <button 
+                      key={s.id}
+                      onClick={() => {
+                        handleSend(s.text);
+                        // Avanzamos el índice para descartar todas las preguntas hasta la que se hizo clic
+                        const clickedIndex = landingSuggestionsList.findIndex(item => item.id === s.id);
+                        if (clickedIndex >= landingSuggestionIndex && clickedIndex < landingSuggestionsList.length - 1) {
+                          setLandingSuggestionIndex(clickedIndex + 1);
+                        }
+                      }}
+                      className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm"
+                    >
+                      {s.label}
+                    </button>
+                  ))}
                 </>
               ) : (
                 <>
                   <button 
-                    onClick={() => setInput('¿Cómo va mi planta?')}
+                    onClick={() => handleSend('¿Cómo va mi planta?')}
                     className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm"
                   >
                     ¿Cómo va mi planta?
                   </button>
                   <button 
-                    onClick={() => setInput('Consejos de riego')}
+                    onClick={() => handleSend('Consejos de riego')}
                     className="px-3 py-1.5 bg-white border border-[#fef08a] text-[#854d0e] rounded-full text-[11px] font-medium whitespace-nowrap hover:bg-[#fef9c3] transition-colors shadow-sm"
                   >
                     Consejos de riego
@@ -256,7 +281,7 @@ export const Chatbot = () => {
                 className="w-full px-5 py-3.5 bg-white border border-zinc-100 rounded-2xl text-[14px] focus:outline-none focus:border-[#fbbf10] focus:ring-2 focus:ring-[#fbbf10]/10 transition-all placeholder:text-zinc-300 shadow-sm"
               />
               <button
-                onClick={handleSend}
+                onClick={() => handleSend()}
                 disabled={!input.trim() || isLoading}
                 className="absolute right-2 p-2 bg-[#fbbf10] text-white rounded-xl hover:bg-[#f2ac09] active:scale-95 disabled:opacity-30 transition-all shadow-md"
               >
@@ -265,7 +290,7 @@ export const Chatbot = () => {
             </div>
 
             <p className="mt-3 text-[10px] text-center text-zinc-300">
-              Powered by <span className="text-[#fbbf10] font-bold">ECultivo AI</span>
+              Impulsado por <span className="text-[#fbbf10] font-bold">ECultivo AI</span>
             </p>
           </div>
         </div>

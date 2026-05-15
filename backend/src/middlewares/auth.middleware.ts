@@ -23,3 +23,22 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction):
     res.status(401).json({ success: false, mensaje: 'No autorizado: Token inválido o expirado' });
   }
 };
+
+export const optionalAuthMiddleware = (req: Request, res: Response, next: NextFunction): void => {
+  const token = req.cookies?.token;
+
+  if (!token) {
+    next();
+    return;
+  }
+
+  try {
+    const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
+    const decoded = jwt.verify(token, secret);
+    (req as any).user = decoded;
+  } catch (error) {
+    // Si el token es inválido, simplemente ignoramos y continuamos como no autenticado
+  }
+  
+  next();
+};
