@@ -21,6 +21,12 @@ class PerfilMedicionInput(BaseModel):
 
 class PrediccionOutput(BaseModel):
     dispositivo_id: uuid.UUID
+    # Modelo 1: Clasificador
     prediccion: str
     confianza: float
     accion_sugerida: Optional[str] = None
+    # Modelo 2: Forecaster
+    horas_para_estres: Optional[float] = None
+    # Modelo 3: Clusterer
+    cluster_id: Optional[int] = None
+    cluster_message: Optional[str] = None

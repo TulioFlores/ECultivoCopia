@@ -61,6 +61,19 @@ def generar_dataset():
             luz = random.uniform(10000, 30000)
             gas = random.uniform(400, 800)
 
+        # OPCIÓN B: Lógica de Forecasting (Predicción del futuro)
+        # Calculamos una "tasa de secado" (% de humedad que pierde por hora)
+        # Hace más calor o más luz = se seca más rápido. Más humedad en el aire = se seca más lento.
+        tasa_secado = (temp_aire * 0.05) + (luz * 0.00002) - (hum_aire * 0.01)
+        if tasa_secado < 0.1: 
+            tasa_secado = random.uniform(0.1, 0.3) # Siempre hay un mínimo de secado
+
+        # Calculamos cuántas horas faltan para llegar a la línea roja (humedad < 30)
+        if hum_tierra <= 30:
+            horas_para_estres = 0.0
+        else:
+            horas_para_estres = (hum_tierra - 30) / tasa_secado
+
         datos.append({
             "temp_aire": round(temp_aire, 1),
             "hum_aire": round(hum_aire, 1),
@@ -69,7 +82,8 @@ def generar_dataset():
             "conductividad": round(conductividad, 1),
             "luz": round(luz, 1),
             "gas": round(gas, 1),
-            "label": label
+            "label": label,
+            "horas_para_estres": round(horas_para_estres, 1)
         })
 
     df = pd.DataFrame(datos)

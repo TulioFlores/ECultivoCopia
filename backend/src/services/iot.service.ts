@@ -89,29 +89,44 @@ export const procesarMediciones = async (data: SensorData) => {
                 ...promedios
             });
 
-            const { prediccion, accion_sugerida } = mlResponse.data;
+            const { prediccion, accion_sugerida, horas_para_estres, cluster_message } = mlResponse.data;
 
-            // Mapeo de predicciones para todas las alertas
             const titulos: Record<string, string> = {
-                'estres_hidrico': 'Alerta: Estrés Hídrico',
-                'exceso_humedad': 'Aviso: Exceso de Humedad',
-                'poca_luz': 'Aviso: Iluminación Insuficiente',
-                'alerta_ph': 'Alerta: Nivel de pH Anormal',
-                'alerta_gas': 'Peligro: Gases Detectados',
-                'sin_modelo': 'ML: Modelo no entrenado'
+                'estres_hidrico': 'IA Diagnóstico: Estrés Hídrico',
+                'exceso_humedad': 'IA Diagnóstico: Exceso de Humedad',
+                'poca_luz': 'IA Diagnóstico: Iluminación Insuficiente',
+                'alerta_ph': 'IA Diagnóstico: Nivel de pH Anormal',
+                'alerta_gas': 'IA Diagnóstico: Peligro de Gases',
+                'sin_modelo': 'ML: Modelo no entrenado',
+                'normal': 'IA Diagnóstico: Planta Saludable'
             };
 
-            if (prediccion !== 'sin_modelo' && prediccion !== 'normal') {
-                // Notificación vía Socket.io
-                let mensajeUi = accion_sugerida || `El sistema reporta: ${prediccion}`;
-                if (prediccion === 'poca_luz') mensajeUi = 'Se recomienda reubicar la planta o encender iluminación artificial.';
-                if (prediccion === 'alerta_ph') mensajeUi = 'El pH está fuera del rango ideal. Revisa los nutrientes.';
-                if (prediccion === 'alerta_gas') mensajeUi = 'Niveles de gas tóxico altos. Ventila el área.';
+            // --- NOTIFICACIÓN 1: MODELO CLASIFICADOR (Estado Actual) ---
+            io.to(mac_oficial).emit('notification', {
+                title: titulos[prediccion] || 'IA Diagnóstico de Cultivo',
+                message: prediccion === 'normal' ? 'Todos los parámetros están en rango óptimo.' : `Estado detectado: ${prediccion}. Accion sugerida: ${accion_sugerida}`,
+                type: prediccion === 'normal' ? 'success' : (prediccion.includes('alerta') || prediccion.includes('estres') ? 'error' : 'warning'),
+                timestamp: new Date().toISOString()
+            });
 
+            // --- NOTIFICACIÓN 2: MODELO FORECASTER (Predicción Futura) ---
+            if (horas_para_estres !== undefined && horas_para_estres !== null) {
                 io.to(mac_oficial).emit('notification', {
-                    title: titulos[prediccion] || 'Notificación de Cultivo',
-                    message: mensajeUi,
-                    type: prediccion.includes('alerta') || prediccion.includes('estres') ? 'error' : 'warning',
+                    title: '🔮 IA Predictiva (Futuro)',
+                    message: horas_para_estres > 0 
+                        ? `Estimación: La planta entrará en estrés hídrico en aproximadamente ${horas_para_estres.toFixed(1)} horas.` 
+                        : 'Atención: La planta ya se encuentra en condiciones críticas.',
+                    type: 'info',
+                    timestamp: new Date().toISOString()
+                });
+            }
+
+            // --- NOTIFICACIÓN 3: MODELO CLUSTERING (Patrones Ocultos) ---
+            if (cluster_message) {
+                io.to(mac_oficial).emit('notification', {
+                    title: '🧬 IA Analítica (Clustering)',
+                    message: cluster_message,
+                    type: 'info',
                     timestamp: new Date().toISOString()
                 });
             }
@@ -131,7 +146,7 @@ export const procesarMediciones = async (data: SensorData) => {
                 });
             }
 
-            console.log(`📢 Procesado ML suavizado para ${mac_oficial}: ${prediccion} (Humedad prom: ${promedios.hum_tierra.toFixed(1)})`);
+            console.log(`📢 Multimodelo ML procesado para ${mac_oficial}: ${prediccion} | Futuro: ${horas_para_estres}h | Cluster: ${cluster_message}`);
 
         } catch (mlErr) {
             console.error('❌ Error al conectar con ML Service:', (mlErr as Error).message);

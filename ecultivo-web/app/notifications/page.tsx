@@ -56,7 +56,7 @@ export default function NotificationsPage() {
       console.log("🔔 Notificación recibida:", data);
       
       const newNotif: Notification = {
-        id: Date.now().toString(),
+        id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
         type: data.type === 'error' ? 'riego' : 'sistema', // Mapeo simple para el diseño actual
         severity: data.type === 'error' ? 'critico' : 'advertencia',
         title: data.title,

@@ -58,4 +58,19 @@ class TrainerService:
         
         path_km = Path(settings.MODELS_PATH) / "kmeans.pkl"
         joblib.dump(kmeans, path_km)
-        print(f"[TRAINER] Modelo Clustering guardado en {path_km}")
+        print(f"[TRAINER] Modelo Clustering guardado en {path_km}")
+
+        # 3. Entrenar Forecaster (Regresión - Opción B)
+        from sklearn.ensemble import RandomForestRegressor
+        if "horas_para_estres" in df.columns:
+            df_forecaster = df.dropna(subset=["horas_para_estres"])
+            if len(df_forecaster) >= 10:
+                X_reg = df_forecaster[FEATURES].fillna(0)
+                y_reg = df_forecaster["horas_para_estres"]
+                
+                forecaster = RandomForestRegressor(n_estimators=100, random_state=42)
+                forecaster.fit(X_reg, y_reg)
+                
+                path_forecaster = Path(settings.MODELS_PATH) / "forecaster.pkl"
+                joblib.dump(forecaster, path_forecaster)
+                print(f"[TRAINER] Modelo Forecaster guardado en {path_forecaster}")

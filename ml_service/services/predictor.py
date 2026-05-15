@@ -62,8 +62,21 @@ class PredictorService:
 
         # Clustering (opcional, para enriquecer la respuesta)
         grupo = -1
+        mensaje_cluster = "Estado de salud general estable"
         if modelo_kmeans:
             grupo = int(modelo_kmeans.predict(features)[0])
+            if grupo == 0:
+                mensaje_cluster = "Análisis de patrones: Se detectó una posible desviación en nutrientes."
+            elif grupo == 1:
+                mensaje_cluster = "Análisis de patrones: Crecimiento óptimo detectado."
+            else:
+                mensaje_cluster = "Análisis de patrones: Entorno estable."
+
+        # Opción B: Forecasting (Predecir tiempo hasta estrés)
+        modelo_forecaster = cls._cargar_modelo("forecaster")
+        horas_estimadas = None
+        if modelo_forecaster:
+            horas_estimadas = float(modelo_forecaster.predict(features)[0])
 
         # Mapeo de acciones sugeridas
         acciones = {
@@ -72,14 +85,14 @@ class PredictorService:
             "normal":         "DETENER_RIEGO"
         }
 
-        # Si hay clustering, podríamos ajustar la acción o el mensaje
         accion = acciones.get(prediccion, "MANTENER")
-        if grupo == 0: # Ejemplo: Cluster 0 podría ser 'necesita nutrientes'
-            accion = "REVISAR_NUTRIENTES"
 
         return PrediccionOutput(
             dispositivo_id=perfil.dispositivo_id,
             prediccion=prediccion,
             confianza=confianza,
-            accion_sugerida=accion
+            accion_sugerida=accion,
+            horas_para_estres=horas_estimadas,
+            cluster_id=grupo,
+            cluster_message=mensaje_cluster
         )
