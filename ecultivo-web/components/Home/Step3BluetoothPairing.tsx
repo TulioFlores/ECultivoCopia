@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { Bluetooth, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 
 interface Step3Props {
@@ -13,116 +13,141 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
   const [status, setStatus] = useState<'idle' | 'pairing' | 'connected' | 'error'>('idle');
   const [error, setError] = useState('');
 
+  // Guardamos el device entre intentos para poder desconectarlo limpiamente
+  const deviceRef = useRef<BluetoothDevice | null>(null);
+
+  // Desconecta el dispositivo previo de forma limpia.
+  // Esto dispara onDisconnect en el ESP32, que reactiva el advertising.
+  const desconectarAnterior = async () => {
+    const prev = deviceRef.current;
+    if (prev?.gatt?.connected) {
+      try {
+        prev.gatt.disconnect();
+        // Pequeña espera para que el ESP32 reciba el evento y reactive el advertising
+        await new Promise(r => setTimeout(r, 800));
+      } catch (_) { /* ignorar */ }
+    }
+    deviceRef.current = null;
+  };
+
+  // Conecta GATT y obtiene el servicio primario en el mismo "tick" BLE,
+  // reintentando si la conexión cae entre connect() y getPrimaryService().
+  const conectarYObtenerServicio = async (
+    device: BluetoothDevice,
+    serviceUUID: string
+  ): Promise<BluetoothRemoteGATTService> => {
+    let lastError: any;
+
+    for (let i = 1; i <= 5; i++) {
+      try {
+        console.log(`Intento GATT ${i}/5...`);
+        const server = await device.gatt!.connect();
+
+        if (!server?.connected) {
+          throw new Error('connect() completó pero server.connected = false');
+        }
+        console.log('✅ GATT conectado. Estabilizando link BLE...');
+
+        // Espera de estabilización: NimBLE necesita completar la negociación
+        // de MTU y parámetros de conexión antes de que Chrome pueda leer
+        // servicios GATT. Sin esta espera, Chrome desconecta inmediatamente.
+        await new Promise(r => setTimeout(r, 600));
+
+        if (!server.connected) {
+          throw new Error('El link BLE se cayó durante la estabilización.');
+        }
+
+        console.log('Obteniendo servicio primario...');
+        // Sin await ajeno aquí — getPrimaryService va de inmediato
+        const service = await server.getPrimaryService(serviceUUID.toLowerCase());
+        console.log('✅ Servicio obtenido.');
+        return service;
+
+      } catch (e: any) {
+        lastError = e;
+        console.warn(`Intento ${i} fallido:`, e?.message ?? e);
+
+        // Desconectar explícitamente para que el ESP32 sepa que debe
+        // reiniciar advertising antes del próximo intento
+        try { device.gatt?.disconnect(); } catch (_) { /* ignorar */ }
+
+        if (i < 5) {
+          const espera = i * 1200;
+          console.log(`Esperando ${espera}ms antes del intento ${i + 1}...`);
+          await new Promise(r => setTimeout(r, espera));
+        }
+      }
+    }
+
+    throw lastError || new Error('No se pudo establecer la sesión GATT.');
+  };
+
   const startPairing = async () => {
     setStatus('pairing');
     setError('');
+
+    // Desconectar el intento previo para que el ESP32 reactive advertising
+    await desconectarAnterior();
 
     try {
       if (!navigator.bluetooth) {
         throw new Error('Tu navegador no soporta Bluetooth Web. Por favor usa Chrome o Edge.');
       }
 
-      const SERVICE_UUID = "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
-      const WIFI_LIST_CHAR_UUID = "beb5483e-36e1-4688-b7f5-ea07361b26a8";
-      const MAC_CHAR_UUID = "c3a1b2d4-1234-5678-abcd-ef0123456789";
+      const SERVICE_UUID = '4fafc201-1fb5-459e-8fcc-c5c9c331914b';
+      const WIFI_LIST_CHAR_UUID = 'beb5483e-36e1-4688-b7f5-ea07361b26a8';
+      const MAC_CHAR_UUID = 'c3a1b2d4-1234-5678-abcd-ef0123456789';
 
+      // 1. El usuario elige el dispositivo (siempre abre el picker fresco)
       const device = await navigator.bluetooth.requestDevice({
         filters: [{ namePrefix: 'ECultivo' }],
         optionalServices: [SERVICE_UUID]
       });
+      deviceRef.current = device;
+      console.log('Dispositivo seleccionado:', device.name);
 
-      console.log('Iniciando conexión GATT...');
-      let server: BluetoothRemoteGATTServer | undefined | null = null;
-      let retries = 3;
+      // 2. Conectar GATT + getPrimaryService en un solo bloque con reintentos
+      const service = await conectarYObtenerServicio(device, SERVICE_UUID);
 
-      while (retries > 0 && (!server || !server.connected)) {
-        try {
-          console.log(`Intento de conexión ${4 - retries}...`);
-          server = await device.gatt?.connect();
-          if (server?.connected) break;
-        } catch (e) {
-          console.warn('Fallo en intento de conexión:', e);
-        }
-        retries--;
-        if (retries > 0) await new Promise(resolve => setTimeout(resolve, 1000));
-      }
+      // 3. Leer lista de redes WiFi
+      console.log('Leyendo redes WiFi...');
+      const wifiChar = await service.getCharacteristic(WIFI_LIST_CHAR_UUID.toLowerCase());
+      const wifiValue = await wifiChar.readValue();
 
-      if (!server || !server.connected) {
-        throw new Error('No se pudo conectar al servidor GATT tras varios intentos. ¿Está el dispositivo cerca y en modo emparejamiento?');
-      }
-
-      console.log('Conexión establecida. Esperando estabilización (2s)...');
-      await new Promise(resolve => setTimeout(resolve, 2000));
-
-      if (!server.connected) {
-        console.log('Se desconectó durante la espera. Reintentando conectar...');
-        server = await device.gatt?.connect();
-        if (!server) throw new Error("No se pudo restablecer la conexión.");
-      }
-
-      console.log('Obteniendo servicio primario:', SERVICE_UUID);
-      const service = await server.getPrimaryService(SERVICE_UUID.toLowerCase());
-
-      // --- LECTURA DE WI-FI ---
-      console.log('Obteniendo característica de Wi-Fi:', WIFI_LIST_CHAR_UUID);
-      const wifiCharacteristic = await service.getCharacteristic(WIFI_LIST_CHAR_UUID.toLowerCase());
-      
-      console.log('Leyendo valor de Wi-Fi...');
-      const wifiValue = await wifiCharacteristic.readValue();
+      const decoder = new TextDecoder('utf-8');
+      const rawData = decoder.decode(wifiValue);
+      console.log('WiFi raw:', rawData);
 
       let networks: string[] = [];
       let realMac = '';
 
-      if (wifiValue) {
-        const decoder = new TextDecoder('utf-8');
-        const rawData = decoder.decode(wifiValue);
-        if (rawData.includes('|')) {
-          const [mac, wifiList] = rawData.split('|');
-          realMac = mac.trim();
-          networks = wifiList.split(',').filter(s => s.length > 0);
-        } else {
-          networks = rawData.split(',').filter(s => s.length > 0 && s !== 'Sin redes');
-        }
+      if (rawData.includes('|')) {
+        const [mac, wifiList] = rawData.split('|');
+        realMac = mac.trim();
+        networks = wifiList.split(',').filter(s => s.length > 0);
+      } else {
+        networks = rawData.split(',').filter(s => s.length > 0 && s !== 'Sin redes');
       }
 
-      // Pequeña espera entre lecturas para no saturar el bus BLE
-      await new Promise(resolve => setTimeout(resolve, 500));
+      // 4. Leer MAC (misma sesión GATT activa)
+      console.log('Leyendo MAC address...');
+      const macChar = await service.getCharacteristic(MAC_CHAR_UUID.toLowerCase());
+      const macValue = await macChar.readValue();
+      const rawMac = decoder.decode(macValue).trim();
 
-      // --- LECTURA DE MAC CON REINTENTO ---
-      console.log('Obteniendo característica de MAC:', MAC_CHAR_UUID);
-      let macSuccess = false;
-      let macRetries = 2;
-
-      while (macRetries > 0 && !macSuccess) {
-        try {
-          const macCharacteristic = await service.getCharacteristic(MAC_CHAR_UUID.toLowerCase());
-          const macValue = await macCharacteristic.readValue();
-          
-          if (macValue) {
-            const decoder = new TextDecoder('utf-8');
-            const rawMac = decoder.decode(macValue);
-            if (rawMac && rawMac.trim().length > 0 && rawMac.trim() !== '00:00:00:00:00:00') {
-              realMac = rawMac.trim();
-              macSuccess = true;
-              console.log(`✅ MAC Real obtenida (Intento ${3-macRetries}):`, realMac);
-            }
-          }
-        } catch (e) {
-          console.warn(`⚠️ Intento ${3-macRetries} de lectura de MAC falló:`, e);
-          await new Promise(resolve => setTimeout(resolve, 800)); // Esperar un poco antes de reintentar
-        }
-        macRetries--;
+      if (rawMac && rawMac !== '00:00:00:00:00:00') {
+        realMac = rawMac;
+        console.log('✅ MAC obtenida:', realMac);
       }
-      
+
       if (!realMac || realMac === '00:00:00:00:00:00') {
-        throw new Error('No se pudo obtener la dirección MAC real del dispositivo. Por favor, asegúrate de que el ESP32 esté encendido y con el firmware correcto.');
+        throw new Error(
+          'No se pudo obtener la MAC del dispositivo. Asegúrate de que el ESP32 tenga el firmware correcto.'
+        );
       }
 
       setStatus('connected');
-
-      setTimeout(() => {
-        onNext(realMac, networks, device);
-      }, 1500);
+      setTimeout(() => onNext(realMac, networks, device), 1500);
 
     } catch (err: any) {
       console.error(err);

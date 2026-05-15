@@ -31,34 +31,19 @@ class PredictorService:
             perfil.gas if perfil.gas is not None else 400 # CO2
         ]])
 
+        # 1. Obtener predicción desde el Modelo IA
         if modelo:
             prediccion_raw = modelo.predict(features)[0]
-            # Si el modelo devuelve un número (label encoding), podrías necesitar un mapeo
+            # El modelo determina qué es lo más importante basándose en su entrenamiento
             prediccion = str(prediccion_raw)
             try:
                 confianza = float(modelo.predict_proba(features).max())
             except:
                 confianza = 1.0
         else:
-            # Lógica basada en reglas (Heurística)
-            hum = perfil.hum_tierra if perfil.hum_tierra is not None else 50
-            luz = perfil.luz if perfil.luz is not None else 10000
-            ph = perfil.ph if perfil.ph is not None else 6.5
-            gas = perfil.gas if perfil.gas is not None else 400
-
-            if hum < 30:
-                prediccion = "estres_hidrico"
-            elif hum > 85:
-                prediccion = "exceso_humedad"
-            elif luz < 2000:
-                prediccion = "poca_luz"
-            elif ph < 5.5 or ph > 7.5:
-                prediccion = "alerta_ph"
-            elif gas > 2000:
-                prediccion = "alerta_gas"
-            else:
-                prediccion = "normal"
-            confianza = 0.5
+            # Si el modelo no está cargado, no aplicamos reglas manuales
+            prediccion = "sin_modelo"
+            confianza = 0.0
 
         # Clustering (opcional, para enriquecer la respuesta)
         grupo = -1
