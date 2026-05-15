@@ -280,7 +280,7 @@ export const eliminarDispositivo = async (req: Request, res: Response) => {
     }
 
     // 3. Proceder con la eliminación (Soft Delete)
-    const dispositivo = await DispositivoModel.eliminar(id, usuario_id);
+    const dispositivo = await DispositivoModel.eliminar(id as string, usuario_id as string);
 
     if (!dispositivo) {
       return res.status(404).json({ success: false, mensaje: 'Dispositivo no encontrado o no tienes permisos para eliminarlo' });
