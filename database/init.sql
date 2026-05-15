@@ -120,6 +120,7 @@ CREATE TABLE alertas (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     fecha_hora TIMESTAMPTZ DEFAULT NOW(),
     tiempo_lectura_ref TIMESTAMPTZ NOT NULL,
+    titulo TEXT,
     mensaje TEXT NOT NULL,
     severidad TEXT NOT NULL CHECK (severidad IN ('baja', 'media', 'alta', 'critica')),
     dispositivo_id UUID NOT NULL REFERENCES dispositivos(id),

@@ -34,9 +34,9 @@ export default function NotificationsPage() {
           // Mapeamos el formato de la BD al formato que espera el componente
           const mapped = json.datos.map((n: any) => ({
             id: n.id,
-            type: n.severidad === 'critica' ? 'riego' : 'sistema',
-            severity: n.severidad === 'critica' ? 'critico' : (n.severidad === 'media' ? 'advertencia' : 'informacion'),
-            title: n.dispositivo_alias || 'Notificación de Planta',
+            type: n.tipo as any,
+            severity: n.severidad === 'critica' ? 'critico' : (n.severidad === 'media' ? 'advertencia' : (n.severidad === 'baja' && n.mensaje.includes('óptimo') ? 'normal' : 'informacion')),
+            title: n.titulo,
             description: n.mensaje,
             timestamp: new Date(n.fecha_hora).toLocaleString('es-MX', {
               day: '2-digit',
@@ -80,8 +80,8 @@ export default function NotificationsPage() {
       
       const newNotif: Notification = {
         id: data.id || `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
-        type: data.type === 'error' ? 'riego' : 'sistema',
-        severity: data.type === 'error' ? 'critico' : 'advertencia',
+        type: data.title.includes('IA') ? 'ia' : (data.type === 'error' ? 'riego' : 'sistema'),
+        severity: data.type === 'error' ? 'critico' : (data.type === 'warning' ? 'advertencia' : (data.type === 'success' ? 'normal' : 'informacion')),
         title: data.title || "Nueva Alerta",
         description: data.message,
         timestamp: "Ahora mismo",

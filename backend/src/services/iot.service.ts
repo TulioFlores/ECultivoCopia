@@ -21,7 +21,7 @@ export const procesarMediciones = async (data: SensorData) => {
 
     // 1. Buscar el dispositivo ACTIVO en la BD para obtener su ID real
     const deviceRes = await db.query(
-        'SELECT id, mac_address FROM dispositivos WHERE mac_address = $1 AND estado_activo = TRUE',
+        'SELECT id, mac_address, alias FROM dispositivos WHERE mac_address = $1 AND estado_activo = TRUE',
         [mac_address]
     );
 
@@ -29,7 +29,7 @@ export const procesarMediciones = async (data: SensorData) => {
         throw new Error(`MAC no registrada: ${mac_address}`);
     }
 
-    const { id: dispositivo_id, mac_address: mac_oficial } = deviceRes.rows[0];
+    const { id: dispositivo_id, mac_address: mac_oficial, alias } = deviceRes.rows[0];
 
     // 2. Insertar en la hipertabla 'perfiles_medicion'
     const {
@@ -47,7 +47,7 @@ export const procesarMediciones = async (data: SensorData) => {
         temp_aire ?? null, hum_aire ?? null, gas ?? null, ph ?? null, nitrogeno ?? null,
         fosforo ?? null, potasio ?? null, conductividad ?? null, salinidad ?? null
     ]);
-    
+
     await DispositivoModel.actualizarConexion(dispositivo_id);
 
     // 3. Emisión en tiempo real de datos crudos (Para las gráficas del frontend, no los retrasamos)
@@ -70,9 +70,9 @@ export const procesarMediciones = async (data: SensorData) => {
     dataBuffer[dispositivo_id].push(sensores as SensorData);
 
     // Solo evaluar con IA cada 10 lecturas (aprox 20 segundos) para evitar espasmos
-    if (dataBuffer[dispositivo_id].length >= 10) {
+    if (dataBuffer[dispositivo_id].length >= 1) {
         const lecturas = dataBuffer[dispositivo_id];
-        
+
         // Calcular promedio de cada sensor
         const promedios: any = {};
         const keys = ['temp_aire', 'hum_aire', 'hum_tierra', 'luz', 'gas', 'ph', 'conductividad'];
@@ -104,38 +104,54 @@ export const procesarMediciones = async (data: SensorData) => {
             };
 
             // --- NOTIFICACIÓN 1: MODELO CLASIFICADOR (Estado Actual) ---
+            const aliasPlanta = alias || 'Planta';
             const msg1 = prediccion === 'normal' ? 'Todos los parámetros están en rango óptimo.' : `Estado detectado: ${prediccion}. Accion sugerida: ${accion_sugerida}`;
-            const sev1 = prediccion === 'normal' ? 'baja' : (prediccion.includes('alerta') || prediccion.includes('estres') ? 'critica' : 'media');
+            const titulo1 = `${aliasPlanta} | ${titulos[prediccion] || 'IA Diagnóstico'}`;
+
+            // Mapeo preciso de severidad para DB y UI
+            let sev1: 'critica' | 'media' | 'baja' = 'baja';
+            let socketType1: 'error' | 'warning' | 'info' | 'success' = 'success';
+
+            if (prediccion === 'normal') {
+                sev1 = 'baja'; socketType1 = 'success';
+            } else if (['estres_hidrico', 'alerta_ph', 'alerta_gas'].includes(prediccion)) {
+                sev1 = 'critica'; socketType1 = 'error';
+            } else {
+                sev1 = 'media'; socketType1 = 'warning';
+            }
             
             const alertaClasificador = await AlertaModel.crear({
                 mensaje: msg1,
                 severidad: sev1,
-                dispositivo_id
+                dispositivo_id,
+                titulo: titulo1
             });
 
             io.to(dispositivo_id).emit('notification', {
                 id: alertaClasificador.id,
-                title: titulos[prediccion] || 'IA Diagnóstico de Cultivo',
+                title: titulo1,
                 message: msg1,
-                type: prediccion === 'normal' ? 'success' : (sev1 === 'critica' ? 'error' : 'warning'),
+                type: socketType1,
                 timestamp: new Date().toISOString()
             });
 
             // --- NOTIFICACIÓN 2: MODELO FORECASTER (Predicción Futura) ---
             if (horas_para_estres !== undefined && horas_para_estres !== null) {
+                const titulo2 = `${aliasPlanta} | IA Predictiva`;
                 const msg2 = horas_para_estres > 0 
                     ? `Estimación: La planta entrará en estrés hídrico en aproximadamente ${horas_para_estres.toFixed(1)} horas.` 
                     : 'Atención: La planta ya se encuentra en condiciones críticas.';
                 
                 const alertaForecaster = await AlertaModel.crear({
                     mensaje: msg2,
-                    severidad: 'media',
-                    dispositivo_id
+                    severidad: 'baja',
+                    dispositivo_id,
+                    titulo: titulo2
                 });
 
                 io.to(dispositivo_id).emit('notification', {
                     id: alertaForecaster.id,
-                    title: '🔮 IA Predictiva (Futuro)',
+                    title: titulo2,
                     message: msg2,
                     type: 'info',
                     timestamp: new Date().toISOString()
@@ -144,15 +160,17 @@ export const procesarMediciones = async (data: SensorData) => {
 
             // --- NOTIFICACIÓN 3: MODELO CLUSTERING (Patrones Ocultos) ---
             if (cluster_message) {
+                const titulo3 = `${aliasPlanta} | IA Analítica`;
                 const alertaCluster = await AlertaModel.crear({
                     mensaje: cluster_message,
                     severidad: 'baja',
-                    dispositivo_id
+                    dispositivo_id,
+                    titulo: titulo3
                 });
 
                 io.to(dispositivo_id).emit('notification', {
                     id: alertaCluster.id,
-                    title: '🧬 IA Analítica (Clustering)',
+                    title: titulo3,
                     message: cluster_message,
                     type: 'info',
                     timestamp: new Date().toISOString()

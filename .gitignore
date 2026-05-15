@@ -24,3 +24,4 @@ documentacion_*
 *.fdb_latexmk
 *.synctex.gz
 *.pdf
+*.ino

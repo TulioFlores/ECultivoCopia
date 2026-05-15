@@ -1,9 +1,9 @@
 "use client";
 
-import { AlertTriangle, CheckCircle, AlertCircle, Info, Droplet, Thermometer, Wind, Battery, Zap } from "lucide-react";
+import { AlertTriangle, CheckCircle, AlertCircle, Info, Droplet, Thermometer, Wind, Battery, Zap, Brain } from "lucide-react";
 
-export type NotificationType = "riego" | "humedad" | "temperatura" | "dispositivo" | "sistema" | "advertencia" | "exito";
-export type NotificationSeverity = "critico" | "advertencia" | "exito" | "informacion";
+export type NotificationType = "riego" | "humedad" | "temperatura" | "dispositivo" | "sistema" | "advertencia" | "exito" | "ia";
+export type NotificationSeverity = "critico" | "advertencia" | "exito" | "informacion" | "normal";
 
 interface NotificationCardProps {
   id: string;
@@ -27,11 +27,16 @@ export default function NotificationCard({
   onMarkAsRead,
 }: NotificationCardProps) {
   // Mapeo de iconos e colores por tipo
-  const typeConfig: Record<NotificationType, { Icon: typeof AlertTriangle; color: string; bgColor: string }> = {
+  const typeConfig: Record<string, { Icon: typeof AlertTriangle; color: string; bgColor: string }> = {
     riego: {
       Icon: Droplet,
       color: "var(--color-primary-green-600)",
       bgColor: "var(--color-primary-green-50)",
+    },
+    ia: {
+      Icon: Brain,
+      color: "var(--color-brand-main)",
+      bgColor: "var(--color-brand-muted)",
     },
     humedad: {
       Icon: Droplet,
@@ -66,7 +71,7 @@ export default function NotificationCard({
   };
 
   // Mapeo de severidad (badges pequeños)
-  const severityConfig: Record<NotificationSeverity, { icon: typeof AlertTriangle; color: string }> = {
+  const severityConfig: Record<string, { icon: typeof AlertTriangle; color: string }> = {
     critico: {
       icon: AlertTriangle,
       color: "var(--color-red-600)",
@@ -79,14 +84,19 @@ export default function NotificationCard({
       icon: CheckCircle,
       color: "var(--color-primary-green-600)",
     },
+    normal: {
+      icon: CheckCircle,
+      color: "var(--color-primary-green-600)",
+    },
     informacion: {
       icon: Info,
       color: "var(--color-sensor-rain-icon)",
     },
   };
 
-  const typeData = typeConfig[type];
-  const severityData = severityConfig[severity];
+  // Fallbacks de seguridad para evitar "Cannot read properties of undefined"
+  const typeData = typeConfig[type] || typeConfig.sistema;
+  const severityData = severityConfig[severity] || severityConfig.informacion;
   const TypeIcon = typeData.Icon;
   const SeverityIcon = severityData.icon;
 
