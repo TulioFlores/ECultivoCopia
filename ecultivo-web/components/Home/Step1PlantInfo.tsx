@@ -87,7 +87,7 @@ export default function Step1PlantInfo({ formData, setFormData, onNext }: Step1P
     }
   };
 
-  const isValid = formData.plantName.trim() !== '' && formData.plantSpecies.trim() !== '';
+  const isValid = formData.plantName.trim() !== '' && formData.plantSpecies.trim() !== '' && formData.scientificName.trim() !== '';
 
   return (
     <div className="space-y-6">
@@ -169,6 +169,13 @@ export default function Step1PlantInfo({ formData, setFormData, onNext }: Step1P
               )}
             </div>
           </div>
+
+          {/* Advertencia si no hay selección válida */}
+          {formData.plantSpecies.length > 0 && !formData.scientificName && !loading && !showSuggestions && (
+            <p className="text-[10px] text-error-main font-medium mt-1">
+              ⚠️ Por favor selecciona una especie de la lista de sugerencias.
+            </p>
+          )}
 
           {/* Sugerencias Dropdown */}
           {showSuggestions && suggestions.length > 0 && (

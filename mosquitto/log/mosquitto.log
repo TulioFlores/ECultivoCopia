@@ -2619,3 +2619,5 @@
 1778806802: New connection from 172.18.0.6:53572 on port 1883.
 1778806802: New client connected from 172.18.0.6:53572 as mqttjs_da8ccc3a (p4, c1, k60).
 1778807095: Client mqttjs_da8ccc3a [172.18.0.6:53572] disconnected: connection closed by client.
+1778807100: New connection from 172.18.0.6:43928 on port 1883.
+1778807100: New client connected from 172.18.0.6:43928 as mqttjs_babd0844 (p4, c1, k60).
