@@ -7,10 +7,9 @@ import { PlantaContent } from "./PlantaContent";
 
 interface PlantaContainerProps {
   dispositivoId: string;
-  usuarioId: string;
 }
 
-export const PlantaContainer = ({ dispositivoId, usuarioId }: PlantaContainerProps) => {
+export const PlantaContainer = ({ dispositivoId }: PlantaContainerProps) => {
   return (
     <main className="min-h-screen bg-bg-main">
       <Navbar />
@@ -20,7 +19,6 @@ export const PlantaContainer = ({ dispositivoId, usuarioId }: PlantaContainerPro
 
         <PlantaContent
           dispositivoId={dispositivoId}
-          usuarioId={usuarioId}
         />
       </div>
     </main>

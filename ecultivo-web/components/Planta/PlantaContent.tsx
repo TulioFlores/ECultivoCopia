@@ -9,17 +9,16 @@ import { IrrigationPanel } from "./IrrigationPanel";
 
 interface PlantaContentProps {
   dispositivoId: string;
-  usuarioId: string;
 }
 
-export const PlantaContent = ({ dispositivoId, usuarioId }: PlantaContentProps) => {
+export const PlantaContent = ({ dispositivoId }: PlantaContentProps) => {
   const [isWifiModalOpen, setIsWifiModalOpen] = useState(false);
   const [macAddress, setMacAddress] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchMac = async () => {
       try {
-        const response = await fetch(`/api/dispositivos/usuario/${usuarioId}/detalle/${dispositivoId}`);
+        const response = await fetch(`/api/dispositivos/${dispositivoId}`);
         const json = await response.json();
         if (response.ok && json.datos?.mac_address) {
           setMacAddress(json.datos.mac_address);
@@ -29,7 +28,7 @@ export const PlantaContent = ({ dispositivoId, usuarioId }: PlantaContentProps) 
       }
     };
     fetchMac();
-  }, [usuarioId, dispositivoId]);
+  }, [dispositivoId]);
 
   return (
     <>
@@ -47,14 +46,12 @@ export const PlantaContent = ({ dispositivoId, usuarioId }: PlantaContentProps) 
         <div className="lg:col-span-1 flex flex-col gap-6 min-w-0">
           <PlantDetailCard
             dispositivoId={dispositivoId}
-            usuarioId={usuarioId}
           />
           <IrrigationPanel dispositivoId={dispositivoId} />
         </div>
 
         <div className="lg:col-span-2 min-w-0">
           <SensorReadingsGrid
-            usuarioId={usuarioId}
             dispositivoId={dispositivoId}
           />
         </div>

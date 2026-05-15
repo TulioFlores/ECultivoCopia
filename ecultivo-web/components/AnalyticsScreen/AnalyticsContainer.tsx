@@ -9,10 +9,12 @@ import { AnalyticsGrid } from "./AnalyticsGrid";
 import { AnalyticsFooter } from "./AnalyticsFooter";
 import { TimeRangeOption } from '@/components/AnalyticsScreen/RangoTiempo';
 
-export const AnalyticsContainer = () => {
-  const searchParams = useSearchParams();
+interface AnalyticsContainerProps {
+  dispositivoId: string;
+}
+
+export const AnalyticsContainer = ({ dispositivoId }: AnalyticsContainerProps) => {
   const [globalRange, setGlobalRange] = useState<TimeRangeOption>('30d');
-  const dispositivoId = searchParams.get('dispositivoId') || '';
 
   return (
     <div className="min-h-screen bg-bg-main flex flex-col">

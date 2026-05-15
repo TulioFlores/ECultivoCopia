@@ -15,14 +15,16 @@ import multer from 'multer';
 const upload = multer({ dest: 'uploads/' });
 const router = Router();
 
-// Endpoint: GET /api/dispositivos/usuario/:usuario_id/detalle/:id
-router.get('/usuario/:usuario_id/detalle/:id', authMiddleware, obtenerDetallesDispositivo);
-router.get('/usuario/:usuario_id', authMiddleware, listarDispositivos);
+// Endpoint: GET /api/dispositivos (Listar plantas del usuario logueado)
+router.get('/', authMiddleware, listarDispositivos);
+
+// Endpoint: GET /api/dispositivos/:id (Detalle de una planta)
+router.get('/:id', authMiddleware, obtenerDetallesDispositivo);
 
 // Endpoints de Control Remoto
 router.post('/bomba', activarBomba);
 router.post('/led', controlarLed);
-router.post('/control', authMiddleware, controlarDispositivoBridge);
+router.post('/:id/control', authMiddleware, controlarDispositivoBridge);
 
 // Endpoint: POST /api/dispositivos (Registro con imagen)
 router.post('/', authMiddleware, upload.single('photo'), registrarDispositivo);

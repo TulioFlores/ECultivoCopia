@@ -13,11 +13,10 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
   const enviarOrden = async (accion: string) => {
     setLoadingAction(accion);
     try {
-      const response = await fetch('/api/dispositivos/control', {
+      const response = await fetch(`/api/dispositivos/${dispositivoId}/control`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          dispositivo_id: dispositivoId,
           accion: accion
         })
       });

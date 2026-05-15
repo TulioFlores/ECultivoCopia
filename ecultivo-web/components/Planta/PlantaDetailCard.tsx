@@ -10,12 +10,10 @@ import { DeleteDeviceModal } from './DeleteDeviceModal';
 import { getSocket } from '@/lib/socket';
 
 interface PlantDetailCardProps {
-
-  usuarioId: string;
   dispositivoId: string;
 }
 
-export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardProps) => {
+export const PlantDetailCard = ({ dispositivoId }: PlantDetailCardProps) => {
 
 
   const [plantData, setPlantData] = useState<any>(null);
@@ -94,7 +92,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
       setIsLoading(true);
       try {
         const response = await fetch(
-          `/api/dispositivos/usuario/${usuarioId}/detalle/${dispositivoId}`,
+          `/api/dispositivos/${dispositivoId}`,
           { credentials: 'include' }
         );
         
@@ -113,10 +111,10 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
       }
     };
 
-    if (usuarioId && dispositivoId) {
+    if (dispositivoId) {
       fetchPlantDetails();
     }
-  }, [usuarioId, dispositivoId]);
+  }, [dispositivoId]);
 
   // Suscribirse a actualizaciones en tiempo real para el estado de conexión e IA
   useEffect(() => {
@@ -234,7 +232,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
             <div className="min-w-0">
               <p className="text-xs text-content-muted font-medium">Dispositivo</p>
               <p className="text-sm text-content-main font-semibold truncate">
-                {plantData.mac_address}
+                {plantData.mac_address.substring(0, 5)}:XX:XX:XX:{plantData.mac_address.substring(14)}
               </p>
             </div>
           </div>
@@ -266,7 +264,7 @@ export const PlantDetailCard = ({ usuarioId, dispositivoId }: PlantDetailCardPro
             <hr className="border-outline-subtle w-full my-1 mt-4" />
             <div className="flex justify-between items-center w-full">
               <Link 
-                href={`/planta?usuarioId=${usuarioId}&dispositivoId=${dispositivoId}`} 
+                href={`/planta/${dispositivoId}`} 
                 className="flex items-center text-success-main font-medium hover:text-success-hover transition-colors"
               >
                 Ver Detalles <ChevronRight size={18} className="ml-1" />

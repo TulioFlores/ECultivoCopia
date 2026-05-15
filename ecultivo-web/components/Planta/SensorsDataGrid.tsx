@@ -45,11 +45,10 @@ const SENSOR_STYLES: Record<string, { icon: React.ElementType; colorClass: strin
 const DEFAULT_STYLE = { icon: Cpu, colorClass: 'text-content-muted', bgClass: 'bg-outline-subtle' };
 
 interface SensorReadingsGridProps {
-  usuarioId: string;
   dispositivoId: string;
 }
 
-export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsGridProps) => {
+export const SensorReadingsGrid = ({ dispositivoId }: SensorReadingsGridProps) => {
   const [readings, setReadings] = useState<any[]>([]);
   const [macAddress, setMacAddress] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
@@ -59,7 +58,7 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
     const fetchLecturas = async () => {
       setIsLoading(true);
       try {
-        const response = await fetch(`/api/sensores/usuario/${usuarioId}/dispositivo/${dispositivoId}/ultimas`, {
+        const response = await fetch(`/api/sensores/${dispositivoId}/ultimas`, {
           credentials: 'include'
         });
         const json = await response.json();
@@ -77,8 +76,8 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
       }
     };
 
-    if (usuarioId && dispositivoId) fetchLecturas();
-  }, [usuarioId, dispositivoId]);
+    if (dispositivoId) fetchLecturas();
+  }, [dispositivoId]);
 
   // 2. Efecto para actualizaciones en TIEMPO REAL vía Socket.io
   useEffect(() => {
@@ -153,7 +152,7 @@ export const SensorReadingsGrid = ({ usuarioId, dispositivoId }: SensorReadingsG
           </span>
         </div>
         <Link
-          href={`/analytics?dispositivoId=${dispositivoId}`}
+          href={`/planta/${dispositivoId}/analytics`}
           className="text-brand-main text-sm font-semibold hover:text-brand-hover transition-colors"
         >
           Ver Historial

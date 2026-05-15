@@ -9,19 +9,15 @@ import { getCookie } from "@/lib/cookies";
 
 export const HomeContainer = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [plants, setPlants] = useState<{ usuarioId: string; dispositivoId: string }[]>([]);
+  const [plants, setPlants] = useState<{ dispositivoId: string }[]>([]);
 
   const fetchUserPlants = async () => {
-    const usuarioId = getCookie("usuarioId");
-    if (!usuarioId) return;
-
     try {
-      const response = await fetch(`/api/dispositivos/usuario/${usuarioId}`);
+      const response = await fetch(`/api/dispositivos`);
       const json = await response.json();
 
       if (response.ok && json.datos) {
         const formattedPlants = json.datos.map((d: any) => ({
-          usuarioId,
           dispositivoId: d.id
         }));
         setPlants(formattedPlants);

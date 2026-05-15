@@ -4,17 +4,18 @@ import { SensorModel } from '../models/Sensor.model.js';
 
 export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
   try {
-    const { usuario_id, dispositivo_id } = req.params;
+    const { dispositivoId } = req.params;
+    const usuario_id = (req as any).user.id;
 
-    if (!usuario_id || !dispositivo_id) {
+    if (!dispositivoId) {
       return res.status(400).json({
         success: false,
-        mensaje: 'Faltan parámetros requeridos (usuario_id o dispositivo_id)'
+        mensaje: 'Falta el ID del dispositivo'
       });
     }
 
     // Llamamos al modelo (ahora devuelve un objeto único con el perfil wide)
-    const perfil = await SensorModel.obtenerUltimasPorDispositivo(dispositivo_id as string, usuario_id as string);
+    const perfil = await SensorModel.obtenerUltimasPorDispositivo(dispositivoId as string, usuario_id as string);
 
     if (!perfil) {
       return res.status(200).json({

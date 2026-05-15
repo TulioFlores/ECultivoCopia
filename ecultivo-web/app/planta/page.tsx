@@ -7,14 +7,12 @@ import { PlantaContainer } from "@/components/Planta/PlantaContainer";
 function PlantaContent() {
   const searchParams = useSearchParams();
   const dispositivoId = searchParams.get("dispositivoId");
-  const usuarioId = searchParams.get("usuarioId");
 
-  if (!dispositivoId || !usuarioId) return null; // O un spinner de carga
+  if (!dispositivoId) return null; // O un spinner de carga
 
   return (
     <PlantaContainer
       dispositivoId={dispositivoId}
-      usuarioId={usuarioId}
     />
   );
 }

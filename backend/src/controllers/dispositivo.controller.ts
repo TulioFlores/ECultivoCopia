@@ -10,16 +10,17 @@ import bcrypt from 'bcrypt';
 
 export const obtenerDetallesDispositivo = async (req: Request, res: Response) => {
   try {
-    const { usuario_id, id } = req.params;
+    const { id } = req.params;
+    const usuario_id = (req as any).user.id;
 
-    if (!usuario_id || !id) {
+    if (!id) {
       return res.status(400).json({
         success: false,
-        mensaje: 'Faltan parámetros requeridos (usuario_id o id del dispositivo)'
+        mensaje: 'Falta el ID del dispositivo'
       });
     }
 
-    const dispositivo = await DispositivoModel.obtenerDetallePorUsuario(id as string | number, usuario_id as string | number);
+    const dispositivo = await DispositivoModel.obtenerDetallePorUsuario(id as string | number, usuario_id);
 
     if (!dispositivo) {
       return res.status(404).json({
@@ -45,7 +46,7 @@ export const obtenerDetallesDispositivo = async (req: Request, res: Response) =>
 
 export const listarDispositivos = async (req: Request, res: Response) => {
   try {
-    const { usuario_id } = req.params;
+    const usuario_id = (req as any).user.id;
     const dispositivos = await DispositivoModel.listarPorUsuario(usuario_id as string);
     return res.status(200).json({ success: true, datos: dispositivos });
   } catch (error) {
@@ -96,16 +97,17 @@ export const controlarLed = async (req: Request, res: Response) => {
 };
 
 export const controlarDispositivoBridge = async (req: Request, res: Response) => {
-  const { dispositivo_id, accion } = req.body; 
+  const { id } = req.params;
+  const { accion } = req.body; 
 
-  if (!dispositivo_id || !accion) {
-    return res.status(400).json({ success: false, mensaje: 'Faltan parámetros: dispositivo_id o accion' });
+  if (!id || !accion) {
+    return res.status(400).json({ success: false, mensaje: 'Faltan parámetros: id o accion' });
   }
 
   try {
     // 1. Buscamos el dispositivo por su ID único y verificamos que esté ACTIVO
     const query = 'SELECT mac_address FROM dispositivos WHERE id = $1 AND estado_activo = TRUE';
-    const result = await db.query(query, [dispositivo_id]);
+    const result = await db.query(query, [id]);
 
     if (result.rows.length === 0) {
       return res.status(404).json({ 

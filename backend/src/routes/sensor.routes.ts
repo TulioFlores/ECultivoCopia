@@ -8,9 +8,9 @@ const router = Router();
 // Todas las rutas de sensores requieren autenticación
 router.use(authMiddleware);
 
-// GET /api/sensores/usuario/:usuario_id/dispositivo/:dispositivo_id/ultimas
+// GET /api/sensores/:dispositivoId/ultimas
 router.get(
-  '/usuario/:usuario_id/dispositivo/:dispositivo_id/ultimas',
+  '/:dispositivoId/ultimas',
   obtenerUltimasLecturas
 );
 // GET /api/sensores/:dispositivoId/grafica/:codigoSensor

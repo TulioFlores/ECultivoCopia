@@ -5,7 +5,6 @@ import { PlantDetailCard } from "@/components/Planta/PlantaDetailCard";
 import { getCookie } from "@/lib/cookies";
 
 interface Plant {
-  usuarioId: string;
   dispositivoId: string;
 }
 
@@ -18,17 +17,13 @@ export const PlantGrid = ({ plants: initialPlants }: PlantGridProps) => {
 
   useEffect(() => {
     const fetchAllPlants = async () => {
-      const usuarioId = getCookie("usuarioId");
-      if (!usuarioId) return;
-
       try {
-        const response = await fetch(`/api/dispositivos/usuario/${usuarioId}`);
+        const response = await fetch(`/api/dispositivos`);
         const json = await response.json();
         
         if (response.ok && json.datos) {
           // Mapeamos los datos para que coincidan con la interfaz Plant
           const formattedPlants = json.datos.map((d: any) => ({
-            usuarioId,
             dispositivoId: d.id
           }));
           setPlants(formattedPlants);
@@ -50,7 +45,6 @@ export const PlantGrid = ({ plants: initialPlants }: PlantGridProps) => {
       {plants.map((plant, index) => (
         <PlantDetailCard
           key={index}
-          usuarioId={plant.usuarioId}
           dispositivoId={plant.dispositivoId}
         />
       ))}
