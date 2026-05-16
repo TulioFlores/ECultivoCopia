@@ -79,7 +79,7 @@ export default function ProfileContainer() {
         <div className="space-y-8">
           <UserInfo user={user} onUpdate={handleUpdate} />
           <SecuritySection />
-          <PreferencesSection />
+          {/* <PreferencesSection /> */}
         </div>
       </main>
     </div>
