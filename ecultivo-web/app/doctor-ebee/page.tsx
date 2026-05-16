@@ -120,199 +120,175 @@ export default function DoctorEbeePage() {
       case "thinking": return "/expertSystem/bee-pensando.png";
       case "celebrating": return "/expertSystem/bee-diagnostic.png";
       case "unknown_result": return "/expertSystem/bee.png";
-      default: return "/expertSystem/bee-normal.jpeg";
+      default: return "/expertSystem/bee-normal.png";
     }
   };
 
   const questionsAnswered = sintomasSi.length + sintomasNo.length + sintomasDesconocidos.length;
 
   return (
-    <div className="min-h-screen bg-bg-main">
+    <div className="min-h-screen bg-bg-main bg-gradient-to-br from-transparent to-brand-main/5 flex flex-col font-sans">
       <Navbar />
 
-      <main className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
-
-        {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 bg-surface border border-outline-subtle rounded-full px-4 py-1.5 mb-4">
-            <Stethoscope size={16} className="text-brand-main" />
-            <span className="text-sm font-medium text-content-muted">Sistema Experto de Plagas y Enfermedades</span>
-          </div>
-          <h1 className="text-4xl font-extrabold text-content-main mb-2 tracking-tight">
-            Dr. <span className="text-brand-main">Ebee</span>
-          </h1>
-          <p className="text-content-muted text-base">
-            Responde las preguntas y diagnosticaré qué le pasa a tu planta
-          </p>
-        </div>
-
-        {/* Card principal */}
-        <div className="bg-surface rounded-3xl shadow-lg border border-outline-subtle overflow-hidden">
-
-          {/* Barra de progreso */}
-          <div className="h-1.5 bg-outline-subtle w-full">
-            <div
-              className="h-full bg-brand-main transition-all duration-500 rounded-full"
-              style={{ width: questionsAnswered > 0 ? `${Math.min(questionsAnswered * 8, 95)}%` : "5%" }}
+      <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 md:py-16 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
+        
+        {/* Lado Izquierdo: Dr Ebee */}
+        <div className="w-full md:w-5/12 flex justify-center md:justify-end relative">
+          <div className="relative w-64 h-64 md:w-96 md:h-96 drop-shadow-2xl">
+            <img
+              src={getBeeImage(visualBeeState)}
+              alt="Dr. Ebee"
+              className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ${isFading ? "opacity-0" : "opacity-100"}`}
+              style={{ mixBlendMode: "multiply" }}
+            />
+            <img
+              src={getBeeImage(beeState)}
+              alt="Dr. Ebee"
+              className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ${isFading ? "opacity-100" : "opacity-0"}`}
+              style={{ mixBlendMode: "multiply" }}
             />
           </div>
-
-          <div className="p-8 flex flex-col items-center">
-
-            {/* Imagen de la abeja con transición */}
-            <div className="relative w-40 h-40 mb-6">
-              <img
-                src={getBeeImage(visualBeeState)}
-                alt="Dr. Ebee"
-                className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ${isFading ? "opacity-0" : "opacity-100"}`}
-                style={{ mixBlendMode: "multiply" }}
-              />
-              <img
-                src={getBeeImage(beeState)}
-                alt="Dr. Ebee"
-                className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ${isFading ? "opacity-100" : "opacity-0"}`}
-                style={{ mixBlendMode: "multiply" }}
-              />
-            </div>
-
-            {/* Contenido dinámico */}
-            <div className="w-full min-h-[200px] flex flex-col justify-center items-center">
-
-              {/* Error */}
-              {error && (
-                <div className="w-full text-center">
-                  <AlertTriangle size={48} className="mx-auto mb-3 text-yellow-500" />
-                  <p className="text-lg font-semibold text-content-main mb-1">Error de conexión</p>
-                  <p className="text-sm text-content-muted mb-6">{error}</p>
-                  <button
-                    onClick={restart}
-                    className="inline-flex items-center gap-2 btn-submit px-6 py-3 rounded-xl w-auto"
-                  >
-                    <RefreshCw size={16} />
-                    Reintentar
-                  </button>
-                </div>
-              )}
-
-              {/* Cargando */}
-              {loading && !error && (
-                <div className="text-center">
-                  <div className="w-8 h-8 border-4 border-outline-subtle border-t-brand-main rounded-full animate-spin mx-auto mb-3" />
-                  <p className="text-content-muted text-sm animate-pulse">Dr. Ebee está analizando...</p>
-                </div>
-              )}
-
-              {/* Pregunta actual */}
-              {!loading && !error && currentSymptom && (
-                <div className="w-full">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-content-muted mb-3 text-center">
-                    Pregunta {questionsAnswered + 1}
-                  </p>
-                  <p className="text-xl font-semibold text-content-main text-center leading-snug mb-8">
-                    ¿La planta presenta{" "}
-                    <span className="text-brand-main">{formatText(currentSymptom).toLowerCase()}</span>?
-                  </p>
-
-                  <div className="flex flex-col gap-3">
-                    <div className="flex gap-3">
-                      <button
-                        id="answer-yes"
-                        onClick={() => answerQuestion("si")}
-                        disabled={beeState === "thinking"}
-                        className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-white bg-brand-main hover:opacity-90 transition-all active:scale-95 disabled:opacity-50"
-                      >
-                        <CheckCircle size={18} />
-                        Sí
-                      </button>
-                      <button
-                        id="answer-no"
-                        onClick={() => answerQuestion("no")}
-                        disabled={beeState === "thinking"}
-                        className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-white bg-error-main hover:opacity-90 transition-all active:scale-95 disabled:opacity-50"
-                      >
-                        <XCircle size={18} />
-                        No
-                      </button>
-                    </div>
-                    <button
-                      id="answer-unknown"
-                      onClick={() => answerQuestion("desconocido")}
-                      disabled={beeState === "thinking"}
-                      className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-medium text-content-muted bg-outline-subtle hover:bg-surface-hover transition-all active:scale-95 disabled:opacity-50 border border-outline-strong text-sm"
-                    >
-                      <HelpCircle size={16} />
-                      No lo sé / No estoy seguro
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* Resultado */}
-              {!loading && !error && disease && (
-                <div className="w-full text-center">
-                  {disease === "Desconocida" ? (
-                    <>
-                      <p className="text-lg font-semibold text-content-muted mb-1">
-                        No pude determinar el problema.
-                      </p>
-                      <p className="text-sm text-content-muted mb-6">
-                        Los síntomas no coinciden con ningún diagnóstico conocido.
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <p className="text-sm font-semibold uppercase tracking-widest text-content-muted mb-2">
-                        Diagnóstico
-                      </p>
-                      <p className="text-3xl font-extrabold text-brand-main mb-2">
-                        {formatText(disease)}
-                      </p>
-                      <p className="text-sm text-content-muted mb-6">
-                        Basado en {questionsAnswered} síntoma{questionsAnswered !== 1 ? "s" : ""} analizado{questionsAnswered !== 1 ? "s" : ""}
-                      </p>
-                    </>
-                  )}
-
-                  <button
-                    id="restart-diagnosis"
-                    onClick={restart}
-                    className="inline-flex items-center gap-2 btn-submit px-6 py-3 rounded-xl w-auto"
-                  >
-                    <RefreshCw size={16} />
-                    Diagnosticar otra planta
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
         </div>
 
-        {/* Síntomas respondidos */}
-        {questionsAnswered > 0 && (
-          <div className="mt-6 bg-surface border border-outline-subtle rounded-2xl p-5">
-            <p className="text-sm font-semibold text-content-muted mb-3 uppercase tracking-wider">
-              Síntomas evaluados ({questionsAnswered})
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {sintomasSi.map((s, idx) => (
-                <span key={`si-${s}-${idx}`} className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-success-subtle text-brand-main font-medium">
-                  <CheckCircle size={11} /> {formatText(s)}
-                </span>
-              ))}
-              {sintomasNo.map((s, idx) => (
-                <span key={`no-${s}-${idx}`} className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-red-50 text-red-600 font-medium">
-                  <XCircle size={11} /> {formatText(s)}
-                </span>
-              ))}
-              {sintomasDesconocidos.map((s, idx) => (
-                <span key={`desc-${s}-${idx}`} className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-outline-subtle text-content-muted font-medium">
-                  <HelpCircle size={11} /> {formatText(s)}
-                </span>
-              ))}
+        {/* Lado Derecho: Globo de diálogo y botones */}
+        <div className="w-full md:w-7/12 flex flex-col items-center md:items-start w-full">
+          
+          {error && (
+            <div className="bg-surface backdrop-blur-md rounded-xl p-8 shadow-xl border border-error-main text-center w-full max-w-lg">
+              <AlertTriangle size={48} className="mx-auto mb-4 text-error-main" />
+              <p className="text-xl font-bold text-content-main mb-2">Error de conexión</p>
+              <p className="text-sm text-content-muted mb-8">{error}</p>
+              <button onClick={restart} className="bg-brand-main hover:opacity-90 text-white font-bold px-8 py-3 rounded-full inline-flex items-center gap-2 transition-transform active:scale-95">
+                <RefreshCw size={18} /> Reintentar
+              </button>
             </div>
-          </div>
-        )}
+          )}
+
+          {loading && !error && (
+            <div className="bg-surface/90 backdrop-blur-md rounded-sm p-10 shadow-lg border border-outline-subtle flex flex-col items-center w-full max-w-lg">
+              <div className="w-12 h-12 border-4 border-outline-subtle border-t-brand-main rounded-full animate-spin mb-4" />
+              <p className="text-brand-main font-bold text-lg animate-pulse">Ebee está pensando...</p>
+            </div>
+          )}
+
+          {!loading && !error && currentSymptom && (
+            <div className="w-full max-w-lg flex flex-col items-center md:items-start">
+              {/* Globo de pregunta tipo Akinator */}
+              <div className="relative flex items-stretch w-full shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-sm bg-surface mb-8 border border-outline-subtle">
+                {/* Triángulo apuntando a Dr Ebee (solo visible en desktop) */}
+                <div className="hidden md:block absolute top-1/2 -left-[12px] transform -translate-y-1/2 w-0 h-0 border-t-[10px] border-t-transparent border-r-[12px] border-r-brand-main border-b-[10px] border-b-transparent z-10"></div>
+                
+                {/* Bloque oscuro del número */}
+                <div className="bg-brand-main text-white flex flex-col justify-center items-center px-4 py-6 rounded-l-sm z-0 relative min-w-[55px]">
+                    <div className="w-1.5 h-1.5 bg-white/40 rotate-45 mb-3"></div>
+                    <span className="font-extrabold text-xl">{questionsAnswered + 1}</span>
+                    <div className="w-1.5 h-1.5 bg-white/40 rotate-45 mt-3"></div>
+                </div>
+                
+                {/* Texto de la pregunta */}
+                <div className="flex-1 flex items-center justify-center p-6 text-center">
+                  <p className="text-xl font-bold text-content-main leading-snug drop-shadow-sm">
+                    ¿La planta presenta <span className="text-brand-main">{formatText(currentSymptom).toLowerCase()}</span>?
+                  </p>
+                </div>
+              </div>
+
+              {/* Contenedor de Botones (transparente blanquecino) */}
+              <div className="w-full bg-surface/80 backdrop-blur-md rounded-sm p-4 shadow-sm border border-outline-subtle flex flex-col">
+                <button
+                  onClick={() => answerQuestion("si")}
+                  disabled={beeState === "thinking"}
+                  className="w-full py-4 text-content-main font-bold text-[16px] hover:bg-brand-main/10 transition-colors disabled:opacity-50 text-center rounded-sm"
+                >
+                  Sí
+                </button>
+                <button
+                  onClick={() => answerQuestion("no")}
+                  disabled={beeState === "thinking"}
+                  className="w-full py-4 text-content-main font-bold text-[16px] hover:bg-brand-main/10 transition-colors disabled:opacity-50 text-center rounded-sm"
+                >
+                  No
+                </button>
+                <button
+                  onClick={() => answerQuestion("desconocido")}
+                  disabled={beeState === "thinking"}
+                  className="w-full py-4 text-content-muted font-bold text-[16px] hover:bg-brand-main/10 transition-colors disabled:opacity-50 text-center rounded-sm"
+                >
+                  No lo sé
+                </button>
+              </div>
+            </div>
+          )}
+
+          {!loading && !error && disease && (
+            <div className="relative w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-sm bg-surface flex items-stretch border border-outline-subtle">
+              {/* Triángulo a la izquierda */}
+              <div className="hidden md:block absolute top-1/2 -left-[12px] transform -translate-y-1/2 w-0 h-0 border-t-[10px] border-t-transparent border-r-[12px] border-r-brand-main border-b-[10px] border-b-transparent z-10"></div>
+              
+              <div className="bg-brand-main flex items-center justify-center px-4 rounded-l-sm min-w-[55px]">
+                <Stethoscope size={24} className="text-white opacity-90" />
+              </div>
+
+              <div className="flex-1 p-8 text-center flex flex-col items-center justify-center">
+                {disease === "Desconocida" ? (
+                  <>
+                    <p className="text-xl font-bold text-content-main mb-2">¡Me rindo!</p>
+                    <p className="text-base text-content-muted mb-8">
+                      No he podido identificar el problema de tu planta con los síntomas indicados.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-xs font-bold uppercase tracking-widest text-content-muted mb-2">
+                      Diagnóstico de Ebee
+                    </p>
+                    <p className="text-3xl font-black text-brand-main mb-3 drop-shadow-sm">
+                      {formatText(disease)}
+                    </p>
+                    <p className="text-sm text-content-muted mb-8">
+                      Evaluado en base a {questionsAnswered} síntoma{questionsAnswered !== 1 ? "s" : ""}
+                    </p>
+                  </>
+                )}
+
+                <button
+                  onClick={restart}
+                  className="bg-brand-main hover:opacity-90 text-white font-bold px-8 py-3.5 rounded-full inline-flex items-center gap-2 transition-transform active:scale-95 w-full justify-center shadow-md"
+                >
+                  <RefreshCw size={18} /> Diagnosticar otra planta
+                </button>
+              </div>
+            </div>
+          )}
+
+        </div>
       </main>
+
+      {/* Historial de síntomas en la parte inferior */}
+      {questionsAnswered > 0 && (
+        <div className="w-full max-w-6xl mx-auto px-4 pb-8 opacity-80 hover:opacity-100 transition-opacity">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-content-muted uppercase tracking-wider mr-2">
+              Historial ({questionsAnswered}):
+            </span>
+            {sintomasSi.map((s, idx) => (
+              <span key={`si-${s}-${idx}`} className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-sm bg-surface text-content-main font-bold border border-outline-subtle shadow-sm">
+                <CheckCircle size={12} className="text-brand-main" /> {formatText(s)}
+              </span>
+            ))}
+            {sintomasNo.map((s, idx) => (
+              <span key={`no-${s}-${idx}`} className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-sm bg-surface text-content-main font-bold border border-outline-subtle shadow-sm">
+                <XCircle size={12} className="text-error-main" /> {formatText(s)}
+              </span>
+            ))}
+            {sintomasDesconocidos.map((s, idx) => (
+              <span key={`desc-${s}-${idx}`} className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-sm bg-surface text-content-muted font-bold border border-outline-subtle shadow-sm">
+                <HelpCircle size={12} className="text-content-muted" /> {formatText(s)}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
