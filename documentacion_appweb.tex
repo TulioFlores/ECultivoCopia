@@ -1,0 +1,105 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{fontawesome5}
+\usepackage[most]{tcolorbox}
+
+% Definición de colores premium
+\definecolor{ecultivo_green}{HTML}{2E7D32}
+\definecolor{ecultivo_dark}{HTML}{1B5E20}
+\definecolor{ebee_gold}{HTML}{FBC02D}
+\definecolor{soft_green}{HTML}{E8F5E9}
+
+% Estilo de títulos
+\titleformat{\section}{\color{ecultivo_green}\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\color{ecultivo_dark}\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+% Configuración de tcolorbox para bloques premium
+\newtcolorbox{featurebox}[2][]{
+    enhanced,
+    before skip=10pt,after skip=10pt,
+    colback=soft_green,
+    colframe=ecultivo_green,
+    boxrule=0.5mm,
+    arc=4mm,
+    fonttitle=\bfseries,
+    title=#2,
+    coltitle=white,
+    attach boxed title to top left={xshift=5mm,yshift=-3mm},
+    boxed title style={colback=ecultivo_green},
+    #1
+}
+
+\title{
+    \vspace{-2cm}
+    \Huge \textbf{\color{ecultivo_green}ECultivo} \\
+    \large Guía de Contenido para Infografías y Stand
+}
+\author{Equipo ECultivo}
+\date{\today}
+
+\begin{document}
+\pdfbookmark[1]{Portada}{portada}
+
+
+\maketitle
+
+\section*{Introducción}
+Este documento sirve como base conceptual para la creación de las infografías del stand. El objetivo es traducir la complejidad técnica de \textbf{ECultivo} (IoT, Machine Learning, Automatización) en beneficios tangibles y fáciles de digerir para el público general.
+
+\section{Título Principal Sugerido}
+\begin{center}
+    \LARGE \textit{<<ECultivo: El lenguaje de tus plantas, directo en tu celular.>>}
+\end{center}
+
+\section{Bloque 1: ¿Qué es la App ECultivo? \texorpdfstring{\faMobile*}{}}
+Es el \textbf{cerebro digital} de tu cultivo. Nuestra aplicación se conecta de forma inalámbrica con los dispositivos físicos en el campo para traducir lo que la tierra y el clima sienten, convirtiendo datos complejos en recomendaciones claras, precisas y fáciles de seguir.
+
+\section{Bloque 2: ¿Cómo funciona? ¡En 3 simples pasos! \texorpdfstring{\faRocket}{}}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{Plántalo:} Entierra tu dispositivo ECultivo. Es \textbf{100\% autónomo} gracias a su panel solar integrado.
+    \item \textbf{Conéctalo:} Abre la App, vincula tu equipo por \textbf{Bluetooth y Wi-Fi} en segundos para una sincronización total y deja que empiece a monitorear.
+    \item \textbf{Cultiva como Experto:} Los sensores de precisión de nuestro \textbf{Kit Pro} miden hasta 11 variables críticas, incluyendo \textbf{NPK (Nitrógeno, Fósforo, Potasio)}, \textbf{pH}, conductividad, humedad y clima en tiempo real.
+\end{enumerate}
+
+\section{Bloque 3: ¿Qué encontrarás adentro? (Áreas de la App) \texorpdfstring{\faSearch}{}}
+\begin{itemize}
+    \item \textbf{\faSeedling\ Dashboard (Mis Cultivos):} Tu panel principal de control. Monitor de signos vitales con semáforo de colores para todas tus plantas. Visualiza la <<dieta>> de tu tierra (NPK y pH) de forma gráfica.
+    \item \textbf{\faBell\ Alertas Preventivas:} Notificaciones inteligentes. Si va a llover, la app te sugiere no regar; si falta un nutriente, te avisa al instante.
+    \item \textbf{\faChartBar\ Historial de Crecimiento:} Gráficas amigables para entender la evolución de tu campo a través del tiempo.
+    \item \textbf{\faRobot\ EBee IA (Agrónomo 24/7):} Nuestra mascota e inteligencia artificial. Un chat experto que analiza los \textbf{datos reales de tus plantas} para responder: \textit{<<¿Por qué las hojas de mi albahaca están amarillas?>>} o \textit{<<¿Cómo subo el Nitrógeno según mis valores actuales?>>}.
+\end{itemize}
+
+\section{Bloque 4: La Inteligencia tras los Datos (ML \& Automation) \texorpdfstring{\faBrain}{}}
+Aquí es donde ocurre la magia técnica que debemos destacar:
+\begin{featurebox}{El Cerebro (Machine Learning)}
+    Utilizamos modelos de aprendizaje automático que analizan patrones históricos y variables de suelo para predecir estrés hídrico, exceso de humedad o falta de luz antes de que afecten tu cosecha.
+\end{featurebox}
+
+\begin{featurebox}{Automatización Proactiva}
+    El sistema no solo avisa, también actúa. El ML activa \textbf{bombas de agua y dosificadores de fertilizante} de forma autónoma basándose en la predicción exacta de necesidad de la planta, optimizando cada gota y nutriente.
+\end{featurebox}
+
+\section{Bloque 5: ¿Por qué elegir ECultivo? \texorpdfstring{\faStar}{}}
+\begin{itemize}
+    \item \textbf{\faTint\ Ahorra Recursos:} Riego inteligente que reduce el desperdicio de agua.
+    \item \textbf{\faMoneyBillWave\ Evita Desperdicios:} Aplica solo el fertilizante necesario gracias al mapeo NPK.
+    \item \textbf{\faBrain\ Cero Experiencia Necesaria:} La IA y el ML guían al productor paso a paso, democratizando la agricultura de precisión.
+\end{itemize}
+
+\section*{Sugerencias de Diseño para el Stand}
+\begin{itemize}
+    \item \textbf{Mockup Central:} Un celular gigante mostrando la interfaz de <<Mi Cultivo>> con flechas hacia los bloques.
+    \item \textbf{Iconografía:} Usar iconos de sol (energía solar), gotas (riego inteligente) y un cerebro/chip (Machine Learning).
+    \item \textbf{EBee:} El personaje de la abeja debe aparecer cerca del bloque de IA para generar confianza y cercanía, resaltando su rol como "compañero de campo tecnológico".
+\end{itemize}
+
+\end{document}

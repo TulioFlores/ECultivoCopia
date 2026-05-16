@@ -1,0 +1,740 @@
+\documentclass[12pt,a4paper]{report}
+
+% Paquetes básicos para el idioma y codificación
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.54cm} % Márgenes estilo APA / Universitarios
+\usepackage{hyperref} % Para enlaces
+\usepackage{graphicx} % Para futuras imágenes
+\usepackage{titlesec} % Para dar formato a los títulos
+\usepackage{float} % Para forzar la posición de las tablas con [H]
+\usepackage[table]{xcolor} % Para colorear celdas y filas de tablas
+\usepackage{amssymb} % Para símbolos como \checkmark
+
+\title{Memoria Técnica de Diseño e Implementación: \\ Plataforma Web IoT para la Monitorización y Diagnóstico Agrícola Inteligente ECultivo}
+\author{Tulio Elias Flores Ramirez \\ \small Ingeniería IoT y Desarrollo Full-Stack}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\chapter{Introducción}
+
+\section{Planteamiento del Problema}
+La agricultura contemporánea enfrenta desafíos críticos derivados de la falta de visibilidad en tiempo real sobre las variables ambientales y edáficas de los cultivos. Actualmente, la mayoría de los agricultores y aficionados dependen de inspecciones visuales esporádicas y métodos empíricos para la gestión de sus plantas. Esta toma de decisiones manual e imprecisa conlleva consecuencias directas como el desperdicio ineficiente del agua, la aplicación errónea de fertilizantes y una alta tasa de mortalidad vegetal debido a la detección tardía de estrés hídrico o desequilibrios químicos (pH y NPK). Sin datos objetivos, la productividad agrícola se ve limitada por la incertidumbre operativa.
+
+\section{Descripción de la Solución: ECultivo App Web}
+ECultivo es una plataforma web de agricultura inteligente diseñada para resolver la falta de monitorización continua mediante una interfaz de visualización y control centralizado. La aplicación permite a los usuarios acceder a la telemetría detallada de sus cultivos, interpretar el estado de salud de las plantas a través de diagnósticos automáticos y supervisar la ejecución de tareas de riego y nutrición. Al centralizar la lógica de negocio y el procesamiento de datos, ECultivo transforma parámetros físicos complejos en información accionable, permitiendo una gestión precisa que optimiza el uso de insumos y mejora el rendimiento de los cultivos.
+
+\section{Marco de Referencia}
+Es importante señalar que la plataforma web interactúa con un prototipo de hardware IoT independiente encargado de la captura física de datos, cuya arquitectura técnica y componentes electrónicos se encuentran fuera del alcance de este documento.
+
+\section{Alcance de la Memoria Técnica}
+El presente documento se limita estrictamente al diseño, desarrollo e implementación de la infraestructura de software de ECultivo. El alcance incluye:
+\begin{itemize}
+    \item \textbf{Frontend:} Desarrollo de la interfaz de usuario responsiva (Landing Page y Dashboard) utilizando arquitecturas modernas para la visualización de datos.
+    \item \textbf{Backend:} Implementación de la lógica de servidor, gestión de sesiones y orquestación de servicios de comunicación.
+    \item \textbf{Base de Datos:} Estructuración y optimización de la persistencia para datos relacionales y de series de tiempo.
+    \item \textbf{Asistente IA:} Integración de modelos de procesamiento de lenguaje y sistemas expertos para el diagnóstico conversacional.
+\end{itemize}
+No forman parte de este documento el diseño de circuitos electrónicos, el desarrollo de firmware embebido en C++, ni la fabricación del chasis físico del dispositivo.
+
+\chapter{Arquitectura General del Sistema Web}
+
+La arquitectura de ECultivo ha sido diseñada bajo un enfoque de servicios desacoplados y contenerizados, permitiendo una comunicación fluida entre el hardware de campo y la interfaz de usuario final. El sistema se organiza en bloques fundamentales que interactúan de manera asíncrona para garantizar la integridad y disponibilidad de la telemetría.
+
+\section{Estructura de la Arquitectura}
+
+El sistema se divide en los siguientes bloques operativos:
+\begin{enumerate}
+    \item \textbf{Capa de Adquisición y Mensajería:} Centralizada en el broker \textbf{MQTT Mosquitto}, encargado de recibir y distribuir los paquetes de datos del hardware.
+    \item \textbf{Capa de Persistencia:} Basada en \textbf{PostgreSQL} con la extensión \textbf{TimescaleDB} para el manejo eficiente de series de tiempo.
+    \item \textbf{Capa de Lógica (Backend):} Servidor en \textbf{Node.js} que procesa la telemetría, gestiona la autenticación y orquesta la comunicación con los servicios de IA.
+    \item \textbf{Capa de Presentación (Frontend):} Aplicación en \textbf{Next.js} que ofrece visualizaciones en tiempo real y herramientas de gestión para el usuario.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{arquitecturaEcultivo.jpg}
+    \caption{Esquema conceptual de la arquitectura de servicios y flujo de información.}
+    \label{fig:arquitectura_web}
+\end{figure}
+
+\section{Stack Tecnológico y Justificación}
+
+A continuación se detalla la selección de herramientas utilizadas en el desarrollo de la plataforma web:
+
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Tecnología} & \textbf{Rol} & \textbf{Justificación sobre Alternativa} \\ \hline
+Next.js (React) & Frontend & SEO nativo y SSR superior a React puro o Vue.js. \\ \hline
+Tailwind CSS & Estilos & Mayor velocidad de desarrollo y personalización que Bootstrap. \\ \hline
+Node.js (Express) & Backend & I/O no bloqueante ideal para sockets, superior a Python para tiempo real. \\ \hline
+TypeScript & Lenguaje & Tipado estático que reduce errores en comparación con JavaScript puro. \\ \hline
+TimescaleDB & Base de Datos & Optimización de series de tiempo superior a SQL estándar o MongoDB. \\ \hline
+MQTT (Mosquitto) & Protocolo & Menor sobrecarga (overhead) y latencia que REST/HTTP para IoT. \\ \hline
+Docker & Despliegue & Portabilidad y consistencia de entorno superior a instalaciones locales. \\ \hline
+\end{tabular}%
+}
+\caption{Matriz de selección tecnológica.}
+\end{table}
+
+\section{Flujo de Datos Completo}
+\begin{enumerate}
+    \item \textbf{Publicación:} El dispositivo ESP32 emite un paquete JSON vía protocolo \textbf{MQTT} hacia el tópico correspondiente en el broker Mosquitto.
+    \item \textbf{Ingesta:} El backend en Node.js, actuando como suscriptor, recibe el dato instantáneamente.
+    \item \textbf{Persistencia:} El backend valida y almacena la lectura en \textbf{TimescaleDB}, particionando el dato cronológicamente.
+    \item \textbf{Difusión:} Simultáneamente a la persistencia, el backend emite el dato a través de un canal de \textbf{WebSockets}.
+    \item \textbf{Visualización:} El frontend en Next.js capta el evento del socket y actualiza las gráficas del dashboard en tiempo real sin recargar la página.
+\end{enumerate}
+
+
+
+\chapter{Diseño de la Base de Datos}
+
+El sistema ECultivo emplea un esquema de persistencia híbrido que combina la robustez del modelo relacional con la eficiencia de las bases de datos de series de tiempo. Para este propósito, se utiliza \textbf{PostgreSQL} como motor principal, potenciado con la extensión \textbf{TimescaleDB} para la gestión de la telemetría masiva.
+
+\section{Clasificación de Entidades}
+
+Para garantizar una arquitectura organizada y escalable, las tablas del sistema se han clasificado según su rol operativo:
+
+\begin{itemize}
+    \item \textbf{Tablas Principales:} Constituyen el núcleo operacional y transaccional del sistema, almacenando datos críticos de usuarios, hardware, telemetría, eventos de control y seguridad (\texttt{usuarios}, \texttt{dispositivos}, \texttt{perfiles\_medicion}, \texttt{alertas}, \texttt{actuadores}).
+    \item \textbf{Tablas Auxiliares:} Actúan como catálogos botánicos, parametrización técnica y metadatos para el soporte del sistema experto (\texttt{especies}, \texttt{nombres\_comunes}, \texttt{especie\_nombres}, \texttt{catalogo\_sensores}, \texttt{especie\_parametros}, \texttt{etiquetas\_entrenamiento}).
+\end{itemize}
+
+\section{Diagrama Entidad-Relación (DER)}
+Para visualizar la arquitectura de datos y las interconexiones entre las entidades descritas anteriormente, se presenta el Diagrama Entidad-Relación del sistema. Este esquema detalla la integridad referencial y el flujo de información entre usuarios, dispositivos y telemetría.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{diagramaER.jpg}
+    \caption{Diagrama Entidad-Relación del Sistema ECultivo.}
+\end{figure}
+
+\section{Documentación de Tablas Principales}
+
+\subsection{Tabla: usuarios}
+\textbf{Rol:} Almacena la identidad y credenciales de acceso de los agricultores registrados en la plataforma.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Restricciones} & \textbf{Descripción Funcional} \\ \hline
+id & UUID & Primary Key & Identificador único generado por \texttt{gen\_random\_uuid()}. \\ \hline
+nombre & TEXT & NOT NULL & Nombre(s) de pila del usuario. \\ \hline
+apellido\_paterno & TEXT & NOT NULL & Primer apellido para identificación legal. \\ \hline
+apellido\_materno & TEXT & - & Segundo apellido (opcional). \\ \hline
+email & TEXT & UNIQUE, NOT NULL & Correo electrónico utilizado para el inicio de sesión. \\ \hline
+password\_hash & TEXT & NOT NULL & Hash de la contraseña generado con \textit{bcrypt}. \\ \hline
+fecha\_registro & TIMESTAMPTZ & DEFAULT NOW() & Marca temporal de creación de la cuenta. \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Tabla: dispositivos}
+\textbf{Rol:} Gestiona el inventario de nodos hardware (Kit Pro) vinculados a cada cuenta de usuario.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Restricciones} & \textbf{Descripción Funcional} \\ \hline
+id & UUID & Primary Key & Identificador interno del dispositivo IoT. \\ \hline
+mac\_address & TEXT & NOT NULL & Dirección física única del microcontrolador ESP32. \\ \hline
+alias & TEXT & - & Nombre descriptivo asignado por el usuario (ej. "Huerto A"). \\ \hline
+estado\_activo & BOOLEAN & DEFAULT TRUE & Permite el borrado lógico para preservar históricos. \\ \hline
+usuario\_id & UUID & Foreign Key & Referencia al propietario en la tabla \texttt{usuarios}. \\ \hline
+especie\_id & UUID & Foreign Key & Referencia a la planta monitoreada en la tabla \texttt{especies}. \\ \hline
+fecha\_vinculacion & TIMESTAMPTZ & DEFAULT NOW() & Fecha de registro del hardware en la plataforma. \\ \hline
+image\_url & TEXT & - & Enlace a la fotografía personalizada de la planta. \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Tabla: perfiles\_medicion (Hipertabla)}
+\textbf{Rol:} Repositorio masivo de series de tiempo que almacena las lecturas de los 13 sensores del sistema.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Restricciones} & \textbf{Descripción Funcional} \\ \hline
+tiempo & TIMESTAMPTZ & NOT NULL (Axis) & Marca de tiempo UTC de la lectura. \\ \hline
+dispositivo\_id & UUID & Foreign Key & Referencia al dispositivo emisor. \\ \hline
+hum\_tierra & DOUBLE PRECISION & - & Porcentaje de humedad en el sustrato. \\ \hline
+temp\_tierra & DOUBLE PRECISION & - & Temperatura interna del suelo. \\ \hline
+luz & DOUBLE PRECISION & - & Intensidad lumínica (lux). \\ \hline
+lluvia & DOUBLE PRECISION & - & Detección de precipitación (\%). \\ \hline
+temp\_aire & DOUBLE PRECISION & - & Temperatura ambiental (°C). \\ \hline
+hum\_aire & DOUBLE PRECISION & - & Humedad relativa del aire (\%). \\ \hline
+gas & DOUBLE PRECISION & - & Calidad del aire / Presencia de gases (ppm). \\ \hline
+ph & DOUBLE PRECISION & - & Nivel de acidez o alcalinidad (pH). \\ \hline
+nitrogeno & DOUBLE PRECISION & - & Concentración de Nitrógeno (N). \\ \hline
+fosforo & DOUBLE PRECISION & - & Concentración de Fósforo (P). \\ \hline
+potasio & DOUBLE PRECISION & - & Concentración de Potasio (K). \\ \hline
+conductividad & DOUBLE PRECISION & - & Conductividad eléctrica del suelo. \\ \hline
+salinidad & DOUBLE PRECISION & - & Nivel de sales disueltas en el suelo. \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+
+\subsection{Tabla: alertas}
+\textbf{Rol:} Registra las notificaciones críticas generadas tanto por el sistema experto como por el motor de reglas de sensores.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Restricciones} & \textbf{Descripción Funcional} \\ \hline
+id & UUID & Primary Key & Identificador único del evento de alerta. \\ \hline
+fecha\_hora & TIMESTAMPTZ & DEFAULT NOW() & Momento exacto en que se disparó la notificación. \\ \hline
+mensaje & TEXT & NOT NULL & Descripción detallada de la anomalía detectada. \\ \hline
+severidad & TEXT & CHECK (ENUM) & Nivel de urgencia (\textit{baja, media, alta, critica}). \\ \hline
+dispositivo\_id & UUID & Foreign Key & Vínculo con el nodo sensor que originó la alerta. \\ \hline
+sensor\_codigo & TEXT & Foreign Key & Referencia al tipo de sensor que superó el umbral. \\ \hline
+valor\_lectura & DOUBLE & - & El valor numérico exacto capturado en el momento de la falla. \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Tabla: actuadores}
+\textbf{Rol:} Gestiona el estado y la identidad de los componentes físicos de control (ej. bombas de agua) vinculados a cada nodo.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Restricciones} & \textbf{Descripción Funcional} \\ \hline
+id & UUID & Primary Key & Identificador único del actuador. \\ \hline
+nombre & TEXT & NOT NULL & Nombre asignado al actuador (ej. "Bomba 1"). \\ \hline
+tipo & TEXT & NOT NULL & Categoría del componente (ej. \textit{bomba, led}). \\ \hline
+estado & TEXT & DEFAULT 'OFF' & Estado operativo actual del hardware. \\ \hline
+dispositivo\_id & UUID & Foreign Key & Vínculo con el nodo sensor que lo controla. \\ \hline
+ultima\_actualizacion & TIMESTAMPTZ & DEFAULT NOW() & Último reporte de cambio de estado. \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\section{Documentación de Tablas Auxiliares}
+
+Estas tablas complementan la lógica del sistema permitiendo la normalización del catálogo botánico, la parametrización de sensores y el entrenamiento de modelos de IA.
+
+\subsection{Tabla: especies}
+\textbf{Rol:} Actúa como el catálogo maestro de botánica, almacenando la taxonomía científica de los cultivos soportados.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Restricciones} & \textbf{Descripción Funcional} \\ \hline
+id & UUID & Primary Key & Identificador único de la especie. \\ \hline
+nombre\_cientifico & TEXT & UNIQUE, NOT NULL & Nombre en nomenclatura binomial (ej. \textit{Solanum lycopersicum}). \\ \hline
+fecha\_registro & TIMESTAMPTZ & DEFAULT NOW() & Fecha de inclusión de la especie en el catálogo. \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Tabla: nombres\_comunes}
+\textbf{Rol:} Provee los nombres vulgares de las plantas según la región, mejorando la UX del agricultor.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Restricciones} & \textbf{Descripción Funcional} \\ \hline
+id & UUID & Primary Key & Identificador único del nombre común. \\ \hline
+nombre\_comun & TEXT & NOT NULL & Denominación local de la planta (ej. \textit{Jitomate}). \\ \hline
+region & TEXT & - & Código de región geográfica (ej. \textit{MX, ES}). \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Tabla: especie\_nombres}
+\textbf{Rol:} Tabla asociativa que gestiona la relación de muchos-a-muchos entre especies científicas y nombres comunes.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Restricciones} & \textbf{Descripción Funcional} \\ \hline
+especie\_id & UUID & Primary Key, FK & Referencia a la tabla \texttt{especies}. \\ \hline
+nombre\_comun\_id & UUID & Primary Key, FK & Referencia a la tabla \texttt{nombres\_comunes}. \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Tabla: catalogo\_sensores}
+\textbf{Rol:} Define los metadatos de cada magnitud física que el sistema es capaz de medir.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Restricciones} & \textbf{Descripción Funcional} \\ \hline
+id & UUID & Primary Key & ID interno del sensor. \\ \hline
+codigo & TEXT & UNIQUE, NOT NULL & Código alfanumérico (ej. \texttt{HUM\_TIERRA}). \\ \hline
+nombre & TEXT & NOT NULL & Nombre legible del sensor. \\ \hline
+unidad\_medida & TEXT & NOT NULL & Unidad del SI (ej. \textit{\%, °C, lux}). \\ \hline
+magnitud & TEXT & NOT NULL & Categoría física (ej. \textit{humedad, temperatura}). \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Tabla: especie\_parametros}
+\textbf{Rol:} Almacena los umbrales de salud ideales para cada combinación de planta y sensor.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Restricciones} & \textbf{Descripción Funcional} \\ \hline
+id & UUID & Primary Key & ID del parámetro. \\ \hline
+especie\_id & UUID & Foreign Key & Referencia a la especie botánica. \\ \hline
+sensor\_id & UUID & Foreign Key & Referencia al sensor del catálogo. \\ \hline
+valor\_optimo & DOUBLE & NOT NULL & El valor ideal para disparar o evitar alertas. \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Tabla: etiquetas\_entrenamiento}
+\textbf{Rol:} Almacena las etiquetas necesarias para el entrenamiento del modelo de IA, vinculadas a la telemetría.
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Restricciones} & \textbf{Descripción Funcional} \\ \hline
+id & UUID & Primary Key & Identificador de la etiqueta. \\ \hline
+tiempo & TIMESTAMPTZ & NOT NULL & Marca de tiempo vinculada a la lectura original. \\ \hline
+dispositivo\_id & UUID & Foreign Key & Referencia al dispositivo evaluado. \\ \hline
+label & TEXT & NOT NULL & Clasificación (ej. \textit{Estrés Hídrico, Normal}). \\ \hline
+origen\_alerta\_id & UUID & - & Vínculo opcional con la alerta que generó el label. \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\section{Configuración de TimescaleDB}
+
+La tabla \texttt{perfiles\_medicion} ha sido configurada como una \textbf{hipertabla} para optimizar el rendimiento ante la ingesta masiva de datos:
+
+\begin{itemize}
+    \item \textbf{Eje de Tiempo:} Se utiliza la columna \texttt{tiempo} (TIMESTAMPTZ) como la clave de particionamiento, permitiendo que TimescaleDB fragmente los datos en \textit{chunks} automáticos.
+    \item \textbf{Política de Retención:} El sistema implementa una política de \textit{Drop Chunks} que elimina automáticamente fragmentos de datos con una antigüedad superior a los **24 meses**, manteniendo la base de datos esbelta.
+    \item \textbf{Compresión Nativa:} Se utiliza almacenamiento columnar para datos antiguos (más de 7 días), reduciendo el espacio en disco en un **90\%** y acelerando las consultas analíticas de largo plazo.
+\end{itemize}
+
+\section{Relaciones y Cardinalidad}
+
+El diseño relacional asegura la trazabilidad total de la información mediante las siguientes conexiones:
+
+\begin{itemize}
+    \item \textbf{Usuario (1) $\rightarrow$ Dispositivos (N):} Un usuario puede poseer y gestionar múltiples estaciones Kit Pro.
+    \item \textbf{Dispositivo (1) $\rightarrow$ Perfiles de Medición (N):} Un solo nodo genera miles de registros de telemetría a lo largo del tiempo.
+    \item \textbf{Especie (1) $\rightarrow$ Dispositivos (N):} Una especie botánica del catálogo puede estar presente en múltiples dispositivos de diferentes usuarios.
+    \item \textbf{Especie (N) $\leftrightarrow$ Nombres Comunes (M):} Relación mediada por la tabla \texttt{especie\_nombres}, permitiendo que una planta tenga distintos nombres según la región geográfica.
+    \item \textbf{Dispositivo (1) $\rightarrow$ Alertas/Actuadores (N):} Cada evento de alerta o estado de bomba está anclado a un hardware específico.
+\end{itemize}
+
+\chapter{Backend y Lógica de Negocio}
+
+El servidor backend de ECultivo actúa como el núcleo orquestador del sistema, encargado de la persistencia de datos, la seguridad de acceso y la sincronización asíncrona entre el hardware IoT y el panel de control web. Construido sobre \textbf{Node.js} utilizando \textbf{TypeScript} y el framework \textbf{Express}, el sistema garantiza robustez y tipado estricto en cada transacción.
+
+\section{Estructura del Proyecto (Arquitectura MVC)}
+Para asegurar un mantenimiento escalable y la separación de responsabilidades, el código fuente se organiza siguiendo el patrón \textbf{Modelo-Vista-Controlador (MVC)}, distribuido en los siguientes directorios clave:
+
+\begin{itemize}
+    \item \textbf{\texttt{src/routes/}:} Define los puntos de entrada HTTP (endpoints) y asocia cada ruta con su respectivo controlador y middlewares de seguridad.
+    \item \textbf{\texttt{src/controllers/}:} Contiene la lógica de negocio pura. Recibe las peticiones, procesa los datos y coordina las respuestas hacia el cliente.
+    \item \textbf{\texttt{src/models/}:} Capa de abstracción de datos que interactúa directamente con PostgreSQL. Implementa las consultas SQL parametrizadas para evitar inyecciones.
+    \item \textbf{\texttt{src/middlewares/}:} Funciones intermedias encargadas de la validación de tokens JWT, control de tasa de peticiones (\textit{Rate Limiting}) y manejo global de errores.
+    \item \textbf{\texttt{src/services/}:} Módulos especializados para integraciones externas, como el puente MQTT, la lógica de inferencia con IA y el envío de correos electrónicos.
+\end{itemize}
+
+\section{Flujo de Autenticación y Seguridad}
+El sistema emplea un esquema de autenticación basado en \textbf{JSON Web Tokens (JWT)} con un enfoque de seguridad de "cero confianza" en el cliente:
+
+\begin{enumerate}
+    \item \textbf{Solicitud de Acceso:} El usuario envía sus credenciales (email y password) mediante una petición \texttt{POST}.
+    \item \textbf{Validación Criptográfica:} El backend recupera el hash de la contraseña de la base de datos y utiliza \textbf{Bcrypt} para comparar de forma segura el texto plano enviado con el hash almacenado.
+    \item \textbf{Generación de Token:} Tras una validación exitosa, se genera un JWT firmado con una clave secreta que expira en 24 horas.
+    \item \textbf{Persistencia Blindada:} El servidor inyecta el token en una \textbf{cookie HttpOnly}. Al marcarla como \textit{HttpOnly}, el navegador impide que cualquier script de JavaScript acceda al token (mitigando ataques XSS). Adicionalmente, las directivas \textit{Secure} y \textit{SameSite=Strict} aseguran que el token solo viaje en conexiones HTTPS y solo hacia el dominio de la API (previniendo CSRF).
+    \item \textbf{Middleware de Autorización:} En cada petición subsiguiente a rutas protegidas, un \textit{middleware} intercepta la cookie, decodifica el JWT y adjunta la identidad del usuario al objeto de la solicitud (\texttt{req.user}).
+\end{enumerate}
+
+\section{Diccionario de Endpoints Principales}
+A continuación, se documentan los puntos de acceso que conforman la interfaz de programación de ECultivo:
+
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|c|l|}
+\hline
+\textbf{Método} & \textbf{Ruta} & \textbf{Descripción} & \textbf{Auth} & \textbf{Respuesta Exitosa} \\ \hline
+\rowcolor[HTML]{EFEFEF} \multicolumn{5}{|l|}{\textbf{Autenticación y Usuarios}} \\ \hline
+POST & \texttt{/api/auth/login} & Inicio de sesión (genera cookie). & No & 200 + Cookie JWT \\ \hline
+POST & \texttt{/api/auth/logout} & Cierre de sesión (limpia cookie). & Sí & 200 (OK) \\ \hline
+POST & \texttt{/api/usuarios/registro} & Registro de nuevo agricultor. & No & 201 (Created) \\ \hline
+GET & \texttt{/api/usuarios/perfil} & Obtiene datos del perfil actual. & Sí & 200 + User JSON \\ \hline
+PUT & \texttt{/api/usuarios/perfil} & Actualiza datos de contacto. & Sí & 200 (OK) \\ \hline
+\rowcolor[HTML]{EFEFEF} \multicolumn{5}{|l|}{\textbf{Gestión de Dispositivos (Kit Pro)}} \\ \hline
+GET & \texttt{/api/dispositivos} & Lista todos los nodos del usuario. & Sí & 200 + Array \\ \hline
+GET & \texttt{/api/dispositivos/:id} & Detalle histórico y técnico. & Sí & 200 + Object \\ \hline
+POST & \texttt{/api/dispositivos} & Vincula un nuevo hardware físico. & Sí & 201 (Created) \\ \hline
+DELETE & \texttt{/api/dispositivos/:id} & Elimina/Desvincula un hardware. & Sí & 200 (OK) \\ \hline
+\rowcolor[HTML]{EFEFEF} \multicolumn{5}{|l|}{\textbf{Notificaciones y Alertas}} \\ \hline
+GET & \texttt{/api/notificaciones} & Lista de anomalías detectadas. & Sí & 200 + Array \\ \hline
+PATCH & \texttt{/api/notificaciones/:id/leido} & Marca una alerta como revisada. & Sí & 200 (OK) \\ \hline
+\rowcolor[HTML]{EFEFEF} \multicolumn{5}{|l|}{\textbf{Inteligencia Artificial y Telemetría}} \\ \hline
+POST & \texttt{/api/ai/chat} & Consulta al asistente EBee. & Opt & 200 + Stream \\ \hline
+POST & \texttt{/api/mediciones} & Registro manual de telemetría. & No & 201 (Created) \\ \hline
+\end{tabular}%
+}
+\caption{Catálogo completo de endpoints de la API de ECultivo.}
+\end{table}
+
+\section{Puente en Tiempo Real: MQTT $\rightarrow$ Socket.io}
+El backend actúa como un integrador asíncrono entre el broker de mensajería industrial y el navegador del usuario final. Este flujo permite que el \textit{dashboard} se actualice instantáneamente sin recargar la página:
+
+\begin{enumerate}
+    \item \textbf{Suscripción MQTT:} Al iniciar, el servidor se conecta al broker Mosquitto y se suscribe al tópico \texttt{cultivo/sensores}.
+    \item \textbf{Recepción y Validación:} Cuando un nodo ESP32 publica datos, el backend parsea el JSON, identifica la dirección MAC del hardware y verifica en la base de datos a qué usuario pertenece dicho dispositivo.
+    \item \textbf{Persistencia Histórica:} Los datos se insertan inmediatamente en la hipertabla de \textbf{TimescaleDB} para su posterior análisis gráfico.
+    \item \textbf{Retransmisión vía WebSockets:} Utilizando el ID interno del dispositivo como nombre de "sala" (\textit{room}), el servidor emite el evento \texttt{new-measurement} a través de \textbf{Socket.io}. Solo los navegadores que tengan abierta la sesión del propietario de esa planta recibirán los datos en milisegundos, garantizando privacidad y eficiencia.
+\end{enumerate}
+
+\chapter{Frontend y Experiencia de Usuario (UX/UI)}
+
+La interfaz de usuario de ECultivo ha sido desarrollada bajo la premisa de transformar datos técnicos de sensores en una experiencia visual intuitiva y accionable. Se utiliza un stack moderno encabezado por \textbf{Next.js}, \textbf{React}, \textbf{Tailwind CSS} y \textbf{TypeScript}, garantizando una aplicación de alto rendimiento, segura y altamente responsiva.
+
+\section{Justificación del Stack Tecnológico}
+La elección de las herramientas de desarrollo responde a criterios de escalabilidad y optimización:
+
+\begin{itemize}
+    \item \textbf{Next.js (App Router) vs. Vite:} Se seleccionó Next.js por su capacidad nativa de \textit{Server-Side Rendering} (SSR), fundamental para el posicionamiento SEO de la \textit{Landing Page}, y su robusto sistema de enrutamiento y optimización de imágenes.
+    \item \textbf{Tailwind CSS vs. CSS Modules:} Tailwind permite un desarrollo acelerado mediante utilidades de bajo nivel, asegurando consistencia visual sin la sobrecarga de mantener archivos de estilos separados. Su sistema de purga garantiza que solo el CSS utilizado se envíe al cliente, mejorando los tiempos de carga.
+    \item \textbf{TypeScript:} La implementación de tipos estáticos en todo el frontend previene errores en tiempo de ejecución, especialmente al manejar los diversos esquemas de datos de los 13 sensores.
+\end{itemize}
+
+\section{Arquitectura de Vistas Principales}
+
+\subsection{Landing Page (Enfoque CRO)}
+Diseñada para maximizar la conversión, la página de inicio emplea estrategias de \textit{Conversion Rate Optimization} (CRO). Presenta el \textit{Kit Pro} no como un conjunto de componentes, sino como una solución integral. Incluye animaciones suaves (\textit{Framer Motion}), una sección interactiva de ``Cómo funciona'' y accesos directos al chat asistencial para resolver dudas comerciales en tiempo real.
+
+\subsection{Dashboard Analítico}
+Es el centro operativo para el usuario autenticado. Se organiza en una cuadrícula (\textit{Bento Grid}) responsiva que prioriza la información crítica:
+\begin{itemize}
+    \item \textbf{Visualización en Tiempo Real:} Los indicadores de NPK, humedad y temperatura se actualizan mediante \textit{Socket.io} sin refrescar la página.
+    \item \textbf{Análisis Histórico:} Gráficas interactivas que permiten visualizar la evolución de las variables en las últimas 24 horas, una semana o un mes, facilitando la detección de tendencias.
+    \item \textbf{Gestión de Estados:} El sistema maneja estados de carga (\textit{Skeletons}), errores de conexión y reconexión automática de sockets para asegurar que el agricultor siempre tenga visibilidad de su cultivo.
+\end{itemize}
+
+\section{Flujo de Configuración Bluetooth (Onboarding BLE)}
+Uno de los mayores retos técnicos resueltos es la configuración del hardware directamente desde el navegador web mediante la \textbf{Web Bluetooth API}, eliminando la necesidad de aplicaciones móviles nativas. El flujo se divide en:
+
+\begin{enumerate}
+    \item \textbf{Descubrimiento:} El usuario activa el modo emparejamiento en su Kit Pro. El navegador solicita permiso para escanear dispositivos con el prefijo \texttt{ECultivo}.
+    \item \textbf{Vinculación:} Se establece una conexión GATT (\textit{Generic Attribute Profile}). El frontend lee la dirección MAC física del ESP32 para registrarlo en la cuenta del usuario.
+    \item \textbf{Escaneo de Redes:} El backend ordena al hardware (vía BLE) buscar redes Wi-Fi disponibles. El ESP32 devuelve la lista al navegador.
+    \item \textbf{Sincronización:} El usuario selecciona su red e introduce la contraseña. Estos datos se cifran y se envían al dispositivo por la característica de escritura BLE.
+    \item \textbf{Validación:} El hardware intenta conectarse; si tiene éxito, confirma al frontend y la sesión Bluetooth se cierra automáticamente, pasando a comunicación vía MQTT.
+\end{enumerate}
+
+\section{Compatibilidad y Requerimientos}
+Para garantizar una experiencia óptima, se han definido los siguientes límites operativos:
+
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Categoría} & \textbf{Requerimiento Mínimo} & \textbf{Nota Técnica} \\ \hline
+Navegadores & Chrome 70+, Edge 79+, Opera & Soporte necesario para Web Bluetooth API. \\ \hline
+Resolución & 360px (Móvil) hasta 4K & Layout totalmente fluido mediante \textit{Flexbox} y \textit{Grid}. \\ \hline
+Conectividad & Estable (4G/Fibra) & Crítica para la recepción de WebSockets. \\ \hline
+Sistemas Operativos & Android, Windows, macOS, Linux & iOS requiere navegadores específicos (Bluefy). \\ \hline
+\end{tabular}%
+}
+\caption{Matriz de compatibilidad técnica del Frontend.}
+\end{table}
+
+
+\chapter{Inteligencia Artificial: Asistente EBee}
+
+El elemento diferenciador de ECultivo es su capacidad de razonamiento cognitivo a través de \textbf{EBee}, un asistente virtual especializado en agronomía. Este sistema no es un simple bot de respuestas predefinidas; es una implementación avanzada de \textbf{IA Generativa} que consume telemetría en tiempo real para proporcionar diagnósticos personalizados.
+
+\section{Arquitectura y Flujo de Consulta (RAG)}
+Para garantizar la veracidad de las respuestas, se utiliza una arquitectura de \textbf{Generación Aumentada por Recuperación (RAG)}. Este proceso asegura que el modelo de lenguaje (Llama 3.1) no alucine, sino que base sus argumentos en los datos actuales del usuario.
+
+\subsection{Ciclo de Vida de una Petición}
+A continuación se describe el flujo técnico de una consulta completa al asistente:
+\begin{enumerate}
+    \item \textbf{Input del Usuario:} El agricultor realiza una pregunta natural (ej: "¿Por qué mis hojas están amarillas?").
+    \item \textbf{Enriquecimiento en Backend:} El servidor identifica la sesión del usuario y realiza una consulta a la base de datos para extraer los últimos registros de sus sensores.
+    \item \textbf{Inyección de Contexto:} Se construye un \textit{System Prompt} dinámico que incluye:
+    \begin{itemize}
+        \item Datos de Sensores: Últimas lecturas de NPK, pH, humedad y luz.
+        \item Perfil del Cultivo: Especie asociada al dispositivo y sus umbrales de salud ideales.
+        \item Historial de Alertas: Notificaciones críticas recientes.
+    \end{itemize}
+    \item \textbf{Inferencia via Groq API:} Se envía el prompt enriquecido al modelo \textbf{Llama 3.1 8B} utilizando el motor de inferencia ultrarrápido de Groq.
+    \item \textbf{Respuesta Diagnosticada:} La IA genera una respuesta que combina teoría agrónoma con el estado real del cultivo del usuario.
+\end{enumerate}
+
+\section{Modos de Interacción Inteligente}
+EBee adapta su personalidad y capacidades dependiendo del contexto de navegación y el nivel de autenticación del usuario:
+
+\begin{itemize}
+    \item \textbf{Modo Ventas (Landing Page):} 
+    Enfocado en visitantes que aún no adquieren el Kit Pro. EBee actúa como un cerrador experto, resolviendo dudas técnicas en un máximo de 3 oraciones y dirigiendo al usuario hacia el registro o la compra mediante \textit{Call-To-Actions} estratégicos.
+    
+    \item \textbf{Modo Agrónomo (Dashboard):} 
+    Exclusivo para usuarios autenticados. En este modo, EBee tiene acceso total a la telemetría histórica. Su tono es puramente técnico y asistencial. Una regla crítica en este modo es la \textbf{Consciencia de Automatización}: EBee sabe que el sistema ya está regando y fertilizando automáticamente, por lo que evita sugerir tareas manuales innecesarias.
+\end{itemize}
+
+\section{Limitaciones Técnicas y Guardrails}
+Para mantener la integridad y fiabilidad del sistema, se han establecido las siguientes limitaciones y barreras de seguridad (\textit{guardrails}):
+
+\begin{itemize}
+    \item \textbf{Dependencia de API Externa:} El sistema depende de la disponibilidad del servicio de Groq. Si la API presenta latencia o caídas, el asistente mostrará un estado de desconexión temporal.
+    \item \textbf{Barrera Temática (Regla 0):} Se implementó un \textit{guardrail} estricto que impide que EBee responda sobre temas ajenos a la agricultura o al funcionamiento de ECultivo. Cualquier intento de desvío es rechazado cordialmente para preservar el propósito del sistema.
+    \item \textbf{Inexistencia de Visión Directa:} El asistente no puede ``ver'' imágenes del cultivo en tiempo real; sus diagnósticos se basan estrictamente en los valores numéricos de los sensores inyectados en el contexto.
+    \item \textbf{Limitación Predictiva:} EBee analiza el presente y el pasado reciente. Aunque puede sugerir tendencias, sus respuestas no deben tomarse como predicciones meteorológicas a largo plazo, ya que su base de datos se limita al microclima del Kit Pro.
+\end{itemize}
+
+\chapter{Seguridad y Privacidad}
+
+La seguridad en ECultivo se aborda desde una perspectiva de defensa en profundidad, protegiendo tanto la integridad de los datos de usuario en la web como la comunicación con el hardware físico. No obstante, al ser un ecosistema IoT, existen vectores de ataque específicos que han sido identificados y documentados para su futura mitigación.
+
+\section{Medidas de Seguridad Implementadas}
+A continuación, se detallan los mecanismos de defensa activos en las diferentes capas del sistema:
+
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Capa} & \textbf{Amenaza} & \textbf{Mecanismo de Defensa} & \textbf{Estado} \\ \hline
+Aplicación & Robo de Sesión (XSS) & JWT en Cookies \textbf{HttpOnly} y \textit{Secure}. & Activo \\ \hline
+Aplicación & Falsificación de Petición (CSRF) & Atributo \textit{SameSite=Strict} en cookies. & Activo \\ \hline
+Base de Datos & Fuerza Bruta / Filtración & Hashing de contraseñas con \textbf{Bcrypt}. & Activo \\ \hline
+Red (Backend) & Inyecciones / Clickjacking & Middleware \textbf{Helmet.js} (Headers de seguridad). & Activo \\ \hline
+Red (Backend) & Denegación de Servicio (DoS) & \textbf{Express Rate Limit} en Login y API. & Activo \\ \hline
+Datos & Malformación de Inputs & Validación de esquemas con \textbf{Zod}. & Activo \\ \hline
+Transporte Web & Intercepción de Datos & Encriptación \textbf{TLS/SSL} vía Caddy Proxy. & Activo \\ \hline
+\end{tabular}%
+}
+\caption{Matriz de seguridad y mecanismos de defensa implementados.}
+\end{table}
+
+\section{Flujo de Autenticación Seguro}
+El acceso al sistema no depende de sesiones persistentes en memoria del servidor, sino de un flujo \textit{stateless} blindado:
+\begin{enumerate}
+    \item \textbf{Intercambio:} El cliente envía credenciales mediante HTTPS. El servidor las valida y genera un JWT firmado.
+    \item \textbf{Aislamiento:} El token no se entrega al código JavaScript del frontend. Se inyecta en una cookie \textbf{HttpOnly}, lo que significa que ni siquiera un script malicioso (XSS) podría leer el token para suplantar al usuario.
+    \item \textbf{Persistencia:} El navegador envía automáticamente la cookie en cada petición hacia la API, donde un middleware valida la firma del token antes de permitir el acceso a los datos del cultivo.
+\end{enumerate}
+
+\section{Seguridad en la Capa IoT y Vulnerabilidades}
+La comunicación entre el hardware (ESP32) y el broker de mensajería representa el eslabón más crítico de la cadena de seguridad actual.
+
+\subsection{Análisis del Vector de Ataque MQTT}
+Actualmente, el sistema presenta las siguientes vulnerabilidades conocidas en la capa de transporte industrial:
+\begin{itemize}
+    \item \textbf{Ausencia de TLS en MQTT:} La telemetría y los comandos de control (ej. encendido de bombas) viajan en texto plano a través del puerto 1883. Un atacante con acceso a la red local podría realizar un \textit{sniffing} de los datos.
+    \item \textbf{Acceso Anónimo:} El broker Mosquitto está configurado con \texttt{allow\_anonymous true}. Esto implica que el ESP32 no requiere un usuario o contraseña para publicar datos. Cualquier dispositivo en la red podría publicar mediciones falsas o interceptar comandos de actuadores.
+\end{itemize}
+
+\subsection{Configuración del ESP32}
+El dispositivo utiliza el protocolo \textbf{NimBLE} (Bluetooth Low Energy) para el proceso de \textit{onboarding}. Aunque este método es superior a crear un Punto de Acceso (AP) abierto, la conexión actual carece de un PIN de emparejamiento, lo que permite que cualquier usuario en el rango de cobertura Bluetooth pueda intentar enviar nuevas credenciales Wi-Fi al nodo si este se encuentra en modo configuración.
+
+
+\chapter{Despliegue e Infraestructura}
+
+La arquitectura de ECultivo ha sido diseñada bajo un paradigma de microservicios contenerizados, lo que garantiza la portabilidad del sistema y facilita su despliegue en cualquier entorno de nube (VPS) sin conflictos de dependencias.
+
+\section{Ecosistema de Contenedores (Docker)}
+El sistema se orquesta mediante \textbf{Docker Compose}, dividiendo la carga de trabajo en cinco servicios especializados que se comunican a través de una red virtual privada interna.
+
+\subsection{Descripción de los Servicios}
+\begin{itemize}
+    \item \textbf{Backend API (Node.js):} Núcleo del sistema que gestiona la lógica de negocio, autenticación y el puente entre MQTT y WebSockets. Expone el puerto 3000.
+    \item \textbf{Base de Datos (TimescaleDB):} Instancia de PostgreSQL optimizada para series de tiempo. Almacena la telemetría histórica y la configuración relacional. Utiliza volúmenes persistentes para evitar pérdida de datos.
+    \item \textbf{Broker MQTT (Mosquitto):} Gestiona la mensajería ligera del hardware. Escucha en el puerto 1883 para el ESP32 y el puerto 9001 para posibles conexiones vía WebSockets.
+    \item \textbf{ML Service (Python):} Contenedor independiente que aloja el sistema experto y los modelos de IA. Se comunica con el backend mediante una API interna en el puerto 8000.
+    \item \textbf{Proxy Inverso (Caddy):} Actúa como puerta de enlace única al mundo exterior. Gestiona automáticamente la terminación SSL (HTTPS) y redirige el tráfico hacia el contenedor de la API.
+\end{itemize}
+
+\section{Configuración y Variables de Entorno}
+Para el correcto funcionamiento del sistema, se deben configurar los siguientes parámetros en los archivos \texttt{.env} (sin incluir valores sensibles en este documento):
+
+\begin{itemize}
+    \item \textbf{Base de Datos:} \texttt{DB\_HOST}, \texttt{DB\_USER}, \texttt{DB\_PASSWORD}, \texttt{DB\_NAME}, \texttt{DB\_PORT}.
+    \item \textbf{Comunicación IoT:} \texttt{MQTT\_HOST}, \texttt{MQTT\_PORT}.
+    \item \textbf{Integración IA:} \texttt{ML\_SERVICE\_URL}, \texttt{GROQ\_API\_KEY}, \texttt{GROQ\_API\_KEY\_LANDING}.
+    \item \textbf{Seguridad:} \texttt{JWT\_SECRET}, \texttt{COOKIE\_SECRET}.
+\end{itemize}
+
+\section{Proceso de Despliegue Paso a Paso}
+El despliegue de ECultivo en un servidor nuevo sigue un flujo estandarizado:
+
+\begin{enumerate}
+    \item \textbf{Preparación del Servidor:} Instalación de Docker Engine en el sistema operativo (Linux Ubuntu 24.04 LTS).
+    \item \textbf{Clonación del Proyecto:} Descarga del repositorio con la estructura completa de carpetas (backend, database, mosquitto, ml\_service).
+    \item \textbf{Aprovisionamiento de Credenciales:} Creación de los archivos \texttt{.env} a partir de las plantillas de ejemplo, configurando las llaves de API y contraseñas de base de datos.
+    \item \textbf{Construcción de Imágenes:} Ejecución del comando \texttt{docker compose build} para compilar las imágenes personalizadas del backend y el servicio ML.
+    \item \textbf{Lanzamiento:} Ejecución de \texttt{docker compose up -d}. Docker levantará los contenedores en el orden correcto de dependencia (DB $\rightarrow$ MQTT $\rightarrow$ API).
+    \item \textbf{Inicialización de DB:} El sistema detectará automáticamente el archivo \texttt{init.sql} en la carpeta de base de datos y creará el esquema de tablas y la configuración de TimescaleDB.
+\end{enumerate}
+
+\section{Requerimientos Mínimos del Sistema}
+Para asegurar un rendimiento óptimo de la Inteligencia Artificial y la persistencia de datos, el servidor debe cumplir con:
+\begin{itemize}
+    \item \textbf{CPU:} Mínimo 2 núcleos (vCPU).
+    \item \textbf{Memoria RAM:} 2 GB como mínimo (se recomiendan 4 GB para soportar la carga del servicio de IA y el análisis de series de tiempo).
+    \item \textbf{Almacenamiento:} 20 GB de espacio en disco (preferentemente SSD para lecturas/escrituras rápidas en la base de datos).
+    \item \textbf{Red:} IP pública estática y puertos 80, 443 y 1883 abiertos en el firewall.
+\end{itemize}
+
+\chapter{Pruebas y Validación}
+
+Para garantizar la fiabilidad del ecosistema ECultivo, se diseñó un plan de pruebas exhaustivo que abarca desde la integridad de la señal de los sensores hasta la seguridad de los datos en la nube. Se emplearon metodologías de \textbf{Pruebas Funcionales}, \textbf{Pruebas de Integración} y \textbf{Pruebas de Resiliencia}.
+
+\section{Metodología de Pruebas}
+El proceso de validación se dividió en tres etapas críticas:
+\begin{enumerate}
+    \item \textbf{Pruebas de Caja Negra:} Verificación de la interfaz de usuario y las respuestas de la API sin considerar la lógica interna.
+    \item \textbf{Pruebas de Integración de Extremo a Extremo (E2E):} Validación del flujo completo de datos: Hardware $\rightarrow$ Broker MQTT $\rightarrow$ Backend $\rightarrow$ Socket.io $\rightarrow$ Frontend.
+    \item \textbf{Pruebas de Resiliencia IoT:} Simulación de condiciones adversas de red para certificar la capacidad de recuperación automática del hardware.
+\end{enumerate}
+
+\section{Matriz de Casos de Prueba}
+A continuación se detallan los casos de prueba más significativos ejecutados durante la fase de control de calidad:
+
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|l|l|l|}
+\hline
+\textbf{ID} & \textbf{Descripción} & \textbf{Precondición} & \textbf{Pasos} & \textbf{Res. Esperado} & \textbf{Res. Obtenido} & \textbf{Estado} \\ \hline
+TC-01 & Autenticación & Usuario registrado & Login con credenciales válidas. & Generación de JWT HttpOnly. & Token generado y guardado. & \checkmark \\ \hline
+TC-02 & Telemetría MQTT & ESP32 en línea & Publicar JSON en \texttt{cultivo/sensores}. & Persistencia en DB y actualización UI. & Dato en DB y gráfica actualizada. & \checkmark \\ \hline
+TC-03 & Control Actuador & Dashboard activo & Pulsar botón de riego en UI. & Mensaje MQTT \texttt{ON} recibido en nodo. & Bomba activada físicamente. & \checkmark \\ \hline
+TC-04 & Resiliencia Red & MQTT conectado & Apagar enrutador Wi-Fi por 1 min. & Reconexión automática al volver red. & Reconexión exitosa sin reinicio. & \checkmark \\ \hline
+TC-05 & Seguridad JWT & Token expirado & Petición GET a \texttt{/api/dispositivos}. & Respuesta HTTP \textit{401 Unauthorized}. & Acceso denegado exitosamente. & \checkmark \\ \hline
+\end{tabular}%
+}
+\caption{Matriz de casos de prueba funcionales y de seguridad.}
+\end{table}
+
+\section{Resultados de la Integración}
+La fase de validación permitió confirmar la correcta interoperabilidad entre los diferentes módulos del sistema. Más que métricas porcentuales, se priorizó la estabilidad de los flujos críticos de datos.
+
+\subsection{Ajustes Realizados durante la Validación}
+Durante las pruebas de integración, se aplicaron las siguientes mejoras técnicas para estabilizar el ecosistema:
+\begin{itemize}
+    \item \textbf{Estabilización de Conectividad:} Se identificó que la resolución mDNS presentaba latencia en redes congestionadas, por lo que se optó por el uso de una dirección IP estática para el broker MQTT, garantizando una conexión inmediata del hardware.
+    \item \textbf{Optimización de Memoria IoT:} Para evitar saturación en el ESP32 durante la coexistencia de Wi-Fi y Bluetooth, se migró a la librería \textbf{NimBLE}, optimizando el uso de la memoria RAM y permitiendo el escaneo de redes sin interrupciones en la telemetría.
+\end{itemize}
+
+\section{Conclusión del Testing}
+El sistema ha demostrado ser resiliente ante fallos de red y seguro en su capa de aplicación. Los casos de prueba TC-01 a TC-05 certifican que el flujo de agricultura de precisión (Dato $\rightarrow$ IA $\rightarrow$ Actuación) se ejecuta de manera consistente bajo las precondiciones establecidas.
+
+\chapter{Limitaciones Técnicas Actuales}
+
+El sistema ECultivo, aunque funcional y robusto en su flujo principal, presenta restricciones técnicas inherentes a su fase actual de desarrollo y a las tecnologías de terceros integradas. A continuación se detallan estas limitaciones clasificadas por su impacto en la operación del sistema.
+
+\section{Análisis de Limitaciones Críticas}
+Se han identificado factores que restringen la escalabilidad o seguridad total del ecosistema en su estado presente:
+
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Limitación} & \textbf{Impacto} & \textbf{Causa Técnica} & \textbf{Plan de Mitigación} \\ \hline
+Seguridad MQTT & Alto & Falta de TLS y acceso anónimo. & Implementar certificados MQTTS. \\ \hline
+Dependencia de IA & Alto & Dependencia total de la API de Groq. & Implementar modelo local (Ollama). \\ \hline
+Compatibilidad iOS & Medio & Web Bluetooth no soportado en Safari. & Desarrollar App nativa o PWA. \\ \hline
+Configuración IP & Medio & Uso de IP estática hardcodeada. & Implementar servidor DHCP/DNS local. \\ \hline
+Persistencia Simple & Bajo & Instancia de base de datos única. & Implementar réplicas de lectura. \\ \hline
+\end{tabular}%
+}
+\caption{Clasificación de limitaciones técnicas por impacto.}
+\end{table}
+
+\section{Dependencias Externas y Riesgos Operativos}
+La plataforma depende de servicios de terceros cuyo fallo interrumpiría funciones clave:
+\begin{itemize}
+    \item \textbf{Groq Cloud API:} Es la dependencia más crítica. Si el servicio de inferencia de Groq cae o cambia sus políticas de cuotas, el asistente EBee quedará inoperativo inmediatamente, aunque el monitoreo de sensores seguirá funcionando.
+    \item \textbf{Cloudinary / Resend:} El almacenamiento de perfiles de usuario y el envío de correos electrónicos dependen de APIs externas. Una degradación en estos servicios afectaría la gestión de cuentas pero no la salud del cultivo.
+    \item \textbf{Docker Hub:} El proceso de despliegue depende de la disponibilidad de repositorios para descargar las imágenes base de TimescaleDB y Mosquitto.
+\end{itemize}
+
+\section{Limitaciones en Modelos de Machine Learning}
+El servicio de inteligencia artificial (\texttt{ML Service}) presenta restricciones propias de la naturaleza de los modelos predictivos implementados:
+
+\begin{itemize}
+    \item \textbf{Dependencia del Dataset:} La precisión de los modelos de detección de estrés y agrupamiento (\textit{clustering}) está directamente vinculada a la calidad del dataset de entrenamiento. Ante condiciones climáticas extremas no documentadas previamente, el modelo puede presentar falsos positivos.
+    \item \textbf{Naturaleza Estática del Modelo:} Actualmente, los modelos son estáticos; es decir, no aprenden de forma continua (\textit{Online Learning}) a medida que el usuario corrige un diagnóstico. Requieren una fase manual de re-entrenamiento para mejorar su precisión.
+    \item \textbf{Generalización Limitada:} Los algoritmos han sido optimizados para el conjunto de especies soportadas por ECultivo. El uso de los sensores en especies exóticas o con requerimientos biológicos atípicos reduce drásticamente la fiabilidad de las predicciones.
+    \item \textbf{Sesgo de Sensores:} Si un sensor físico presenta deriva (\textit{drift}) o descalibración, el modelo de ML no tiene mecanismos de auto-corrección, interpretando el dato erróneo como una anomalía real del cultivo.
+\end{itemize}
+
+\section{Deuda Técnica Identificada}
+Se han reconocido áreas donde el diseño actual prioriza la funcionalidad sobre la arquitectura a largo plazo:
+\begin{itemize}
+    \item \textbf{Acoplamiento de Hardware:} La lógica del backend está altamente vinculada a la estructura de datos del ESP32 actual, lo que dificultaría la integración de otros fabricantes de sensores sin refactorización.
+    \item \textbf{Gestión de Estados:} El frontend utiliza estados locales complejos que podrían beneficiarse de una herramienta de gestión de estado global (Zustand o Redux) conforme crezca el número de dispositivos por usuario.
+    \item \textbf{Logs de Error:} El sistema carece de una herramienta de monitoreo de errores centralizada (como Sentry), dependiendo actualmente de los logs estándar de Docker.
+\end{itemize}
+
+\chapter{Conclusiones y Trabajo Futuro}
+
+El desarrollo de la plataforma técnica ECultivo ha permitido consolidar una solución integral para la agricultura de precisión, integrando capas de IoT, Big Data e Inteligencia Artificial en un entorno web escalable. A continuación, se presentan las conclusiones derivadas de la implementación y la hoja de ruta para la evolución del sistema.
+
+\section{Conclusiones y Resultados Obtenidos}
+La validación del sistema bajo condiciones controladas ha confirmado la viabilidad técnica del proyecto, destacando los siguientes logros:
+\begin{itemize}
+    \item \textbf{Optimización del Riego:} Se ha logrado una reducción significativa en el consumo de agua mediante la activación de bombas basada en la demanda hídrica real de la planta, evitando el desperdicio asociado al riego por cronograma fijo.
+    \item \textbf{Monitoreo en Tiempo Real:} El flujo de telemetría garantiza una monitorización efectiva, permitiendo que las variaciones ambientales se reflejen casi instantáneamente en el panel de control del usuario.
+    \item \textbf{Eficacia del Diagnóstico:} Los modelos de Machine Learning han demostrado una alta tasa de acierto en la detección de estados de estrés, permitiendo una intervención preventiva que reduce la mortalidad de los cultivos.
+    \item \textbf{Integración de IA Generativa:} El asistente EBee procesa exitosamente el contexto histórico de los sensores, proporcionando recomendaciones personalizadas sin comprometer la veracidad de los datos técnicos.
+\end{itemize}
+
+\section{Trabajo Futuro y Evolución del Sistema}
+Aunque el prototipo actual es funcional, se han identificado líneas claras para su transformación en un producto de grado industrial:
+
+\subsection{Desarrollo de Aplicación Nativa}
+Para mejorar la experiencia del usuario y la accesibilidad en campo, se proyecta el desarrollo de una aplicación nativa para \textbf{Android}. Esto permitirá:
+\begin{itemize}
+    \item Notificaciones \textit{push} críticas incluso con la pantalla bloqueada.
+    \item Gestión del emparejamiento Bluetooth (BLE) más estable que la actual API web.
+    \item Acceso a funcionalidades de geolocalización para mapear parcelas agrícolas.
+\end{itemize}
+
+\subsection{Mejoramiento de Modelos de IA (ML Service)}
+Se contempla una evolución de los algoritmos de Machine Learning para ampliar el espectro de asistencia:
+\begin{itemize}
+    \item \textbf{Notificaciones Predictivas:} Pasar de un modelo reactivo a uno proactivo que anticipe plagas o deficiencias nutricionales antes de que los sensores detecten el cambio físico.
+    \item \textbf{Ampliación de Especies:} Entrenar los modelos con una base de datos más diversa para soportar cultivos industriales a gran escala.
+\end{itemize}
+
+\subsection{Precisión en Fertilización y Riego (Control Absoluto)}
+Actualmente, el sistema opera de forma autónoma pero bajo reglas de umbral fijo. El trabajo futuro se centrará en alcanzar una \textbf{máxima precisión} mediante:
+\begin{itemize}
+    \item \textbf{Dosificación Exacta:} Implementar control de bombas peristálticas para inyectar macronutrientes (NPK) con precisión de mililitros, calculada dinámicamente por la IA.
+    \item \textbf{Riego Variable:} Ajustar el flujo de agua no solo por la humedad actual, sino considerando la tasa de evapotranspiración proyectada.
+\end{itemize}
+
+\end{document}
