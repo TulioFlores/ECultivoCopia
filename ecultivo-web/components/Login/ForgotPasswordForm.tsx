@@ -13,6 +13,8 @@ export default function ForgotPasswordForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLoading) return; // Prevents infinite clicking
+
     setIsLoading(true);
     setError('');
     setMessage('');
@@ -24,13 +26,20 @@ export default function ForgotPasswordForm() {
         body: JSON.stringify({ email }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(data.message || 'Error al solicitar el cambio de contraseña');
+        throw new Error(data.mensaje || data.message || 'Error al solicitar el cambio de contraseña');
       }
 
-      setMessage(data.message);
+      // Backend may return 'mensaje' instead of 'message'
+      setMessage(data.mensaje || data.message || '¡Enviado! Revisa tu bandeja de entrada para restablecer la contraseña.');
+      
+      // Opcionalmente, puedes redirigir después de unos segundos
+      setTimeout(() => {
+        window.location.href = '/login';
+      }, 4000);
+
     } catch (err: any) {
       setError(err.message || 'Hubo un error de conexión');
     } finally {
