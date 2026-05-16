@@ -3149,3 +3149,8 @@
 1778963264: New client connected from 172.18.0.6:48537 as auto-E130EE14-1770-D752-2F41-FD416347E04E (p4, c1, k60).
 1778964509: Saving in-memory database to /mosquitto/data//mosquitto.db.
 1778966310: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778968111: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778969333: Client mqttjs_bf81ff83 [172.18.0.4:57288] disconnected: connection closed by client.
+1778969334: Client auto-E130EE14-1770-D752-2F41-FD416347E04E [172.18.0.6:48537] disconnected: connection closed by client.
+1778969335: mosquitto version 2.1.2 terminating
+1778969335: Saving in-memory database to /mosquitto/data//mosquitto.db.
