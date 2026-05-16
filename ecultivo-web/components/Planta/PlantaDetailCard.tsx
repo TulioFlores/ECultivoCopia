@@ -195,7 +195,7 @@ export const PlantDetailCard = ({ dispositivoId }: PlantDetailCardProps) => {
                 const lastSeen = new Date(plantData.ultima_conexion).getTime();
                 const now = new Date().getTime();
                 const diffMinutes = (now - lastSeen) / 1000 / 60;
-                return diffMinutes < 5 ? 'bg-green-500 animate-pulse' : 'bg-gray-400';
+                return diffMinutes < 20 ? 'bg-green-500 animate-pulse' : 'bg-gray-400';
               })()
             }`} />
             <span className="text-[10px] font-bold text-content-muted uppercase tracking-wider">
@@ -204,7 +204,7 @@ export const PlantDetailCard = ({ dispositivoId }: PlantDetailCardProps) => {
                 const lastSeen = new Date(plantData.ultima_conexion).getTime();
                 const now = new Date().getTime();
                 const diffMinutes = (now - lastSeen) / 1000 / 60;
-                return diffMinutes < 5 ? 'En Línea' : 'Desconectado';
+                return diffMinutes < 20 ? 'En Línea' : 'Desconectado';
               })()}
             </span>
           </div>

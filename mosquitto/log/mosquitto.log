@@ -3147,3 +3147,5 @@
 1778963259: Client auto-3C705FD1-0982-B230-D17C-DB07E09134E6 [172.18.0.6:55861] disconnected: connection closed by client.
 1778963264: New connection from 172.18.0.6:48537 on port 1883.
 1778963264: New client connected from 172.18.0.6:48537 as auto-E130EE14-1770-D752-2F41-FD416347E04E (p4, c1, k60).
+1778964509: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778966310: Saving in-memory database to /mosquitto/data//mosquitto.db.

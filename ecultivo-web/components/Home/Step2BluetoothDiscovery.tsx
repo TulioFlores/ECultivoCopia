@@ -20,24 +20,21 @@ export default function Step2BluetoothDiscovery({ onNext, onBack }: Step2Props) 
         <h2 style={{ color: 'var(--color-content-main)' }} className="text-xl font-bold">
           Preparar Dispositivo
         </h2>
-        <p style={{ color: 'var(--color-content-muted)' }} className="text-sm">
-          Asegúrate de que tu dispositivo ECultivo esté encendido y en modo de configuración.
-        </p>
       </div>
 
       {/* Instructions */}
       <div className="space-y-4 bg-surface-hover p-4 rounded-xl border border-outline-subtle">
         <div className="flex gap-3">
           <div className="w-6 h-6 rounded-full bg-brand-main text-white flex items-center justify-center text-xs shrink-0">1</div>
-          <p className="text-sm text-content-main">Conecta tu dispositivo a la corriente.</p>
+          <p className="text-sm text-content-main">Asegurate de que tu dispositivo este encendido.</p>
         </div>
         <div className="flex gap-3">
           <div className="w-6 h-6 rounded-full bg-brand-main text-white flex items-center justify-center text-xs shrink-0">2</div>
-          <p className="text-sm text-content-main">Mantén presionado el botón por 3 segundos hasta que el LED parpadee en azul.</p>
+          <p className="text-sm text-content-main">El dispositivo activará su Bluetooth automáticamente.</p>
         </div>
         <div className="flex gap-3">
           <div className="w-6 h-6 rounded-full bg-brand-main text-white flex items-center justify-center text-xs shrink-0">3</div>
-          <p className="text-sm text-content-main">Asegúrate de que el Bluetooth de tu teléfono/PC esté activado.</p>
+          <p className="text-sm text-content-main">Asegúrate de tener el Bluetooth activado en tu dispositivo para poder detectarlo.</p>
         </div>
       </div>
 

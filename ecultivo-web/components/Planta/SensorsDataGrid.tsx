@@ -133,7 +133,7 @@ export const SensorReadingsGrid = ({ dispositivoId }: SensorReadingsGridProps) =
     return () => clearInterval(timer);
   }, []);
 
-  const isOnline = lastUpdate && (Date.now() - lastUpdate.getTime() < 60000);
+  const isOnline = lastUpdate && (Date.now() - lastUpdate.getTime() < 1200000); // 20 minutos
 
   if (isLoading) {
     return (
