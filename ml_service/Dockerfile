@@ -8,10 +8,11 @@ ENV PYTHONUNBUFFERED 1
 # Establece el directorio de trabajo
 WORKDIR /app
 
-# Instala dependencias del sistema necesarias para psycopg2 y compilación de paquetes
+# Instala dependencias del sistema necesarias para psycopg2, compilación de paquetes y SWI-Prolog
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     libpq-dev \
+    swi-prolog \
     && rm -rf /var/lib/apt/lists/*
 
 # Copia e instala las dependencias de Python

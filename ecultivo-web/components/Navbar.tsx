@@ -3,10 +3,10 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Bell, User, LogOut, Menu, X } from "lucide-react";
+import { Bell, User, LogOut, Menu, X, Stethoscope } from "lucide-react";
 
 type NavbarProps = {
-  activeRoute?: "notificaciones" | "perfil";
+  activeRoute?: "notificaciones" | "perfil" | "doctor-ebee";
 };
 
 export default function Navbar({ activeRoute }: NavbarProps) {
@@ -16,6 +16,7 @@ export default function Navbar({ activeRoute }: NavbarProps) {
 
   const navItems = [
     { id: "notificaciones", label: "Notificaciones", href: "/notifications", icon: Bell },
+    { id: "doctor-ebee", label: "Dr. Ebee", href: "/doctor-ebee", icon: Stethoscope },
     { id: "perfil", label: "Perfil", href: "/profile", icon: User },
   ];
 

@@ -3089,3 +3089,45 @@
 1778908834: Client auto-CC662FE7-4209-5A89-39ED-EB95122B18EE [172.18.0.4:57619] disconnected: connection closed by client.
 1778908835: mosquitto version 2.1.2 terminating
 1778908835: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778961687: mosquitto version 2.1.2 starting
+1778961687: Config loaded from /mosquitto/config/mosquitto.conf.
+1778961687: Bridge support available.
+1778961687: Persistence support available.
+1778961687: TLS support available.
+1778961687: TLS-PSK support available.
+1778961687: Websockets support available.
+1778961687: Opening ipv4 listen socket on port 1883.
+1778961687: mosquitto version 2.1.2 running
+1778961779: New connection from 172.18.0.4:59534 on port 1883.
+1778961779: New client connected from 172.18.0.4:59534 as mqttjs_9096bace (p4, c1, k60).
+1778961856: Client mqttjs_9096bace [172.18.0.4:59534] disconnected: connection closed by client.
+1778961858: mosquitto version 2.1.2 terminating
+1778961858: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778961861: mosquitto version 2.1.2 starting
+1778961861: Config loaded from /mosquitto/config/mosquitto.conf.
+1778961861: Bridge support available.
+1778961861: Persistence support available.
+1778961861: TLS support available.
+1778961861: TLS-PSK support available.
+1778961861: Websockets support available.
+1778961861: Opening ipv4 listen socket on port 1883.
+1778961861: mosquitto version 2.1.2 running
+1778961867: New connection from 172.18.0.4:43662 on port 1883.
+1778961867: New client connected from 172.18.0.4:43662 as mqttjs_6edbfbc9 (p4, c1, k60).
+1778962187: Client mqttjs_6edbfbc9 [172.18.0.4:43662] disconnected: connection closed by client.
+1778962189: mosquitto version 2.1.2 terminating
+1778962189: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778962192: mosquitto version 2.1.2 starting
+1778962192: Config loaded from /mosquitto/config/mosquitto.conf.
+1778962192: Bridge support available.
+1778962192: Persistence support available.
+1778962192: TLS support available.
+1778962192: TLS-PSK support available.
+1778962192: Websockets support available.
+1778962192: Opening ipv4 listen socket on port 1883.
+1778962192: mosquitto version 2.1.2 running
+1778962197: New connection from 172.18.0.4:42926 on port 1883.
+1778962197: New client connected from 172.18.0.4:42926 as mqttjs_bd2d3c28 (p4, c1, k60).
+1778962714: Client mqttjs_bd2d3c28 [172.18.0.4:42926] disconnected: connection closed by client.
+1778962716: mosquitto version 2.1.2 terminating
+1778962716: Saving in-memory database to /mosquitto/data//mosquitto.db.
