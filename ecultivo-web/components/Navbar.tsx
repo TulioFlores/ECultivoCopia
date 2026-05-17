@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Bell, User, LogOut, Menu, X, Stethoscope } from "lucide-react";
+import { Bell, BellRing, User, LogOut, Menu, X, Stethoscope } from "lucide-react";
+import { getSocket } from "@/lib/socket";
 
 type NavbarProps = {
   activeRoute?: "notificaciones" | "perfil" | "doctor-ebee";
@@ -13,12 +14,61 @@ export default function Navbar({ activeRoute }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [underlineStyle, setUnderlineStyle] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
   const navRef = useRef<HTMLDivElement>(null);
+  const [unreadCount, setUnreadCount] = useState(0);
 
   const navItems = [
     { id: "notificaciones", label: "Notificaciones", href: "/notifications", icon: Bell },
     { id: "doctor-ebee", label: "Dr. Ebee", href: "/doctor-ebee", icon: Stethoscope },
     { id: "perfil", label: "Perfil", href: "/profile", icon: User },
   ];
+
+  // 1. Carga inicial del número de notificaciones no leídas y escucha por WebSockets
+  useEffect(() => {
+    const fetchUnreadCount = async () => {
+      try {
+        const response = await fetch('/api/notificaciones', { credentials: 'include' });
+        const json = await response.json();
+        if (response.ok && json.datos) {
+          const count = json.datos.filter((n: any) => !n.leido).length;
+          setUnreadCount(count);
+        }
+      } catch (err) {
+        console.error("Error al cargar contador de notificaciones:", err);
+      }
+    };
+
+    fetchUnreadCount();
+
+    let socket: any = null;
+    const setupSockets = async () => {
+      try {
+        const response = await fetch('/api/dispositivos', { credentials: 'include' });
+        const json = await response.json();
+        if (response.ok && json.datos) {
+          socket = getSocket();
+          json.datos.forEach((device: any) => {
+            socket.emit('join-device', device.id);
+          });
+
+          // Incrementar contador si llega una alerta en tiempo real
+          socket.on('notification', () => {
+            setUnreadCount((prev) => prev + 1);
+          });
+        }
+      } catch (err) {
+        console.error("Error al configurar sockets en navbar:", err);
+      }
+    };
+
+    setupSockets();
+
+    // Limpiar listener al desmontar el componente
+    return () => {
+      if (socket) {
+        socket.off('notification');
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (navRef.current && activeRoute) {
@@ -69,7 +119,9 @@ export default function Navbar({ activeRoute }: NavbarProps) {
         <nav ref={navRef} className="hidden md:flex md:items-center gap-8 relative">
           {navItems.map((item) => {
             const isActive = activeRoute === item.id;
-            const Icon = item.icon;
+            const isNotif = item.id === "notificaciones";
+            // Si hay notificaciones sin leer, mostramos el ícono BellRing
+            const Icon = isNotif && unreadCount > 0 ? BellRing : item.icon;
 
             return (
               <Link
@@ -80,7 +132,17 @@ export default function Navbar({ activeRoute }: NavbarProps) {
                   : "text-content-muted hover:text-brand-main"
                   }`}
               >
-                <Icon size={18} />
+                <div className="relative flex items-center">
+                  <Icon 
+                    size={18} 
+                    className={isNotif && unreadCount > 0 ? "text-error-main animate-pulse" : ""} 
+                  />
+                  {isNotif && unreadCount > 0 && (
+                    <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-error-main text-[9px] font-bold text-white ring-1 ring-surface">
+                      {unreadCount > 99 ? '99+' : unreadCount}
+                    </span>
+                  )}
+                </div>
                 {item.label}
               </Link>
             );
@@ -122,20 +184,31 @@ export default function Navbar({ activeRoute }: NavbarProps) {
         <div className="md:hidden bg-surface border-b border-outline-subtle px-4 py-3 flex flex-col space-y-2 shadow-lg absolute w-full top-full left-0 z-40">
           {navItems.map((item) => {
             const isActive = activeRoute === item.id;
-            const Icon = item.icon;
+            const isNotif = item.id === "notificaciones";
+            const Icon = isNotif && unreadCount > 0 ? BellRing : item.icon;
 
             return (
               <Link
                 key={item.id}
                 href={item.href}
                 onClick={() => setIsMenuOpen(false)}
-                className={`flex items-center gap-3 p-3 rounded-lg transition-colors cursor-pointer ${isActive
+                className={`flex items-center justify-between p-3 rounded-lg transition-colors cursor-pointer ${isActive
                   ? "bg-brand-subtle text-brand-strong"
                   : "text-content-muted hover:bg-surface-hover"
                   }`}
               >
-                <Icon size={20} />
-                <span className="font-medium">{item.label}</span>
+                <div className="flex items-center gap-3">
+                  <Icon 
+                    size={20} 
+                    className={isNotif && unreadCount > 0 ? "text-error-main" : ""} 
+                  />
+                  <span className="font-medium">{item.label}</span>
+                </div>
+                {isNotif && unreadCount > 0 && (
+                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-error-main px-2 text-[10px] font-bold text-white">
+                    {unreadCount}
+                  </span>
+                )}
               </Link>
             );
           })}
