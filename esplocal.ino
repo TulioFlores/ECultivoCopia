@@ -1,12 +1,9 @@
-#include <WiFi.h>
-#include <NimBLEDevice.h>
-#include <PubSubClient.h>
-#include <Preferences.h>
 #include <ESPmDNS.h>
+#include <NimBLEDevice.h>
+#include <Preferences.h>
+#include <PubSubClient.h>
+#include <WiFi.h>
 
-const int trigPin = 5;
-const int echoPin = 18;
-#define LDR_PIN 34
 #define LED_WIFI 2
 #define LED_CONTROL 4
 
@@ -14,15 +11,15 @@ WiFiClient espClient;
 PubSubClient client(espClient);
 Preferences preferences;
 
-#define SERVICE_UUID           "4fafc201-1fb5-459e-8fcc-c5c9c331914b"
-#define WIFI_LIST_CHAR_UUID    "beb5483e-36e1-4688-b7f5-ea07361b26a8"
-#define CREDENTIALS_CHAR_UUID  "a14b6279-d6eb-460e-927f-5a81e3a9fa0b"
-#define MAC_CHAR_UUID          "c3a1b2d4-1234-5678-abcd-ef0123456789"
+#define SERVICE_UUID "4fafc201-1fb5-459e-8fcc-c5c9c331914b"
+#define WIFI_LIST_CHAR_UUID "beb5483e-36e1-4688-b7f5-ea07361b26a8"
+#define CREDENTIALS_CHAR_UUID "a14b6279-d6eb-460e-927f-5a81e3a9fa0b"
+#define MAC_CHAR_UUID "c3a1b2d4-1234-5678-abcd-ef0123456789"
 
-NimBLECharacteristic* pWifiListCharacteristic;
-NimBLECharacteristic* pCredentialsCharacteristic;
-NimBLECharacteristic* pMacCharacteristic;
-NimBLEAdvertising* pAdvertising;
+NimBLECharacteristic *pWifiListCharacteristic;
+NimBLECharacteristic *pCredentialsCharacteristic;
+NimBLECharacteristic *pMacCharacteristic;
+NimBLEAdvertising *pAdvertising;
 
 volatile bool intentarConexionWiFi = false;
 String ssidDinamico = "";
@@ -86,17 +83,18 @@ bool conectarMQTTporMDNS() {
 // ─── Callbacks BLE ───────────────────────────────────────────────────────────
 
 class ServerCallbacks : public NimBLEServerCallbacks {
-  void onConnect(NimBLEServer* pServer) {
+  void onConnect(NimBLEServer *pServer) {
     Serial.println(">>> Cliente BLE conectado");
   }
-  void onDisconnect(NimBLEServer* pServer) {
+  void onDisconnect(NimBLEServer *pServer) {
     Serial.println(">>> Cliente BLE desconectado — reiniciando advertising...");
     pAdvertising->start();
   }
 };
 
 class CallbacksCredenciales : public NimBLECharacteristicCallbacks {
-  void onWrite(NimBLECharacteristic* pCharacteristic, NimBLEConnInfo& connInfo) override {
+  void onWrite(NimBLECharacteristic *pCharacteristic,
+               NimBLEConnInfo &connInfo) override {
     std::string value = pCharacteristic->getValue();
     if (value.length() == 0) {
       Serial.println("ERROR: datos vacíos");
@@ -126,15 +124,12 @@ class CallbacksCredenciales : public NimBLECharacteristicCallbacks {
 // ─── Setup ───────────────────────────────────────────────────────────────────
 
 unsigned long tiempoAnterior = 0;
-const long intervalo = 900000; // 15 minutos (900,000 ms)
+const long intervalo = 900000;
 
 void setup() {
   Serial.begin(115200);
   delay(500);
 
-  pinMode(trigPin, OUTPUT);
-  pinMode(echoPin, INPUT);
-  pinMode(LDR_PIN, INPUT);
   pinMode(LED_WIFI, OUTPUT);
   pinMode(LED_CONTROL, OUTPUT);
   digitalWrite(LED_CONTROL, LOW);
@@ -154,7 +149,8 @@ void setup() {
   int n = WiFi.scanNetworks();
   String wifiList = (n == 0) ? "Sin redes" : "";
   for (int i = 0; i < n; i++) {
-    if (i > 0) wifiList += ",";
+    if (i > 0)
+      wifiList += ",";
     wifiList += WiFi.SSID(i);
   }
   WiFi.scanDelete();
@@ -164,23 +160,23 @@ void setup() {
   Serial.println("MAC del dispositivo: " + macAddress);
 
   NimBLEDevice::init("ECultivo-Node");
-  NimBLEServer* pServer = NimBLEDevice::createServer();
+  NimBLEServer *pServer = NimBLEDevice::createServer();
   pServer->setCallbacks(new ServerCallbacks());
 
-  NimBLEService* pService = pServer->createService(SERVICE_UUID);
+  NimBLEService *pService = pServer->createService(SERVICE_UUID);
 
   pWifiListCharacteristic = pService->createCharacteristic(
-    WIFI_LIST_CHAR_UUID, NIMBLE_PROPERTY::READ);
+      WIFI_LIST_CHAR_UUID, NIMBLE_PROPERTY::READ);
   pWifiListCharacteristic->setValue(wifiList.c_str());
 
   pCredentialsCharacteristic = pService->createCharacteristic(
-    CREDENTIALS_CHAR_UUID,
-    NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR);
+      CREDENTIALS_CHAR_UUID,
+      NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR);
   pCredentialsCharacteristic->setCallbacks(new CallbacksCredenciales());
 
   // Característica MAC (solo lectura)
-  pMacCharacteristic = pService->createCharacteristic(
-    MAC_CHAR_UUID, NIMBLE_PROPERTY::READ);
+  pMacCharacteristic =
+      pService->createCharacteristic(MAC_CHAR_UUID, NIMBLE_PROPERTY::READ);
   pMacCharacteristic->setValue(macAddress.c_str());
   Serial.println("MAC expuesta por BLE: " + macAddress);
 
@@ -191,15 +187,19 @@ void setup() {
   pAdvertising->addServiceUUID(SERVICE_UUID);
   pAdvertising->start();
 
-  client.setCallback([](char* topic, byte* payload, unsigned int length) {
+  client.setCallback([](char *topic, byte *payload, unsigned int length) {
     String mensaje = "";
-    for (int i = 0; i < length; i++) mensaje += (char)payload[i];
+    for (int i = 0; i < length; i++)
+      mensaje += (char)payload[i];
 
     Serial.println("MQTT recibido [" + String(topic) + "]: " + mensaje);
 
-    if (String(topic) == "cultivo/led/" + WiFi.macAddress()) {
-      if (mensaje == "ON")  digitalWrite(LED_CONTROL, HIGH);
-      if (mensaje == "OFF") digitalWrite(LED_CONTROL, LOW);
+    if (String(topic) == "cultivo/bomba/" + WiFi.macAddress()) {
+      // El backend de ML envía un JSON: {"bomba": "ON"}
+      if (mensaje.indexOf("\"ON\"") >= 0 || mensaje == "ON")
+        digitalWrite(LED_CONTROL, HIGH);
+      if (mensaje.indexOf("\"OFF\"") >= 0 || mensaje == "OFF")
+        digitalWrite(LED_CONTROL, LOW);
     }
   });
 
@@ -253,10 +253,11 @@ void loop() {
       Serial.print("Conectando a MQTT... ");
       if (client.connect("ESP32_ECultivo")) {
         Serial.println("✅ MQTT conectado!");
-        String topicLed = "cultivo/led/" + WiFi.macAddress();
-        client.subscribe(topicLed.c_str());
+        String topicBomba = "cultivo/bomba/" + WiFi.macAddress();
+        client.subscribe(topicBomba.c_str());
       } else {
-        Serial.println("❌ Fallo MQTT (rc=" + String(client.state()) + "). Redescubriendo broker...");
+        Serial.println("❌ Fallo MQTT (rc=" + String(client.state()) +
+                       "). Redescubriendo broker...");
         delay(2000);
         conectarMQTTporMDNS();
         delay(3000);
@@ -271,38 +272,95 @@ void loop() {
   if (tiempoActual - tiempoAnterior >= intervalo) {
     tiempoAnterior = tiempoActual;
 
-    digitalWrite(trigPin, LOW);
-    delayMicroseconds(2);
-    digitalWrite(trigPin, HIGH);
-    delayMicroseconds(10);
-    digitalWrite(trigPin, LOW);
-    float distancia = pulseIn(echoPin, HIGH) * 0.0343 / 2;
-    int valorLuz = analogRead(LDR_PIN);
+    // Alternar entre 6 escenarios para forzar todas las alertas que la IA puede
+    // clasificar: 0: Normal, 1: Estrés Hídrico, 2: Exceso de Humedad, 3: Alerta
+    // de Gas, 4: Alerta de pH, 5: Poca Luz
+    static int escenario = 0;
 
-    if (client.connected()) {
-      String mac = WiFi.macAddress();
-      String payload = "{";
-      payload += "\"mac_address\":\"" + mac + "\",";
-      payload += "\"temp_aire\":"     + String(random(18, 35))       + ",";
-      payload += "\"hum_aire\":"      + String(random(40, 90))       + ",";
-      payload += "\"hum_tierra\":"    + String(random(20, 80))       + ",";
-      payload += "\"temp_tierra\":"   + String(random(15, 30))       + ",";
-      payload += "\"luz\":"           + String(valorLuz)             + ",";
-      payload += "\"lluvia\":"        + String(distancia, 1)         + ",";
-      payload += "\"gas\":"           + String(random(100, 500))     + ",";
-      payload += "\"ph\":"            + String(random(55, 75)/10.0)  + ",";
-      payload += "\"nitrogeno\":"     + String(random(10, 60))       + ",";
-      payload += "\"fosforo\":"       + String(random(5, 40))        + ",";
-      payload += "\"potasio\":"       + String(random(50, 200))      + ",";
-      payload += "\"conductividad\":" + String(random(100, 2000))    + ",";
-      payload += "\"salinidad\":"     + String(random(0, 45)/10.0);
-      payload += "}";
+    int temp_a = 24;
+    int hum_a = 55;
+    int hum_t = 65;
+    float valor_ph = 6.5;
+    int valor_luz = 15000;
+    int valor_gas = 450;
 
-      if (client.publish("cultivo/sensores", payload.c_str())) {
-        Serial.println("✅ " + payload);
-      } else {
-        Serial.println("❌ Error al publicar");
-      }
+    switch (escenario) {
+    case 0: // Normal (Todo óptimo)
+      temp_a = random(20, 25);
+      hum_a = random(50, 65);
+      hum_t = random(60, 75);
+      valor_ph = random(60, 70) / 10.0;
+      valor_luz = random(10000, 25000);
+      valor_gas = random(300, 700);
+      break;
+    case 1: // Estrés Hídrico (Seco y Caliente -> Enciende Bomba + Alerta
+            // Crítica)
+      temp_a = random(32, 38);
+      hum_a = random(40, 50);
+      hum_t = random(10, 25);
+      valor_ph = random(60, 70) / 10.0;
+      valor_luz = random(20000, 35000);
+      valor_gas = random(300, 700);
+      break;
+    case 2: // Exceso de Humedad (Muy mojado -> Apaga Bomba + Warning)
+      temp_a = random(18, 22);
+      hum_a = random(70, 85);
+      hum_t = random(90, 98);
+      valor_ph = random(60, 70) / 10.0;
+      valor_luz = random(5000, 15000);
+      valor_gas = random(300, 700);
+      break;
+    case 3: // Alerta de Gas (Fuga de gas o CO2 elevado -> Alerta Crítica)
+      temp_a = random(20, 25);
+      hum_a = random(50, 65);
+      hum_t = random(60, 75);
+      valor_ph = random(60, 70) / 10.0;
+      valor_luz = random(10000, 25000);
+      valor_gas = random(3200, 4800);
+      break;
+    case 4: // Alerta de pH (Suelo extremadamente ácido -> Alerta Crítica)
+      temp_a = random(20, 25);
+      hum_a = random(50, 65);
+      hum_t = random(60, 75);
+      valor_ph = random(15, 30) / 10.0;
+      valor_luz = random(10000, 25000);
+      valor_gas = random(300, 700);
+      break;
+    case 5: // Poca Luz (Iluminación insuficiente -> Warning)
+      temp_a = random(15, 20);
+      hum_a = random(50, 65);
+      hum_t = random(60, 75);
+      valor_ph = random(60, 70) / 10.0;
+      valor_luz = random(100, 600);
+      valor_gas = random(300, 700);
+      break;
+    }
+
+    // Pasar al siguiente escenario para la siguiente transmisión
+    escenario = (escenario + 1) % 6;
+
+    String mac = WiFi.macAddress();
+    String payload = "{";
+    payload += "\"mac_address\":\"" + mac + "\",";
+    payload += "\"temp_aire\":" + String(temp_a) + ",";
+    payload += "\"hum_aire\":" + String(hum_a) + ",";
+    payload += "\"hum_tierra\":" + String(hum_t) + ",";
+    payload += "\"temp_tierra\":" + String(random(15, 30)) + ",";
+    payload += "\"luz\":" + String(valor_luz) + ",";
+    payload += "\"lluvia\":" + String(random(0, 100)) + ",";
+    payload += "\"gas\":" + String(valor_gas) + ",";
+    payload += "\"ph\":" + String(valor_ph, 1) + ",";
+    payload += "\"nitrogeno\":" + String(random(10, 60)) + ",";
+    payload += "\"fosforo\":" + String(random(5, 40)) + ",";
+    payload += "\"potasio\":" + String(random(50, 200)) + ",";
+    payload += "\"conductividad\":" + String(random(100, 2000)) + ",";
+    payload += "\"salinidad\":" + String(random(0, 45) / 10.0);
+    payload += "}";
+
+    if (client.publish("cultivo/sensores", payload.c_str())) {
+      Serial.println("✅ " + payload);
+    } else {
+      Serial.println("❌ Error al publicar");
     }
   }
 
