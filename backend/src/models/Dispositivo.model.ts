@@ -21,7 +21,29 @@ export class DispositivoModel {
           JOIN especie_nombres en ON nc.id = en.nombre_comun_id
           WHERE en.especie_id = e.id
           LIMIT 1
-        ) AS nombre_comun
+        ) AS nombre_comun,
+        
+        COALESCE(
+          (
+            SELECT 
+              CASE 
+                WHEN a.mensaje = 'Todos los parámetros están en rango óptimo.' THEN 'normal'
+                WHEN a.mensaje LIKE 'Estado detectado: estres_hidrico%' THEN 'estres_hidrico'
+                WHEN a.mensaje LIKE 'Estado detectado: exceso_humedad%' THEN 'exceso_humedad'
+                WHEN a.mensaje LIKE 'Estado detectado: poca_luz%' THEN 'poca_luz'
+                WHEN a.mensaje LIKE 'Estado detectado: alerta_ph%' THEN 'alerta_ph'
+                WHEN a.mensaje LIKE 'Estado detectado: alerta_gas%' THEN 'alerta_gas'
+                WHEN a.mensaje LIKE 'Estado detectado: sin_modelo%' THEN 'sin_modelo'
+                ELSE 'normal'
+              END
+            FROM alertas a 
+            WHERE a.dispositivo_id = d.id 
+              AND (a.mensaje = 'Todos los parámetros están en rango óptimo.' OR a.mensaje LIKE 'Estado detectado: %')
+            ORDER BY a.fecha_hora DESC 
+            LIMIT 1
+          ),
+          'normal'
+        ) AS ultima_prediccion
         
       FROM dispositivos d
       LEFT JOIN especies e ON d.especie_id = e.id
@@ -34,7 +56,37 @@ export class DispositivoModel {
 
   // Listar todos los dispositivos de un usuario
   static async listarPorUsuario(usuario_id: string | number) {
-    const query = `SELECT id, alias, mac_address, image_url, ultima_conexion FROM dispositivos WHERE usuario_id = $1 AND estado_activo = TRUE;`;
+    const query = `
+      SELECT 
+        d.id, 
+        d.alias, 
+        d.mac_address, 
+        d.image_url, 
+        d.ultima_conexion,
+        COALESCE(
+          (
+            SELECT 
+              CASE 
+                WHEN a.mensaje = 'Todos los parámetros están en rango óptimo.' THEN 'normal'
+                WHEN a.mensaje LIKE 'Estado detectado: estres_hidrico%' THEN 'estres_hidrico'
+                WHEN a.mensaje LIKE 'Estado detectado: exceso_humedad%' THEN 'exceso_humedad'
+                WHEN a.mensaje LIKE 'Estado detectado: poca_luz%' THEN 'poca_luz'
+                WHEN a.mensaje LIKE 'Estado detectado: alerta_ph%' THEN 'alerta_ph'
+                WHEN a.mensaje LIKE 'Estado detectado: alerta_gas%' THEN 'alerta_gas'
+                WHEN a.mensaje LIKE 'Estado detectado: sin_modelo%' THEN 'sin_modelo'
+                ELSE 'normal'
+              END
+            FROM alertas a 
+            WHERE a.dispositivo_id = d.id 
+              AND (a.mensaje = 'Todos los parámetros están en rango óptimo.' OR a.mensaje LIKE 'Estado detectado: %')
+            ORDER BY a.fecha_hora DESC 
+            LIMIT 1
+          ),
+          'normal'
+        ) AS ultima_prediccion
+      FROM dispositivos d 
+      WHERE d.usuario_id = $1 AND d.estado_activo = TRUE;
+    `;
     const resultado = await db.query(query, [usuario_id]);
     return resultado.rows;
   }

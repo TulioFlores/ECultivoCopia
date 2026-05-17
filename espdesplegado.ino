@@ -113,6 +113,7 @@ void setup() {
   }
 
   WiFi.mode(WIFI_STA);
+  WiFi.setSleep(false); // Desactivar Modem Sleep para estabilidad
   WiFi.disconnect();
   delay(200);
 
@@ -181,6 +182,18 @@ void setup() {
 // ─── Loop ────────────────────────────────────────────────────────────────────
 
 void loop() {
+  // Monitorear pérdida o restablecimiento espontáneo de la conexión WiFi
+  static bool wifiAnteriorConectado = false;
+  if (WiFi.status() != WL_CONNECTED && wifiAnteriorConectado) {
+    wifiAnteriorConectado = false;
+    pAdvertising->start();
+    Serial.println("⚠️ Conexión WiFi perdida espontáneamente. Iniciando BLE para reconfiguración...");
+  }
+  if (WiFi.status() == WL_CONNECTED && !wifiAnteriorConectado) {
+    wifiAnteriorConectado = true;
+    pAdvertising->stop();
+    Serial.println("📡 WiFi restablecido. BLE apagado.");
+  }
 
   // 1. CONEXIÓN WIFI
   if (intentarConexionWiFi) {
@@ -206,10 +219,13 @@ void loop() {
       delay(2000);
       configurarMQTT();
 
-      pAdvertising->start();
+      pAdvertising->stop(); // <-- APAGAMOS el Bluetooth al conectar con éxito para evitar conflictos
+      wifiAnteriorConectado = true;
+      Serial.println("📡 BLE apagado para dar prioridad a WiFi (Evita caídas de MQTT)");
     } else {
       Serial.println("\n❌ Fallo WiFi. Envía nuevas credenciales por BLE.");
-      pAdvertising->start();
+      pAdvertising->start(); // <-- ENCENDEMOS el Bluetooth para poder configurar
+      wifiAnteriorConectado = false;
     }
   }
 

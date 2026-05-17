@@ -1,0 +1,147 @@
+
+<h2 class="sr-only">Estructura de presentación ECultivo para Certamen de Proyectos InnovaTecNM 2026 — 12 minutos</h2>
+
+<style>
+  .pres-wrap { padding: 1rem 0; font-family: var(--font-sans); }
+  .header-bar { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 16px; }
+  .header-icon { font-size: 28px; color: var(--color-text-secondary); }
+  .header-title { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+  .header-sub { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+  .slide-grid { display: flex; flex-direction: column; gap: 10px; }
+  .slide-row { display: grid; grid-template-columns: 44px 1fr auto; align-items: start; gap: 12px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px 16px; }
+  .slide-num { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; flex-shrink: 0; }
+  .slide-num.c1 { background: #E6F1FB; color: #0C447C; }
+  .slide-num.c2 { background: #FAECE7; color: #712B13; }
+  .slide-num.c3 { background: #EAF3DE; color: #27500A; }
+  .slide-num.c4 { background: #EEEDFE; color: #3C3489; }
+  .slide-num.c5 { background: #FAEEDA; color: #633806; }
+  .slide-num.c6 { background: #E1F5EE; color: #085041; }
+  .slide-num.c7 { background: #FBEAF0; color: #72243E; }
+  .slide-content { min-width: 0; }
+  .slide-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 4px; }
+  .slide-points { font-size: 12px; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
+  .slide-time { flex-shrink: 0; text-align: right; }
+  .time-badge { display: inline-block; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 4px 10px; font-size: 12px; font-weight: 500; color: var(--color-text-secondary); white-space: nowrap; }
+  .total-bar { margin-top: 1.25rem; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; border: 0.5px solid var(--color-border-tertiary); }
+  .total-label { font-size: 13px; color: var(--color-text-secondary); }
+  .total-val { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+  .tip-box { margin-top: 1rem; border-left: 3px solid #1D9E75; border-radius: 0; background: #E1F5EE; padding: 10px 14px; }
+  .tip-text { font-size: 12px; color: #085041; margin: 0; line-height: 1.6; }
+</style>
+
+<div class="pres-wrap">
+  <div class="header-bar">
+    <i class="ti ti-presentation header-icon" aria-hidden="true"></i>
+    <div>
+      <p class="header-title">ECultivo — Estructura de presentación oral</p>
+      <p class="header-sub">Certamen de Proyectos · Etapa Local · Sector Agroindustrial · 12 minutos</p>
+    </div>
+  </div>
+
+  <div class="slide-grid">
+
+    <div class="slide-row">
+      <div class="slide-num c1">1</div>
+      <div class="slide-content">
+        <p class="slide-title">El problema — La agricultura ciega</p>
+        <p class="slide-points">
+          El agricultor promedio toma decisiones sin datos reales de suelo.<br>
+          Desperdicio de agua, nutrientes mal aplicados, pérdidas evitables.<br>
+          Dato contundente: contexto nacional (costos, hectáreas afectadas).
+        </p>
+      </div>
+      <div class="slide-time"><span class="time-badge">1 min</span></div>
+    </div>
+
+    <div class="slide-row">
+      <div class="slide-num c2">2</div>
+      <div class="slide-content">
+        <p class="slide-title">La solución — ¿Qué es ECultivo?</p>
+        <p class="slide-points">
+          Ecosistema IoT + IA para agricultura de precisión accesible.<br>
+          Dispositivo autónomo (solar) + plataforma web + asistente EBee.<br>
+          13 variables críticas: NPK, pH, humedad, temperatura, luminosidad.
+        </p>
+      </div>
+      <div class="slide-time"><span class="time-badge">1.5 min</span></div>
+    </div>
+
+    <div class="slide-row">
+      <div class="slide-num c3">3</div>
+      <div class="slide-content">
+        <p class="slide-title">¿Cómo funciona? — Demo del prototipo</p>
+        <p class="slide-points">
+          Mostrar el hardware físico (ESP32 + sensores + panel solar + bombas).<br>
+          Lectura en tiempo real en el dashboard desde el dispositivo.<br>
+          EBee respondiendo una pregunta real sobre el cultivo.
+        </p>
+      </div>
+      <div class="slide-time"><span class="time-badge">2.5 min</span></div>
+    </div>
+
+    <div class="slide-row">
+      <div class="slide-num c4">4</div>
+      <div class="slide-content">
+        <p class="slide-title">Visión del producto comercial</p>
+        <p class="slide-points">
+          Kit Pro: dispositivo sellado, panel integrado, app Android nativa.<br>
+          Detección predictiva de plagas y deficiencias antes de que ocurran.<br>
+          Dosificación NPK con precisión de mililitros (bombas peristálticas).
+        </p>
+      </div>
+      <div class="slide-time"><span class="time-badge">2 min</span></div>
+    </div>
+
+    <div class="slide-row">
+      <div class="slide-num c5">5</div>
+      <div class="slide-content">
+        <p class="slide-title">Modelo de negocios</p>
+        <p class="slide-points">
+          Hardware: $4,220 MXN (margen 40%, costo $3,014 MXN).<br>
+          SaaS "Agrónomo IA": $299/mes — IA, historial, alertas avanzadas.<br>
+          2 años gratis de plataforma base con cada dispositivo vendido.
+        </p>
+      </div>
+      <div class="slide-time"><span class="time-badge">1.5 min</span></div>
+    </div>
+
+    <div class="slide-row">
+      <div class="slide-num c6">6</div>
+      <div class="slide-content">
+        <p class="slide-title">Mercado e impacto</p>
+        <p class="slide-points">
+          Segmento: agricultores medianos y pequeños sin acceso a tecnología.<br>
+          Ejes transversales: Sustentabilidad, Impacto Social, Tec. Emergentes.<br>
+          Ahorro proyectado de agua y fertilizantes por unidad desplegada.
+        </p>
+      </div>
+      <div class="slide-time"><span class="time-badge">1.5 min</span></div>
+    </div>
+
+    <div class="slide-row">
+      <div class="slide-num c7">7</div>
+      <div class="slide-content">
+        <p class="slide-title">Propiedad intelectual y cierre</p>
+        <p class="slide-points">
+          Figura jurídica a considerar: modelo de utilidad / secreto industrial.<br>
+          Hoja de ruta: validación con agricultores reales → escalar Kit Pro.<br>
+          Llamada a la acción clara: ¿qué necesitan para avanzar?
+        </p>
+      </div>
+      <div class="slide-time"><span class="time-badge">2 min</span></div>
+    </div>
+
+  </div>
+
+  <div class="total-bar">
+    <span class="total-label">Total diapositivas</span>
+    <span class="total-val">7 slides · 12 min</span>
+  </div>
+
+  <div class="tip-box">
+    <p class="tip-text">
+      <strong>Tip clave:</strong> El jurado evalúa Memoria Técnica + Modelo de Negocios + Prototipo en etapa local. 
+      Tengan el dispositivo físico sobre la mesa desde que entran — el hardware visible genera impacto inmediato antes de hablar.
+    </p>
+  </div>
+</div>

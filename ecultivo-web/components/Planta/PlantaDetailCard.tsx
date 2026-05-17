@@ -103,7 +103,8 @@ export const PlantDetailCard = ({ dispositivoId }: PlantDetailCardProps) => {
         }
         
         setPlantData(json.datos);
-        setCurrentStatus('Saludable'); // Valor por defecto inicial
+        const initialPred = json.datos?.ultima_prediccion || 'normal';
+        setCurrentStatus(statusMapping[initialPred] || 'Saludable');
       } catch (error: any) {
         console.error('Error cargando detalles de la planta:', error);
       } finally {

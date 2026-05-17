@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% Definición de Colores Premium
+\definecolor{brandgreen}{HTML}{1D9E75}
+\definecolor{brandblue}{HTML}{0C447C}
+\definecolor{darkgray}{HTML}{2B2B2B}
+\definecolor{lightbg}{HTML}{F9FDFB}
+
+% Configuración de Títulos
+\titleformat{\section}{\color{brandblue}\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\color{brandgreen}\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 0.5ex minus 0.2ex}{0.8ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus 0.4ex minus 0.2ex}{0.6ex plus 0.1ex}
+
+% Estilo de Página
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{brandblue}\bfseries ECultivo — Guía de Pitch InnovaTecNM 2026}
+\fancyhead[R]{\color{brandgreen}\bfseries Etapa Local}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Cajas personalizadas
+\newtcolorbox{criticanote}[1]{
+  colback=red!5,
+  colframe=red!75!black,
+  fonttitle=\bfseries,
+  title={#1},
+  arc=1mm,
+  left=2mm,
+  right=2mm,
+  top=1.5mm,
+  bottom=1.5mm
+}
+
+\newtcolorbox{importantnote}[1]{
+  colback=lightbg,
+  colframe=brandgreen,
+  fonttitle=\bfseries,
+  title={#1},
+  arc=1mm,
+  left=2mm,
+  right=2mm,
+  top=1.5mm,
+  bottom=1.5mm
+}
+
+\begin{document}
+
+\begin{center}
+    {\large \bfseries \color{brandblue} Guía y Estructura Estratégica para Presentación Oral} \\[0.3em]
+    {\Large \bfseries \color{brandgreen} ECultivo: Plataforma IoT y Diagnóstico Agrícola Inteligente} \\[0.5em]
+    {\small \textbf{Certamen de Proyectos InnovaTecNM 2026} --- Sector Agroindustrial --- \textbf{Tiempo de Pitch: 12 minutos}}
+\end{center}
+
+\vspace{0.3cm}
+
+\section{Resumen General de la Presentación}
+Esta guía organiza y estructura el pitch de 12 minutos para la defensa del proyecto ante el jurado calificador de la etapa local. La presentación se divide en 7 diapositivas estratégicas diseñadas para equilibrar la viabilidad técnica, comercial y de impacto.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}clcc@{}}
+\toprule
+\textbf{Diapo} & \textbf{Título de la Diapositiva} & \textbf{Tiempo Sugerido} & \textbf{Porcentaje de Tiempo} \\ \midrule
+1 & El problema: La agricultura ciega & 1.0 min & 8.3\% \\
+2 & La solución: ¿Qué es ECultivo? & 1.5 min & 12.5\% \\
+3 & ¿Cómo funciona? Demo en tiempo real & 2.5 min & 20.8\% \\
+4 & Visión del producto comercial & 2.0 min & 16.7\% \\
+5 & Modelo de negocios y viabilidad & 1.5 min & 12.5\% \\
+6 & Mercado e Impacto & 1.5 min & 12.5\% \\
+7 & Propiedad Intelectual y Cierre & 2.0 min & 16.7\% \\ \midrule
+\textbf{Total} & \textbf{7 Diapositivas} & \textbf{12.0 minutos} & \textbf{100\%} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Desglose Detallado de Diapositivas}
+
+\subsection{Diapositiva 1: El problema --- La agricultura ciega (1:00 min)}
+\begin{itemize}[noitemsep,topsep=1pt]
+    \item \textbf{Mensaje Central:} El agricultor promedio opera en condiciones de ceguera analítica sobre su suelo.
+    \item \textbf{Puntos Clave:} Desperdicio innecesario de agua, sobre-fertilización por esquemas fijos y pérdida constante de cultivos debido a la imposibilidad de detectar anomalías a tiempo.
+    \item \textbf{Estrategia:} Iniciar con un dato contundente sobre los costos y el desperdicio de insumos en el sector agrícola nacional para captar la atención de inmediato.
+\end{itemize}
+
+\subsection{Diapositiva 2: La solución --- ¿Qué es ECultivo? (1:30 min)}
+\begin{itemize}[noitemsep,topsep=1pt]
+    \item \textbf{Mensaje Central:} Un ecosistema IoT e IA que democratiza el acceso a la agricultura de precisión mediante analítica de variables físicas y modelos predictivos.
+    \item \textbf{Puntos Clave:} Estructura de hardware autónomo (baja potencia y panel solar) conectado con base de datos analítica en tiempo real (PostgreSQL con TimescaleDB).
+    \item \textbf{Monitoreo:} Captura activa de 13 variables críticas de suelo y aire (nitrógeno, fósforo, potasio NPK, pH, conductividad, etc.) procesadas por un núcleo de IA diagnóstica.
+\end{itemize}
+
+\subsection{Diapositiva 3: ¿Cómo funciona? --- Demo del prototipo (2:30 min)}
+\begin{itemize}[noitemsep,topsep=1pt]
+    \item \textbf{Mensaje Central:} El flujo de ingesta y visualización técnica opera de forma robusta e integrada en tiempo real.
+    \item \textbf{Puntos Clave:} Arquitectura de transmisión asíncrona de datos desde el hardware (ESP32 $\rightarrow$ MQTT $\rightarrow$ Sockets $\rightarrow$ Next.js).
+    \item \textbf{Evidencia Visual:} Mostrar imágenes y capturas de pantalla de alta resolución del dashboard web activo graficando telemetría de suelo real y mostrando alertas de estrés hídrico.
+\end{itemize}
+
+
+
+\newpage
+
+\subsection{Diapositiva 4: Visión del producto comercial e Inteligencia Artificial a futuro (2:00 min)}
+\begin{itemize}[noitemsep,topsep=1pt]
+    \item \textbf{Mensaje Central:} La evolución técnica comercial centrada en modelos predictivos avanzados y control físico absoluto por IA.
+    \item \textbf{Puntos Clave:} Renders del Kit Pro sellado IP para intemperie, app nativa de Android y el núcleo de IA con modelos integrados para toma de decisiones autónomas.
+\end{itemize}
+
+\begin{importantnote}{MODELOS DE IA A FUTURO Y RUTA COMERCIAL}
+En esta sección se vende la visión robusta del producto comercial final. Utilizar renders e imágenes de alta fidelidad para destacar los modelos predictivos que estarán disponibles:
+\begin{itemize}[noitemsep,topsep=1pt]
+    \item \textbf{Modelos Predictivos de Plagas y Enfermedades:} IA analizando microclima e históricos para anticipar de forma preventiva la aparición de hongos o deficiencias nutricionales foliares.
+    \item \textbf{Algoritmos de Riego Variable Adaptativo:} Lógicas predictivas de evapotranspiración y predicciones climáticas locales para modular la cantidad óptima de agua.
+    \item \textbf{Dosificación NPK por Inteligencia Artificial:} Control de bombas peristálticas para inyectar macronutrientes (NP-K) en mililitros exactos calculados automáticamente por la IA.
+    \item \textbf{App Android Nativa:} Interfaz móvil para notificaciones push de emergencias predictivas y configuración Bluetooth BLE.
+\end{itemize}
+\end{importantnote}
+
+\subsection{Diapositiva 5: Modelo de negocios (1:30 min)}
+\begin{itemize}[noitemsep,topsep=1pt]
+    \item \textbf{Mensaje Central:} Modelo de ingresos híbrido sostenible y atractivo.
+    \item \textbf{Puntos Clave:} 
+    \begin{itemize}[noitemsep]
+        \item \textbf{Hardware (Kit Pro):} Precio de venta al público de \$4,220 MXN (costo de manufactura: \$3,014 MXN, margen de ganancia: 40\%).
+        \item \textbf{SaaS ``Agrónomo IA'':} Suscripción mensual de \$299 MXN para diagnósticos avanzados mediante el asistente cognitivo e históricos analíticos ilimitados.
+        \item \textbf{Fidelización:} 2 años gratis de la plataforma base incluidos con la adquisición del dispositivo.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Diapositiva 6: Mercado e impacto (1:30 min)}
+\begin{itemize}[noitemsep,topsep=1pt]
+    \item \textbf{Mensaje Central:} Solución escalable que aborda directamente los tres ejes del desarrollo sostenible.
+    \item \textbf{Puntos Clave:} Enfoque en pequeños y medianos agricultores desatendidos por la tecnología agrícola industrial de alto costo. Impacto ambiental medible en la reducción del desperdicio de agua y químicos en el suelo.
+\end{itemize}
+
+\subsection{Diapositiva 7: Propiedad intelectual y cierre (2:00 min)}
+\begin{itemize}[noitemsep,topsep=1pt]
+    \item \textbf{Mensaje Central:} Proyecto protegido jurídicamente y con una clara ruta de crecimiento.
+    \item \textbf{Hoja de Ruta:} Validación en parcelas reales de agricultores locales $\rightarrow$ Escalado al Kit Pro final.
+\end{itemize}
+
+\begin{criticanote}{PROTECCIÓN JURÍDICA (PI) --- REQUERIMIENTO EXPLICITO INNOVATECNM}
+El certamen califica con rigor la identificación de las figuras jurídicas de protección. Aunque no estén registradas aún, mostrar un análisis serio es fundamental para obtener el puntaje de viabilidad. \\
+\textbf{Estrategia a Declarar:}
+\begin{itemize}[noitemsep,topsep=1.5pt]
+    \item \textbf{Modelo de Utilidad (Hardware):} Para proteger la disposición espacial, diseño de la carcasa, acoplamiento del panel solar y la integración de sensores en el bastón de campo.
+    \item \textbf{Secreto Industrial (Software e IA):} Para blindar el motor de inferencia de Prolog, las reglas expertas de diagnóstico botánico y el prompt agrónomo estructurado de EBee.
+\end{itemize}
+\end{criticanote}
+
+\section{Estrategia de Presentación (Recomendaciones del Equipo)}
+\begin{enumerate}[noitemsep,topsep=1pt]
+    \item \textbf{Impacto de la Evidencia Visual:} Al estar prohibido el ingreso de hardware físico a la sala, la claridad de las imágenes, capturas del dashboard activo y esquemas de los modelos predictivos son sus principales argumentos de validación técnica. Asegúrense de que las imágenes tengan alta resolución y contrasten con claridad.
+    \item \textbf{Manejo del Tiempo:} La demo (Slide 3) y la visión comercial (Slide 4) acumulan el 37.5\% del tiempo total. Practiquen transiciones fluidas para evitar rezagos en las diapositivas finales.
+\end{enumerate}
+
+\end{document}

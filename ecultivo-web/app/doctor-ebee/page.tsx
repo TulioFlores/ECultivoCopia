@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import { Stethoscope, RefreshCw, CheckCircle, XCircle, HelpCircle, AlertTriangle } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 // Apunta al endpoint correcto de tu ml_service
 const API_URL = "/api/expert/diagnosticar";
@@ -10,6 +11,9 @@ const API_URL = "/api/expert/diagnosticar";
 type BeeState = "normal" | "thinking" | "celebrating" | "unknown_result";
 
 export default function DoctorEbeePage() {
+  const router = useRouter();
+  const [authLoading, setAuthLoading] = useState(true);
+
   const [sintomasSi, setSintomasSi] = useState<string[]>([]);
   const [sintomasNo, setSintomasNo] = useState<string[]>([]);
   const [sintomasDesconocidos, setSintomasDesconocidos] = useState<string[]>([]);
@@ -23,6 +27,37 @@ export default function DoctorEbeePage() {
   const [isFading, setIsFading] = useState(false);
 
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Verificación de autenticación
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const localUser = localStorage.getItem("user");
+        if (!localUser) {
+          router.push("/login");
+          return;
+        }
+
+        const response = await fetch("/api/usuarios/perfil", {
+          method: "GET",
+          credentials: "include",
+        });
+
+        if (!response.ok) {
+          localStorage.removeItem("user");
+          router.push("/login");
+          return;
+        }
+
+        setAuthLoading(false);
+      } catch (err) {
+        console.error("Error verificando autenticación en doctor-ebee:", err);
+        router.push("/login");
+      }
+    };
+
+    checkAuth();
+  }, [router]);
 
   const askDiagnosis = useCallback(async (si: string[], no: string[], desconocidos: string[]) => {
     setLoading(true);
@@ -68,8 +103,9 @@ export default function DoctorEbeePage() {
 
   // Ejecuta la consulta cada vez que cambien los síntomas
   useEffect(() => {
+    if (authLoading) return;
     askDiagnosis(sintomasSi, sintomasNo, sintomasDesconocidos);
-  }, [sintomasSi, sintomasNo, sintomasDesconocidos, askDiagnosis]);
+  }, [sintomasSi, sintomasNo, sintomasDesconocidos, askDiagnosis, authLoading]);
 
   // Transición suave de imagen de la abeja
   useEffect(() => {
@@ -123,6 +159,15 @@ export default function DoctorEbeePage() {
       default: return "/expertSystem/bee-normal.png";
     }
   };
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-bg-main flex flex-col items-center justify-center font-sans">
+        <div className="w-12 h-12 border-4 border-outline-subtle border-t-brand-main rounded-full animate-spin mb-4" />
+        <p className="text-brand-main font-bold text-lg animate-pulse">Verificando sesión...</p>
+      </div>
+    );
+  }
 
   const questionsAnswered = sintomasSi.length + sintomasNo.length + sintomasDesconocidos.length;
 
