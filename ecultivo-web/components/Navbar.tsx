@@ -8,13 +8,20 @@ import { getSocket } from "@/lib/socket";
 
 type NavbarProps = {
   activeRoute?: "notificaciones" | "perfil" | "doctor-ebee";
+  unreadCount?: number;
 };
 
-export default function Navbar({ activeRoute }: NavbarProps) {
+export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [underlineStyle, setUnderlineStyle] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
   const navRef = useRef<HTMLDivElement>(null);
   const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    if (propUnreadCount !== undefined) {
+      setUnreadCount(propUnreadCount);
+    }
+  }, [propUnreadCount]);
 
   const navItems = [
     { id: "notificaciones", label: "Notificaciones", href: "/notifications", icon: Bell },
@@ -133,9 +140,9 @@ export default function Navbar({ activeRoute }: NavbarProps) {
                   }`}
               >
                 <div className="relative flex items-center">
-                  <Icon 
-                    size={18} 
-                    className={isNotif && unreadCount > 0 ? "text-error-main animate-pulse" : ""} 
+                  <Icon
+                    size={18}
+                    className={isNotif && unreadCount > 0 ? "text-error-main animate-pulse" : ""}
                   />
                   {isNotif && unreadCount > 0 && (
                     <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-error-main text-[9px] font-bold text-white ring-1 ring-surface">
@@ -198,9 +205,9 @@ export default function Navbar({ activeRoute }: NavbarProps) {
                   }`}
               >
                 <div className="flex items-center gap-3">
-                  <Icon 
-                    size={20} 
-                    className={isNotif && unreadCount > 0 ? "text-error-main" : ""} 
+                  <Icon
+                    size={20}
+                    className={isNotif && unreadCount > 0 ? "text-error-main" : ""}
                   />
                   <span className="font-medium">{item.label}</span>
                 </div>

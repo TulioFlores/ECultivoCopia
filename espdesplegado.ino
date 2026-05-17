@@ -1,4 +1,3 @@
-#include <ESPmDNS.h>
 #include <NimBLEDevice.h>
 #include <Preferences.h>
 #include <PubSubClient.h>
@@ -204,12 +203,6 @@ void loop() {
     if (WiFi.status() == WL_CONNECTED) {
       Serial.println("\n✅ WiFi conectado! IP: " + WiFi.localIP().toString());
 
-      if (MDNS.begin("ecultivo-node")) {
-        Serial.println("✅ mDNS iniciado");
-      } else {
-        Serial.println("❌ Error al iniciar mDNS");
-      }
-
       delay(2000);
       configurarMQTT();
 
@@ -224,16 +217,15 @@ void loop() {
   if (WiFi.status() == WL_CONNECTED) {
     if (!client.connected()) {
       Serial.print("Conectando a MQTT... ");
-      if (client.connect("ESP32_ECultivo")) {
-        Serial.println("✅ MQTT conectado!");
+      String clientId = "ESP32_ECultivo_" + WiFi.macAddress();
+      if (client.connect(clientId.c_str())) {
+        Serial.println("✅ MQTT conectado con ID: " + clientId);
         String topicBomba = "cultivo/bomba/" + WiFi.macAddress();
         client.subscribe(topicBomba.c_str());
       } else {
         Serial.println("❌ Fallo MQTT (rc=" + String(client.state()) +
-                       "). Reconfigurando broker...");
-        delay(2000);
-        configurarMQTT();
-        delay(3000);
+                       "). Reintentando en breve...");
+        delay(4000);
         return;
       }
     }

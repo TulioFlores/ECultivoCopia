@@ -143,7 +143,7 @@ export default function NotificationsPage() {
 
   return (
     <div style={{ backgroundColor: "var(--color-bg-main)" }} className="min-h-screen">
-      <Navbar activeRoute="notificaciones" />
+      <Navbar activeRoute="notificaciones" unreadCount={unreadCount} />
 
       <main className="max-w-4xl mx-auto px-4 md:px-8 py-8">
         <div className="mb-8">

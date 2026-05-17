@@ -21,7 +21,9 @@ INSERT INTO especies (nombre_cientifico) VALUES
     ('Cereus jamacaru'),
     ('Rhipsalis baccifera'),
     ('Melocactus curvispinus'),
-    ('Epiphyllum oxypetalum');
+    ('Epiphyllum oxypetalum')
+ON CONFLICT (nombre_cientifico) DO NOTHING;
+
 
 -- ==========================================
 -- FRUTOS DE CLIMA TEMPLADO Y FRÍO
@@ -36,7 +38,9 @@ INSERT INTO especies (nombre_cientifico) VALUES
     ('Prunus salicina'),
     ('Prunus armeniaca'),
     ('Prunus persica'),
-    ('Prunus dulcis');
+    ('Prunus dulcis')
+ON CONFLICT (nombre_cientifico) DO NOTHING;
+
 
 -- ==========================================
 -- CÍTRICOS
@@ -48,7 +52,9 @@ INSERT INTO especies (nombre_cientifico) VALUES
     ('Citrus × paradisi'),
     ('Citrus medica'),
     ('Citrus australasica'),
-    ('Citrus junos');
+    ('Citrus junos')
+ON CONFLICT (nombre_cientifico) DO NOTHING;
+
 
 -- ==========================================
 -- TROPICALES Y SUBTROPICALES
@@ -80,7 +86,9 @@ INSERT INTO especies (nombre_cientifico) VALUES
     ('Ficus carica'),
     ('Punica granatum'),
     ('Phoenix dactylifera'),
-    ('Diospyros kaki');
+    ('Diospyros kaki')
+ON CONFLICT (nombre_cientifico) DO NOTHING;
+
 
 -- ==========================================
 -- BAYAS Y FRUTOS DEL BOSQUE
@@ -96,7 +104,9 @@ INSERT INTO especies (nombre_cientifico) VALUES
     ('Morus nigra'),
     ('Sambucus nigra'),
     ('Lycium barbarum'),
-    ('Physalis peruviana');
+    ('Physalis peruviana')
+ON CONFLICT (nombre_cientifico) DO NOTHING;
+
 
 -- ==========================================
 -- VIDES, FRUTOS SECOS Y MELONES
@@ -110,7 +120,9 @@ INSERT INTO especies (nombre_cientifico) VALUES
     ('Pistacia vera'),
     ('Anacardium occidentale'),
     ('Macadamia integrifolia'),
-    ('Cucumis melo');
+    ('Cucumis melo')
+ON CONFLICT (nombre_cientifico) DO NOTHING;
+
 
 -- ==========================================
 -- REGIONALES Y MENOS COMUNES
@@ -125,7 +137,9 @@ INSERT INTO especies (nombre_cientifico) VALUES
     ('Ziziphus jujuba'),
     ('Arbutus unedo'),
     ('Adansonia digitata'),
-    ('Bertholletia excelsa');
+    ('Bertholletia excelsa')
+ON CONFLICT (nombre_cientifico) DO NOTHING;
+
 
 
 -- ==========================================
@@ -138,6 +152,7 @@ INSERT INTO nombres_comunes (nombre_comun, region) VALUES
     ('Pitahaya amarilla',       'MX'),
     ('Tuna cardona',            'MX'),
     ('Tuna tapona',             'MX'),
+    ('Nopal',                   'MX'),
     ('Garambullo',              'MX'),
     ('Pitaya dulce',            'MX'),
     ('Pitaya de mayo',          'MX'),
@@ -242,6 +257,7 @@ INSERT INTO especie_nombres (especie_id, nombre_comun_id) VALUES
     ((SELECT id FROM especies WHERE nombre_cientifico = 'Selenicereus undatus'),        (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Pitahaya blanca')),
     ((SELECT id FROM especies WHERE nombre_cientifico = 'Selenicereus costaricensis'),  (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Pitahaya roja')),
     ((SELECT id FROM especies WHERE nombre_cientifico = 'Selenicereus megalanthus'),    (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Pitahaya amarilla')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Opuntia ficus-indica'),        (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Nopal')),
     ((SELECT id FROM especies WHERE nombre_cientifico = 'Opuntia streptacantha'),       (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Tuna cardona')),
     ((SELECT id FROM especies WHERE nombre_cientifico = 'Opuntia robusta'),             (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Tuna tapona')),
     ((SELECT id FROM especies WHERE nombre_cientifico = 'Myrtillocactus geometrizans'), (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Garambullo')),
@@ -337,4 +353,226 @@ INSERT INTO especie_nombres (especie_id, nombre_comun_id) VALUES
     ((SELECT id FROM especies WHERE nombre_cientifico = 'Ziziphus jujuba'),             (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Azufaifo')),
     ((SELECT id FROM especies WHERE nombre_cientifico = 'Arbutus unedo'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Madroño')),
     ((SELECT id FROM especies WHERE nombre_cientifico = 'Adansonia digitata'),          (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Baobab')),
-    ((SELECT id FROM especies WHERE nombre_cientifico = 'Bertholletia excelsa'),        (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Nuez de Brasil'));
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Bertholletia excelsa'),        (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Nuez de Brasil'))
+ON CONFLICT (especie_id, nombre_comun_id) DO NOTHING;
+
+
+-- ==========================================
+-- ESPECIES (solo las nuevas, sin duplicados)
+-- ==========================================
+INSERT INTO especies (nombre_cientifico) VALUES
+    ('Fragaria × ananassa'),
+    ('Fragaria vesca'),
+    ('Ribes grossularia'),
+    ('Sorbus aucuparia'),
+    ('Citrus × aurantium'),
+    ('Fortunella japonica'),
+    ('Citrofortunella microcarpa'),
+    ('Citrus bergamia'),
+    ('Mespilus germanica'),
+    ('Prunus spinosa'),
+    ('Pyrus pyrifolia'),
+    ('Prunus persica var. nucipersica'),
+    ('Passiflora ligularis'),
+    ('Dimocarpus longan'),
+    ('Salacca zalacca'),
+    ('Durio zibethinus'),
+    ('Artocarpus altilis'),
+    ('Annona reticulata'),
+    ('Chrysophyllum oliviforme'),
+    ('Bactris gasipaes'),
+    ('Cocos nucifera'),
+    ('Spondias mombin'),
+    ('Spondias purpurea'),
+    ('Byrsonima crassifolia'),
+    ('Crescentia cujete'),
+    ('Hylocereus polyrhizus'),
+    ('Cucumis melo var. cantalupensis'),
+    ('Cucumis melo var. inodorus'),
+    ('Solanum muricatum'),
+    ('Juglans major'),
+    ('Pistacia mexicana'),
+    ('Vitis labrusca'),
+    ('Vitis rotundifolia'),
+    ('Amelanchier canadensis'),
+    ('Crataegus mexicana'),
+    ('Eriobotrya japonica'),
+    ('Prunus mexicana'),
+    ('Rosa canina'),
+    ('Vaccinium myrtillus'),
+    ('Physalis ixocarpa'),
+    ('Rubus caesius'),
+    ('Rubus ulmifolius'),
+    ('Rubus spectabilis'),
+    ('Lonicera caerulea'),
+    ('Lycium chinense'),
+    ('Sambucus mexicana'),
+    ('Elaeis guineensis'),
+    ('Borassus flabellifer'),
+    ('Caryota urens'),
+    ('Casimiroa edulis'),
+    ('Diospyros digyna'),
+    ('Matisia cordata'),
+    ('Rheedia laterifolia'),
+    ('Garcinia intermedia'),
+    ('Garcinia brasiliensis'),
+    ('Campomanesia lineatifolia'),
+    ('Psidium cattleyanum'),
+    ('Eugenia brasiliensis'),
+    ('Eugenia luschnathiana'),
+    ('Myrciaria dubia'),
+    ('Myrciaria glazioviana'),
+    ('Morinda citrifolia'),
+    ('Elaeagnus umbellata'),
+    ('Elaeagnus multiflora'),
+    ('Hippophae rhamnoides'),
+    ('Amelanchier alnifolia')
+ON CONFLICT (nombre_cientifico) DO NOTHING;
+
+
+
+-- ==========================================
+-- NOMBRES COMUNES
+-- ==========================================
+INSERT INTO nombres_comunes (nombre_comun, region) VALUES
+    ('Fresa',                       NULL),
+    ('Fresa silvestre',             NULL),
+    ('Uva espina',                  NULL),
+    ('Serbal',                      NULL),
+    ('Naranja amarga',              NULL),
+    ('Kumquat',                     NULL),
+    ('Calamondín',                  NULL),
+    ('Bergamota',                   NULL),
+    ('Níspero europeo',             NULL),
+    ('Endrino',                     NULL),
+    ('Pera asiática',               NULL),
+    ('Nectarina',                   'MX'),
+    ('Granadilla',                  NULL),
+    ('Longan',                      NULL),
+    ('Salak',                       NULL),
+    ('Durián',                      NULL),
+    ('Fruta del pan',               NULL),
+    ('Anona colorada',              'MX'),
+    ('Caimito morado',              NULL),
+    ('Pejibaye',                    NULL),
+    ('Coco',                        'MX'),
+    ('Jocote',                      'MX'),
+    ('Ciruelo rojo mexicano',       'MX'),
+    ('Nance',                       'MX'),
+    ('Jícaro',                      'MX'),
+    ('Pitahaya roja de pulpa roja', 'MX'),
+    ('Cantaloupe',                  'MX'),
+    ('Melón de invierno',           'MX'),
+    ('Pepino dulce',                NULL),
+    ('Nuez de Arizona',             'MX'),
+    ('Pistacho mexicano',           'MX'),
+    ('Uva Concord',                 NULL),
+    ('Muscadinia',                  NULL),
+    ('Tejocote',                    'MX'),
+    ('Níspero japonés',             'MX'),
+    ('Loquat',                      NULL),
+    ('Ciruela mexicana silvestre',  'MX'),
+    ('Guillomo del Canadá',         NULL),
+    ('Escaramujo',                  NULL),
+    ('Mirtilo',                     NULL),
+    ('Tomate de milpa',             'MX'),
+    ('Zarza enana',                 NULL),
+    ('Zarza común',                 NULL),
+    ('Salmonberry',                 NULL),
+    ('Honeyberry',                  NULL),
+    ('Goji chino',                  NULL),
+    ('Saúco mexicano',              'MX'),
+    ('Palma de aceite',             NULL),
+    ('Palmira',                     NULL),
+    ('Palma de sagú',               NULL),
+    ('Zapote blanco',               'MX'),
+    ('Zapote negro silvestre',      'MX'),
+    ('Chupa-chupa',                 NULL),
+    ('Achachairú',                  NULL),
+    ('Limoncillo',                  NULL),
+    ('Bacuri-pari',                 NULL),
+    ('Guayabo del monte',           NULL),
+    ('Guayaba fresa',               NULL),
+    ('Grumichama',                  NULL),
+    ('Pitanga amarilla',            NULL),
+    ('Camu-camu',                   NULL),
+    ('Cambuci',                     NULL),
+    ('Noni',                        NULL),
+    ('Olivo de otoño',              NULL),
+    ('Gumi',                        NULL),
+    ('Espino amarillo',             NULL),
+    ('Saskatoon',                   NULL);
+
+
+-- ==========================================
+-- ESPECIE_NOMBRES
+-- ==========================================
+INSERT INTO especie_nombres (especie_id, nombre_comun_id) VALUES
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Fragaria × ananassa'),             (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Fresa')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Fragaria vesca'),                  (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Fresa silvestre')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Ribes grossularia'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Uva espina')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Sorbus aucuparia'),                (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Serbal')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Citrus × aurantium'),              (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Naranja amarga')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Fortunella japonica'),             (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Kumquat')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Citrofortunella microcarpa'),      (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Calamondín')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Citrus bergamia'),                 (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Bergamota')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Mespilus germanica'),              (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Níspero europeo')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Prunus spinosa'),                  (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Endrino')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Pyrus pyrifolia'),                 (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Pera asiática')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Prunus persica var. nucipersica'), (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Nectarina')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Passiflora ligularis'),            (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Granadilla')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Dimocarpus longan'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Longan')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Salacca zalacca'),                 (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Salak')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Durio zibethinus'),                (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Durián')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Artocarpus altilis'),              (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Fruta del pan')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Annona reticulata'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Anona colorada')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Chrysophyllum oliviforme'),        (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Caimito morado')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Bactris gasipaes'),                (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Pejibaye')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Cocos nucifera'),                  (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Coco')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Spondias mombin'),                 (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Jocote')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Spondias purpurea'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Ciruelo rojo mexicano')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Byrsonima crassifolia'),           (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Nance')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Crescentia cujete'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Jícaro')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Hylocereus polyrhizus'),           (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Pitahaya roja de pulpa roja')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Cucumis melo var. cantalupensis'), (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Cantaloupe')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Cucumis melo var. inodorus'),      (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Melón de invierno')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Solanum muricatum'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Pepino dulce')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Juglans major'),                   (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Nuez de Arizona')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Pistacia mexicana'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Pistacho mexicano')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Vitis labrusca'),                  (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Uva Concord')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Vitis rotundifolia'),              (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Muscadinia')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Crataegus mexicana'),              (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Tejocote')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Eriobotrya japonica'),             (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Níspero japonés')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Eriobotrya japonica'),             (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Loquat')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Prunus mexicana'),                 (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Ciruela mexicana silvestre')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Rosa canina'),                     (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Escaramujo')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Vaccinium myrtillus'),             (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Mirtilo')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Physalis ixocarpa'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Tomate de milpa')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Rubus caesius'),                   (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Zarza enana')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Rubus ulmifolius'),                (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Zarza común')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Rubus spectabilis'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Salmonberry')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Lonicera caerulea'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Honeyberry')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Lycium chinense'),                 (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Goji chino')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Sambucus mexicana'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Saúco mexicano')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Elaeis guineensis'),               (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Palma de aceite')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Borassus flabellifer'),            (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Palmira')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Caryota urens'),                   (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Palma de sagú')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Casimiroa edulis'),                (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Zapote blanco')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Diospyros digyna'),                (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Zapote negro silvestre')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Matisia cordata'),                 (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Chupa-chupa')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Rheedia laterifolia'),             (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Achachairú')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Garcinia intermedia'),             (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Limoncillo')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Garcinia brasiliensis'),           (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Bacuri-pari')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Campomanesia lineatifolia'),       (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Guayabo del monte')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Psidium cattleyanum'),             (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Guayaba fresa')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Eugenia brasiliensis'),            (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Grumichama')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Eugenia luschnathiana'),           (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Pitanga amarilla')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Myrciaria dubia'),                 (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Camu-camu')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Myrciaria glazioviana'),           (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Cambuci')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Morinda citrifolia'),              (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Noni')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Elaeagnus umbellata'),             (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Olivo de otoño')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Elaeagnus multiflora'),            (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Gumi')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Hippophae rhamnoides'),            (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Espino amarillo')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Amelanchier canadensis'),          (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Guillomo del Canadá')),
+    ((SELECT id FROM especies WHERE nombre_cientifico = 'Amelanchier alnifolia'),           (SELECT id FROM nombres_comunes WHERE nombre_comun = 'Saskatoon'))
+ON CONFLICT (especie_id, nombre_comun_id) DO NOTHING;

@@ -251,8 +251,9 @@ void loop() {
   if (WiFi.status() == WL_CONNECTED) {
     if (!client.connected()) {
       Serial.print("Conectando a MQTT... ");
-      if (client.connect("ESP32_ECultivo")) {
-        Serial.println("✅ MQTT conectado!");
+      String clientId = "ESP32_ECultivo_" + WiFi.macAddress();
+      if (client.connect(clientId.c_str())) {
+        Serial.println("✅ MQTT conectado con ID: " + clientId);
         String topicBomba = "cultivo/bomba/" + WiFi.macAddress();
         client.subscribe(topicBomba.c_str());
       } else {
