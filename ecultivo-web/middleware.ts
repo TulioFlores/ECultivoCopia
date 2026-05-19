@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-export function proxy(request: NextRequest) {
+export function middleware(request: NextRequest) {
   try {
     // 1. Obtener el token de forma segura
     const token = request.cookies.get('token')?.value;
     const { pathname } = request.nextUrl;
 
     // 2. Definir rutas
-    const protectedRoutes = ['/home', '/planta', '/analytics', '/profile', '/notifications'];
+    const protectedRoutes = ['/home', '/planta', '/analytics', '/profile', '/notifications', '/doctor-ebee'];
     const authRoutes = ['/login', '/signup'];
 
     const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route));

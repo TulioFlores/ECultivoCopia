@@ -15,10 +15,21 @@ limpiar :-
 % --- REGLAS DE ENFERMEDADES / PLAGAS ---
 
 % --- REGLAS DE ENFERMEDADES / PLAGAS (50 DIAGNÓSTICOS) ---
+% 1-10: Deficiencias Nutricionales
+enfermedad(falta_de_agua) :- sintoma(hojas_amarillas), sintoma(tierra_seca), sintoma(hojas_caidas).
+enfermedad(exceso_de_agua) :- sintoma(hojas_amarillas), sintoma(tierra_encharcada), sintoma(tallo_blando).
+enfermedad(clorosis_ferrica) :- sintoma(hojas_amarillas_con_nervaduras_verdes).
+enfermedad(falta_de_magnesio) :- sintoma(hojas_amarillas_con_nervaduras_verdes).
+enfermedad(deficiencia_de_calcio) :- sintoma(bordes_de_hojas_nuevas_quemados), sintoma(fruto_podrido_por_debajo).
+enfermedad(falta_de_nitrogeno) :- sintoma(toda_la_planta_pálida), sintoma(crecimiento_muy_lento).
+enfermedad(falta_de_potasio) :- sintoma(bordes_de_hojas_marrones_y_secos).
+enfermedad(falta_de_fosforo) :- sintoma(hojas_con_tonos_purpuras_o_rojizos).
+enfermedad(toxicidad_por_sales) :- sintoma(puntas_de_hojas_quemadas), sintoma(costras_blancas_en_maceta).
+enfermedad(falta_de_zinc) :- sintoma(hojas_pequenas_y_apiñadas), sintoma(manchas_claras_entre_nervios).
 
-% 1-10: Hongos Comunes
-enfermedad(oidio) :- sintoma(manchas_blancas_polvorientas), sintoma(hojas_deformes).
-enfermedad(roya) :- sintoma(manchas_naranjas_o_marrones_en_enves), sintoma(caida_prematura_de_hojas).
+% 11-20: Hongos Comunes
+enfermedad(oidio) :- sintoma(manchas_blancas_polvorientas), (sintoma(hojas_deformes) ; sintoma(tallos_con_polvo_blanco)).
+enfermedad(roya) :- sintoma(manchas_naranjas_o_marrones_en_enves), sintoma(caida_prematura_de_hojas), \+ si(manchas_negras_en_hojas).
 enfermedad(mildiu_velloso) :- sintoma(manchas_amarillas_en_haz), sintoma(esporas_grises_en_enves).
 enfermedad(botrytis_moho_gris) :- sintoma(moho_gris_velloso_en_frutos_o_flores), sintoma(pudricion_blanda).
 enfermedad(antracnosis) :- sintoma(lesiones_hundidas_en_frutos), sintoma(manchas_negras_en_hojas).
@@ -28,7 +39,7 @@ enfermedad(fusariosis_marchitez) :- sintoma(marchitamiento_repentino_de_un_lado)
 enfermedad(phytophthora_pudricion_raiz) :- sintoma(base_del_tallo_negra), sintoma(hojas_marchitas_sin_falta_agua).
 enfermedad(sarna_del_fruto) :- sintoma(costras_marrones_en_frutos), sintoma(fruto_deformado).
 
-% 11-20: Plagas e Insectos
+% 21-30: Plagas e Insectos
 enfermedad(pulgones) :- sintoma(insectos_pequenos_en_brotes), sintoma(hojas_pegajosas_melaza).
 enfermedad(arana_roja) :- sintoma(telaranas_finas_en_hojas), sintoma(puntos_amarillos_muy_pequenos).
 enfermedad(mosca_blanca) :- sintoma(nube_de_insectos_blancos_al_sacudir), sintoma(hojas_que_se_secan).
@@ -40,7 +51,7 @@ enfermedad(orugas_defoliadoras) :- sintoma(grandes_agujeros_en_hojas), sintoma(p
 enfermedad(saltamontes) :- sintoma(mordiscos_irregulares_grandes), sintoma(insectos_que_saltan_al_pasar).
 enfermedad(nematodos_del_nudo) :- sintoma(protuberancias_o_nudos_en_raices), sintoma(falta_de_vigor_general).
 
-% 21-30: Bacterias y Virus
+% 31-40: Bacterias y Virus
 enfermedad(fuego_bacteriano) :- sintoma(ramas_que_parecen_quemadas), sintoma(exudado_pegajoso_en_ramas).
 enfermedad(mancha_bacteriana) :- sintoma(manchas_con_halo_amarillo_y_centro_seco), sintoma(caida_de_flores).
 enfermedad(virus_del_mosaico) :- sintoma(manchas_moteadas_amarillas_y_verdes), sintoma(hojas_arrugadas).
@@ -52,17 +63,6 @@ enfermedad(erwinia_pudricion_blanda) :- sintoma(olor_fétido_a_podrido), sintoma
 enfermedad(xylella_fastidiosa) :- sintoma(secado_de_hojas_desde_bordes), sintoma(muerte_de_ramas_individuales).
 enfermedad(virus_de_la_tristeza) :- sintoma(debilitamiento_extremo_en_citricos), sintoma(hojas_pequenas_y_cloroticas).
 
-% 31-40: Deficiencias Nutricionales
-enfermedad(falta_de_agua) :- sintoma(hojas_amarillas), sintoma(tierra_seca), sintoma(hojas_caidas).
-enfermedad(exceso_de_agua) :- sintoma(hojas_amarillas), sintoma(tierra_encharcada), sintoma(tallo_blando).
-enfermedad(clorosis_ferrica) :- sintoma(hojas_amarillas_con_nervaduras_verdes).
-enfermedad(falta_de_magnesio) :- sintoma(amarilleamiento_entre_nervaduras_hojas_viejas).
-enfermedad(deficiencia_de_calcio) :- sintoma(bordes_de_hojas_nuevas_quemados), sintoma(fruto_podrido_por_debajo).
-enfermedad(falta_de_nitrogeno) :- sintoma(toda_la_planta_pálida), sintoma(crecimiento_muy_lento).
-enfermedad(falta_de_potasio) :- sintoma(bordes_de_hojas_marrones_y_secos).
-enfermedad(falta_de_fosforo) :- sintoma(hojas_con_tonos_purpuras_o_rojizos).
-enfermedad(toxicidad_por_sales) :- sintoma(puntas_de_hojas_quemadas), sintoma(costras_blancas_en_maceta).
-enfermedad(falta_de_zinc) :- sintoma(hojas_pequenas_y_apiñadas), sintoma(manchas_claras_entre_nervios).
 
 % 41-50: Otros Problemas Ambientales y Raros
 enfermedad(quemaduras_solares) :- sintoma(manchas_blancas_o_beiges_secas_en_el_haz), sintoma(exposicion_directa_sol).

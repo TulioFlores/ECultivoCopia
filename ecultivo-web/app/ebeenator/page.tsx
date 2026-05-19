@@ -2,16 +2,62 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import Navbar from "@/components/Navbar";
-import { Sparkles, RefreshCw, CheckCircle, XCircle, HelpCircle, AlertTriangle } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { Sparkles, RefreshCw, CheckCircle, XCircle, HelpCircle, AlertTriangle, Eye, X, Home, ChevronLeft, ChevronRight } from "lucide-react";
 
 // Apunta al endpoint correcto de tu ml_service
 const API_URL = "/api/expert/adivinar";
+
+// Cloud name de Cloudinary (solo lectura, seguro en el cliente)
+const CLOUDINARY_CLOUD_NAME = "dgve05w75";
+
+// Todas las plantas que Ebee puede adivinar (100 en total)
+const PLANT_KEYS = [
+  // Frutas (33)
+  "manzano", "peral", "durazno", "chabacano", "cerezo", "ciruelo",
+  "higuero", "granado", "membrillo", "aguacate", "mango", "papayo",
+  "naranjo", "limonero", "lima", "mandarino", "toronjo", "platano",
+  "pina", "pitahaya", "nopal", "fresa", "arandano", "frambuesa",
+  "zarzamora", "kiwi", "sandia", "melon", "cocotero", "guayabo",
+  "maracuya", "tamarindo", "datil",
+  // Hortalizas (16)
+  "lechuga", "espinaca", "acelga", "col_o_repollo", "col_morada",
+  "brocoli", "coliflor", "apio", "esparrago", "alcachofa", "kale",
+  "coles_de_bruselas", "cilantro", "perejil", "albahaca", "menta",
+  // Raíces y bulbos (15)
+  "zanahoria", "papa", "camote", "cebolla", "cebolla_morada", "ajo",
+  "rabano", "betabel", "jengibre", "yuca", "nabo", "poro_o_puerro",
+  "cebollin", "curcuma", "ginseng",
+  // Semillas y legumbres (15)
+  "frijol", "garbanzo", "lenteja", "chicharo", "maiz", "soya",
+  "cacahuate", "almendro", "nogal", "pistacho", "trigo", "arroz",
+  "avena", "cebada", "cacao",
+  // Verduras de fruto (11)
+  "calabaza", "calabacita", "pepino", "berenjena", "pimiento_morron",
+  "chile_jalapeno", "chiles_habaneros", "jitomate", "tomate_verde",
+  "chayote", "elote",
+  // Jardín y otros (10)
+  "romero", "tomillo", "oregano", "lavanda", "vainilla",
+  "canelo", "pimienta", "rosa", "girasol", "olivo",
+] as const;
+
+type PlantKey = typeof PLANT_KEYS[number];
+
+/**
+ * Genera la URL de la imagen desde Cloudinary.
+ * El public_id es el nombre de la planta tal como se subió.
+ * Parámetros de transformación: 400×400, recorte automático centrado, calidad 80.
+ */
+const getPlantPhotoUrl = (plant: string): string =>
+  `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/w_400,h_400,c_fill,q_80/${plant}`;
+
+
+
 
 type BeeState = "normal" | "thinking" | "celebrating" | "unknown_result";
 
 export default function AdivinaPlantaPage() {
   const [juegoIniciado, setJuegoIniciado] = useState<boolean>(false);
+  const [showPlantsModal, setShowPlantsModal] = useState<boolean>(false);
   const [caracteristicasSi, setCaracteristicasSi] = useState<string[]>([]);
   const [caracteristicasNo, setCaracteristicasNo] = useState<string[]>([]);
   const [caracteristicasDesconocidas, setCaracteristicasDesconocidas] = useState<string[]>([]);
@@ -112,6 +158,18 @@ export default function AdivinaPlantaPage() {
     setError(null);
     setBeeState("thinking");
     setJuegoIniciado(true);
+  };
+
+  const goToStart = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setCaracteristicasSi([]);
+    setCaracteristicasNo([]);
+    setCaracteristicasDesconocidas([]);
+    setGuessedPlant(null);
+    setCurrentTrait(null);
+    setError(null);
+    setBeeState("normal");
+    setJuegoIniciado(false);
   };
 
   const formatQuestion = (trait: string) => {
@@ -345,14 +403,14 @@ export default function AdivinaPlantaPage() {
   const questionsAnswered = caracteristicasSi.length + caracteristicasNo.length + caracteristicasDesconocidas.length;
 
   return (
-    <div className="min-h-screen bg-bg-main bg-gradient-to-br from-transparent to-brand-main/5 flex flex-col font-sans">
+    <div className="min-h-screen bg-bg-main bg-gradient-to-br from-transparent to-[#B7E3B7]/12 flex flex-col font-sans">
       <Navbar />
 
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 md:py-16 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
 
-        {/* Lado Izquierdo: Ebee Adivina */}
+        {/* Lado Izquierdo: Ebee Adivina — más grande */}
         <div className="w-full md:w-5/12 flex justify-center md:justify-end relative">
-          <div className="relative w-64 h-64 md:w-96 md:h-96 drop-shadow-2xl">
+          <div className="relative w-80 h-80 md:w-[480px] md:h-[480px] drop-shadow-2xl">
             <img
               src={getBeeImage(visualBeeState)}
               alt="Ebee Adivina"
@@ -368,19 +426,19 @@ export default function AdivinaPlantaPage() {
           </div>
         </div>
 
-        {/* Lado Derecho: Globo de diálogo y botones */}
-        <div className="w-full md:w-7/12 flex flex-col items-center md:items-start w-full">
+        {/* Lado Derecho: Globo de diálogo y botones — más ancho */}
+        <div className="w-full md:w-7/12 flex flex-col items-center md:items-start">
 
           {!juegoIniciado && (
-            <div className="relative w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-sm bg-surface flex items-stretch border border-outline-subtle">
-              <div className="hidden md:block absolute top-1/2 -left-[12px] transform -translate-y-1/2 w-0 h-0 border-t-[10px] border-t-transparent border-r-[12px] border-r-brand-main border-b-[10px] border-b-transparent z-10"></div>
+            <div className="relative w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-sm bg-surface flex items-stretch border border-[#B7E3B7]/50">
+              <div className="hidden md:block absolute top-1/2 -left-[12px] transform -translate-y-1/2 w-0 h-0 border-t-[10px] border-t-transparent border-r-[12px] border-r-[#B7E3B7] border-b-[10px] border-b-transparent z-10"></div>
 
-              <div className="bg-brand-main flex items-center justify-center px-4 rounded-l-sm min-w-[55px]">
-                <Sparkles size={24} className="text-white opacity-90 animate-pulse" />
+              <div className="bg-[#B7E3B7] flex items-center justify-center px-4 rounded-l-sm min-w-[55px]">
+                <Sparkles size={24} className="text-[#145314] opacity-90 animate-pulse" />
               </div>
 
               <div className="flex-1 p-8 text-center flex flex-col items-center justify-center">
-                <h1 className="text-3xl font-black text-brand-main mb-3 drop-shadow-sm leading-tight">
+                <h1 className="text-3xl font-black text-[#1B6F1B] mb-3 drop-shadow-sm leading-tight">
                   Ebeenator
                 </h1>
                 <p className="text-base text-content-main mb-8 leading-relaxed">
@@ -388,9 +446,15 @@ export default function AdivinaPlantaPage() {
                 </p>
                 <button
                   onClick={() => setJuegoIniciado(true)}
-                  className="bg-brand-main hover:opacity-90 text-white font-bold text-lg px-12 py-4 rounded-full inline-flex items-center gap-2 transition-transform active:scale-95 w-full justify-center shadow-md"
+                  className="bg-[#89CF89] hover:bg-[#78BD78] text-[#0D370D] font-bold text-lg px-12 py-4 rounded-full inline-flex items-center gap-2 transition-all duration-300 transform active:scale-95 w-full justify-center shadow-md cursor-pointer"
                 >
                   ¡Jugar!
+                </button>
+                <button
+                  onClick={() => setShowPlantsModal(true)}
+                  className="mt-4 text-[#1B6F1B] hover:text-[#145314] font-extrabold text-sm transition-colors cursor-pointer flex items-center justify-center gap-1.5 w-full text-center"
+                >
+                  <Eye size={16} /> Ver las 100 plantas que puedo adivinar
                 </button>
               </div>
             </div>
@@ -409,52 +473,52 @@ export default function AdivinaPlantaPage() {
 
           {juegoIniciado && loading && !error && (
             <div className="bg-surface/90 backdrop-blur-md rounded-sm p-10 shadow-lg border border-outline-subtle flex flex-col items-center w-full max-w-lg">
-              <div className="w-12 h-12 border-4 border-outline-subtle border-t-brand-main rounded-full animate-spin mb-4" />
-              <p className="text-brand-main font-bold text-lg animate-pulse">Ebee está leyendo tu mente...</p>
+              <div className="w-12 h-12 border-4 border-outline-subtle border-t-[#89CF89] rounded-full animate-spin mb-4" />
+              <p className="text-[#1B6F1B] font-bold text-lg animate-pulse">Ebee está leyendo tu mente...</p>
             </div>
           )}
 
           {juegoIniciado && !loading && !error && currentTrait && (
-            <div className="w-full max-w-lg flex flex-col items-center md:items-start">
-              {/* Globo de pregunta */}
-              <div className="relative flex items-stretch w-full shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-sm bg-surface mb-8 border border-outline-subtle">
-                <div className="hidden md:block absolute top-1/2 -left-[12px] transform -translate-y-1/2 w-0 h-0 border-t-[10px] border-t-transparent border-r-[12px] border-r-brand-main border-b-[10px] border-b-transparent z-10"></div>
+            <div className="w-full max-w-xl flex flex-col items-center md:items-start">
+              {/* Globo de pregunta — más alto */}
+              <div className="relative flex items-stretch w-full shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-sm bg-surface mb-8 border border-[#B7E3B7]/50">
+                <div className="hidden md:block absolute top-1/2 -left-[12px] transform -translate-y-1/2 w-0 h-0 border-t-[10px] border-t-transparent border-r-[12px] border-r-[#B7E3B7] border-b-[10px] border-b-transparent z-10"></div>
 
-                {/* Bloque oscuro del número */}
-                <div className="bg-brand-main text-white flex flex-col justify-center items-center px-4 py-6 rounded-l-sm z-0 relative min-w-[55px]">
-                  <div className="w-1.5 h-1.5 bg-white/40 rotate-45 mb-3"></div>
-                  <span className="font-extrabold text-xl">{questionsAnswered + 1}</span>
-                  <div className="w-1.5 h-1.5 bg-white/40 rotate-45 mt-3"></div>
+                {/* Bloque del número */}
+                <div className="bg-[#B7E3B7] text-[#145314] flex flex-col justify-center items-center px-5 py-8 rounded-l-sm z-0 relative min-w-[64px]">
+                  <div className="w-1.5 h-1.5 bg-[#145314]/20 rotate-45 mb-3"></div>
+                  <span className="font-extrabold text-2xl">{questionsAnswered + 1}</span>
+                  <div className="w-1.5 h-1.5 bg-[#145314]/20 rotate-45 mt-3"></div>
                 </div>
 
                 {/* Texto de la pregunta */}
-                <div className="flex-1 flex items-center justify-center p-6 text-center">
-                  <p className="text-xl font-bold text-content-main leading-snug drop-shadow-sm">
+                <div className="flex-1 flex items-center justify-center p-8 text-center">
+                  <p className="text-2xl font-bold text-content-main leading-snug drop-shadow-sm">
                     {formatQuestion(currentTrait)}
                   </p>
                 </div>
               </div>
 
-              {/* Botones de respuesta */}
-              <div className="w-full bg-surface/80 backdrop-blur-md rounded-sm p-4 shadow-sm border border-outline-subtle flex flex-col">
+              {/* Botones de respuesta — más grandes */}
+              <div className="w-full bg-surface/80 backdrop-blur-md rounded-sm shadow-sm border border-outline-subtle flex flex-col">
                 <button
                   onClick={() => answerQuestion("si")}
                   disabled={beeState === "thinking"}
-                  className="w-full py-4 text-content-main font-bold text-[16px] hover:bg-brand-main/10 transition-colors disabled:opacity-50 text-center rounded-sm"
+                  className="w-full py-5 text-[#145314] font-bold text-lg hover:bg-[#B7E3B7]/25 transition-colors disabled:opacity-50 text-center rounded-sm cursor-pointer"
                 >
                   Sí
                 </button>
                 <button
                   onClick={() => answerQuestion("no")}
                   disabled={beeState === "thinking"}
-                  className="w-full py-4 text-content-main font-bold text-[16px] hover:bg-brand-main/10 transition-colors disabled:opacity-50 text-center rounded-sm"
+                  className="w-full py-5 text-[#145314] font-bold text-lg hover:bg-[#B7E3B7]/25 transition-colors disabled:opacity-50 text-center rounded-sm cursor-pointer"
                 >
                   No
                 </button>
                 <button
                   onClick={() => answerQuestion("desconocido")}
                   disabled={beeState === "thinking"}
-                  className="w-full py-4 text-content-muted font-bold text-[16px] hover:bg-brand-main/10 transition-colors disabled:opacity-50 text-center rounded-sm"
+                  className="w-full py-5 text-content-muted font-bold text-lg hover:bg-[#B7E3B7]/20 transition-colors disabled:opacity-50 text-center rounded-sm cursor-pointer"
                 >
                   No lo sé
                 </button>
@@ -463,11 +527,11 @@ export default function AdivinaPlantaPage() {
           )}
 
           {juegoIniciado && !loading && !error && guessedPlant && (
-            <div className="relative w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-sm bg-surface flex items-stretch border border-outline-subtle">
-              <div className="hidden md:block absolute top-1/2 -left-[12px] transform -translate-y-1/2 w-0 h-0 border-t-[10px] border-t-transparent border-r-[12px] border-r-brand-main border-b-[10px] border-b-transparent z-10"></div>
+            <div className="relative w-full max-w-lg shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-sm bg-surface flex items-stretch border border-[#B7E3B7]/50">
+              <div className="hidden md:block absolute top-1/2 -left-[12px] transform -translate-y-1/2 w-0 h-0 border-t-[10px] border-t-transparent border-r-[12px] border-r-[#B7E3B7] border-b-[10px] border-b-transparent z-10"></div>
 
-              <div className="bg-brand-main flex items-center justify-center px-4 rounded-l-sm min-w-[55px]">
-                <Sparkles size={24} className="text-white opacity-90" />
+              <div className="bg-[#B7E3B7] flex items-center justify-center px-4 rounded-l-sm min-w-[55px]">
+                <Sparkles size={24} className="text-[#145314] opacity-90" />
               </div>
 
               <div className="flex-1 p-8 text-center flex flex-col items-center justify-center">
@@ -480,11 +544,54 @@ export default function AdivinaPlantaPage() {
                   </>
                 ) : (
                   <>
-                    <p className="text-xs font-bold uppercase tracking-widest text-content-muted mb-2">
+                    <p className="text-xs font-bold uppercase tracking-widest text-content-muted mb-4">
                       ¡Lo tengo! Estás pensando en...
                     </p>
-                    <p className="text-3xl font-black text-brand-main mb-3 drop-shadow-sm leading-tight">
-                      {formatPlantName(guessedPlant)}
+                    {/* Foto o Carrusel */}
+                    <div className="w-full rounded-sm overflow-hidden mb-5 shadow-sm relative group">
+                      {guessedPlant.split(",").length > 1 ? (
+                        <>
+                          <div id="ebeenator-carousel" className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth" style={{ scrollbarWidth: 'none' }}>
+                            {guessedPlant.split(",").map(p => p.trim()).map(p => (
+                              <div key={p} className="flex-none w-full h-52 snap-center relative">
+                                <img
+                                  src={getPlantPhotoUrl(p)}
+                                  alt={formatPlantName(p)}
+                                  className="w-full h-full object-cover"
+                                />
+                                <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-sm font-bold p-2 text-center backdrop-blur-sm">
+                                  {formatPlantName(p)}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                          <button 
+                            onClick={() => document.getElementById('ebeenator-carousel')?.scrollBy({ left: -300, behavior: 'smooth' })}
+                            className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1B6F1B] p-1.5 rounded-full shadow-lg z-10 transition-transform active:scale-95 border border-[#89CF89]"
+                            title="Ver anterior"
+                          >
+                            <ChevronLeft size={24} />
+                          </button>
+                          <button 
+                            onClick={() => document.getElementById('ebeenator-carousel')?.scrollBy({ left: 300, behavior: 'smooth' })}
+                            className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-[#1B6F1B] p-1.5 rounded-full shadow-lg z-10 transition-transform active:scale-95 border border-[#89CF89]"
+                            title="Ver siguiente"
+                          >
+                            <ChevronRight size={24} />
+                          </button>
+                        </>
+                      ) : (
+                        <img
+                          src={getPlantPhotoUrl(guessedPlant.trim())}
+                          alt={formatPlantName(guessedPlant.trim())}
+                          className="w-full h-52 object-cover"
+                        />
+                      )}
+                    </div>
+                    <p className="text-3xl font-black text-[#1B6F1B] mb-3 drop-shadow-sm leading-tight">
+                      {guessedPlant.split(",").length > 1 
+                        ? "¡Estoy entre estas opciones!" 
+                        : formatPlantName(guessedPlant.trim())}
                     </p>
                     <p className="text-sm text-content-muted mb-8">
                       Adivinado en base a {questionsAnswered} preguntas
@@ -492,12 +599,20 @@ export default function AdivinaPlantaPage() {
                   </>
                 )}
 
-                <button
-                  onClick={restart}
-                  className="bg-brand-main hover:opacity-90 text-white font-bold px-8 py-3.5 rounded-full inline-flex items-center gap-2 transition-transform active:scale-95 w-full justify-center shadow-md"
-                >
-                  <RefreshCw size={18} /> Jugar de nuevo
-                </button>
+                <div className="w-full flex flex-col gap-3">
+                  <button
+                    onClick={restart}
+                    className="bg-[#89CF89] hover:bg-[#78BD78] text-[#0D370D] font-bold px-8 py-3.5 rounded-full inline-flex items-center gap-2 transition-all duration-300 transform active:scale-95 w-full justify-center shadow-md cursor-pointer"
+                  >
+                    <RefreshCw size={18} /> Jugar de nuevo
+                  </button>
+                  <button
+                    onClick={goToStart}
+                    className="bg-surface hover:bg-[#B7E3B7]/20 text-[#145314] border border-[#89CF89] font-bold px-8 py-3.5 rounded-full inline-flex items-center gap-2 transition-all duration-300 transform active:scale-95 w-full justify-center shadow-sm cursor-pointer"
+                  >
+                    <Home size={18} /> Volver al inicio
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -514,7 +629,7 @@ export default function AdivinaPlantaPage() {
             </span>
             {caracteristicasSi.map((c, idx) => (
               <span key={`si-${c}-${idx}`} className="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-sm bg-surface text-content-main font-bold border border-outline-subtle shadow-sm">
-                <CheckCircle size={12} className="text-brand-main" /> {c.replace(/_/g, " ")}
+                <CheckCircle size={12} className="text-[#1B6F1B]" /> {c.replace(/_/g, " ")}
               </span>
             ))}
             {caracteristicasNo.map((c, idx) => (
@@ -527,6 +642,83 @@ export default function AdivinaPlantaPage() {
                 <HelpCircle size={12} className="text-content-muted" /> {c.replace(/_/g, " ")}
               </span>
             ))}
+          </div>
+        </div>
+      )}
+
+      {showPlantsModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-surface border border-outline-subtle w-full max-w-4xl rounded-sm shadow-2xl flex flex-col max-h-[85vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            {/* Modal Header */}
+            <div className="bg-[#B7E3B7] text-[#145314] px-6 py-4 flex justify-between items-center">
+              <div className="flex items-center gap-2">
+                <Sparkles size={20} className="animate-pulse" />
+                <h3 className="font-extrabold text-lg">Las 100 plantas que puedo adivinar</h3>
+              </div>
+              <button
+                onClick={() => setShowPlantsModal(false)}
+                className="hover:bg-[#145314]/10 p-1.5 rounded-full transition-colors cursor-pointer text-[#145314]"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 overflow-y-auto space-y-8">
+              <p className="text-sm text-content-muted">
+                ¡Piensa en cualquiera de estas 100 plantas que el Dr. Ebee puede adivinar!
+              </p>
+
+              {/* Renderizador de categoría con tarjetas de foto */}
+              {([
+                { label: "Frutas (33)", keys: PLANT_KEYS.slice(0, 33) },
+                { label: "Hortalizas de hoja/tallo/flor (16)", keys: PLANT_KEYS.slice(33, 49) },
+                { label: "Raíces y Bulbos (15)", keys: PLANT_KEYS.slice(49, 64) },
+                { label: "Semillas, cereales y legumbres (15)", keys: PLANT_KEYS.slice(64, 79) },
+                { label: "Verduras de fruto (11)", keys: PLANT_KEYS.slice(79, 90) },
+                { label: "Jardín y otros (10)", keys: PLANT_KEYS.slice(90, 100) },
+              ] as { label: string; keys: readonly string[] }[]).map(({ label, keys }) => (
+                <div key={label} className="space-y-3">
+                  <h4 className="font-black text-[#1B6F1B] border-b border-[#B7E3B7]/50 pb-1 text-sm uppercase tracking-wider">
+                    {label}
+                  </h4>
+                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">
+                    {keys.map((p) => (
+                      <a
+                        key={p}
+                        href={getPlantPhotoUrl(p)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`Ver foto: ${formatPlantName(p)}`}
+                        className="group flex flex-col items-center gap-1.5 rounded-sm overflow-hidden border border-outline-subtle bg-bg-main hover:border-[#89CF89] hover:shadow-md transition-all duration-200 cursor-pointer"
+                      >
+                        <div className="w-full aspect-square overflow-hidden bg-[#B7E3B7]/20">
+                          <img
+                            src={getPlantPhotoUrl(p)}
+                            alt={formatPlantName(p)}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                          />
+                        </div>
+                        <span className="text-[10px] font-bold text-content-main text-center px-1 pb-1.5 leading-tight">
+                          {formatPlantName(p)}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="border-t border-outline-subtle p-4 bg-bg-main flex justify-end">
+              <button
+                onClick={() => setShowPlantsModal(false)}
+                className="bg-[#89CF89] hover:bg-[#78BD78] text-[#0D370D] font-bold text-sm px-6 py-2 rounded-sm cursor-pointer shadow-sm transition-colors"
+              >
+                Cerrar
+              </button>
+            </div>
           </div>
         </div>
       )}

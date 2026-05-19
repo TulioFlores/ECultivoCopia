@@ -51,7 +51,8 @@ def diagnosticar(sintomas_si: list, sintomas_no: list, sintomas_desconocidos: li
             # Buscar diagnóstico
             enfermedades = list(prolog.query("enfermedad(X)"))
             if enfermedades:
-                return {"tipo": "resultado", "valor": _decode(enfermedades[0]["X"])}
+                nombres = list(set([_decode(e["X"]) for e in enfermedades]))
+                return {"tipo": "resultado", "valor": ", ".join(nombres)}
 
             # Sin diagnóstico aún: buscar la siguiente pregunta pendiente
             preguntas = list(prolog.query("pregunta_actual(S)"))

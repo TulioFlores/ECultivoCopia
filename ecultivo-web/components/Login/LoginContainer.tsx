@@ -38,7 +38,7 @@ export default function LoginContainer() {
       // Calculate normalized position (-1 to 1)
       const x = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
       const y = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
-      
+
       // Significantly increased range for a more expressive look
       mouseX.set(x * 120);
       mouseY.set(y * 80);
@@ -52,29 +52,29 @@ export default function LoginContainer() {
   }, [mouseX, mouseY]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 md:p-8 relative bg-bg-main overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-0 md:p-8 relative bg-bg-main overflow-hidden">
       {/* Background Image with Blur */}
-      <div
+      {/* <div
         style={{
           backgroundImage: 'url(/fondologin.png)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          filter: 'blur(10px)',
+          filter: 'blur(2px)',
         }}
         className="absolute inset-0 z-0"
-      />
+      /> */}
 
       {/* Overlay */}
       <div className="absolute inset-0 z-10 bg-overlay/40" />
 
       {/* Main Split Card */}
-      <div className="w-full max-w-5xl h-full max-h-175 bg-surface rounded-[2.5rem] shadow-2xl relative z-20 flex flex-col md:flex-row overflow-hidden border border-outline-subtle">
-        
+      <div className="w-full max-w-5xl min-h-screen md:min-h-0 md:h-full md:max-h-175 bg-bg-main md:bg-surface rounded-none md:rounded-[2.5rem] shadow-none md:shadow-2xl relative z-20 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden border-0 md:border border-outline-subtle">
+
         {/* Left Section: Login Form */}
-        <div className="w-full md:w-1/2 p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-surface">
+        <div className="w-full md:w-1/2 p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-bg-main md:bg-surface flex-1">
           <div className="w-full max-w-sm mx-auto">
             <LoginHeader />
-            <LoginForm 
+            <LoginForm
               onEmailFocus={() => setIsSerious(true)}
               onEmailBlur={() => setIsSerious(false)}
               onPasswordFocus={() => setIsSleeping(true)}
@@ -88,7 +88,7 @@ export default function LoginContainer() {
         {/* Right Section: Lottie Mascot Animation */}
         <div className="hidden md:flex md:w-1/2 relative bg-surface-hover items-center justify-center p-12 border-l border-outline-subtle overflow-hidden">
           {/* Subtle Grid Pattern */}
-          <div 
+          <div
             className="absolute inset-0 opacity-[0.05]"
             style={{
               backgroundImage: `radial-gradient(var(--content-main) 1px, transparent 1px)`,
@@ -107,10 +107,10 @@ export default function LoginContainer() {
           </div>
 
           {/* Mascot Container: Subtle body movement */}
-          <motion.div 
+          <motion.div
             className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/4 w-[120%] max-w-150 aspect-square"
-            style={{ 
-              x: bodyX, 
+            style={{
+              x: bodyX,
               y: bodyY
             }}
           >
@@ -118,14 +118,14 @@ export default function LoginContainer() {
               className="w-full h-full"
               animate={isTyping ? { y: [-15, 15] } : { y: 0 }}
               transition={
-                isTyping 
-                  ? { repeat: Infinity, repeatType: "reverse", duration: 0.1 } 
+                isTyping
+                  ? { repeat: Infinity, repeatType: "reverse", duration: 0.1 }
                   : { type: "spring", stiffness: 300, damping: 20 }
               }
             >
-              <LottieBee 
-                className="w-full h-full" 
-                mouseX={springX} 
+              <LottieBee
+                className="w-full h-full"
+                mouseX={springX}
                 mouseY={springY}
                 isSerious={isSerious}
                 isSleeping={isSleeping}

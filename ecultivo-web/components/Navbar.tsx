@@ -85,6 +85,8 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
         activeElement = navRef.current.querySelector('a[href*="notifications"]') as HTMLElement;
       } else if (activeRoute === 'perfil') {
         activeElement = navRef.current.querySelector('a[href*="profile"]') as HTMLElement;
+      } else if (activeRoute === 'doctor-ebee') {
+        activeElement = navRef.current.querySelector('a[href*="doctor-ebee"]') as HTMLElement;
       }
 
       if (activeElement) {

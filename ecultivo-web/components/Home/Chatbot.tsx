@@ -14,9 +14,27 @@ interface Message {
 export const Chatbot = () => {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
+  const [isScrolling, setIsScrolling] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    let scrollTimeout: NodeJS.Timeout;
+    const handleScroll = () => {
+      setIsScrolling(true);
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        setIsScrolling(false);
+      }, 600);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearTimeout(scrollTimeout);
+    };
   }, []);
   
   // Limitar visibilidad a rutas específicas
@@ -135,11 +153,11 @@ export const Chatbot = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans flex flex-col items-end gap-4 pointer-events-none">
+    <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 font-sans flex flex-col items-end gap-4 pointer-events-none">
 
       {/* 1. ESTADO: ABIERTO (Panel Completo) */}
       {viewState === 'open' && (
-        <div className="w-[350px] sm:w-[400px] h-[550px] bg-white/95 backdrop-blur-sm rounded-[1.5rem] shadow-[0_10px_40px_rgba(0,0,0,0.08)] flex flex-col overflow-hidden border border-zinc-100 animate-in fade-in slide-in-from-bottom-4 duration-300 pointer-events-auto">
+        <div className="w-[calc(100vw-2rem)] sm:w-[400px] h-[75vh] sm:h-[550px] max-h-[550px] bg-white/95 backdrop-blur-sm rounded-[1.5rem] shadow-[0_10px_40px_rgba(0,0,0,0.08)] flex flex-col overflow-hidden border border-zinc-100 animate-in fade-in slide-in-from-bottom-4 duration-300 pointer-events-auto">
 
           {/* Header del Widget */}
           <div className="p-4 flex items-center justify-between border-b border-zinc-50 bg-white/50">
@@ -303,7 +321,9 @@ export const Chatbot = () => {
           role="button"
           tabIndex={0}
           onKeyDown={(e) => e.key === 'Enter' && setViewState('open')}
-          className="w-[300px] bg-white/95 backdrop-blur-sm border border-zinc-100 shadow-[0_4px_20px_rgba(0,0,0,0.06)] rounded-xl p-3 flex items-center justify-between hover:bg-zinc-50 transition-all animate-in slide-in-from-bottom-2 duration-300 pointer-events-auto group cursor-pointer"
+          className={`w-[calc(100vw-2rem)] sm:w-[300px] bg-white/95 backdrop-blur-sm border border-zinc-100 shadow-[0_4px_20px_rgba(0,0,0,0.06)] rounded-xl p-3 flex items-center justify-between hover:bg-zinc-50 transition-all duration-300 animate-in slide-in-from-bottom-2 pointer-events-auto group cursor-pointer ${
+            isScrolling ? 'opacity-30' : 'opacity-100'
+          }`}
         >
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-zinc-50 rounded-full flex items-center justify-center border border-zinc-100 p-1">
@@ -329,10 +349,12 @@ export const Chatbot = () => {
       {viewState === 'closed' && (
         <button
           onClick={() => setViewState('open')}
-          className="w-14 h-14 rounded-full bg-[#fbbf10] text-white shadow-[0_8px_25px_rgba(251,191,16,0.3)] flex items-center justify-center transition-all duration-300 transform hover:scale-105 active:scale-95 animate-in fade-in zoom-in duration-300 pointer-events-auto relative group"
+          className={`w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#fbbf10] text-white shadow-[0_8px_25px_rgba(251,191,16,0.3)] flex items-center justify-center transition-all duration-300 transform hover:scale-105 active:scale-95 animate-in fade-in zoom-in pointer-events-auto relative group ${
+            isScrolling ? 'opacity-25 md:opacity-40' : 'opacity-100'
+          }`}
         >
-          <img src="/abeja.svg" alt="Bee" className="w-8 h-8 object-contain group-hover:rotate-12 transition-transform" />
-          <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 border-2 border-white rounded-full animate-bounce"></div>
+          <img src="/abeja.svg" alt="Bee" className="w-6 h-6 md:w-8 md:h-8 object-contain group-hover:rotate-12 transition-transform" />
+          <div className="absolute -top-0.5 -right-0.5 md:-top-1 md:-right-1 w-3 h-3 md:w-4 md:h-4 bg-red-500 border-2 border-white rounded-full animate-bounce"></div>
         </button>
       )}
 

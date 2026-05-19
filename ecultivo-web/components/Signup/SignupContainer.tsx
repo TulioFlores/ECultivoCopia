@@ -6,7 +6,7 @@ import SignupFooter from './SignupFooter';
 
 export default function SignupContainer() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 relative">
+    <div className="min-h-screen flex items-center justify-center p-0 md:p-4 relative bg-bg-main">
       {/* Fondo con blur - solo en escritorio */}
       <div
         style={{
@@ -28,14 +28,9 @@ export default function SignupContainer() {
       />
 
       {/* Card Container */}
-      <div className="w-full max-w-md relative z-20">
+      <div className="w-full md:max-w-md relative z-20 min-h-screen md:min-h-0 flex flex-col">
         <div
-          style={{
-            backgroundColor: 'var(--color-surface)',
-            borderColor: 'var(--color-outline-subtle)',
-            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
-          }}
-          className="rounded-3xl shadow-2xl p-8 border"
+          className="w-full min-h-screen md:min-h-0 bg-bg-main md:bg-surface rounded-none md:rounded-3xl shadow-none md:shadow-2xl p-8 border-0 md:border border-outline-subtle flex-1 flex flex-col justify-center overflow-y-auto"
         >
           <SignupHeader />
           <SignupForm />

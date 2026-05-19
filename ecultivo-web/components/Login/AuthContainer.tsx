@@ -36,7 +36,7 @@ export default function AuthContainer({ children, title, subtitle }: AuthContain
   }, [mouseX, mouseY]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 md:p-8 relative bg-bg-main overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-0 md:p-8 relative bg-bg-main overflow-hidden">
       <div
         style={{
           backgroundImage: 'url(/fondologin.png)',
@@ -48,9 +48,9 @@ export default function AuthContainer({ children, title, subtitle }: AuthContain
       />
       <div className="absolute inset-0 z-10 bg-overlay/40" />
 
-      <div className="w-full max-w-5xl h-full max-h-175 bg-surface rounded-[2.5rem] shadow-2xl relative z-20 flex flex-col md:flex-row overflow-hidden border border-outline-subtle">
+      <div className="w-full max-w-5xl min-h-screen md:min-h-0 md:h-full md:max-h-175 bg-bg-main md:bg-surface rounded-none md:rounded-[2.5rem] shadow-none md:shadow-2xl relative z-20 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden border-0 md:border border-outline-subtle">
         
-        <div className="w-full md:w-1/2 p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-surface">
+        <div className="w-full md:w-1/2 p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-bg-main md:bg-surface flex-1">
           <div className="w-full max-w-sm mx-auto">
             {children}
           </div>

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECultivo — InnovaTecNM 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+
+  :root {
+    --dark-green: #1a3a2a;
+    --mid-green: #2d5a3d;
+    --light-green: #3a7a4a;
+    --accent-green: #4a9a5a;
+    --lime-accent: #7ec87e;
+    --gold: #e8b800;
+    --gold-light: #f5d040;
+    --red-accent: #d44;
+    --teal-accent: #2a8a7a;
+    --bg-light: #f0f5f0;
+    --bg-pale: #e8f0e8;
+    --white: #ffffff;
+    --text-body: #2a2a2a;
+    --text-muted: #556655;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: #111;
+    color: var(--text-body);
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 100;
+    background: rgba(0,0,0,0.6);
+    padding: 8px 16px;
+    border-radius: 30px;
+    backdrop-filter: blur(8px);
+  }
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .nav-dot.active { background: var(--gold); transform: scale(1.4); }
+
+  /* SLIDES */
+  .slide {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+
+  /* ─────────────────────────────────────────
+     SLIDE 1 — PORTADA
+  ───────────────────────────────────────── */
+  #s1 {
+    background: var(--dark-green);
+    flex-direction: row;
+  }
+  .s1-left {
+    flex: 1.4;
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .s1-right {
+    flex: 1;
+    background: var(--mid-green);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 40px 40px 40px;
+    border-left: 4px solid var(--lime-accent);
+  }
+  .s1-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--lime-accent);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .s1-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(72px, 10vw, 110px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 0.9;
+    margin: 20px 0 16px;
+  }
+  .s1-tagline {
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: var(--white);
+    font-weight: 300;
+    line-height: 1.3;
+    margin-bottom: 24px;
+  }
+  .s1-divider {
+    width: 80px; height: 3px;
+    background: var(--lime-accent);
+    margin-bottom: 20px;
+  }
+  .s1-subtitle {
+    color: var(--lime-accent);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 40px;
+  }
+  .s1-footer { color: rgba(255,255,255,0.4); font-size: 12px; }
+
+  /* right column icons */
+  .s1-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .s1-icon-row:last-of-type { border-bottom: none; }
+  .s1-icon-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .s1-icon-label { color: var(--white); font-size: 13px; }
+
+  .s1-stat {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+  .s1-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .s1-stat-label { color: var(--white); font-size: 13px; line-height: 1.4; }
+
+  /* ─────────────────────────────────────────
+     CONTENT SLIDES — shared header
+  ───────────────────────────────────────── */
+  .slide-content {
+    background: var(--bg-light);
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  .slide-header {
+    background: var(--dark-green);
+    padding: 24px 56px;
+    flex-shrink: 0;
+  }
+  .slide-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .slide-body {
+    flex: 1;
+    padding: 32px 56px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ─────────────────────────────────────────
+     SLIDE 2 — EL PROBLEMA
+  ───────────────────────────────────────── */
+  .s2-hero-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3.5vw, 38px);
+    font-weight: 700;
+    color: var(--dark-green);
+    margin-bottom: 8px;
+  }
+  .s2-top { display: flex; gap: 24px; margin-bottom: 24px; align-items: flex-start; }
+  .s2-top-left { flex: 1.4; }
+  .s2-description { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-top: 12px; }
+  .s2-quote-box {
+    flex: 1;
+    background: #e8f0e5;
+    border: 1px solid #c5ddc0;
+    border-radius: 6px;
+    padding: 20px;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--dark-green);
+    line-height: 1.6;
+  }
+  .s2-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 16px; }
+  .s2-card {
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  .s2-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+  }
+  .s2-card-body {
+    padding: 18px;
+  }
+  .s2-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark-green);
+    margin-bottom: 8px;
+  }
+  .s2-card-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+  .slide-footer { color: var(--teal-accent); font-size: 12px; letter-spacing: 1px; margin-top: auto; padding-top: 16px; }
+
+  /* ─────────────────────────────────────────
+     SLIDE 3 — LA SOLUCIÓN
+  ───────────────────────────────────────── */
+  #s3 .slide-body { background: var(--dark-green); }
+  .s3-subtitle { color: var(--lime-accent); font-size: 16px; font-weight: 400; margin-bottom: 28px; font-style: italic; }
+  .s3-cards { display: flex; gap: 16px; flex: 1; }
+  .s3-card {
+    flex: 1;
+    background: var(--mid-green);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .s3-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .s3-card:nth-child(1)::before { background: var(--lime-accent); }
+  .s3-card:nth-child(2)::before { background: var(--teal-accent); }
+  .s3-card:nth-child(3)::before { background: var(--gold); }
+  .s3-icon { font-size: 32px; margin-bottom: 16px; }
+  .s3-card-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+  .s3-card-body { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.7; }
+  .s3-info-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px;
+    padding: 22px 24px;
+    color: rgba(255,255,255,0.88);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .s3-info-box strong { color: var(--lime-accent); }
+  .s3-footer { color: var(--lime-accent); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding-top: 16px; }
+
+  /* ─────────────────────────────────────────
+     SLIDE 4 — PROTOTIPO
+  ───────────────────────────────────────── */
+  .s4-phase { font-weight: 600; color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+  .s4-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+  .s4-metric {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 20px 20px 20px 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .s4-metric::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+  }
+  .s4-metric:nth-child(1)::before { background: var(--light-green); }
+  .s4-metric:nth-child(2)::before { background: var(--teal-accent); }
+  .s4-metric:nth-child(3)::before { background: var(--gold); }
+  .s4-metric:nth-child(4)::before { background: var(--teal-accent); }
+  .s4-metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .s4-metric:nth-child(1) .s4-metric-num { color: var(--light-green); }
+  .s4-metric:nth-child(2) .s4-metric-num { color: var(--teal-accent); }
+  .s4-metric:nth-child(3) .s4-metric-num { color: var(--gold); }
+  .s4-metric:nth-child(4) .s4-metric-num { color: var(--teal-accent); }
+  .s4-metric-label { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+  .s4-top { display: flex; gap: 24px; margin-bottom: 24px; align-items: flex-start; }
+  .s4-top-left { flex: 1; }
+  .s4-text { font-size: 14px; color: var(--text-muted); line-height: 1.75; max-width: 720px; }
+  .s4-highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  .s4-highlight {
+    background: var(--bg-pale);
+    border-left: 4px solid var(--lime-accent);
+    border-radius: 10px;
+    padding: 16px 18px;
+    color: var(--dark-green);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .s4-highlight strong { display: block; margin-top: 8px; font-size: 15px; }
+  .s4-image-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .s4-image-card {
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  .s4-image-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+  .s4-image-caption { padding: 14px 16px; font-size: 13px; color: var(--text-muted); }
+
+  /* ─────────────────────────────────────────
+     SLIDE 5 — VISIÓN COMERCIAL
+  ───────────────────────────────────────── */
+  #s5 .slide-body { background: var(--dark-green); }
+  .s5-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark-green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  .s5-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+  .s5-item {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .s5-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--lime-accent);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 40px;
+  }
+  .s5-item-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .s5-item-body { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+  .s5-note { font-size: 12px; color: var(--lime-accent); font-style: italic; padding-top: 14px; }
+  .s5-top { display: flex; gap: 24px; margin-bottom: 24px; align-items: flex-start; }
+  .s5-text { max-width: 620px; }
+  .s5-desc { font-size: 14px; color: rgba(255,255,255,0.82); line-height: 1.7; margin-bottom: 18px; }
+  .s5-list { list-style: disc inside; color: rgba(255,255,255,0.75); font-size: 13px; line-height: 1.8; margin: 0; padding-left: 18px; }
+  .s5-image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+  .s5-image-card { background: rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.15); }
+  .s5-image-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .s5-image-caption { padding: 14px 16px; font-size: 12px; color: rgba(255,255,255,0.7); }
+
+  /* ─────────────────────────────────────────
+     SLIDE 6 — MODELO DE NEGOCIOS
+  ───────────────────────────────────────── */
+  .s6-subtitle { font-weight: 700; font-size: 16px; color: var(--dark-green); margin-bottom: 20px; }
+  .s6-cards { display: flex; gap: 16px; margin-bottom: 16px; }
+  .s6-card {
+    flex: 1;
+    background: var(--white);
+    border-radius: 8px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .s6-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+  }
+  .s6-card:nth-child(1)::before { background: var(--gold); }
+  .s6-card:nth-child(2)::before { background: var(--teal-accent); }
+  .s6-type { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
+  .s6-price {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 900;
+    color: var(--dark-green);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .s6-unit { font-size: 13px; color: var(--teal-accent); margin-bottom: 16px; }
+  .s6-details { font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+  .s6-note-box {
+    background: var(--bg-pale);
+    border-radius: 6px;
+    padding: 16px 20px;
+    border-left: 4px solid var(--light-green);
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─────────────────────────────────────────
+     SLIDE 7 — MERCADO
+  ───────────────────────────────────────── */
+  #s7 .slide-body { background: var(--dark-green); flex-direction: row; gap: 24px; }
+  .s7-left { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .s7-right { flex: 1; display: flex; flex-direction: column; }
+  .s7-seg-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(126,200,126,0.25);
+    border-radius: 8px;
+    padding: 16px 20px;
+  }
+  .s7-seg-title { font-size: 15px; font-weight: 700; color: var(--lime-accent); margin-bottom: 6px; font-family: 'Playfair Display', serif; }
+  .s7-seg-body { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .s7-ejes-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; font-weight: 600; }
+  .s7-eje {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  .s7-eje-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .s7-eje-body { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .s7-extra {
+    margin-top: 24px;
+    padding: 18px 18px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+  }
+  .s7-extra-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--lime-accent);
+    margin-bottom: 12px;
+  }
+  .s7-extra-item {
+    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.75);
+  }
+  .s7-extra-item strong { color: var(--white); }
+
+  /* ─────────────────────────────────────────
+     SLIDE 8 — PI
+  ───────────────────────────────────────── */
+  .s8-ref { font-style: italic; font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+  .s8-items { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .s8-item {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 5px solid var(--bg-pale);
+  }
+  .s8-item:nth-child(1) { border-left-color: var(--teal-accent); }
+  .s8-item:nth-child(2) { border-left-color: var(--light-green); }
+  .s8-item:nth-child(3) { border-left-color: var(--gold); }
+  .s8-item-left { flex: 1; }
+  .s8-item-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--dark-green); margin-bottom: 4px; }
+  .s8-item-sub { font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .s8-item:nth-child(1) .s8-item-sub { color: var(--teal-accent); }
+  .s8-item:nth-child(2) .s8-item-sub { color: var(--light-green); }
+  .s8-item:nth-child(3) .s8-item-sub { color: #c89500; }
+  .s8-item-body { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .s8-badge {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--white);
+  }
+  .s8-item:nth-child(1) .s8-badge { background: var(--teal-accent); }
+  .s8-item:nth-child(2) .s8-badge { background: var(--light-green); }
+  .s8-item:nth-child(3) .s8-badge { background: var(--gold); color: var(--dark-green); }
+  .s8-support {
+    background: var(--bg-pale);
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+
+  /* ─────────────────────────────────────────
+     SLIDE 9 — CIERRE
+  ───────────────────────────────────────── */
+  #s9 {
+    background: var(--dark-green);
+    flex-direction: row;
+  }
+  .s9-left {
+    flex: 1.4;
+    padding: 56px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .s9-right {
+    flex: 1;
+    background: var(--mid-green);
+    border-left: 4px solid var(--lime-accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 40px;
+    text-align: center;
+  }
+  .s9-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(60px, 9vw, 100px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 0.9;
+    margin-bottom: 12px;
+  }
+  .s9-ready { font-size: 20px; color: var(--lime-accent); margin-bottom: 24px; font-weight: 300; }
+  .s9-divider { width: 80px; height: 3px; background: var(--lime-accent); margin-bottom: 28px; }
+  .s9-points { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .s9-points li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .s9-points li::before { content: '•'; position: absolute; left: 0; color: var(--lime-accent); font-size: 16px; }
+  .s9-contact { color: rgba(255,255,255,0.35); font-size: 11px; margin-top: 40px; }
+
+  .s9-stat-block { text-align: center; }
+  .s9-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .s9-stat-unit { color: var(--white); font-size: 13px; margin-top: 4px; }
+  .s9-stat-label-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3.5vw, 38px);
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .s9-stat-sub { color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 4px; }
+
+  /* ─── KEYBOARD NAV ─── */
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: PORTADA -->
+<div class="slide active" id="s1">
+  <div class="s1-left">
+    <div>
+      <div class="s1-eyebrow">Certamen de Proyectos · Sector Agroindustrial · InnovaTecNM 2026</div>
+      <div class="s1-logo">ECultivo</div>
+      <div class="s1-tagline">El lenguaje de tus plantas,<br>directo en tu celular.</div>
+      <div class="s1-divider"></div>
+      <div class="s1-subtitle">Ecosistema IoT + IA para agricultura de precisión accesible</div>
+    </div>
+    <div class="s1-footer">Instituto Tecnológico &nbsp;·&nbsp; Mayo 2026</div>
+  </div>
+  <div class="s1-right">
+    <div>
+      <div class="s1-icon-row">
+        <div class="s1-icon-circle">🌱</div>
+        <div class="s1-icon-label">Monitoreo inteligente</div>
+      </div>
+      <div class="s1-icon-row">
+        <div class="s1-icon-circle">📡</div>
+        <div class="s1-icon-label">Conectividad IoT total</div>
+      </div>
+      <div class="s1-icon-row">
+        <div class="s1-icon-circle">🧠</div>
+        <div class="s1-icon-label">IA agrónoma 24/7</div>
+      </div>
+    </div>
+    <div class="s1-stat">
+      <div class="s1-stat-num">13</div>
+      <div class="s1-stat-label">variables<br>críticas</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2: EL PROBLEMA -->
+<div class="slide slide-content" id="s2">
+  <div class="slide-header">
+    <h2>01 — El campo opera a ciegas</h2>
+  </div>
+  <div class="slide-body">
+    <div class="s2-top">
+      <div class="s2-top-left">
+        <div class="s2-hero-text">El campo opera a ciegas</div>
+        <div class="s2-description">Los productores toman decisiones sin evidencia del suelo y los cultivos sufren las consecuencias.</div>
+      </div>
+      <div class="s2-quote-box">
+        "Decisiones empíricas, uso excesivo de recursos y respuestas tardías son el resultado de no tener datos en tiempo real."
+      </div>
+    </div>
+    <div class="s2-grid">
+      <div class="s2-card">
+        <img src="presentacionInnovatec/Imagen1.jpg" alt="Decisiones empíricas">
+        <div class="s2-card-body">
+          <div class="s2-card-title">Decisiones empíricas</div>
+          <div class="s2-card-text">Basadas en la intuición, no en datos reales.</div>
+        </div>
+      </div>
+      <div class="s2-card">
+        <img src="presentacionInnovatec/Imagen2.jpg" alt="Desperdicio de recursos">
+        <div class="s2-card-body">
+          <div class="s2-card-title">Desperdicio de recursos</div>
+          <div class="s2-card-text">Sobreexplotación de agua y exceso de fertilizantes.</div>
+        </div>
+      </div>
+      <div class="s2-card">
+        <img src="presentacionInnovatec/image.png" alt="Degradación del suelo">
+        <div class="s2-card-body">
+          <div class="s2-card-title">Degradación del suelo</div>
+          <div class="s2-card-text">Alteraciones de pH y salinidad sin control.</div>
+        </div>
+      </div>
+      <div class="s2-card">
+        <img src="presentacionInnovatec/Imagen3.jpg" alt="Respuesta tardía">
+        <div class="s2-card-body">
+          <div class="s2-card-title">Respuesta tardía</div>
+          <div class="s2-card-text">Se actúa cuando el cultivo ya está estresado.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">Ejes: Impacto Social · Sustentabilidad y Sostenibilidad</div>
+  </div>
+</div>
+
+<!-- SLIDE 3: LA SOLUCIÓN -->
+<div class="slide slide-content" id="s3">
+  <div class="slide-header">
+    <h2>02 — La Solución</h2>
+  </div>
+  <div class="slide-body">
+    <div class="s3-subtitle">ECultivo es un ecosistema que transforma incertidumbre en acción precisa.</div>
+    <div class="s3-cards">
+      <div class="s3-card">
+        <div class="s3-icon">⚡</div>
+        <div class="s3-card-title">Dispositivo Autónomo</div>
+        <div class="s3-card-body">Dispositivo solar autónomo con batería integrada y sensado de 13 variables criticas para medir suelo y microclima en tiempo real, 1 bomba de riego  y 4 bombas peristálticas para dosificación NPK precisa.</div>
+      </div>
+      <div class="s3-card">
+        <div class="s3-icon">🖥️</div>
+        <div class="s3-card-title">Plataforma Web en Tiempo Real</div>
+        <div class="s3-card-body">Plataforma web de monitoreo que convierte datos reales en alertas y decisiones de riego y fertilizacion mediante modelos de IA nativos y soporte de gestión multi-nodo de parcelas para control escalable.</div>
+      </div>
+      <div class="s3-card">
+        <div class="s3-icon">🐝</div>
+        <div class="s3-card-title">EBee IA: Agrónomo 24/7</div>
+        <div class="s3-card-body">Asistente agronómico IA que interpreta telemetría para que el agricultor converse con el y tenga informacion precisa y clara de sus cultivos.</div>
+      </div>
+    </div>
+    <div class="s3-footer">Ejes: Tecnologías Emergentes · Sustentabilidad · Impacto Social</div>
+  </div>
+</div>
+
+<!-- SLIDE 4: ARQUITECTURA -->
+<div class="slide slide-content" id="s4">
+  <div class="slide-header">
+    <h2>03 — Arquitectura de Hardware y Software</h2>
+  </div>
+  <div class="slide-body">
+    <div class="s4-top">
+      <div class="s4-top-left">
+        <div class="s4-phase">Arquitectura del Sistema ECultivo</div>
+        <p class="s4-text">La capa hardware embebida con ESP32, sensores de suelo y actuadores NPK entrega telemetría a bajo consumo hacia Mosquitto. El software valida y persiste los datos en TimescaleDB, retransmite eventos al frontend Next.js por Socket.io y alimenta al asistente EBee IA con contexto agronómico.</p>
+      </div>
+      <div class="s4-highlights">
+        <div class="s4-highlight">
+          Capa edge con ESP32 y sensores para captura de microclima.
+          <strong>Hardware embebido</strong>
+        </div>
+        <div class="s4-highlight">
+          Pipeline de software MQTT + TimescaleDB + Socket.io.
+          <strong>Arquitectura escalable</strong>
+        </div>
+      </div>
+    </div>
+    <div class="s4-image-grid">
+      <div class="s4-image-card">
+        <img src="presentacionInnovatec/arquitecturaHardware.jpg" alt="Arquitectura del hardware ECultivo">
+        <div class="s4-image-caption">Arquitectura del hardware con ESP32, sensores y actuadores NPK.</div>
+      </div>
+      <div class="s4-image-card">
+        <img src="arquitecturaEcultivo.jpg" alt="Arquitectura del software ECultivo">
+        <div class="s4-image-caption">Arquitectura de software ECultivo: backend, base de datos y frontend en tiempo real.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: PROTOTIPO -->
+<div class="slide slide-content" id="s5">
+  <div class="slide-header">
+    <h2>04 — Prototipo y Panel de Control</h2>
+  </div>
+  <div class="slide-body">
+    <div class="s5-top">
+      <div class="s5-text">
+        <div class="s5-badge">Prototipo 100% funcional y autónomo</div>
+        <p class="s5-desc">ECultivo ya opera con energía solar, batería y actuadores NPK. La interfaz web muestra telemetría en tiempo real, alertas agronómicas, diagnósticos y control escalable sin recarga.</p>
+        <ul class="s5-list">
+          <li>Chasis para exteriores: electrónico encapsulado y resistente.</li>
+          <li>Energía autónoma: panel solar + banco de baterías.</li>
+          <li>Actuación física: 1 bomba de riego + 4 bombas peristálticas NPK.</li>
+          <li>Software propio: dashboard Next.js con telemetría, alertas y diagnósticos.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="s5-image-grid">
+      <div class="s5-image-card">
+        <img src="presentacionInnovatec/imagen del prototipo.jpg" alt="Foto del prototipo ECultivo">
+        <div class="s5-image-caption">Foto del prototipo físico ECultivo.</div>
+      </div>
+      <div class="s5-image-card">
+        <img src="presentacionInnovatec/interfaz.png" alt="Interfaz web ECultivo">
+        <div class="s5-image-caption">Captura del dashboard web de ECultivo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: MODELO DE NEGOCIOS -->
+<div class="slide slide-content" id="s6">
+  <div class="slide-header">
+    <h2>05 — Modelo de Ingresos</h2>
+  </div>
+  <div class="slide-body">
+    <div class="s6-subtitle">Modelo híbrido — venta de hardware + suscripción SaaS Freemium</div>
+    <div class="s6-cards">
+      <div class="s6-card">
+        <div class="s6-type">Cobro por dispositivo</div>
+        <div class="s6-price">$4,220.08</div>
+        <div class="s6-unit">MXN · pago único</div>
+        <div class="s6-details">
+          Incluye equipo físico: sensores, panel solar y microcontrolador.<br>
+          Acceso gratis 24 meses a la versión base de la plataforma.<br>
+          Monitoreo y alertas preventivas generadas con ML local.
+        </div>
+      </div>
+      <div class="s6-card">
+        <div class="s6-type">Suscripción premium</div>
+        <div class="s6-price">$299.00</div>
+        <div class="s6-unit">MXN / mes · Agrónomo IA</div>
+        <div class="s6-details">
+          Chatbot IA con asesoría agrícola 24/7.<br>
+          Análisis de datos históricos para decisiones inteligentes.<br>
+          Funcionalidades avanzadas opcionales para el usuario.
+        </div>
+      </div>
+    </div>
+    <div class="s6-cards">
+      <div class="s6-card">
+        <div class="s6-type">Determinación de precios</div>
+        <div class="s6-details">
+          Costo de producción por unidad: $3,014.34 MXN.<br>
+          Precio del dispositivo definido para ser accesible y operativo desde la primera venta.<br>
+          Suscripción fijada en función del valor entregado, costo operativo IA y benchmarks de mercado.
+        </div>
+      </div>
+      <div class="s6-card">
+        <div class="s6-type">Márgenes y rentabilidad</div>
+        <div class="s6-details">
+          Margen de hardware: 40% = $1,205.74 MXN por unidad.<br>
+          Este margen cubre garantías, mantenimiento y soporte técnico.<br>
+          El SaaS proyecta márgenes altos porque los costos variables se centran en APIs e infraestructura.
+        </div>
+      </div>
+    </div>
+    <div class="s6-note-box">
+      Esta estructura permite recuperar inversión con ventas de hardware y generar ingresos recurrentes con la suscripción, escalando la rentabilidad a medida que crece la base de usuarios.
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: MERCADO -->
+<div class="slide slide-content" id="s7">
+  <div class="slide-header">
+    <h2>06 — Mercado e Impacto</h2>
+  </div>
+  <div class="slide-body">
+    <div class="s7-left">
+      <div class="s7-seg-card">
+        <div class="s7-seg-title">Segmento Primario</div>
+        <div class="s7-seg-body">Pequeños y medianos agricultores (1–50 ha) sin acceso a tecnología de precisión. Alta concentración en Sinaloa, Sonora, Jalisco y Michoacán.</div>
+      </div>
+      <div class="s7-seg-card">
+        <div class="s7-seg-title">Segmento Secundario</div>
+        <div class="s7-seg-body">Empresas agroindustriales con necesidad de trazabilidad y reportes de calidad para exportación.</div>
+      </div>
+      <div class="s7-seg-card">
+        <div class="s7-seg-title">Segmento Terciario</div>
+        <div class="s7-seg-body">Instituciones educativas, CADER y centros de investigación agropecuaria.</div>
+      </div>
+    </div>
+    <div class="s7-right">
+      <div class="s7-ejes-label">Ejes Transversales</div>
+      <div class="s7-eje">
+        <div class="s7-eje-title">Inclusión y Equidad</div>
+        <div class="s7-eje-body">Democratiza tecnología de precisión para pequeños productores.</div>
+      </div>
+      <div class="s7-eje">
+        <div class="s7-eje-title">Impacto Social</div>
+        <div class="s7-eje-body">Mejora rendimiento y bienestar de familias agricultoras.</div>
+      </div>
+      <div class="s7-eje">
+        <div class="s7-eje-title">Sustentabilidad y Sostenibilidad</div>
+        <div class="s7-eje-body">Reduce uso de agua y fertilizantes hasta en un 30%.</div>
+      </div>
+      <div class="s7-eje">
+        <div class="s7-eje-title">Tecnologías Emergentes</div>
+        <div class="s7-eje-body">IoT, IA generativa, arquitectura RAG, edge computing.</div>
+      </div>
+      <div class="s7-extra">
+        <div class="s7-extra-title">Rentabilidad con Propósito</div>
+        <div class="s7-extra-item"><strong>Mercado Objetivo:</strong> Invernaderos, agricultura de alto valor y agroindustria mediana.</div>
+        <div class="s7-extra-item"><strong>Impacto Ambiental:</strong> Reducción de huella hídrica y nula contaminación de mantos freáticos.</div>
+        <div class="s7-extra-item"><strong>Impacto Económico:</strong> Maximización del rendimiento por cultivo y ahorro en insumos.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: PI -->
+<div class="slide slide-content" id="s8">
+  <div class="slide-header">
+    <h2>07 — Propiedad Intelectual</h2>
+  </div>
+  <div class="slide-body">
+    <div class="s8-ref">Referencia: Manual de Operación InnovaTecNM 2026 — Pág. 16 (requisito obligatorio) y Pág. 98 (Cap. VII)</div>
+    <div class="s8-items">
+      <div class="s8-item">
+        <div class="s8-item-left">
+          <div class="s8-item-title">Modelo de Utilidad</div>
+          <div class="s8-item-sub">Propiedad Industrial · IMPI</div>
+          <div class="s8-item-body">Para el dispositivo físico integrado: sistema solar + batería + sensores + bombas peristálticas en una arquitectura diseñada para campo abierto sin infraestructura eléctrica.</div>
+        </div>
+        <div class="s8-badge">A iniciar trámite</div>
+      </div>
+      <div class="s8-item">
+        <div class="s8-item-left">
+          <div class="s8-item-title">Derechos de Autor — Programa de Cómputo</div>
+          <div class="s8-item-sub">INDAUTOR · Trámite inmediato</div>
+          <div class="s8-item-body">Para el firmware ESP32, el backend Node.js/TypeScript, la plataforma Next.js y el sistema experto EBee con arquitectura RAG. Es el trámite más rápido del portafolio.</div>
+        </div>
+        <div class="s8-badge">Tramitable ahora</div>
+      </div>
+      <div class="s8-item">
+        <div class="s8-item-left">
+          <div class="s8-item-title">Signo Distintivo — Marca</div>
+          <div class="s8-item-sub">IMPI · Marca ECultivo + EBee</div>
+          <div class="s8-item-body">Registro del nombre comercial 'ECultivo' y la mascota 'EBee' como elementos de identidad de marca para proteger la comercialización del producto.</div>
+        </div>
+        <div class="s8-badge">Búsqueda de anterioridades</div>
+      </div>
+    </div>
+    <div class="s8-support">
+      Apoyo disponible: Centros de Patentamiento TecNM (CePat) en CRODE Celaya, Chihuahua, Mérida y Orizaba · MOOC obligatorio de PI disponible hasta 12 jun 2026 (plataforma TecNM)
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: CIERRE -->
+<div class="slide" id="s9">
+  <div class="s9-left">
+    <div>
+      <div class="s9-logo">ECultivo</div>
+      <div class="s9-ready">Listo para escalar.</div>
+      <div class="s9-divider"></div>
+      <ul class="s9-points">
+        <li>Prototipo validado en fase R2 con 100% de éxito en transmisión</li>
+        <li>Modelo de negocios híbrido con márgenes positivos desde unidad 1</li>
+        <li>Propiedad intelectual identificada: Modelo de Utilidad + DA Programa de Cómputo</li>
+        <li>Hoja de ruta clara hacia Kit Pro comercial</li>
+      </ul>
+    </div>
+    <div class="s9-contact">innova.tecnm.mx &nbsp;·&nbsp; innovatecnm@tecnm.mx</div>
+  </div>
+  <div class="s9-right">
+    <div class="s9-stat-block">
+      <div class="s9-stat-num">7</div>
+      <div class="s9-stat-unit">slides</div>
+      <div style="color:rgba(255,255,255,0.5); font-size:13px; margin-top:4px">/ 12 min</div>
+    </div>
+    <div class="s9-stat-block">
+      <div class="s9-stat-label-big">Etapa</div>
+      <div class="s9-stat-sub">Local 2026</div>
+    </div>
+    <div class="s9-stat-block">
+      <div class="s9-stat-label-big">Sector</div>
+      <div class="s9-stat-sub">Agroindustrial</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav"></nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const nav = document.getElementById('nav');
+  let current = 0;
+
+  slides.forEach((_, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    btn.onclick = () => goTo(i);
+    nav.appendChild(btn);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    nav.children[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    nav.children[current].classList.add('active');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(current - 1);
+  });
+
+  // swipe support
+  let startX = 0;
+  document.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) goTo(current + (dx < 0 ? 1 : -1));
+  });
+</script>
+</body>
+</html>

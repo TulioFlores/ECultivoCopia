@@ -396,7 +396,7 @@ planta(camote) :-
 planta(cebolla) :- 
     caracteristica(es_hierba), 
     caracteristica(da_raiz_o_tuberculo_comestible), 
-    caracteristica(fruto_color_blanco), 
+    (caracteristica(fruto_color_blanco) ; caracteristica(fruto_color_amarillo)), 
     caracteristica(crece_bajo_tierra), 
     caracteristica(sabor_fuerte_hace_llorar).
 
@@ -613,7 +613,7 @@ planta(berenjena) :-
 planta(pimiento_morron) :- 
     caracteristica(es_hierba), 
     caracteristica(da_fruto_comestible), 
-    caracteristica(fruto_color_rojo), 
+    (caracteristica(fruto_color_rojo) ; caracteristica(fruto_color_verde) ; caracteristica(fruto_color_amarillo)), 
     caracteristica(sabor_dulce), 
     \+ caracteristica(sabor_picante).
 
