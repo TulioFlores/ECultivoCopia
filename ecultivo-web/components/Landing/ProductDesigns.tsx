@@ -11,7 +11,7 @@ const designs = [
         badge: "Más Vendido",
         description: "Un diseño clásico y acogedor en forma de cabaña. Se integra de manera hogareña y elegante en tu jardín o huerto familiar.",
         image: "/productsimages/casa_916.png",
-        price: "$2,499",
+        price: "$4,220.08",
         specs: [
             { icon: Sun, value: "Energía", label: "Autónoma" },
             { icon: Wifi, value: "Wi-Fi", label: "IoT" },
@@ -24,7 +24,7 @@ const designs = [
         badge: "Nuevo",
         description: "Su divertida silueta de seta se camufla a la perfección entre la tierra y tus plantas, dándole un toque mágico y orgánico a tu cultivo.",
         image: "/productsimages/hongo_916.png",
-        price: "$2,499",
+        price: "$4,220.08",
         specs: [
             { icon: Sun, value: "Energía", label: "Autónoma" },
             { icon: Wifi, value: "Wi-Fi", label: "IoT" },
@@ -37,7 +37,7 @@ const designs = [
         badge: "Edición Limitada",
         description: "Un cuerpo amigable y vibrante en forma de rana, aportando vida y personalidad a tu huerto mientras monitorea todo silenciosamente.",
         image: "/productsimages/rana_916.png",
-        price: "$2,699",
+        price: "$4,420.99",
         specs: [
             { icon: Sun, value: "Energía", label: "Autónoma" },
             { icon: Wifi, value: "Wi-Fi", label: "IoT" },

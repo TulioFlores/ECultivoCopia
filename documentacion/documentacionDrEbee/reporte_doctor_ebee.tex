@@ -1,0 +1,248 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{geometry}
+
+\geometry{left=2.5cm,right=2.5cm,top=3cm,bottom=3cm}
+
+\lstset{
+    language=Prolog,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{red},
+    commentstyle=\color{gray},
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1,
+    numbersep=5pt,
+    frame=single,
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    
+    % Logos superiores (Izquierda y Derecha)
+    \noindent
+    \begin{minipage}{0.4\textwidth}
+        \begin{flushleft}
+            \includegraphics[width=0.8\textwidth]{logo_tecnm.png}
+        \end{flushleft}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.4\textwidth}
+        \begin{flushright}
+            \includegraphics[width=0.6\textwidth]{logo_tecnm_colima.png}
+        \end{flushright}
+    \end{minipage}
+
+    \vspace*{1.5cm}
+    
+    {\Large \textbf{TECNOLÓGICO NACIONAL DE MÉXICO}} \\
+    \vspace{0.5cm}
+    {\Large \textbf{INSTITUTO TECNOLÓGICO DE COLIMA}} \\
+    \vspace{0.5cm}
+    {\large \textbf{INGENIERÍA EN SISTEMAS COMPUTACIONALES}} \\
+    
+    \vspace{2cm}
+    
+    {\Large \textbf{Tema}} \\
+    \vspace{0.5cm}
+    {\Large Proyecto final Unidad 4} \\
+    {\Large Sistema experto Dr. Ebee} \\
+    
+    \vspace{2cm}
+    
+    {\Large \textbf{Materia}} \\
+    {\large Programación lógica y funcional} \\
+    
+    \vspace{1.5cm}
+    
+    {\Large \textbf{Alumnos}} \\
+    {\large Flores Ramírez Tulio Elias 22460285} \\
+    {\large Martínez Román Guillermo 22460305} \\
+    {\large Andrade Ruiz Gerardo Salvador 22460657} \\
+    {\large Amaro Zamora Kevin Eduardo 22460259} \\
+    
+    \vspace{1.5cm}
+    
+    {\Large \textbf{Maestro}} \\
+    {\large Alberto Velasco Verjan} \\
+    
+    \vfill
+    
+    {\large Villa de Álvarez, Colima \\ 23 de mayo de 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Descripción del Problema y Justificación del Sistema Experto}
+En el ámbito agrícola, los cultivos se ven expuestos constantemente a diversas plagas, enfermedades por hongos, bacterias, virus y deficiencias nutricionales. Identificar la afección correcta en etapas tempranas es un desafío significativo, ya que muchas patologías comparten síntomas visuales similares (por ejemplo, clorosis en las hojas). 
+
+El objetivo de \textbf{Doctor Ebee} es resolver este problema. \textbf{Podemos confirmar categóricamente que Doctor Ebee es un Sistema Experto} formal y completo, ya que cumple a la perfección con la arquitectura clásica definida por la Inteligencia Artificial, conformada por tres pilares indispensables:
+\begin{enumerate}
+    \item \textbf{Base de Conocimiento:} Representada mediante un conjunto masivo de hechos y reglas lógicas en Prolog (\texttt{reglas\_enfermedades.pl}) que codifican la experticia de un ingeniero agrónomo.
+    \item \textbf{Motor de Inferencia:} Impulsado por la resolución SLD y el encadenamiento hacia atrás (\textit{backward chaining}) intrínseco de Prolog, el cual es capaz de deducir conclusiones dinámicas a partir de premisas empíricas parciales.
+    \item \textbf{Interfaz de Usuario:} Un entorno interactivo (Frontend web) que permite a un usuario no experto (el agricultor) ser interrogado por el motor lógico y recibir el diagnóstico especializado.
+\end{enumerate}
+
+El sistema interactúa con el usuario a través de un proceso de diagnóstico guiado, formulando preguntas secuenciales sobre las anomalías visuales de la planta hasta inferir lógicamente las posibles enfermedades, brindando así soporte en la toma de decisiones agrícolas.
+
+\section{Cumplimiento de Requerimientos Globales y del Sistema}
+
+El sistema Doctor Ebee supera el alcance mínimo establecido por la rúbrica. Cuenta con una base de conocimiento de \textbf{100 enfermedades/plagas} (superando el mínimo de 8-10) y más de \textbf{150 síntomas} únicos (superando el mínimo de 12-15). Además, cumple con el requerimiento de relaciones "muchos a muchos", dado que múltiples síntomas (como hojas amarillas o manchas en hojas) se reutilizan a lo largo de docenas de enfermedades distintas.
+
+\subsection{Base de Conocimiento y Estructura}
+La base de conocimiento ha sido estructurada en SWI-Prolog (\texttt{reglas\_enfermedades.pl}) dividida ordenadamente en categorías (Hongos, Plagas, Bacterias, Deficiencias Nutricionales, etc.) e incluye abundantes comentarios explicativos en el código. Las relaciones están bien definidas mediante el uso de hechos dinámicos y reglas condicionales estandarizadas.
+
+\subsection{Lógica y Operadores Utilizados}
+Se implementaron de manera funcional todos los operadores lógicos requeridos:
+\begin{itemize}
+    \item \textbf{Conjunciones (AND):} Uso del operador \texttt{,} para requerir el cumplimiento simultáneo de síntomas dentro del cuerpo de la regla.
+    \item \textbf{Disyunción (OR):} Implementada en la regla del Oídio utilizando el operador \texttt{;}, permitiendo evaluar síntomas de forma opcional.
+    \item \textbf{Negación (NOT):} Implementada usando el operador \texttt{\textbackslash+} (negación por fallo en Prolog) en la regla de la Roya para descartar opciones no válidas.
+\end{itemize}
+
+\section{Análisis de Requerimientos Específicos}
+
+\subsection{Reglas con 3 condiciones (Conjunciones)}
+El sistema requiere que ciertas enfermedades cumplan con múltiples condiciones estrictas para evitar falsos positivos. Por ejemplo, la \texttt{falta\_de\_agua} requiere exactamente 3 síntomas obligatorios unidos por conjunciones lógicas:
+
+\begin{lstlisting}
+enfermedad(falta_de_agua) :- 
+    sintoma(hojas_amarillas), 
+    sintoma(tierra_seca), 
+    sintoma(hojas_caidas).
+\end{lstlisting}
+
+\subsection{Enfermedad con síntomas opcionales (Disyunción)}
+Para cumplir con el manejo de síntomas alternativos, se configuró el diagnóstico de \texttt{oidio}. Esta regla requiere un síntoma obligatorio y luego abre un paréntesis lógico que permite que cualquiera de los dos síntomas siguientes active el diagnóstico:
+
+\begin{lstlisting}
+enfermedad(oidio) :- 
+    sintoma(manchas_blancas_polvorientas), 
+    (sintoma(hojas_deformes) ; sintoma(tallos_con_polvo_blanco)).
+\end{lstlisting}
+
+\subsection{Negación en el Conocimiento}
+Se aplicó la negación lógica en la inferencia de la \texttt{roya}. Para que este diagnóstico sea completamente válido, la planta \textit{no debe} presentar manchas negras (que son propias de la antracnosis):
+
+\begin{lstlisting}
+enfermedad(roya) :- 
+    sintoma(manchas_naranjas_o_marrones_en_enves), 
+    sintoma(caida_prematura_de_hojas), 
+    \+ si(manchas_negras_en_hojas).
+\end{lstlisting}
+
+\subsection{Múltiples Diagnósticos Posibles}
+Para demostrar la capacidad de resolución de múltiples diagnósticos, se configuraron dos patologías (\texttt{clorosis\_ferrica} y \texttt{falta\_de\_magnesio}) para que respondan al mismo patrón visual inicial. Esto refleja un escenario agronómico estrictamente real, donde ambas deficiencias son visualmente indistinguibles a primera vista (amarilleamiento con nervaduras verdes):
+
+\begin{lstlisting}
+enfermedad(clorosis_ferrica) :- 
+    sintoma(hojas_amarillas_con_nervaduras_verdes).
+enfermedad(falta_de_magnesio) :- 
+    sintoma(hojas_amarillas_con_nervaduras_verdes).
+\end{lstlisting}
+
+Al consultar el motor, Prolog evalúa el árbol sin detenerse en el primer acierto. Si el usuario confirma este síntoma, el backend captura ambas afecciones y la interfaz gráfica las presenta simultáneamente en un carrusel.
+
+\section{Explicación de la Inferencia y Consultas}
+
+\subsection{Dinámica de Hechos}
+El sistema no posee los hechos (los síntomas de la planta analizada) codificados estáticamente. Para que funcione como un sistema experto interactivo, los hechos se construyen dinámicamente en la memoria RAM de la sesión utilizando aserciones:
+\begin{lstlisting}
+:- dynamic si/1.
+:- dynamic no/1.
+:- dynamic desconocido/1.
+:- dynamic pregunta_actual/1.
+\end{lstlisting}
+
+\subsection{El Motor de Inferencia (Resolución SLD)}
+La inferencia se realiza mediante \textbf{encadenamiento hacia atrás (backward chaining)}. Cuando el backend ejecuta la consulta \texttt{enfermedad(X)}, Prolog intenta unificar \texttt{X} buscando reglas de arriba hacia abajo. 
+
+Para satisfacer la cabeza de la regla, debe satisfacer su cuerpo. La lógica base del motor de inferencia es la siguiente:
+\begin{lstlisting}
+% 1. El síntoma es cierto si el usuario ya dijo que sí.
+sintoma(S) :- si(S), !.
+
+% 2. Falla si el usuario dijo que no o no lo sabe.
+sintoma(S) :- no(S), !, fail.
+sintoma(S) :- desconocido(S), !, fail.
+
+% 3. Si no ha sido preguntado, se aserta como la próxima 
+% pregunta y se fuerza el fallo de la evaluación actual.
+sintoma(S) :-
+    \+ pregunta_actual(_),
+    assertz(pregunta_actual(S)),
+    fail.
+\end{lstlisting}
+
+El mecanismo funciona así: si un síntoma no está en la memoria del usuario, Prolog lo registra en \texttt{pregunta\_actual} y suspende la búsqueda. La API de Python lo detecta y envía la pregunta a la web. Cuando el usuario responde, la respuesta (\texttt{si}, \texttt{no}, o \texttt{desconocido}) se inyecta mediante \texttt{assertz} y se repite la consulta. Gracias al árbol de resolución SLD, Prolog avanza descartando ramas o validándolas hasta alcanzar el final lógico.
+
+\subsubsection{Manejo de Incertidumbre: La importancia del 'No lo sé'}
+En la práctica agronómica, es muy común que un usuario no sepa distinguir o confirmar un síntoma específico (por ejemplo, dudar si una mancha es estrictamente 'vellosa' o 'polvorienta'). Para manejar esta incertidumbre sin bloquear el motor de inferencia, se integró el hecho dinámico \texttt{desconocido/1} (correspondiente al botón 'No lo sé').
+
+Lógicamente, Prolog interpreta esto como una instrucción de descarte seguro:
+\begin{lstlisting}
+sintoma(S) :- desconocido(S), !, fail.
+\end{lstlisting}
+
+El operador de corte lógico (\texttt{!}) seguido de la instrucción \texttt{fail} asegura que, si el usuario desconoce el síntoma, la rama actual (la patología que Prolog estaba intentando comprobar) se declare falsa y se cierre. A partir de esto, Prolog realiza un retroceso (\textit{backtracking}) y continúa evaluando la siguiente regla de enfermedad posible en la base de datos. Esto dota al sistema de \textbf{tolerancia a la incertidumbre}, impidiendo que el diagnóstico se congele por falta de información empírica.
+
+\subsection{Arquitectura del Sistema: Integración con Python y Next.js}
+Para transformar el motor lógico puro de Prolog en un producto de software accesible, moderno y escalable, Doctor Ebee se estructuró bajo una arquitectura distribuida en tres capas:
+
+\begin{itemize}
+    \item \textbf{Capa de Conocimiento (SWI-Prolog):} Contiene los hechos, las reglas y el árbol de deducción. Es el 'cerebro' lógico del proyecto.
+    \item \textbf{Capa de Lógica de Negocio / Backend (Python + FastAPI):} Actúa como puente de comunicación. Mediante la librería \texttt{PySWIP}, Python levanta el entorno de Prolog en memoria, orquesta las consultas lógicas y formatea los resultados en respuestas JSON estándar. Expone endpoints RESTful para permitir conexiones de clientes web o móviles.
+    \item \textbf{Capa de Presentación / Frontend (Next.js + React):} Es la interfaz visual con la que interactúa el usuario final. En lugar de una terminal de comandos (típica de Prolog), esta interfaz consume los endpoints de Python para mostrar a 'Doctor Ebee' de manera interactiva. Recibe las preguntas inferidas por Prolog, renderiza opciones de respuesta (Sí, No, No lo sé) de manera amigable, y al final muestra tarjetas visuales y carruseles con fotografías reales alojadas en la nube.
+\end{itemize}
+
+Esta arquitectura garantiza que el complejo razonamiento inductivo de Prolog permanezca seguro y veloz en el servidor, mientras que el agricultor disfruta de una aplicación web fluida. Esto cumple con el requerimiento de 'interacción básica con el usuario (preguntas o consultas guiadas)', pero elevándolo al estándar de la industria moderna de software.
+
+\subsection{Ejemplos de Consultas (Interacción API-Prolog)}
+
+A continuación, se ejemplifican las consultas útiles y funcionales que el backend en Python ejecuta para comunicarse con la base de datos experta de Prolog:
+
+\textbf{1. Limpieza de sesión:}
+\begin{lstlisting}[language=Python]
+list(prolog.query("limpiar"))
+\end{lstlisting}
+Limpia todos los hechos asertados para poder iniciar el diagnóstico de una nueva planta sin contaminación de memoria.
+
+\textbf{2. Inserción de un hecho (Respuesta del usuario):}
+\begin{lstlisting}[language=Python]
+list(prolog.query(f"assertz(si(manchas_blancas_polvorientas))"))
+\end{lstlisting}
+
+\textbf{3. Evaluación de diagnóstico (Resolución):}
+\begin{lstlisting}[language=Python]
+resultados = list(prolog.query("enfermedad(X)"))
+\end{lstlisting}
+Si las condiciones SLD se cumplen, retorna un array con las patologías. Si no se han cumplido porque faltan síntomas por averiguar, retorna una lista vacía y el código procede a extraer la pregunta en cola:
+
+\textbf{4. Extracción de la pregunta inferida:}
+\begin{lstlisting}[language=Python]
+pregunta = list(prolog.query("pregunta_actual(X)"))
+\end{lstlisting}
+
+\section{Conclusión}
+El módulo Doctor Ebee y su base de conocimiento en \texttt{reglas\_enfermedades.pl} cumplen y exceden de manera integral todos los requerimientos estipulados en la rúbrica. Constituye una aplicación demostrable, estructurada y robusta de la lógica simbólica, integrando Prolog con tecnologías web modernas para entregar un producto de software útil en el diagnóstico botánico interactivo.
+
+\end{document}

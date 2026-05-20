@@ -14,12 +14,14 @@ export default function LoginForm({
   onEmailBlur,
   onPasswordFocus,
   onPasswordBlur,
+  onShowPasswordChange,
   onType
 }: { 
   onEmailFocus?: () => void; 
   onEmailBlur?: () => void; 
   onPasswordFocus?: () => void;
   onPasswordBlur?: () => void;
+  onShowPasswordChange?: (show: boolean) => void;
   onType?: () => void;
 }) {
   const router = useRouter();
@@ -95,6 +97,7 @@ export default function LoginForm({
         onChange={handlePasswordChange}
         onFocus={onPasswordFocus}
         onBlur={onPasswordBlur}
+        onShowPasswordChange={onShowPasswordChange}
         required
       />
 

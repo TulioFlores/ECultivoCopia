@@ -8,9 +8,10 @@ interface AuthContainerProps {
   children: React.ReactNode;
   title?: string;
   subtitle?: string;
+  showMascot?: boolean;
 }
 
-export default function AuthContainer({ children, title, subtitle }: AuthContainerProps) {
+export default function AuthContainer({ children, title, subtitle, showMascot = true }: AuthContainerProps) {
   const [isSerious, setIsSerious] = useState(false);
   const [isSleeping, setIsSleeping] = useState(false);
 
@@ -74,18 +75,18 @@ export default function AuthContainer({ children, title, subtitle }: AuthContain
             </p>
           </div>
 
-          <motion.div 
-            className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/4 w-[120%] max-w-150 aspect-square"
-            style={{ x: bodyX, y: bodyY }}
-          >
-            <LottieBee 
-              className="w-full h-full" 
-              mouseX={springX} 
-              mouseY={springY}
-              isSerious={isSerious}
-              isSleeping={isSleeping}
-            />
-          </motion.div>
+          {showMascot ? (
+            <motion.div 
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/4 w-[120%] max-w-150 aspect-square"
+              style={{ x: bodyX, y: bodyY }}
+            >
+              <LottieBee 
+                className="w-full h-full" 
+                isSerious={isSerious}
+                isSleeping={isSleeping}
+              />
+            </motion.div>
+          ) : null}
         </div>
       </div>
     </div>

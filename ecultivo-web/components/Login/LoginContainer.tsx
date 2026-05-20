@@ -10,6 +10,7 @@ import LoginFooter from './LoginFooter';
 export default function LoginContainer() {
   const [isSerious, setIsSerious] = useState(false);
   const [isSleeping, setIsSleeping] = useState(false);
+  const [isPeeking, setIsPeeking] = useState(false);
 
   // High-performance motion values (outside React state loop)
   const mouseX = useMotionValue(0);
@@ -79,6 +80,7 @@ export default function LoginContainer() {
               onEmailBlur={() => setIsSerious(false)}
               onPasswordFocus={() => setIsSleeping(true)}
               onPasswordBlur={() => setIsSleeping(false)}
+              onShowPasswordChange={setIsPeeking}
               onType={handleTyping}
             />
             <LoginFooter />
@@ -97,7 +99,7 @@ export default function LoginContainer() {
           />
 
           {/* Info Text */}
-          <div className="relative z-10 text-left w-full mb-32">
+          <div className="absolute top-8 left-8 z-10 text-left w-full md:w-4/5">
             <h2 className="text-4xl lg:text-5xl font-bold text-content-main leading-tight mb-4">
               Aquí, las plantas encuentran su voz.
             </h2>
@@ -125,10 +127,9 @@ export default function LoginContainer() {
             >
               <LottieBee
                 className="w-full h-full"
-                mouseX={springX}
-                mouseY={springY}
                 isSerious={isSerious}
                 isSleeping={isSleeping}
+                isPeeking={isPeeking}
               />
             </motion.div>
           </motion.div>

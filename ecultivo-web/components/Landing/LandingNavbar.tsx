@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { stepsData } from "@/utils/data";
 
 // 1. Añadimos la interfaz para recibir props
@@ -14,6 +14,7 @@ interface NavbarProps {
 export default function Navbar({ forceLight = false }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isPastHero, setIsPastHero] = useState(false);
+  const [isInHero, setIsInHero] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -23,17 +24,54 @@ export default function Navbar({ forceLight = false }: NavbarProps) {
       // Si ya forzamos el modo claro, no necesitamos calcular el anclaje del Hero
       if (!forceLight && stepsData) {
         const pinDistance = stepsData.length * 800;
-        setIsPastHero(window.scrollY > (pinDistance + window.innerHeight - 80));
+        setIsPastHero(prev => prev || window.scrollY > (pinDistance + window.innerHeight - 80));
       }
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    // Además, observamos la sección "como-funciona" para activar el modo claro
+    let observer: IntersectionObserver | null = null;
+    let heroObserver: IntersectionObserver | null = null;
+    try {
+      const target = document.getElementById('como-funciona');
+      if (target && !forceLight) {
+        observer = new IntersectionObserver((entries) => {
+          const e = entries[0];
+          // Cuando la sección entra en el viewport, activamos el modo claro y lo mantenemos
+          if (e.isIntersecting) setIsPastHero(true);
+        }, { threshold: 0.2 });
+        observer.observe(target);
+      }
+    } catch (e) {
+      // ignore (SSR safety)
+    }
+    // Observamos también el Hero para saber si está visible y así respetar el diseño distinto del Hero
+    try {
+      const hero = document.getElementById('hero');
+      if (hero) {
+        heroObserver = new IntersectionObserver((entries) => {
+          const e = entries[0];
+          setIsInHero(e.isIntersecting);
+        }, { threshold: 0.2 });
+        heroObserver.observe(hero);
+      }
+    } catch (e) {}
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      try {
+        if (observer) observer.disconnect();
+        if (heroObserver) heroObserver.disconnect();
+      } catch (e) {}
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [forceLight]);
 
   // 2. CONDICIONAL CLAVE: Activa el modo claro si pasamos el Hero O si la prop forceLight es true
-  const isLightMode = forceLight || isPastHero;
+  // Si estamos en el Hero, forzamos el diseño oscuro/transparente; solo usamos modo claro
+  // si hemos pasado el Hero (isPastHero) y no estamos dentro del Hero (isInHero === false)
+  const isLightMode = forceLight || (isPastHero && !isInHero);
 
   // Clases condicionales usando isLightMode en lugar de isPastHero
   const headerBg = isLightMode
@@ -53,29 +91,31 @@ export default function Navbar({ forceLight = false }: NavbarProps) {
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-4 md:px-8 ${headerBg} py-1.5`}>
 
       {/* 1. MÓVIL (Y Tablet) */}
-      <div className={`flex items-center justify-between md:hidden px-4 ${isLightMode ? "py-1.5" : "py-2.5"} rounded-[100px] transition-all duration-300 ${pillBase}`}>
-        <button
-          className={`${textColor} p-1`}
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Alternar menú"
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+      <div className={`flex items-center md:hidden px-4 ${isLightMode ? "py-1.5" : "py-2.5"} rounded-[100px] transition-all duration-300 ${pillBase}`}>
+        <div className="flex-none">
+          <button
+            className={`${textColor} p-1`}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Alternar menú"
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
 
-        <Link href="/" className={`flex items-center gap-2 ${textColor}`}>
-          <Image
-            src="/logo_ecultivo_bw.svg"
-            alt="Logo ECultivo"
-            width={28}
-            height={28}
-            className={`transition-all duration-500 ${isLightMode ? "object-contain" : "brightness-0 invert"}`}
-          />
-          <span className="font-extrabold italic text-lg lg:text-xl tracking-tighter uppercase min-w-max">ECULTIVO</span>
-        </Link>
+        <div className="flex-1 flex justify-center items-center">
+          <Link href="/" className={`flex items-center gap-2 ${textColor}`}>
+            <Image
+              src={isLightMode ? "/logo_ecultivo.svg" : "/logo_ecultivo_bw.svg"}
+              alt="Logo ECultivo"
+              width={28}
+              height={28}
+              className={`transition-all duration-500 ${isLightMode ? "object-contain" : "brightness-0 invert"}`}
+            />
+            <span className="font-extrabold text-lg tracking-tighter uppercase">ECULTIVO</span>
+          </Link>
+        </div>
 
-        <button className={`${textColor} p-1`} aria-label="Cambiar idioma">
-          <Globe size={24} />
-        </button>
+        <div className="flex-none w-10" />
       </div>
 
       {/* 2. ESCRITORIO */}
@@ -115,10 +155,6 @@ export default function Navbar({ forceLight = false }: NavbarProps) {
 
         {/* IDIOMA */}
         <div className="flex-1 flex justify-end">
-          <button className={`flex items-center gap-2 px-6 py-1.5 rounded-[100px] transition-all duration-300 ${textColor} ${hoverBg} ${pillBase}`}>
-            <Globe size={18} />
-            <span className={`${fontWeight} text-[13px] tracking-widest`}>ES</span>
-          </button>
         </div>
 
       </div>

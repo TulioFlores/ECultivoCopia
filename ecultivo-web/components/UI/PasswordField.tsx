@@ -6,10 +6,19 @@ import { Eye, EyeOff } from 'lucide-react';
 interface PasswordFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: string;
   error?: string;
+  onShowPasswordChange?: (show: boolean) => void;
 }
 
-export function PasswordField({ label, id, error, className = '', ...props }: PasswordFieldProps) {
+export function PasswordField({ label, id, error, onShowPasswordChange, className = '', ...props }: PasswordFieldProps) {
   const [showPassword, setShowPassword] = useState(false);
+
+  const togglePassword = () => {
+    const nextVal = !showPassword;
+    setShowPassword(nextVal);
+    if (onShowPasswordChange) {
+      onShowPasswordChange(nextVal);
+    }
+  };
 
   return (
     <div className="space-y-2">
@@ -25,7 +34,7 @@ export function PasswordField({ label, id, error, className = '', ...props }: Pa
         />
         <button
           type="button"
-          onClick={() => setShowPassword(!showPassword)}
+          onClick={togglePassword}
           className="absolute right-4 top-1/2 -translate-y-1/2 text-content-muted transition-colors hover:text-content-main"
           aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
         >
