@@ -13,13 +13,47 @@ interface Notification {
   title: string;
   description: string;
   timestamp: string;
+  createdAt: number;
   isRead: boolean;
+}
+
+const PAGE_SIZE = 10;
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+interface BackendNotification {
+  id: string;
+  tipo: NotificationType;
+  severidad: "critica" | "media" | "baja" | string;
+  titulo: string;
+  mensaje: string;
+  fecha_hora: string;
+  leido: boolean;
+}
+
+interface BackendNotificationsResponse {
+  datos?: BackendNotification[];
+}
+
+interface DeviceSummary {
+  id: string;
+}
+
+interface DevicesResponse {
+  datos?: DeviceSummary[];
+}
+
+interface SocketNotificationPayload {
+  id?: string;
+  title?: string;
+  message: string;
+  type?: string;
 }
 
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [activeFilter, setActiveFilter] = useState("todas");
-  const [userId, setUserId] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [filterNow, setFilterNow] = useState(0);
 
   // 1. Obtener notificaciones persistentes de la BD
   useEffect(() => {
@@ -28,13 +62,13 @@ export default function NotificationsPage() {
         const response = await fetch('/api/notificaciones', { 
           credentials: 'include' 
         });
-        const json = await response.json();
+        const json = await response.json() as BackendNotificationsResponse;
         
         if (response.ok && json.datos) {
           // Mapeamos el formato de la BD al formato que espera el componente
-          const mapped = json.datos.map((n: any) => ({
+          const mapped = json.datos.map((n) => ({
             id: n.id,
-            type: n.tipo as any,
+            type: n.tipo,
             severity: n.severidad === 'critica' ? 'critico' : (n.severidad === 'media' ? 'advertencia' : (n.severidad === 'baja' && n.mensaje.includes('óptimo') ? 'normal' : 'informacion')),
             title: n.titulo,
             description: n.mensaje,
@@ -44,9 +78,11 @@ export default function NotificationsPage() {
               hour: '2-digit',
               minute: '2-digit'
             }),
+            createdAt: new Date(n.fecha_hora).getTime(),
             isRead: n.leido
           }));
           setNotifications(mapped);
+          setFilterNow(Date.now());
         }
       } catch (err) {
         console.error("Error cargando notificaciones persistentes:", err);
@@ -59,14 +95,14 @@ export default function NotificationsPage() {
     const fetchDevicesAndJoin = async () => {
       try {
         const response = await fetch(`/api/dispositivos`);
-        const json = await response.json();
+        const json = await response.json() as DevicesResponse;
         if (response.ok && json.datos) {
           const socket = getSocket();
-          json.datos.forEach((device: any) => {
+          json.datos.forEach((device) => {
             socket.emit('join-device', device.id);
           });
         }
-      } catch (err) {}
+      } catch {}
     };
     fetchDevicesAndJoin();
   }, []);
@@ -75,20 +111,24 @@ export default function NotificationsPage() {
   useEffect(() => {
     const socket = getSocket();
 
-    const handleNotification = (data: any) => {
+    const handleNotification = (data: SocketNotificationPayload) => {
       console.log("🔔 Notificación en tiempo real:", data);
       
+      const title = data.title || "Nueva Alerta";
+
       const newNotif: Notification = {
         id: data.id || `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
-        type: data.title.includes('IA') ? 'ia' : (data.type === 'error' ? 'riego' : 'sistema'),
+        type: title.includes('IA') ? 'ia' : (data.type === 'error' ? 'riego' : 'sistema'),
         severity: data.type === 'error' ? 'critico' : (data.type === 'warning' ? 'advertencia' : (data.type === 'success' ? 'normal' : 'informacion')),
-        title: data.title || "Nueva Alerta",
+        title,
         description: data.message,
         timestamp: "Ahora mismo",
+        createdAt: Date.now(),
         isRead: false
       };
 
       setNotifications(prev => [newNotif, ...prev]);
+      setFilterNow(Date.now());
     };
 
     socket.on('notification', handleNotification);
@@ -131,15 +171,29 @@ export default function NotificationsPage() {
 
   const handleFilterChange = (filter: string) => {
     setActiveFilter(filter);
+    setCurrentPage(1);
   };
 
-  const filteredNotifications = notifications.filter((notif) => {
+  const recentNotifications = notifications.filter((notif) => {
+    if (!Number.isFinite(notif.createdAt)) return true;
+    if (!filterNow) return true;
+    return filterNow - notif.createdAt <= SEVEN_DAYS_MS;
+  });
+
+  const filteredNotifications = recentNotifications.filter((notif) => {
     if (activeFilter === "todas") return true;
     if (activeFilter === "criticos") return notif.severity === "critico";
     if (activeFilter === "advertencias") return notif.severity === "advertencia";
     if (activeFilter === "informacion") return notif.severity === "informacion" || notif.severity === "exito";
     return true;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredNotifications.length / PAGE_SIZE));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const paginatedNotifications = filteredNotifications.slice(
+    (safeCurrentPage - 1) * PAGE_SIZE,
+    safeCurrentPage * PAGE_SIZE
+  );
 
   return (
     <div style={{ backgroundColor: "var(--color-bg-main)" }} className="min-h-screen">
@@ -154,6 +208,9 @@ export default function NotificationsPage() {
               </h1>
               <p style={{ color: "var(--color-content-muted)" }}>
                 {unreadCount} notificacion{unreadCount !== 1 ? "es" : ""} sin leer
+              </p>
+              <p className="text-sm mt-1" style={{ color: "var(--color-content-muted)" }}>
+                Mostrando notificaciones de los ultimos 7 dias
               </p>
             </div>
             {unreadCount > 0 && (
@@ -171,8 +228,8 @@ export default function NotificationsPage() {
         <NotificationFilters activeFilter={activeFilter} onFilterChange={handleFilterChange} unreadCount={unreadCount} />
 
         <div className="mt-6 space-y-4">
-          {filteredNotifications.length > 0 ? (
-            filteredNotifications.map((notification) => (
+          {paginatedNotifications.length > 0 ? (
+            paginatedNotifications.map((notification) => (
               <NotificationCard
                 key={notification.id}
                 {...notification}
@@ -189,6 +246,40 @@ export default function NotificationsPage() {
             </div>
           )}
         </div>
+
+        {filteredNotifications.length > PAGE_SIZE && (
+          <div className="mt-8 flex items-center justify-between gap-4">
+            <button
+              onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+              disabled={safeCurrentPage === 1}
+              className="px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed"
+              style={{
+                backgroundColor: "var(--color-surface)",
+                color: "var(--color-content-main)",
+                border: "1px solid var(--color-outline-subtle)"
+              }}
+            >
+              Anterior
+            </button>
+
+            <span className="text-sm" style={{ color: "var(--color-content-muted)" }}>
+              Pagina {safeCurrentPage} de {totalPages}
+            </span>
+
+            <button
+              onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+              disabled={safeCurrentPage === totalPages}
+              className="px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed"
+              style={{
+                backgroundColor: "var(--color-surface)",
+                color: "var(--color-content-main)",
+                border: "1px solid var(--color-outline-subtle)"
+              }}
+            >
+              Siguiente
+            </button>
+          </div>
+        )}
       </main>
     </div>
   );
