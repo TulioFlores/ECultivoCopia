@@ -49,6 +49,20 @@ interface SocketNotificationPayload {
   type?: string;
 }
 
+const mapSeverity = (severidad: BackendNotification["severidad"], mensaje: string): NotificationSeverity => {
+  if (severidad === 'critica') return 'critico';
+  if (severidad === 'media') return 'advertencia';
+  if (severidad === 'baja' && mensaje.toLowerCase().includes('ptimo')) return 'normal';
+  return 'informacion';
+};
+
+const mapSocketSeverity = (type?: string): NotificationSeverity => {
+  if (type === 'error') return 'critico';
+  if (type === 'warning') return 'advertencia';
+  if (type === 'success') return 'normal';
+  return 'informacion';
+};
+
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [activeFilter, setActiveFilter] = useState("todas");
@@ -66,10 +80,10 @@ export default function NotificationsPage() {
         
         if (response.ok && json.datos) {
           // Mapeamos el formato de la BD al formato que espera el componente
-          const mapped = json.datos.map((n) => ({
+          const mapped: Notification[] = json.datos.map((n) => ({
             id: n.id,
             type: n.tipo,
-            severity: n.severidad === 'critica' ? 'critico' : (n.severidad === 'media' ? 'advertencia' : (n.severidad === 'baja' && n.mensaje.includes('óptimo') ? 'normal' : 'informacion')),
+            severity: mapSeverity(n.severidad, n.mensaje),
             title: n.titulo,
             description: n.mensaje,
             timestamp: new Date(n.fecha_hora).toLocaleString('es-MX', {
@@ -119,7 +133,7 @@ export default function NotificationsPage() {
       const newNotif: Notification = {
         id: data.id || `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
         type: title.includes('IA') ? 'ia' : (data.type === 'error' ? 'riego' : 'sistema'),
-        severity: data.type === 'error' ? 'critico' : (data.type === 'warning' ? 'advertencia' : (data.type === 'success' ? 'normal' : 'informacion')),
+        severity: mapSocketSeverity(data.type),
         title,
         description: data.message,
         timestamp: "Ahora mismo",
