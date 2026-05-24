@@ -122,8 +122,8 @@ export const SalinidadCard = ({
         <LineChart
           data={chartData}
           color={chartColor}
-          maxValue={3000}
-          stepValue={500}
+          maxValue={10}
+          stepValue={2}
           suffix=" ppm"
         />
       </div>
