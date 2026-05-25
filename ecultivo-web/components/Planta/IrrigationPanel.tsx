@@ -1,11 +1,34 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Droplets, Beaker, Power, PowerOff, Loader2 } from 'lucide-react';
+import { Droplets, Beaker, Power, PowerOff, Loader2, type LucideIcon } from 'lucide-react';
 
 interface IrrigationPanelProps {
   dispositivoId: string;
 }
+
+type ControlResponse = {
+  mensaje?: string;
+};
+
+type PumpControlProps = {
+  label: string;
+  onAction: string;
+  offAction: string;
+  icon: LucideIcon;
+};
+
+const readControlResponse = async (response: Response): Promise<ControlResponse | null> => {
+  const text = await response.text();
+
+  if (!text) return null;
+
+  try {
+    return JSON.parse(text) as ControlResponse;
+  } catch {
+    return response.ok ? null : { mensaje: text };
+  }
+};
 
 export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
@@ -21,20 +44,20 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
         })
       });
 
-      const data = await response.json();
+      const data = await readControlResponse(response);
       if (!response.ok) {
-        throw new Error(data.mensaje || 'Error al enviar comando');
+        throw new Error(data?.mensaje || 'Error al enviar comando');
       }
 
-    } catch (error: any) {
+    } catch (error) {
       console.error("Error controlando bomba:", error);
-      alert(error.message || 'No se pudo establecer conexión con el servidor');
+      alert(error instanceof Error ? error.message : 'No se pudo establecer conexión con el servidor');
     } finally {
       setLoadingAction(null);
     }
   };
 
-  const PumpControl = ({ label, onAction, offAction, icon: Icon }: any) => (
+  const PumpControl = ({ label, onAction, offAction, icon: Icon }: PumpControlProps) => (
     <div className="bg-surface-hover p-4 rounded-xl border border-outline-subtle flex flex-col gap-3 transition-colors">
       <div className="flex items-center gap-2 text-content-main font-semibold text-sm">
         <Icon size={16} className="text-brand-main" />
