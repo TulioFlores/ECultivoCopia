@@ -3340,3 +3340,9 @@
 1779664176: New client connected from 172.18.0.5:46418 as mqttjs_ca469006 (p4, c1, k60).
 1779664184: New connection from 172.18.0.4:49767 on port 1883.
 1779664184: New client connected from 172.18.0.4:49767 as auto-D8FD9F23-F500-92E6-3200-20A09994D33D (p4, c1, k60).
+1779665964: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1779667764: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1779667830: Client mqttjs_ca469006 [172.18.0.5:46418] disconnected: connection closed by client.
+1779667833: Client auto-D8FD9F23-F500-92E6-3200-20A09994D33D [172.18.0.4:49767] disconnected: connection closed by client.
+1779667836: mosquitto version 2.1.2 terminating
+1779667836: Saving in-memory database to /mosquitto/data//mosquitto.db.

@@ -7,11 +7,10 @@ import LoginHeader from './LoginHeader';
 import LoginForm from './LoginForm';
 import LoginFooter from './LoginFooter';
 
-export default function LoginContainer() {
-  const [isSerious, setIsSerious] = useState(false);
-  const [isSleeping, setIsSleeping] = useState(false);
-  const [isPeeking, setIsPeeking] = useState(false);
+type ActiveField = 'email' | 'password' | null;
+type BeeMode = 'normal' | 'serious' | 'sleeping' | 'peeking';
 
+export default function LoginContainer() {
   // High-performance motion values (outside React state loop)
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -27,6 +26,54 @@ export default function LoginContainer() {
 
   const [isTyping, setIsTyping] = useState(false);
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const blurTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const activeFieldRef = useRef<ActiveField>(null);
+  const isPeekingRef = useRef(false);
+
+  const setBeeMode = (mode: BeeMode) => {
+    window.dispatchEvent(new CustomEvent('bee-mode-change', { detail: { mode } }));
+  };
+
+  const focusField = (field: ActiveField) => {
+    if (blurTimeoutRef.current) clearTimeout(blurTimeoutRef.current);
+    activeFieldRef.current = field;
+
+    if (field === 'email') {
+      isPeekingRef.current = false;
+      setBeeMode('serious');
+      return;
+    }
+
+    if (field === 'password') {
+      setBeeMode(isPeekingRef.current ? 'peeking' : 'sleeping');
+      return;
+    }
+
+    isPeekingRef.current = false;
+    setBeeMode('normal');
+  };
+
+  const blurField = () => {
+    if (blurTimeoutRef.current) clearTimeout(blurTimeoutRef.current);
+    blurTimeoutRef.current = setTimeout(() => {
+      const focusedId = document.activeElement?.id;
+      if (focusedId === 'email' || focusedId === 'password') {
+        focusField(focusedId);
+        return;
+      }
+
+      activeFieldRef.current = null;
+      isPeekingRef.current = false;
+      setBeeMode('normal');
+    }, 0);
+  };
+
+  const handleShowPasswordChange = (show: boolean) => {
+    isPeekingRef.current = show;
+    if (activeFieldRef.current === 'password') {
+      setBeeMode(show ? 'peeking' : 'sleeping');
+    }
+  };
 
   const handleTyping = () => {
     setIsTyping(true);
@@ -49,6 +96,7 @@ export default function LoginContainer() {
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+      if (blurTimeoutRef.current) clearTimeout(blurTimeoutRef.current);
     };
   }, [mouseX, mouseY]);
 
@@ -76,11 +124,11 @@ export default function LoginContainer() {
           <div className="w-full max-w-sm mx-auto">
             <LoginHeader />
             <LoginForm
-              onEmailFocus={() => setIsSerious(true)}
-              onEmailBlur={() => setIsSerious(false)}
-              onPasswordFocus={() => setIsSleeping(true)}
-              onPasswordBlur={() => setIsSleeping(false)}
-              onShowPasswordChange={setIsPeeking}
+              onEmailFocus={() => focusField('email')}
+              onEmailBlur={blurField}
+              onPasswordFocus={() => focusField('password')}
+              onPasswordBlur={blurField}
+              onShowPasswordChange={handleShowPasswordChange}
               onType={handleTyping}
             />
             <LoginFooter />
@@ -127,9 +175,6 @@ export default function LoginContainer() {
             >
               <LottieBee
                 className="w-full h-full"
-                isSerious={isSerious}
-                isSleeping={isSleeping}
-                isPeeking={isPeeking}
               />
             </motion.div>
           </motion.div>

@@ -34,6 +34,7 @@ export function PasswordField({ label, id, error, onShowPasswordChange, classNam
         />
         <button
           type="button"
+          onMouseDown={(event) => event.preventDefault()}
           onClick={togglePassword}
           className="absolute right-4 top-1/2 -translate-y-1/2 text-content-muted transition-colors hover:text-content-main"
           aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
