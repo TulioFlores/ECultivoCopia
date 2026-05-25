@@ -8,17 +8,16 @@ import { Button } from '../UI/Button';
 import { Alert } from '../UI/Alert';
 import Link from 'next/link';
 
-
-export default function LoginForm({ 
-  onEmailFocus, 
+export default function LoginForm({
+  onEmailFocus,
   onEmailBlur,
   onPasswordFocus,
   onPasswordBlur,
   onShowPasswordChange,
-  onType
-}: { 
-  onEmailFocus?: () => void; 
-  onEmailBlur?: () => void; 
+  onType,
+}: {
+  onEmailFocus?: () => void;
+  onEmailBlur?: () => void;
   onPasswordFocus?: () => void;
   onPasswordBlur?: () => void;
   onShowPasswordChange?: (show: boolean) => void;
@@ -36,7 +35,7 @@ export default function LoginForm({
     setError('');
 
     try {
-      const response = await fetch(`/api/auth/login`, {
+      const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -46,18 +45,17 @@ export default function LoginForm({
       const data = await response.json();
 
       if (!response.ok) {
-        // Si es un error del servidor (500), mostramos un mensaje genérico
         if (response.status === 500) {
           throw new Error('Lo sentimos, hubo un problema en el servidor. Inténtalo más tarde.');
         }
-        // Para errores 400, 401, etc., usamos el mensaje que viene del backend
+
         throw new Error(data.mensaje || 'Error al iniciar sesión');
       }
 
       localStorage.setItem('user', JSON.stringify(data.user));
       router.push('/home');
-    } catch (err: any) {
-      setError(err.message || 'Hubo un error de conexión');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Hubo un error de conexión');
     } finally {
       setIsLoading(false);
     }
@@ -101,18 +99,7 @@ export default function LoginForm({
         required
       />
 
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <input
-            id="remember"
-            type="checkbox"
-            className="w-4 h-4 rounded cursor-pointer border-outline-strong"
-            style={{ accentColor: 'var(--theme-primary)' }}
-          />
-          <label htmlFor="remember" className="text-sm text-content-main cursor-pointer">
-            Recuérdame
-          </label>
-        </div>
+      <div className="flex items-center justify-end">
         <Link href="/forgot-password" className="text-sm link-brand">
           ¿Olvidaste tu contraseña?
         </Link>
