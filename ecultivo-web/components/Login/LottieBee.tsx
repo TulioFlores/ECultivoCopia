@@ -10,6 +10,12 @@ type BeeMode = 'normal' | 'serious' | 'sleeping' | 'peeking' | 'sleepingThenPeek
 type LottieAnimation = {
   frameRate?: number;
   loop: boolean;
+  renderer?: {
+    elements?: Array<{
+      data?: { nm?: string };
+      layerElement?: SVGGElement;
+    }>;
+  };
   destroy: () => void;
   goToAndStop: (frame: number, isFrame?: boolean) => void;
   pause: () => void;
@@ -20,19 +26,15 @@ type LottieAnimation = {
   removeEventListener: (eventName: string, callback: () => void) => void;
 };
 
-declare global {
-  interface Window {
-    lottie?: {
-      loadAnimation: (options: {
-        container: HTMLElement;
-        renderer: 'svg';
-        loop: boolean;
-        autoplay: boolean;
-        path: string;
-      }) => LottieAnimation;
-    };
-  }
-}
+type LottieApi = {
+  loadAnimation: (options: {
+    container: HTMLElement;
+    renderer: 'svg';
+    loop: boolean;
+    autoplay: boolean;
+    path: string;
+  }) => LottieAnimation;
+};
 
 const SEGMENTS = {
   NORMAL_LOOP: [0, 40],
@@ -50,6 +52,11 @@ function LottieBee({ className }: LottieBeeProps) {
   const modeRef = useRef<BeeMode>('normal');
   const requestedModeRef = useRef<BeeMode>('normal');
   const frameRequestRef = useRef<number | null>(null);
+  const pupilFrameRequestRef = useRef<number | null>(null);
+  const pupilsLayerRef = useRef<SVGGElement | null>(null);
+  const pupilsBaseTransformRef = useRef('');
+  const pupilOffsetRef = useRef({ x: 0, y: 0 });
+  const targetPupilOffsetRef = useRef({ x: 0, y: 0 });
   const transitionTokenRef = useRef(0);
   const isLoadedRef = useRef(false);
 
@@ -58,6 +65,78 @@ function LottieBee({ className }: LottieBeeProps) {
       window.cancelAnimationFrame(frameRequestRef.current);
       frameRequestRef.current = null;
     }
+  };
+
+  const cancelPupilAnimation = () => {
+    if (pupilFrameRequestRef.current !== null) {
+      window.cancelAnimationFrame(pupilFrameRequestRef.current);
+      pupilFrameRequestRef.current = null;
+    }
+  };
+
+  const applyPupilTransform = () => {
+    const pupilsLayer = pupilsLayerRef.current;
+    if (!pupilsLayer) return;
+
+    const { x, y } = pupilOffsetRef.current;
+    const baseTransform = pupilsBaseTransformRef.current;
+    pupilsLayer.setAttribute('transform', `${baseTransform} translate(${x.toFixed(2)} ${y.toFixed(2)})`.trim());
+  };
+
+  const animatePupils = () => {
+    const current = pupilOffsetRef.current;
+    const target = targetPupilOffsetRef.current;
+
+    current.x += (target.x - current.x) * 0.18;
+    current.y += (target.y - current.y) * 0.18;
+    applyPupilTransform();
+
+    if (Math.abs(target.x - current.x) > 0.05 || Math.abs(target.y - current.y) > 0.05) {
+      pupilFrameRequestRef.current = window.requestAnimationFrame(animatePupils);
+      return;
+    }
+
+    current.x = target.x;
+    current.y = target.y;
+    applyPupilTransform();
+    pupilFrameRequestRef.current = null;
+  };
+
+  const setPupilTarget = (x: number, y: number) => {
+    targetPupilOffsetRef.current = { x, y };
+    if (pupilFrameRequestRef.current === null) {
+      pupilFrameRequestRef.current = window.requestAnimationFrame(animatePupils);
+    }
+  };
+
+  const setupPupilTracking = () => {
+    const pupilsLayer = animRef.current?.renderer?.elements?.find((element) => element.data?.nm === 'pupilas')?.layerElement;
+    if (!pupilsLayer || !lottieRef.current) return;
+
+    pupilsLayerRef.current = pupilsLayer;
+    pupilsBaseTransformRef.current = pupilsLayer.getAttribute('transform') || '';
+
+    const handleMouseMove = (event: MouseEvent) => {
+      const rect = lottieRef.current?.getBoundingClientRect();
+      if (!rect) return;
+
+      const normalizedX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      const normalizedY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      const clampedX = Math.max(-1, Math.min(1, normalizedX));
+      const clampedY = Math.max(-1, Math.min(1, normalizedY));
+
+      setPupilTarget(clampedX * 16, clampedY * 13);
+    };
+
+    const handleMouseLeave = () => setPupilTarget(0, 0);
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseleave', handleMouseLeave);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseleave', handleMouseLeave);
+    };
   };
 
   const stopAt = (frame: number) => {
@@ -212,9 +291,10 @@ function LottieBee({ className }: LottieBeeProps) {
   };
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.lottie || !lottieRef.current) return;
+    const lottie = (window as Window & { lottie?: LottieApi }).lottie;
+    if (typeof window === 'undefined' || !lottie || !lottieRef.current) return;
 
-    const anim = window.lottie.loadAnimation({
+    const anim = lottie.loadAnimation({
       container: lottieRef.current,
       renderer: 'svg',
       loop: true,
@@ -223,11 +303,13 @@ function LottieBee({ className }: LottieBeeProps) {
     });
 
     animRef.current = anim;
+    let cleanupPupilTracking: (() => void) | undefined;
 
     const onLoaded = () => {
       isLoadedRef.current = true;
       modeRef.current = 'normal';
       playLoop(SEGMENTS.NORMAL_LOOP);
+      cleanupPupilTracking = setupPupilTracking();
       applyMode(requestedModeRef.current);
     };
 
@@ -243,6 +325,8 @@ function LottieBee({ className }: LottieBeeProps) {
       isLoadedRef.current = false;
       transitionTokenRef.current += 1;
       cancelFrameAnimation();
+      cancelPupilAnimation();
+      cleanupPupilTracking?.();
       window.removeEventListener('bee-mode-change', onModeChange);
       anim.removeEventListener('DOMLoaded', onLoaded);
       anim.destroy();

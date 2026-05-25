@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import LottieBee from './LottieBee';
 
@@ -12,9 +12,6 @@ interface AuthContainerProps {
 }
 
 export default function AuthContainer({ children, title, subtitle, showMascot = true }: AuthContainerProps) {
-  const [isSerious, setIsSerious] = useState(false);
-  const [isSleeping, setIsSleeping] = useState(false);
-
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -80,11 +77,7 @@ export default function AuthContainer({ children, title, subtitle, showMascot = 
               className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/4 w-[120%] max-w-150 aspect-square"
               style={{ x: bodyX, y: bodyY }}
             >
-              <LottieBee 
-                className="w-full h-full" 
-                isSerious={isSerious}
-                isSleeping={isSleeping}
-              />
+              <LottieBee className="w-full h-full" />
             </motion.div>
           ) : null}
         </div>
