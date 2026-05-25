@@ -8,7 +8,7 @@ import LoginForm from './LoginForm';
 import LoginFooter from './LoginFooter';
 
 type ActiveField = 'email' | 'password' | null;
-type BeeMode = 'normal' | 'serious' | 'sleeping' | 'peeking';
+type BeeMode = 'normal' | 'serious' | 'sleeping' | 'peeking' | 'sleepingThenPeeking';
 
 export default function LoginContainer() {
   // High-performance motion values (outside React state loop)
@@ -39,17 +39,15 @@ export default function LoginContainer() {
     activeFieldRef.current = field;
 
     if (field === 'email') {
-      isPeekingRef.current = false;
       setBeeMode('serious');
       return;
     }
 
     if (field === 'password') {
-      setBeeMode(isPeekingRef.current ? 'peeking' : 'sleeping');
+      setBeeMode(isPeekingRef.current ? 'sleepingThenPeeking' : 'sleeping');
       return;
     }
 
-    isPeekingRef.current = false;
     setBeeMode('normal');
   };
 
@@ -63,7 +61,6 @@ export default function LoginContainer() {
       }
 
       activeFieldRef.current = null;
-      isPeekingRef.current = false;
       setBeeMode('normal');
     }, 0);
   };

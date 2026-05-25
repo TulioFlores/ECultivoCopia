@@ -6,7 +6,7 @@ interface LottieBeeProps {
   className?: string;
 }
 
-type BeeMode = 'normal' | 'serious' | 'sleeping' | 'peeking';
+type BeeMode = 'normal' | 'serious' | 'sleeping' | 'peeking' | 'sleepingThenPeeking';
 type LottieAnimation = {
   frameRate?: number;
   loop: boolean;
@@ -129,7 +129,7 @@ function LottieBee({ className }: LottieBeeProps) {
       return;
     }
 
-    if (currentMode === targetMode) return;
+    if (currentMode === targetMode && targetMode !== 'sleepingThenPeeking') return;
 
     if (targetMode === 'normal') {
       modeRef.current = 'normal';
@@ -178,6 +178,21 @@ function LottieBee({ className }: LottieBeeProps) {
       modeRef.current = 'peeking';
       animateFrames(SEGMENTS.SLEEPING_TO_PEEKING[0], SEGMENTS.SLEEPING_TO_PEEKING[1], () => {
         if (requestedModeRef.current === 'peeking') stopAt(SEGMENTS.SLEEPING_TO_PEEKING[1]);
+      });
+      return;
+    }
+
+    if (targetMode === 'sleepingThenPeeking') {
+      modeRef.current = 'sleepingThenPeeking';
+      animateFrames(SEGMENTS.SERIOUS_TO_SLEEPING[0], SEGMENTS.SERIOUS_TO_SLEEPING[1], () => {
+        if (requestedModeRef.current !== 'sleepingThenPeeking') return;
+        animateFrames(SEGMENTS.SLEEPING_TO_PEEKING[0], SEGMENTS.SLEEPING_TO_PEEKING[1], () => {
+          if (requestedModeRef.current === 'sleepingThenPeeking') {
+            modeRef.current = 'peeking';
+            requestedModeRef.current = 'peeking';
+            stopAt(SEGMENTS.SLEEPING_TO_PEEKING[1]);
+          }
+        });
       });
       return;
     }
