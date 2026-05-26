@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import ProfileHeader from './ProfileHeader';
 import UserInfo from './UserInfo';
 import SecuritySection from './SecuritySection';
-import PreferencesSection from './PreferencesSection';
+import DeviceIntervalControl from './DeviceIntervalControl';
 
 interface UserData {
   id: number;
@@ -13,6 +13,9 @@ interface UserData {
   apellido_materno: string;
   email: string;
 }
+
+const getErrorMessage = (error: unknown) =>
+  error instanceof Error ? error.message : 'Error al recuperar el perfil';
 
 export default function ProfileContainer() {
   const [user, setUser] = useState<UserData | null>(null);
@@ -39,8 +42,8 @@ export default function ProfileContainer() {
       } else {
         throw new Error(result.mensaje || result.message || 'Error al recuperar el perfil');
       }
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(getErrorMessage(err));
       console.error('Error fetching profile:', err);
     } finally {
       setLoading(false);
@@ -78,6 +81,7 @@ export default function ProfileContainer() {
 
         <div className="space-y-8">
           <UserInfo user={user} onUpdate={handleUpdate} />
+          <DeviceIntervalControl />
           <SecuritySection />
           {/* <PreferencesSection /> */}
         </div>

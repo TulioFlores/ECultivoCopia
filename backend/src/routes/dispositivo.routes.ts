@@ -7,6 +7,7 @@ import {
   controlarLed, 
   actualizarImagenDispositivo, 
   controlarDispositivoBridge,
+  configurarIntervaloDispositivo,
   eliminarDispositivo 
 } from '../controllers/dispositivo.controller.js';
 import { authMiddleware } from '../middlewares/auth.middleware.js';
@@ -24,6 +25,7 @@ router.get('/:id', authMiddleware, obtenerDetallesDispositivo);
 // Endpoints de Control Remoto
 router.post('/bomba', activarBomba);
 router.post('/led', controlarLed);
+router.post('/intervalo', authMiddleware, configurarIntervaloDispositivo);
 router.post('/:id/control', authMiddleware, controlarDispositivoBridge);
 
 // Endpoint: POST /api/dispositivos (Registro con imagen)

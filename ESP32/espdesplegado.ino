@@ -44,10 +44,94 @@ void cargarCredenciales() {
 // ─── CONFIGURACIÓN MQTT ESTÁTICO ─────────────────────────────────────────────
 const char* MQTT_HOST = "206.81.15.229";  // ← IP del broker desplegado
 const uint16_t MQTT_PORT = 1883;
+const unsigned long INTERVALO_DEFAULT_MS = 15UL * 60UL * 1000UL;
+const unsigned long INTERVALO_MIN_MS = 5UL * 1000UL;
+const unsigned long INTERVALO_MAX_MS = 24UL * 60UL * 60UL * 1000UL;
+
+unsigned long intervalo = INTERVALO_DEFAULT_MS;
+unsigned long tiempoAnterior = 0;
 
 void configurarMQTT() {
   Serial.println("Configurando Broker MQTT en: " + String(MQTT_HOST) + ":" + String(MQTT_PORT));
   client.setServer(MQTT_HOST, MQTT_PORT);
+}
+
+void cargarConfiguracion() {
+  preferences.begin("config", true);
+  intervalo = preferences.getULong("intervalo", INTERVALO_DEFAULT_MS);
+  preferences.end();
+
+  if (intervalo < INTERVALO_MIN_MS || intervalo > INTERVALO_MAX_MS) {
+    intervalo = INTERVALO_DEFAULT_MS;
+  }
+
+  Serial.println("Intervalo de envio cargado: " + String(intervalo) + " ms");
+}
+
+void guardarIntervalo(unsigned long nuevoIntervalo) {
+  preferences.begin("config", false);
+  preferences.putULong("intervalo", nuevoIntervalo);
+  preferences.end();
+}
+
+long extraerNumeroJson(String mensaje, String llave) {
+  int llaveIndex = mensaje.indexOf("\"" + llave + "\"");
+  if (llaveIndex < 0) llaveIndex = mensaje.indexOf(llave);
+  if (llaveIndex < 0) return -1;
+
+  int dosPuntos = mensaje.indexOf(':', llaveIndex);
+  if (dosPuntos < 0) return -1;
+
+  int inicio = dosPuntos + 1;
+  while (inicio < mensaje.length() && mensaje[inicio] == ' ') inicio++;
+
+  int fin = inicio;
+  while (fin < mensaje.length() && isDigit(mensaje[fin])) fin++;
+
+  if (fin == inicio) return -1;
+  return mensaje.substring(inicio, fin).toInt();
+}
+
+void publicarEstadoConfig(String estado, String detalle = "") {
+  if (!client.connected() || WiFi.status() != WL_CONNECTED) return;
+
+  String topic = "cultivo/config/ack/" + WiFi.macAddress();
+  String payload = "{";
+  payload += "\"estado\":\"" + estado + "\",";
+  payload += "\"intervalo_ms\":" + String(intervalo);
+  if (detalle.length() > 0) payload += ",\"detalle\":\"" + detalle + "\"";
+  payload += "}";
+
+  client.publish(topic.c_str(), payload.c_str());
+}
+
+void aplicarConfiguracion(String mensaje) {
+  long intervaloMs = extraerNumeroJson(mensaje, "intervalo_ms");
+  long intervaloSeg = extraerNumeroJson(mensaje, "intervalo_segundos");
+
+  if (intervaloMs < 0 && intervaloSeg >= 0) {
+    intervaloMs = intervaloSeg * 1000L;
+  }
+
+  if (intervaloMs < 0) {
+    Serial.println("Configuracion ignorada: falta intervalo_ms o intervalo_segundos");
+    publicarEstadoConfig("error", "falta_intervalo");
+    return;
+  }
+
+  if ((unsigned long)intervaloMs < INTERVALO_MIN_MS ||
+      (unsigned long)intervaloMs > INTERVALO_MAX_MS) {
+    Serial.println("Configuracion ignorada: intervalo fuera de rango");
+    publicarEstadoConfig("error", "intervalo_fuera_de_rango");
+    return;
+  }
+
+  intervalo = (unsigned long)intervaloMs;
+  guardarIntervalo(intervalo);
+  tiempoAnterior = millis();
+
+  Serial.println("Nuevo intervalo de envio: " + String(intervalo) + " ms");
+  publicarEstadoConfig("ok");
 }
 
 // ─── Callbacks BLE ───────────────────────────────────────────────────────────
@@ -93,9 +177,6 @@ class CallbacksCredenciales : public NimBLECharacteristicCallbacks {
 
 // ─── Setup ───────────────────────────────────────────────────────────────────
 
-unsigned long tiempoAnterior = 0;
-const long intervalo = 900000;
-
 void setup() {
   Serial.begin(115200);
   delay(500);
@@ -104,6 +185,7 @@ void setup() {
   pinMode(LED_CONTROL, OUTPUT);
   digitalWrite(LED_CONTROL, LOW);
 
+  cargarConfiguracion();
   cargarCredenciales();
   if (ssidDinamico.length() > 0) {
     Serial.println("Credenciales en flash: " + ssidDinamico);
@@ -174,6 +256,11 @@ void setup() {
       if (mensaje.indexOf("\"OFF\"") >= 0 || mensaje == "OFF")
         digitalWrite(LED_CONTROL, LOW);
     }
+
+    String topicConfig = "cultivo/config/" + WiFi.macAddress();
+    if (String(topic) == topicConfig || String(topic) == "cultivo/config/todos") {
+      aplicarConfiguracion(mensaje);
+    }
   });
 
   Serial.println("BLE activo. Listo.");
@@ -237,7 +324,11 @@ void loop() {
       if (client.connect(clientId.c_str())) {
         Serial.println("✅ MQTT conectado con ID: " + clientId);
         String topicBomba = "cultivo/bomba/" + WiFi.macAddress();
+        String topicConfig = "cultivo/config/" + WiFi.macAddress();
         client.subscribe(topicBomba.c_str());
+        client.subscribe(topicConfig.c_str());
+        client.subscribe("cultivo/config/todos");
+        publicarEstadoConfig("conectado");
       } else {
         Serial.println("❌ Fallo MQTT (rc=" + String(client.state()) +
                        "). Reintentando en breve...");

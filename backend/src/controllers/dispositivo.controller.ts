@@ -96,6 +96,70 @@ export const controlarLed = async (req: Request, res: Response) => {
   });
 };
 
+const publicarMqtt = (topic: string, mensaje: string) =>
+  new Promise<void>((resolve, reject) => {
+    mqttClient.publish(topic, mensaje, (err) => {
+      if (err) reject(err);
+      else resolve();
+    });
+  });
+
+export const configurarIntervaloDispositivo = async (req: Request, res: Response) => {
+  try {
+    const usuario_id = (req as any).user.id;
+    const { dispositivo_id, intervalo_ms } = req.body;
+    const intervalo = Number(intervalo_ms);
+
+    if (!dispositivo_id || !Number.isFinite(intervalo)) {
+      return res.status(400).json({
+        success: false,
+        mensaje: 'Faltan parametros: dispositivo_id o intervalo_ms'
+      });
+    }
+
+    if (intervalo < 5000 || intervalo > 86400000) {
+      return res.status(400).json({
+        success: false,
+        mensaje: 'El intervalo debe estar entre 5 segundos y 24 horas'
+      });
+    }
+
+    const dispositivos = dispositivo_id === 'todos'
+      ? await DispositivoModel.listarPorUsuario(usuario_id)
+      : [await DispositivoModel.obtenerDetallePorUsuario(dispositivo_id, usuario_id)];
+
+    const dispositivosValidos = dispositivos.filter(Boolean);
+
+    if (dispositivosValidos.length === 0) {
+      return res.status(404).json({
+        success: false,
+        mensaje: 'No se encontraron dispositivos activos para configurar'
+      });
+    }
+
+    const mensaje = JSON.stringify({ intervalo_ms: intervalo });
+    await Promise.all(dispositivosValidos.map((dispositivo: any) => {
+      const topic = `cultivo/config/${dispositivo.mac_address}`;
+      return publicarMqtt(topic, mensaje);
+    }));
+
+    return res.status(200).json({
+      success: true,
+      mensaje: 'Intervalo enviado correctamente',
+      datos: {
+        intervalo_ms: intervalo,
+        dispositivos_configurados: dispositivosValidos.length
+      }
+    });
+  } catch (error) {
+    console.error('Error configurando intervalo por MQTT:', error);
+    return res.status(500).json({
+      success: false,
+      mensaje: 'Error al enviar la configuracion al dispositivo'
+    });
+  }
+};
+
 export const controlarDispositivoBridge = async (req: Request, res: Response) => {
   const { id } = req.params;
   const { accion } = req.body; 
@@ -124,7 +188,7 @@ export const controlarDispositivoBridge = async (req: Request, res: Response) =>
         console.error('Error al publicar MQTT:', err);
         return res.status(500).json({ success: false, mensaje: 'Error al enviar comando al dispositivo' });
       }
-      console.log(`📤 Comando [${accion}] enviado a [${mac_address}] vía MQTT (ID: ${dispositivo_id})`);
+      console.log(`📤 Comando [${accion}] enviado a [${mac_address}] vía MQTT (ID: ${id})`);
       return res.status(200).json({ success: true, mensaje: "Orden enviada exitosamente" });
     });
   } catch (error) {

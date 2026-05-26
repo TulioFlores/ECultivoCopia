@@ -1,0 +1,558 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{helvet}
+\usepackage{listings}
+
+\geometry{letterpaper, margin=2.54cm}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.25em}
+\onehalfspacing
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!8}
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    {\Large \textbf{TECNOLÓGICO NACIONAL DE MÉXICO}}\\[0.35cm]
+    {\Large \textbf{INSTITUTO TECNOLÓGICO DE COLIMA}}\\[2cm]
+
+    {\large \textbf{Práctica:}}\\[0.4cm]
+    {\LARGE \textbf{Diseño e implementación del dispositivo eCultivo para monitoreo y automatización agrícola con ESP32}}\\[2cm]
+
+    {\large \textbf{Nombres de los alumnos:}}\\[0.4cm]
+    Andrade Ruiz Gerardo Salvador\\
+    Amaro Zamora Kevin Eduardo\\
+    Martínez Román Guillermo\\
+    Flores Ramírez Tulio Elías\\[1.7cm]
+
+    {\large \textbf{Asignatura:}}\\
+    Sistemas Programables\\[1.2cm]
+
+    {\large \textbf{Docente:}}\\
+    \rule{9cm}{0.4pt}\\[1.7cm]
+
+    Villa de Álvarez, Colima\\
+    25 de mayo de 2026
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Objetivo}
+
+Diseñar, construir y documentar un prototipo funcional de agricultura de precisión denominado eCultivo, capaz de monitorear variables ambientales y del suelo, transmitir telemetría mediante comunicación inalámbrica y ejecutar acciones de control para riego o fertirrigación a partir de datos obtenidos por un microcontrolador ESP32.
+
+\section{Marco teórico}
+
+\subsection{Agricultura de precisión}
+
+La agricultura de precisión consiste en utilizar sensores, sistemas de comunicación, procesamiento de datos y actuadores para tomar decisiones basadas en mediciones objetivas del cultivo. Su propósito es reducir la incertidumbre en actividades como riego, nutrición, monitoreo ambiental y prevención de estrés vegetal. En lugar de aplicar agua o fertilizantes por rutina, el sistema permite responder a condiciones reales como humedad del sustrato, temperatura, pH, iluminación, salinidad o presencia de gases.
+
+\subsection{Sistemas embebidos e Internet de las Cosas}
+
+Un sistema embebido es un conjunto electrónico programable diseñado para cumplir una función específica dentro de un equipo. En eCultivo, el microcontrolador ESP32 actúa como núcleo de adquisición, procesamiento y comunicación. Al incorporar conectividad Wi-Fi y Bluetooth Low Energy, el dispositivo se integra al enfoque de Internet de las Cosas, donde un nodo físico publica datos hacia servicios remotos para visualización, almacenamiento y análisis.
+
+\subsection{ESP32}
+
+El ESP32 es un microcontrolador de doble núcleo con conectividad Wi-Fi y Bluetooth/BLE integrada. Estas características lo vuelven adecuado para prototipos IoT que requieren lectura de sensores, control de salidas, comunicación con servidores y configuración inalámbrica. En esta práctica se utiliza como unidad central del dispositivo, ya que permite publicar lecturas por MQTT, recibir comandos de control y exponer un modo BLE para configuración de red.
+
+\subsection{Sensores agrícolas}
+
+El monitoreo agrícola requiere medir tanto el ambiente como el sustrato. La temperatura y humedad del aire permiten identificar condiciones de estrés térmico o evaporación elevada. La humedad del suelo permite decidir si existe déficit o exceso hídrico. El pH, conductividad eléctrica, salinidad y NPK aportan información sobre la disponibilidad de nutrientes y la calidad química del sustrato. La luz indica la exposición disponible para fotosíntesis, mientras que sensores de gas o lluvia complementan la supervisión del entorno.
+
+\subsection{MQTT}
+
+MQTT es un protocolo de mensajería ligero basado en el modelo publicación/suscripción. Es ampliamente utilizado en IoT porque reduce la sobrecarga de comunicación y permite que dispositivos con recursos limitados envíen datos a un broker. En eCultivo, el ESP32 publica telemetría en el tópico \texttt{cultivo/sensores} y recibe comandos de actuación en tópicos asociados a su dirección MAC.
+
+\subsection{Bluetooth Low Energy}
+
+Bluetooth Low Energy se utiliza como mecanismo de configuración inicial y contingencia. En el prototipo, el dispositivo anuncia el nombre \texttt{ECultivo-Node}, expone su dirección MAC y permite recibir credenciales Wi-Fi mediante una característica BLE. Esto facilita el emparejamiento del nodo sin depender de una configuración cableada.
+
+\section{Metodología}
+
+Para el desarrollo de la práctica se siguió una metodología incremental dividida en cinco etapas. Primero se definieron las variables agrícolas a monitorear y los eventos de control esperados. Después se seleccionó el ESP32 como microcontrolador principal por su capacidad de comunicación Wi-Fi y BLE. En la tercera etapa se programó el firmware para gestionar credenciales, conectarse al broker MQTT, publicar telemetría y recibir comandos. Posteriormente se integró el dispositivo con la plataforma eCultivo, compuesta por broker Mosquitto, backend, base de datos y aplicación web. Finalmente se realizaron pruebas funcionales simulando escenarios normales y anómalos para validar alertas, publicación de datos y control de actuadores.
+
+\section{Materiales}
+
+\begin{longtable}{p{0.30\textwidth} p{0.62\textwidth}}
+\toprule
+\textbf{Material o herramienta} & \textbf{Función dentro de la práctica} \\
+\midrule
+\endhead
+ESP32-WROOM-32D & Microcontrolador principal para adquisición, control y comunicación inalámbrica. \\
+Módulo de alimentación & Regulación y distribución de energía para el nodo de campo. \\
+Banco de baterías & Fuente de energía autónoma para operación del dispositivo. \\
+Panel solar & Recarga del banco de baterías para extender la autonomía. \\
+Sensores ambientales & Medición de temperatura, humedad, iluminación, lluvia y calidad del aire. \\
+Sonda de suelo & Medición de humedad, temperatura, pH, conductividad, salinidad y nutrientes NPK. \\
+Bombas peristálticas & Dosificación controlada de agua o nutrientes líquidos. \\
+Bomba sumergible & Apoyo al suministro de agua del sistema de riego. \\
+Etapa de potencia & Activación segura de bombas y actuadores desde señales del microcontrolador. \\
+Broker Mosquitto & Recepción y distribución de mensajes MQTT del dispositivo. \\
+Backend Node.js & Procesamiento de telemetría, persistencia y emisión de eventos en tiempo real. \\
+Base de datos PostgreSQL/TimescaleDB & Almacenamiento histórico de lecturas de sensores. \\
+Aplicación web eCultivo & Visualización de datos, diagnóstico y control de actuadores. \\
+Arduino IDE o entorno compatible & Carga y depuración del firmware del ESP32. \\
+\bottomrule
+\end{longtable}
+
+\section{Desarrollo}
+
+\subsection{Arquitectura general del sistema}
+
+El sistema eCultivo se organiza en capas. La capa física contiene sensores, actuadores, batería, panel solar y elementos de protección. La capa de adquisición integra lecturas digitales, señales analógicas y comunicación con módulos externos. La capa de control se ejecuta en el ESP32 y decide cuándo publicar datos o responder a comandos. La capa de comunicación utiliza Wi-Fi, MQTT y BLE. Finalmente, la capa de aplicación permite almacenar, visualizar e interpretar la información.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{arquitecturaEcultivo.jpg}{
+        \includegraphics[width=0.88\textwidth]{arquitecturaEcultivo.jpg}
+    }{
+        \fbox{\parbox{0.82\textwidth}{Imagen no encontrada: arquitecturaEcultivo.jpg}}
+    }
+    \caption{Arquitectura general de servicios y flujo de información de eCultivo.}
+\end{figure}
+
+\subsection{Configuración BLE del dispositivo}
+
+Al encenderse, el ESP32 carga credenciales Wi-Fi previamente guardadas en memoria flash. Si no existen credenciales o si la conexión falla, el dispositivo activa BLE con el nombre \texttt{ECultivo-Node}. Mediante este servicio, la aplicación puede leer la lista de redes disponibles, obtener la dirección MAC del dispositivo y escribir nuevas credenciales en formato \texttt{SSID,PASSWORD}. Una vez recibidas, el firmware guarda la información y reinicia el intento de conexión Wi-Fi.
+
+\subsection{Conexión Wi-Fi y MQTT}
+
+Cuando la conexión Wi-Fi es exitosa, el prototipo configura el cliente MQTT hacia el broker definido. En el firmware desplegado se usa el puerto \texttt{1883}, correspondiente a comunicación MQTT sin TLS. El identificador de cliente se genera con el prefijo \texttt{ESP32\_ECultivo\_} y la dirección MAC del nodo, lo que facilita distinguir dispositivos registrados.
+
+El ESP32 se suscribe a los tópicos de control \texttt{cultivo/led/\{MAC\}} y \texttt{cultivo/actuadores/\{MAC\}}. A partir de los mensajes recibidos se activa o desactiva el LED de estado, la bomba normal y las cuatro bombas peristálticas de dosificación.
+
+\subsection{Publicación de telemetría}
+
+El firmware publica un paquete JSON con las variables del cultivo. Para pruebas de validación se simularon escenarios de operación normal, estrés hídrico, exceso de humedad, gas elevado, pH fuera de rango y poca luz. Esto permitió verificar que la plataforma recibiera valores distintos y generara alertas o respuestas de control.
+
+\begin{lstlisting}[caption={Ejemplo de estructura JSON enviada por el ESP32.}]
+{
+  "mac_address": "XX:XX:XX:XX:XX:XX",
+  "temp_aire": 24,
+  "hum_aire": 55,
+  "hum_tierra": 65,
+  "temp_tierra": 22,
+  "luz": 15000,
+  "lluvia": 12,
+  "gas": 450,
+  "ph": 6.5,
+  "nitrogeno": 35,
+  "fosforo": 20,
+  "potasio": 120,
+  "conductividad": 850,
+  "salinidad": 1.8
+}
+\end{lstlisting}
+
+\subsection{Persistencia y visualización}
+
+Después de publicar en MQTT, el backend recibe el mensaje, valida la dirección MAC, identifica el dispositivo y almacena la lectura en la base de datos. El uso de PostgreSQL con TimescaleDB permite tratar la telemetría como serie de tiempo, conservando el historial de mediciones para gráficas, alertas y análisis posterior. En la aplicación web, los datos se muestran en tiempo real mediante sockets, por lo que el usuario puede observar el estado de su cultivo sin recargar la página.
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{diagramaER.jpg}{
+        \includegraphics[width=0.88\textwidth]{diagramaER.jpg}
+    }{
+        \fbox{\parbox{0.82\textwidth}{Imagen no encontrada: diagramaER.jpg}}
+    }
+    \caption{Diagrama entidad-relación usado para organizar usuarios, dispositivos, telemetría y alertas.}
+\end{figure}
+
+\subsection{Control de actuadores}
+
+El control de actuadores se diseñó para responder a eventos detectados por el sistema. Por ejemplo, una lectura de humedad del suelo demasiado baja puede generar una alerta de estrés hídrico y activar una bomba. En el prototipo se contempla un bloque de bombas peristálticas para dosificación por canales y una bomba sumergible para suministro de agua. La separación por canales permite aplicar agua o nutrientes de manera independiente.
+
+\subsection{Código utilizado}
+
+A continuación se presenta el firmware cargado en el ESP32 durante la práctica. El programa integra la configuración de red por BLE, la conexión Wi-Fi, la comunicación MQTT, la lectura de sensores DHT11, BH1750, MQ135, lluvia y sonda de suelo por Modbus, además del control de las bombas mediante mensajes recibidos desde la plataforma.
+
+\begin{lstlisting}[caption={Firmware del dispositivo eCultivo usado en la práctica.}]
+#include <WiFi.h>
+#include <NimBLEDevice.h>
+#include <PubSubClient.h>
+#include <Preferences.h>
+#include <Wire.h>
+#include <BH1750.h>
+#include <DHT.h>
+#include <ModbusMaster.h>
+#include <time.h>
+
+// CONFIGURACION MQTT Y RED
+const char* MQTT_HOST = "206.81.15.229";
+const uint16_t MQTT_PORT = 1883;
+const char* ntpServer = "pool.ntp.org";
+const long gmtOffset_sec = -18000;
+
+// PINES SENSORES Y ACTUADORES
+#define PIN_DHT 33
+#define PIN_MQ135 32
+#define PIN_LLUVIA 25
+#define I2C_SDA 27
+#define I2C_SCL 14
+#define RXD2 16
+#define TXD2 17
+#define BOMBA_NORMAL 5
+#define BOMBA_P1 4
+#define BOMBA_P2 18
+#define BOMBA_P3 19
+#define BOMBA_P4 23
+#define LED_WIFI 2
+
+// INSTANCIAS
+DHT dht(PIN_DHT, DHT11);
+BH1750 lightMeter;
+ModbusMaster node8in1;
+WiFiClient espClient;
+PubSubClient client(espClient);
+Preferences preferences;
+
+// UUIDs BLE
+#define SERVICE_UUID "4fafc201-1fb5-459e-8fcc-c5c9c331914b"
+#define WIFI_LIST_CHAR_UUID "beb5483e-36e1-4688-b7f5-ea07361b26a8"
+#define CREDENTIALS_CHAR_UUID "a14b6279-d6eb-460e-927f-5a81e3a9fa0b"
+#define MAC_CHAR_UUID "c3a1b2d4-1234-5678-abcd-ef0123456789"
+
+NimBLECharacteristic* pWifiListCharacteristic;
+NimBLECharacteristic* pCredentialsCharacteristic;
+NimBLECharacteristic* pMacCharacteristic;
+NimBLEAdvertising* pAdvertising;
+
+volatile bool intentarConexionWiFi = false;
+String ssidDinamico = "";
+String passDinamica = "";
+unsigned long lastMsg = 0;
+long intervaloActual = 8000;
+
+struct SoilData {
+  float humedad = 0;
+  float temperatura = 0;
+  float ph = 0;
+  uint16_t salinidad = 0;
+  uint16_t conductividad = 0;
+  uint16_t nitrogeno = 0;
+  uint16_t fosforo = 0;
+  uint16_t potasio = 0;
+};
+
+SoilData soil;
+
+// PREFERENCIAS
+void guardarCredenciales(String ssid, String pass) {
+  preferences.begin("wifi", false);
+  preferences.putString("ssid", ssid);
+  preferences.putString("pass", pass);
+  preferences.end();
+  Serial.println("Credenciales guardadas en flash.");
+}
+
+void cargarCredenciales() {
+  preferences.begin("wifi", true);
+  ssidDinamico = preferences.getString("ssid", "");
+  passDinamica = preferences.getString("pass", "");
+  preferences.end();
+}
+
+// CALLBACKS BLE
+class ServerCallbacks : public NimBLEServerCallbacks {
+  void onConnect(NimBLEServer* pServer) {
+    Serial.println(">>> Cliente BLE conectado");
+  }
+
+  void onDisconnect(NimBLEServer* pServer) {
+    Serial.println(">>> Cliente BLE desconectado, reiniciando advertising...");
+    pAdvertising->start();
+  }
+};
+
+class CallbacksCredenciales : public NimBLECharacteristicCallbacks {
+  void onWrite(NimBLECharacteristic* pCharacteristic,
+               NimBLEConnInfo& connInfo) override {
+    std::string value = pCharacteristic->getValue();
+    if (value.length() == 0) {
+      Serial.println("ERROR: datos vacios");
+      return;
+    }
+
+    String datos = String(value.c_str());
+    int sep = datos.indexOf(',');
+    if (sep <= 0) {
+      Serial.println("Formato incorrecto. Debe ser: SSID,PASSWORD");
+      return;
+    }
+
+    ssidDinamico = datos.substring(0, sep);
+    passDinamica = datos.substring(sep + 1);
+    ssidDinamico.trim();
+    passDinamica.trim();
+
+    Serial.println("Nuevas credenciales recibidas: " + ssidDinamico);
+    guardarCredenciales(ssidDinamico, passDinamica);
+    pAdvertising->stop();
+    intentarConexionWiFi = true;
+  }
+};
+
+// CALLBACK MQTT
+void mqttCallback(char* topic, byte* payload, unsigned int length) {
+  String mensaje = "";
+  for (int i = 0; i < length; i++) mensaje += (char)payload[i];
+
+  String topicoStr = String(topic);
+  Serial.println("MQTT recibido [" + topicoStr + "]: " + mensaje);
+
+  if (mensaje == "B_NORMAL_ON") {
+    pinMode(BOMBA_NORMAL, OUTPUT);
+    digitalWrite(BOMBA_NORMAL, LOW);
+  } else if (mensaje == "B_NORMAL_OFF") {
+    pinMode(BOMBA_NORMAL, INPUT);
+  }
+
+  if (mensaje == "B1_ON") digitalWrite(BOMBA_P1, HIGH);
+  if (mensaje == "B1_OFF") digitalWrite(BOMBA_P1, LOW);
+  if (mensaje == "B2_ON") digitalWrite(BOMBA_P2, HIGH);
+  if (mensaje == "B2_OFF") digitalWrite(BOMBA_P2, LOW);
+  if (mensaje == "B3_ON") digitalWrite(BOMBA_P3, HIGH);
+  if (mensaje == "B3_OFF") digitalWrite(BOMBA_P3, LOW);
+  if (mensaje == "B4_ON") digitalWrite(BOMBA_P4, HIGH);
+  if (mensaje == "B4_OFF") digitalWrite(BOMBA_P4, LOW);
+
+  if (topicoStr == "cultivo/led/" + WiFi.macAddress()) {
+    if (mensaje == "ON") digitalWrite(LED_WIFI, HIGH);
+    if (mensaje == "OFF") digitalWrite(LED_WIFI, LOW);
+  }
+}
+
+// LECTURA MODBUS
+void readSoilSensor() {
+  uint8_t result = node8in1.readHoldingRegisters(0x0000, 8);
+  if (result == node8in1.ku8MBSuccess) {
+    soil.humedad = node8in1.getResponseBuffer(0) / 10.0;
+    soil.temperatura = node8in1.getResponseBuffer(1) / 10.0;
+    soil.salinidad = node8in1.getResponseBuffer(2);
+    soil.conductividad = node8in1.getResponseBuffer(3);
+    soil.ph = node8in1.getResponseBuffer(4) / 10.0;
+    soil.nitrogeno = node8in1.getResponseBuffer(5);
+    soil.fosforo = node8in1.getResponseBuffer(6);
+    soil.potasio = node8in1.getResponseBuffer(7);
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(500);
+
+  pinMode(BOMBA_NORMAL, INPUT);
+  int pAct[] = {BOMBA_P1, BOMBA_P2, BOMBA_P3, BOMBA_P4, LED_WIFI};
+  for (int p : pAct) {
+    pinMode(p, OUTPUT);
+    digitalWrite(p, LOW);
+  }
+
+  Wire.begin(I2C_SDA, I2C_SCL);
+  dht.begin();
+  lightMeter.begin(BH1750::CONTINUOUS_HIGH_RES_MODE);
+  Serial2.begin(9600, SERIAL_8N1, RXD2, TXD2);
+  node8in1.begin(1, Serial2);
+
+  cargarCredenciales();
+  if (ssidDinamico.length() > 0) {
+    Serial.println("Credenciales en flash: " + ssidDinamico);
+    intentarConexionWiFi = true;
+  }
+
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  delay(200);
+
+  int n = WiFi.scanNetworks();
+  String wifiList = (n == 0) ? "Sin redes" : "";
+  for (int i = 0; i < n; i++) {
+    if (i > 0) wifiList += ",";
+    wifiList += WiFi.SSID(i);
+  }
+  WiFi.scanDelete();
+
+  String macAddress = WiFi.macAddress();
+  Serial.println("MAC del dispositivo: " + macAddress);
+
+  NimBLEDevice::init("ECultivo-Node");
+  NimBLEServer* pServer = NimBLEDevice::createServer();
+  pServer->setCallbacks(new ServerCallbacks());
+
+  NimBLEService* pService = pServer->createService(SERVICE_UUID);
+  pWifiListCharacteristic =
+      pService->createCharacteristic(WIFI_LIST_CHAR_UUID,
+                                     NIMBLE_PROPERTY::READ);
+  pWifiListCharacteristic->setValue(wifiList.c_str());
+
+  pCredentialsCharacteristic =
+      pService->createCharacteristic(CREDENTIALS_CHAR_UUID,
+                                     NIMBLE_PROPERTY::WRITE |
+                                     NIMBLE_PROPERTY::WRITE_NR);
+  pCredentialsCharacteristic->setCallbacks(new CallbacksCredenciales());
+
+  pMacCharacteristic =
+      pService->createCharacteristic(MAC_CHAR_UUID, NIMBLE_PROPERTY::READ);
+  pMacCharacteristic->setValue(macAddress.c_str());
+
+  pService->start();
+  pAdvertising = NimBLEDevice::getAdvertising();
+  pAdvertising->setName("ECultivo-Node");
+  pAdvertising->addServiceUUID(SERVICE_UUID);
+  pAdvertising->start();
+
+  client.setServer(MQTT_HOST, MQTT_PORT);
+  client.setCallback(mqttCallback);
+
+  Serial.println("BLE activo. Listo.");
+}
+
+void loop() {
+  if (intentarConexionWiFi) {
+    intentarConexionWiFi = false;
+    WiFi.disconnect(true);
+    WiFi.mode(WIFI_STA);
+    delay(300);
+
+    Serial.print("Conectando a: " + ssidDinamico + " .");
+    WiFi.begin(ssidDinamico.c_str(), passDinamica.c_str());
+
+    int intentos = 0;
+    while (WiFi.status() != WL_CONNECTED && intentos < 30) {
+      delay(500);
+      Serial.print(".");
+      intentos++;
+    }
+
+    if (WiFi.status() == WL_CONNECTED) {
+      Serial.println("\nWiFi conectado! IP: " + WiFi.localIP().toString());
+      Serial.println("Broker MQTT: " + String(MQTT_HOST) + ":" +
+                     String(MQTT_PORT));
+    } else {
+      Serial.println("\nFallo WiFi. Envia nuevas credenciales por BLE.");
+      pAdvertising->start();
+    }
+  }
+
+  if (WiFi.status() == WL_CONNECTED) {
+    if (!client.connected()) {
+      Serial.print("Conectando a MQTT... ");
+      if (client.connect("ESP32_ECultivo")) {
+        Serial.println("MQTT conectado!");
+        client.subscribe(("cultivo/led/" + WiFi.macAddress()).c_str());
+        client.subscribe(("cultivo/actuadores/" + WiFi.macAddress()).c_str());
+      } else {
+        Serial.println("Fallo MQTT rc=" + String(client.state()));
+        delay(5000);
+      }
+    }
+    client.loop();
+  }
+
+  unsigned long now = millis();
+  if (now - lastMsg > intervaloActual) {
+    lastMsg = now;
+    readSoilSensor();
+
+    if (client.connected()) {
+      String payload = "{";
+      payload += "\"mac_address\":\"" + WiFi.macAddress() + "\",";
+      payload += "\"temp_aire\":" + String(dht.readTemperature(), 1) + ",";
+      payload += "\"hum_aire\":" + String(dht.readHumidity(), 1) + ",";
+      payload += "\"hum_tierra\":" + String(soil.humedad, 1) + ",";
+      payload += "\"temp_tierra\":" + String(soil.temperatura, 1) + ",";
+      payload += "\"luz\":" + String(lightMeter.readLightLevel(), 0) + ",";
+      payload += "\"lluvia\":" + String(analogRead(PIN_LLUVIA)) + ",";
+      payload += "\"gas\":" + String(analogRead(PIN_MQ135)) + ",";
+      payload += "\"ph\":" + String(soil.ph, 1) + ",";
+      payload += "\"salinidad\":" + String(soil.salinidad) + ",";
+      payload += "\"conductividad\":" + String(soil.conductividad) + ",";
+      payload += "\"nitrogeno\":" + String(soil.nitrogeno) + ",";
+      payload += "\"fosforo\":" + String(soil.fosforo) + ",";
+      payload += "\"potasio\":" + String(soil.potasio);
+      payload += "}";
+
+      if (client.publish("cultivo/sensores", payload.c_str())) {
+        Serial.println(payload);
+      } else {
+        Serial.println("Error al publicar");
+      }
+    }
+  }
+
+  digitalWrite(LED_WIFI, (WiFi.status() == WL_CONNECTED) ? HIGH : LOW);
+}
+\end{lstlisting}
+
+\section{Resultados}
+
+Durante las pruebas se validó el flujo principal de operación del dispositivo. El ESP32 logró anunciarse por BLE, exponer su dirección MAC y recibir credenciales Wi-Fi. Posteriormente se conectó al broker MQTT, publicó paquetes de telemetría y recibió comandos para el control de la salida asociada a la bomba o LED de control.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.22\textwidth} p{0.34\textwidth} p{0.30\textwidth}}
+\toprule
+\textbf{Prueba} & \textbf{Procedimiento} & \textbf{Resultado obtenido} \\
+\midrule
+Configuración BLE & Enviar credenciales mediante característica BLE. & Credenciales guardadas en memoria y reconexión iniciada. \\
+Conexión Wi-Fi & Cargar credenciales válidas y monitorear estado. & Nodo conectado y LED de Wi-Fi activo. \\
+Publicación MQTT & Enviar JSON al tópico \texttt{cultivo/sensores}. & Broker recibió telemetría del dispositivo. \\
+Control de bomba & Enviar mensaje \texttt{ON}/\texttt{OFF} al tópico del nodo. & Salida de control activada y desactivada correctamente. \\
+Escenarios de alerta & Alternar datos normales y anómalos desde firmware. & La plataforma recibió valores para estrés hídrico, gas, pH y poca luz. \\
+\bottomrule
+\end{tabular}
+\caption{Resumen de pruebas funcionales realizadas al prototipo.}
+\end{table}
+
+La práctica demuestra que el dispositivo puede funcionar como nodo IoT agrícola, ya que integra configuración local, telemetría remota y control de actuadores. También se identificó que el uso de una dirección fija para el broker MQTT mejora la estabilidad del despliegue frente a búsquedas mDNS en redes con latencia.
+
+\section{Conclusiones}
+
+La práctica permitió comprobar que el ESP32 es una plataforma adecuada para desarrollar un dispositivo de agricultura de precisión con conectividad inalámbrica. La integración de BLE para configuración inicial y MQTT para telemetría facilita que el prototipo pueda instalarse y operar sin depender de una conexión cableada permanente.
+
+El sistema eCultivo no se limita a registrar datos, sino que establece una base para automatización agrícola: captura variables del entorno y del suelo, envía información hacia una plataforma web, almacena históricos y recibe comandos para actuar sobre bombas o salidas de control. Esta arquitectura permite optimizar el uso de agua y nutrientes, reducir decisiones manuales y detectar condiciones de riesgo con mayor rapidez.
+
+Como trabajo futuro se recomienda sustituir los valores simulados por lecturas completamente físicas en cada sensor, añadir autenticación y cifrado TLS al canal MQTT, proteger el emparejamiento BLE con PIN o token temporal y realizar pruebas prolongadas de autonomía energética en campo.
+
+\section{Referencias}
+
+\begin{enumerate}[label={[\arabic*]}]
+    \item Espressif Systems. \textit{ESP32-WROOM-32 Datasheet}. Disponible en: \url{https://www.espressif.com/}
+    \item OASIS. \textit{MQTT Version 3.1.1 Specification}. Disponible en: \url{https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/}
+    \item Bluetooth SIG. \textit{Bluetooth Low Energy Technology Overview}. Disponible en: \url{https://www.bluetooth.com/}
+    \item PostgreSQL Global Development Group. \textit{PostgreSQL Documentation}. Disponible en: \url{https://www.postgresql.org/docs/}
+    \item Timescale. \textit{TimescaleDB Documentation}. Disponible en: \url{https://docs.timescale.com/}
+    \item Documentación interna del proyecto eCultivo: memoria técnica, firmware ESP32 y arquitectura de servicios.
+\end{enumerate}
+
+\end{document}
