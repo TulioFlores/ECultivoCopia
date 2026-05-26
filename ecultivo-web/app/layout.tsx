@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 import { Chatbot } from "@/components/Home/Chatbot";
+import PageTitle from "@/components/PageTitle";
 
 
 export default function RootLayout({
@@ -30,9 +32,10 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <PageTitle />
         {children}
         <Chatbot />
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+        <Script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" strategy="afterInteractive" />
       </body>
     </html>
   );
