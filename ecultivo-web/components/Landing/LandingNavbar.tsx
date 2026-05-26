@@ -9,9 +9,10 @@ import { stepsData } from "@/utils/data";
 // 1. Añadimos la interfaz para recibir props
 interface NavbarProps {
   forceLight?: boolean;
+  hideLandingLinks?: boolean;
 }
 
-export default function Navbar({ forceLight = false }: NavbarProps) {
+export default function Navbar({ forceLight = false, hideLandingLinks = false }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isPastHero, setIsPastHero] = useState(false);
   const [isInHero, setIsInHero] = useState(true);
@@ -24,11 +25,15 @@ export default function Navbar({ forceLight = false }: NavbarProps) {
       // Si ya forzamos el modo claro, no necesitamos calcular el anclaje del Hero
       if (!forceLight && stepsData) {
         const pinDistance = stepsData.length * 800;
-        setIsPastHero(prev => prev || window.scrollY > (pinDistance + window.innerHeight - 80));
+        const hero = document.getElementById('hero');
+        const isAfterHero = hero ? hero.getBoundingClientRect().bottom <= 80 : false;
+        setIsPastHero(prev => prev || isAfterHero || window.scrollY > (pinDistance + window.innerHeight - 80));
       }
     };
 
     handleScroll();
+    requestAnimationFrame(handleScroll);
+    const hashScrollCheck = window.setTimeout(handleScroll, 250);
     window.addEventListener("scroll", handleScroll);
     // Además, observamos la sección "como-funciona" para activar el modo claro
     let observer: IntersectionObserver | null = null;
@@ -43,7 +48,7 @@ export default function Navbar({ forceLight = false }: NavbarProps) {
         }, { threshold: 0.2 });
         observer.observe(target);
       }
-    } catch (e) {
+    } catch {
       // ignore (SSR safety)
     }
     // Observamos también el Hero para saber si está visible y así respetar el diseño distinto del Hero
@@ -56,16 +61,16 @@ export default function Navbar({ forceLight = false }: NavbarProps) {
         }, { threshold: 0.2 });
         heroObserver.observe(hero);
       }
-    } catch (e) {}
+    } catch {}
 
     return () => {
+      window.clearTimeout(hashScrollCheck);
       window.removeEventListener("scroll", handleScroll);
       try {
         if (observer) observer.disconnect();
         if (heroObserver) heroObserver.disconnect();
-      } catch (e) {}
+      } catch {}
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [forceLight]);
 
   // 2. CONDICIONAL CLAVE: Activa el modo claro si pasamos el Hero O si la prop forceLight es true
@@ -139,12 +144,16 @@ export default function Navbar({ forceLight = false }: NavbarProps) {
 
         {/* ENLACES */}
         <nav className={`flex items-center justify-center gap-1 lg:gap-3 px-6 py-1 rounded-[100px] transition-all duration-300 ${pillBase}`}>
-          <Link href="/#como-funciona" className={`${textColor} ${fontWeight} text-[13px] tracking-widest uppercase px-4 py-1.5 rounded-xl ${hoverBg} transition-colors shrink-0`}>
-            Como funciona
-          </Link>
-          <Link href="/#diseños" className={`${textColor} ${fontWeight} text-[13px] tracking-widest uppercase px-4 py-1.5 rounded-xl ${hoverBg} transition-colors shrink-0`}>
-            Diseños
-          </Link>
+          {!hideLandingLinks && (
+            <>
+              <Link href="/#como-funciona" className={`${textColor} ${fontWeight} text-[13px] tracking-widest uppercase px-4 py-1.5 rounded-xl ${hoverBg} transition-colors shrink-0`}>
+                Como funciona
+              </Link>
+              <Link href="/#diseños" className={`${textColor} ${fontWeight} text-[13px] tracking-widest uppercase px-4 py-1.5 rounded-xl ${hoverBg} transition-colors shrink-0`}>
+                Diseños
+              </Link>
+            </>
+          )}
           <Link href="/login" className={`${textColor} ${fontWeight} text-[13px] tracking-widest uppercase px-4 py-1.5 rounded-xl ${hoverBg} transition-colors shrink-0`}>
             INICIAR SESIÓN
           </Link>
@@ -161,12 +170,16 @@ export default function Navbar({ forceLight = false }: NavbarProps) {
 
       {/* 3. MENÚ MÓVIL DESPLEGABLE */}
       <div className={`md:hidden absolute top-[110%] left-4 right-4 border rounded-[2rem] p-6 flex flex-col gap-2 transition-all duration-300 origin-top ${isLightMode ? "bg-white border-gray-200 text-gray-900 shadow-xl" : "bg-black/80 backdrop-blur-xl border-white/10 text-white shadow-2xl"} ${isMenuOpen ? "opacity-100 scale-y-100" : "opacity-0 scale-y-50 pointer-events-none"}`}>
-        <Link href="/#nosotros" className={`${fontWeight} text-sm tracking-widest uppercase text-center py-4 border-b ${isLightMode ? "border-gray-100" : "border-white/10"}`} onClick={() => setIsMenuOpen(false)}>
-          Como funciona
-        </Link>
-        <Link href="/#servicios" className={`${fontWeight} text-sm tracking-widest uppercase text-center py-4 border-b ${isLightMode ? "border-gray-100" : "border-white/10"}`} onClick={() => setIsMenuOpen(false)}>
-          Servicios
-        </Link>
+        {!hideLandingLinks && (
+          <>
+            <Link href="/#nosotros" className={`${fontWeight} text-sm tracking-widest uppercase text-center py-4 border-b ${isLightMode ? "border-gray-100" : "border-white/10"}`} onClick={() => setIsMenuOpen(false)}>
+              Como funciona
+            </Link>
+            <Link href="/#servicios" className={`${fontWeight} text-sm tracking-widest uppercase text-center py-4 border-b ${isLightMode ? "border-gray-100" : "border-white/10"}`} onClick={() => setIsMenuOpen(false)}>
+              Servicios
+            </Link>
+          </>
+        )}
         <Link href="/login" className={`${fontWeight} text-sm tracking-widest uppercase text-center py-4 border-b ${isLightMode ? "border-gray-100" : "border-white/10"}`} onClick={() => setIsMenuOpen(false)}>
           Iniciar sesión
         </Link>

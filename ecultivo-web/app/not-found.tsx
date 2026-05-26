@@ -6,7 +6,15 @@ import Navbar from "@/components/Landing/LandingNavbar";
 
 declare global {
   interface Window {
-    lottie: any;
+    lottie?: {
+      loadAnimation: (options: {
+        container: HTMLDivElement | null;
+        renderer: "svg";
+        loop: boolean;
+        autoplay: boolean;
+        path: string;
+      }) => void;
+    };
   }
 }
 
@@ -33,7 +41,7 @@ export default function NotFound() {
     // bg-bg-main aplica el fondo principal (tu gris clarito 50) asegurando que no pase de 100vh
     <main className="relative flex flex-col h-screen w-full bg-bg-main overflow-hidden">
 
-      <Navbar forceLight={true} />
+      <Navbar forceLight={true} hideLandingLinks={true} />
 
       {/* Círculo decorativo usando tu verde de marca pero casi invisible (5% de opacidad) */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-main opacity-5 rounded-full blur-3xl pointer-events-none" />
