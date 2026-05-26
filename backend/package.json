@@ -7,7 +7,9 @@
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
         "start": "node src/server.js",
-        "dev": "nodemon -L --watch src --ext ts --exec tsx src/server.ts"
+        "dev": "nodemon -L --watch src --ext ts --exec tsx src/server.ts",
+        "sim:esp32": "tsx simular-esp32-mqtt.ts",
+        "sim:esp32:demo": "tsx simular-esp32-mqtt.ts --mac=DE:AD:BE:EF:00:01 --interval=15s"
     },
     "keywords": [],
     "author": "",

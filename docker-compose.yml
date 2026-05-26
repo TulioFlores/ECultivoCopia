@@ -19,6 +19,25 @@ services:
       - mosquitto
       - ml_service
 
+  esp32_simulator:
+    build: ./backend
+    env_file:
+      - backend/.env
+    container_name: esp32_simulator
+    command: npm run sim:esp32
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      - MQTT_HOST=mosquitto
+      - MQTT_PORT=1883
+      - SIM_ESP32_MAC=DE:AD:BE:EF:00:01
+      - SIM_ESP32_INTERVAL=15m
+    depends_on:
+      - api
+      - mosquitto
+
   ml_service:
     build: ./ml_service
     container_name: ml_python
