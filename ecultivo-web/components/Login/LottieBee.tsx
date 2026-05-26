@@ -291,7 +291,7 @@ function LottieBee({ className }: LottieBeeProps) {
   };
 
   useEffect(() => {
-    const lottie = (window as Window & { lottie?: LottieApi }).lottie;
+    const lottie = (window as unknown as { lottie?: LottieApi }).lottie;
     if (typeof window === 'undefined' || !lottie || !lottieRef.current) return;
 
     const anim = lottie.loadAnimation({
