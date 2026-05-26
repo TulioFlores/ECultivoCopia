@@ -291,19 +291,10 @@ function LottieBee({ className }: LottieBeeProps) {
   };
 
   useEffect(() => {
-    const lottie = (window as unknown as { lottie?: LottieApi }).lottie;
-    if (typeof window === 'undefined' || !lottie || !lottieRef.current) return;
+    if (typeof window === 'undefined' || !lottieRef.current) return;
 
-    const anim = lottie.loadAnimation({
-      container: lottieRef.current,
-      renderer: 'svg',
-      loop: true,
-      autoplay: false,
-      path: '/animations/animacionnueva/beeanimation.json',
-    });
-
-    animRef.current = anim;
     let cleanupPupilTracking: (() => void) | undefined;
+    let isMounted = true;
 
     const onLoaded = () => {
       isLoadedRef.current = true;
@@ -318,18 +309,44 @@ function LottieBee({ className }: LottieBeeProps) {
       applyMode(mode);
     };
 
-    anim.addEventListener('DOMLoaded', onLoaded);
     window.addEventListener('bee-mode-change', onModeChange);
 
+    const loadBeeAnimation = async () => {
+      const lottieModule = await import('lottie-web');
+      const lottie = lottieModule.default as LottieApi;
+      const container = lottieRef.current;
+
+      if (!isMounted || !container) return;
+
+      const anim = lottie.loadAnimation({
+        container,
+        renderer: 'svg',
+        loop: true,
+        autoplay: false,
+        path: '/animations/animacionnueva/beeanimation.json',
+      });
+
+      if (!isMounted) {
+        anim.destroy();
+        return;
+      }
+
+      animRef.current = anim;
+      anim.addEventListener('DOMLoaded', onLoaded);
+    };
+
+    loadBeeAnimation();
+
     return () => {
+      isMounted = false;
       isLoadedRef.current = false;
       transitionTokenRef.current += 1;
       cancelFrameAnimation();
       cancelPupilAnimation();
       cleanupPupilTracking?.();
       window.removeEventListener('bee-mode-change', onModeChange);
-      anim.removeEventListener('DOMLoaded', onLoaded);
-      anim.destroy();
+      animRef.current?.removeEventListener('DOMLoaded', onLoaded);
+      animRef.current?.destroy();
       animRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
