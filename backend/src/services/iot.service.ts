@@ -49,7 +49,7 @@ export const procesarMediciones = async (data: SensorData) => {
 
         const duplicateRes = await client.query(
             `
-            SELECT id
+            SELECT 1
             FROM perfiles_medicion
             WHERE dispositivo_id = $1
               AND tiempo >= NOW() - INTERVAL '3 seconds'
