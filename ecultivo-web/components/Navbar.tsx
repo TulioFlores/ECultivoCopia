@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Bell, BellRing, User, LogOut, Menu, X, Stethoscope } from "lucide-react";
 import { getSocket } from "@/lib/socket";
 import type { Socket } from "socket.io-client";
+import { publishNotificationCount } from "@/utils/notificationTitle";
 
 type NavbarProps = {
   activeRoute?: "notificaciones" | "perfil" | "doctor-ebee";
@@ -45,7 +46,9 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
         const response = await fetch('/api/notificaciones?page=1&limit=1&days=7', { credentials: 'include' });
         const json = await response.json() as NotificationsSummaryResponse;
         if (response.ok) {
-          setUnreadCount(json.unreadCount ?? 0);
+          const nextCount = json.unreadCount ?? 0;
+          setUnreadCount(nextCount);
+          publishNotificationCount(nextCount);
         }
       } catch (err) {
         console.error("Error al cargar contador de notificaciones:", err);
@@ -68,7 +71,13 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
 
           // Incrementar contador si llega una alerta en tiempo real
           activeSocket.on('notification', () => {
-            if (propUnreadCount === undefined) setUnreadCount((prev) => prev + 1);
+            if (propUnreadCount === undefined) {
+              setUnreadCount((prev) => {
+                const nextCount = prev + 1;
+                publishNotificationCount(nextCount);
+                return nextCount;
+              });
+            }
           });
         }
       } catch (err) {

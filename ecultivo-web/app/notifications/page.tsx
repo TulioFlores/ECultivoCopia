@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import NotificationCard, { NotificationType, NotificationSeverity } from "@/components/Notifications/NotificationCard";
 import NotificationFilters from "@/components/Notifications/NotificationFilters";
 import { getSocket } from "@/lib/socket";
+import { publishNotificationCount } from "@/utils/notificationTitle";
 
 interface Notification {
   id: string;
@@ -76,6 +77,10 @@ export default function NotificationsPage() {
   const [unreadCount, setUnreadCount] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [totalNotifications, setTotalNotifications] = useState(0);
+
+  useEffect(() => {
+    publishNotificationCount(unreadCount);
+  }, [unreadCount]);
 
   // 1. Obtener notificaciones persistentes de la BD
   useEffect(() => {

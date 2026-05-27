@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { NOTIFICATION_COUNT_EVENT, readStoredNotificationCount } from "@/utils/notificationTitle";
 
 const pageTitles: Record<string, string> = {
   "/": "Inicio | ECultivo",
@@ -36,11 +38,36 @@ function getPageTitle(pathname: string): string {
   return "Pagina no encontrada | ECultivo";
 }
 
+function formatTitle(title: string, notificationCount: number) {
+  return notificationCount > 0 ? `(${notificationCount}) ${title}` : title;
+}
+
 export default function PageTitle() {
   const pathname = usePathname();
+  const [notificationCount, setNotificationCount] = useState(0);
 
   useEffect(() => {
-    const title = getPageTitle(pathname);
+    const frameId = window.requestAnimationFrame(() => {
+      setNotificationCount(readStoredNotificationCount());
+    });
+
+    const handleNotificationCount = (event: Event) => {
+      const count = (event as CustomEvent<{ count?: number }>).detail?.count;
+      if (typeof count === "number") {
+        setNotificationCount(Math.max(0, Math.floor(count)));
+      }
+    };
+
+    window.addEventListener(NOTIFICATION_COUNT_EVENT, handleNotificationCount);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener(NOTIFICATION_COUNT_EVENT, handleNotificationCount);
+    };
+  }, []);
+
+  useEffect(() => {
+    const title = formatTitle(getPageTitle(pathname), notificationCount);
 
     const applyTitle = () => {
       if (document.title !== title) {
@@ -68,7 +95,7 @@ export default function PageTitle() {
       window.removeEventListener("pageshow", applyTitle);
       window.removeEventListener("hashchange", applyTitle);
     };
-  }, [pathname]);
+  }, [pathname, notificationCount]);
 
   return null;
 }
