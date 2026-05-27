@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Navbar from "@/components/Navbar";
 import NotificationCard, { NotificationType, NotificationSeverity } from "@/components/Notifications/NotificationCard";
 import NotificationFilters from "@/components/Notifications/NotificationFilters";
@@ -70,6 +70,16 @@ const mapSocketSeverity = (type?: string): NotificationSeverity => {
   return 'informacion';
 };
 
+const matchesFilter = (notification: Notification, filter: string) => {
+  if (filter === "todas") return true;
+  if (filter === "criticos") return notification.severity === "critico";
+  if (filter === "advertencias") return notification.severity === "advertencia";
+  if (filter === "informacion") {
+    return ["informacion", "exito", "normal"].includes(notification.severity);
+  }
+  return true;
+};
+
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [activeFilter, setActiveFilter] = useState("todas");
@@ -77,6 +87,16 @@ export default function NotificationsPage() {
   const [unreadCount, setUnreadCount] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [totalNotifications, setTotalNotifications] = useState(0);
+  const activeFilterRef = useRef(activeFilter);
+  const currentPageRef = useRef(currentPage);
+
+  useEffect(() => {
+    activeFilterRef.current = activeFilter;
+  }, [activeFilter]);
+
+  useEffect(() => {
+    currentPageRef.current = currentPage;
+  }, [currentPage]);
 
   useEffect(() => {
     publishNotificationCount(unreadCount);
@@ -162,9 +182,12 @@ export default function NotificationsPage() {
         isRead: false
       };
 
-      setNotifications(prev => [newNotif, ...prev]);
       setUnreadCount(prev => prev + 1);
       setTotalNotifications(prev => prev + 1);
+
+      if (currentPageRef.current === 1 && matchesFilter(newNotif, activeFilterRef.current)) {
+        setNotifications(prev => [newNotif, ...prev].slice(0, PAGE_SIZE));
+      }
     };
 
     socket.on('notification', handleNotification);
