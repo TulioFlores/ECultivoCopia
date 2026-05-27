@@ -5,23 +5,31 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bell, BellRing, User, LogOut, Menu, X, Stethoscope } from "lucide-react";
 import { getSocket } from "@/lib/socket";
+import type { Socket } from "socket.io-client";
 
 type NavbarProps = {
   activeRoute?: "notificaciones" | "perfil" | "doctor-ebee";
   unreadCount?: number;
 };
 
+interface NotificationsSummaryResponse {
+  unreadCount?: number;
+}
+
+interface DeviceSummary {
+  id: string;
+}
+
+interface DevicesResponse {
+  datos?: DeviceSummary[];
+}
+
 export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [underlineStyle, setUnderlineStyle] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
   const navRef = useRef<HTMLDivElement>(null);
   const [unreadCount, setUnreadCount] = useState(0);
-
-  useEffect(() => {
-    if (propUnreadCount !== undefined) {
-      setUnreadCount(propUnreadCount);
-    }
-  }, [propUnreadCount]);
+  const displayUnreadCount = propUnreadCount ?? unreadCount;
 
   const navItems = [
     { id: "notificaciones", label: "Notificaciones", href: "/notifications", icon: Bell },
@@ -32,12 +40,12 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
   // 1. Carga inicial del número de notificaciones no leídas y escucha por WebSockets
   useEffect(() => {
     const fetchUnreadCount = async () => {
+      if (propUnreadCount !== undefined) return;
       try {
-        const response = await fetch('/api/notificaciones', { credentials: 'include' });
-        const json = await response.json();
-        if (response.ok && json.datos) {
-          const count = json.datos.filter((n: any) => !n.leido).length;
-          setUnreadCount(count);
+        const response = await fetch('/api/notificaciones?page=1&limit=1&days=7', { credentials: 'include' });
+        const json = await response.json() as NotificationsSummaryResponse;
+        if (response.ok) {
+          setUnreadCount(json.unreadCount ?? 0);
         }
       } catch (err) {
         console.error("Error al cargar contador de notificaciones:", err);
@@ -46,20 +54,21 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
 
     fetchUnreadCount();
 
-    let socket: any = null;
+    let socket: Socket | null = null;
     const setupSockets = async () => {
       try {
         const response = await fetch('/api/dispositivos', { credentials: 'include' });
-        const json = await response.json();
+        const json = await response.json() as DevicesResponse;
         if (response.ok && json.datos) {
-          socket = getSocket();
-          json.datos.forEach((device: any) => {
-            socket.emit('join-device', device.id);
+          const activeSocket = getSocket();
+          socket = activeSocket;
+          json.datos.forEach((device) => {
+            activeSocket.emit('join-device', device.id);
           });
 
           // Incrementar contador si llega una alerta en tiempo real
-          socket.on('notification', () => {
-            setUnreadCount((prev) => prev + 1);
+          activeSocket.on('notification', () => {
+            if (propUnreadCount === undefined) setUnreadCount((prev) => prev + 1);
           });
         }
       } catch (err) {
@@ -75,7 +84,7 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
         socket.off('notification');
       }
     };
-  }, []);
+  }, [propUnreadCount]);
 
   useEffect(() => {
     if (navRef.current && activeRoute) {
@@ -91,7 +100,7 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
 
       if (activeElement) {
         setUnderlineStyle({
-          left: activeElement.offsetLeft,
+          left: navRef.current.offsetLeft + activeElement.offsetLeft,
           width: activeElement.offsetWidth,
         });
       }
@@ -130,7 +139,7 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
             const isActive = activeRoute === item.id;
             const isNotif = item.id === "notificaciones";
             // Si hay notificaciones sin leer, mostramos el ícono BellRing
-            const Icon = isNotif && unreadCount > 0 ? BellRing : item.icon;
+            const Icon = isNotif && displayUnreadCount > 0 ? BellRing : item.icon;
 
             return (
               <Link
@@ -144,11 +153,11 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
                 <div className="relative flex items-center">
                   <Icon
                     size={18}
-                    className={isNotif && unreadCount > 0 ? "text-error-main animate-pulse" : ""}
+                    className={isNotif && displayUnreadCount > 0 ? "text-error-main animate-pulse" : ""}
                   />
-                  {isNotif && unreadCount > 0 && (
+                  {isNotif && displayUnreadCount > 0 && (
                     <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-error-main text-[9px] font-bold text-white ring-1 ring-surface">
-                      {unreadCount > 99 ? '99+' : unreadCount}
+                      {displayUnreadCount > 99 ? '99+' : displayUnreadCount}
                     </span>
                   )}
                 </div>
@@ -168,11 +177,11 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
         </nav>
 
         {/* UNDERLINE ACTIVO */}
-        {navRef.current && (
+        {activeRoute && underlineStyle.width > 0 && (
           <div
             className="absolute bottom-0 h-1 bg-brand-main hidden md:block transition-all duration-300 pointer-events-none"
             style={{
-              left: `${navRef.current.offsetLeft + underlineStyle.left}px`,
+              left: `${underlineStyle.left}px`,
               width: `${underlineStyle.width}px`,
             }}
           ></div>
@@ -194,7 +203,7 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
           {navItems.map((item) => {
             const isActive = activeRoute === item.id;
             const isNotif = item.id === "notificaciones";
-            const Icon = isNotif && unreadCount > 0 ? BellRing : item.icon;
+            const Icon = isNotif && displayUnreadCount > 0 ? BellRing : item.icon;
 
             return (
               <Link
@@ -209,13 +218,13 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
                 <div className="flex items-center gap-3">
                   <Icon
                     size={20}
-                    className={isNotif && unreadCount > 0 ? "text-error-main" : ""}
+                    className={isNotif && displayUnreadCount > 0 ? "text-error-main" : ""}
                   />
                   <span className="font-medium">{item.label}</span>
                 </div>
-                {isNotif && unreadCount > 0 && (
+                {isNotif && displayUnreadCount > 0 && (
                   <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-error-main px-2 text-[10px] font-bold text-white">
-                    {unreadCount}
+                    {displayUnreadCount}
                   </span>
                 )}
               </Link>

@@ -39,6 +39,18 @@ const ensureColumns = async () => {
             ALTER TABLE alertas 
             ADD COLUMN IF NOT EXISTS leido BOOLEAN DEFAULT FALSE;
         `);
+        await db.query(`
+            CREATE INDEX IF NOT EXISTS idx_dispositivos_usuario_id_id
+            ON dispositivos (usuario_id, id);
+        `);
+        await db.query(`
+            CREATE INDEX IF NOT EXISTS idx_alertas_dispositivo_fecha
+            ON alertas (dispositivo_id, fecha_hora DESC);
+        `);
+        await db.query(`
+            CREATE INDEX IF NOT EXISTS idx_alertas_dispositivo_leido
+            ON alertas (dispositivo_id, leido);
+        `);
         console.log('✅ Base de datos verificada (columnas: ultima_conexion, leido)');
     } catch (err) {
         console.error('⚠️ Error al verificar columnas:', err);

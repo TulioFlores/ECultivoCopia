@@ -81,6 +81,7 @@ CREATE TABLE dispositivos (
 -- Esto permite que un dispositivo se pueda "eliminar" (estado_activo=false) y volver a registrar 
 -- como una nueva planta manteniendo historiales separados.
 CREATE UNIQUE INDEX idx_dispositivo_mac_activo ON dispositivos (mac_address) WHERE (estado_activo = TRUE);
+CREATE INDEX idx_dispositivos_usuario_id_id ON dispositivos (usuario_id, id);
 
 -- 8. PERFILES DE MEDICIÓN (Wide Format + Hipertabla)
 -- Cada fila es un vector de features listo para ML
@@ -131,6 +132,9 @@ CREATE TABLE alertas (
     leido BOOLEAN DEFAULT FALSE,
     titulo TEXT
 );
+
+CREATE INDEX idx_alertas_dispositivo_fecha ON alertas (dispositivo_id, fecha_hora DESC);
+CREATE INDEX idx_alertas_dispositivo_leido ON alertas (dispositivo_id, leido);
 
 -- 11. ACTUADORES
 CREATE TABLE actuadores (

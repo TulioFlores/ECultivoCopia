@@ -18,7 +18,6 @@ interface Notification {
 }
 
 const PAGE_SIZE = 10;
-const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
 interface BackendNotification {
   id: string;
@@ -32,6 +31,13 @@ interface BackendNotification {
 
 interface BackendNotificationsResponse {
   datos?: BackendNotification[];
+  unreadCount?: number;
+  pagination?: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
 }
 
 interface DeviceSummary {
@@ -67,13 +73,21 @@ export default function NotificationsPage() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [activeFilter, setActiveFilter] = useState("todas");
   const [currentPage, setCurrentPage] = useState(1);
-  const [filterNow, setFilterNow] = useState(0);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalNotifications, setTotalNotifications] = useState(0);
 
   // 1. Obtener notificaciones persistentes de la BD
   useEffect(() => {
     const fetchNotifications = async () => {
       try {
-        const response = await fetch('/api/notificaciones', { 
+        const params = new URLSearchParams({
+          page: String(currentPage),
+          limit: String(PAGE_SIZE),
+          days: '7',
+          filter: activeFilter
+        });
+        const response = await fetch(`/api/notificaciones?${params.toString()}`, { 
           credentials: 'include' 
         });
         const json = await response.json() as BackendNotificationsResponse;
@@ -96,7 +110,9 @@ export default function NotificationsPage() {
             isRead: n.leido
           }));
           setNotifications(mapped);
-          setFilterNow(Date.now());
+          setUnreadCount(json.unreadCount ?? 0);
+          setTotalPages(json.pagination?.totalPages ?? 1);
+          setTotalNotifications(json.pagination?.total ?? mapped.length);
         }
       } catch (err) {
         console.error("Error cargando notificaciones persistentes:", err);
@@ -119,7 +135,7 @@ export default function NotificationsPage() {
       } catch {}
     };
     fetchDevicesAndJoin();
-  }, []);
+  }, [activeFilter, currentPage]);
 
   // 2. Escuchar notificaciones en tiempo real vía Socket
   useEffect(() => {
@@ -142,20 +158,21 @@ export default function NotificationsPage() {
       };
 
       setNotifications(prev => [newNotif, ...prev]);
-      setFilterNow(Date.now());
+      setUnreadCount(prev => prev + 1);
+      setTotalNotifications(prev => prev + 1);
     };
 
     socket.on('notification', handleNotification);
     return () => { socket.off('notification', handleNotification); };
   }, []);
 
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
-
   const handleMarkAsRead = async (id: string) => {
+    const wasUnread = notifications.some((notif) => notif.id === id && !notif.isRead);
     // Actualización optimista
     setNotifications((prev) =>
       prev.map((notif) => (notif.id === id ? { ...notif, isRead: true } : notif))
     );
+    if (wasUnread) setUnreadCount((prev) => Math.max(0, prev - 1));
 
     // Sincronizar con el servidor
     try {
@@ -171,6 +188,7 @@ export default function NotificationsPage() {
   const handleMarkAllAsRead = async () => {
     // Actualización optimista
     setNotifications((prev) => prev.map((notif) => ({ ...notif, isRead: true })));
+    setUnreadCount(0);
 
     // Sincronizar con el servidor
     try {
@@ -188,26 +206,7 @@ export default function NotificationsPage() {
     setCurrentPage(1);
   };
 
-  const recentNotifications = notifications.filter((notif) => {
-    if (!Number.isFinite(notif.createdAt)) return true;
-    if (!filterNow) return true;
-    return filterNow - notif.createdAt <= SEVEN_DAYS_MS;
-  });
-
-  const filteredNotifications = recentNotifications.filter((notif) => {
-    if (activeFilter === "todas") return true;
-    if (activeFilter === "criticos") return notif.severity === "critico";
-    if (activeFilter === "advertencias") return notif.severity === "advertencia";
-    if (activeFilter === "informacion") return notif.severity === "informacion" || notif.severity === "exito";
-    return true;
-  });
-
-  const totalPages = Math.max(1, Math.ceil(filteredNotifications.length / PAGE_SIZE));
   const safeCurrentPage = Math.min(currentPage, totalPages);
-  const paginatedNotifications = filteredNotifications.slice(
-    (safeCurrentPage - 1) * PAGE_SIZE,
-    safeCurrentPage * PAGE_SIZE
-  );
 
   return (
     <div style={{ backgroundColor: "var(--color-bg-main)" }} className="min-h-screen">
@@ -242,8 +241,8 @@ export default function NotificationsPage() {
         <NotificationFilters activeFilter={activeFilter} onFilterChange={handleFilterChange} unreadCount={unreadCount} />
 
         <div className="mt-6 space-y-4">
-          {paginatedNotifications.length > 0 ? (
-            paginatedNotifications.map((notification) => (
+          {notifications.length > 0 ? (
+            notifications.map((notification) => (
               <NotificationCard
                 key={notification.id}
                 {...notification}
@@ -253,7 +252,7 @@ export default function NotificationsPage() {
           ) : (
             <div className="text-center py-12">
               <p style={{ color: "var(--color-content-muted)" }}>
-                {notifications.length === 0 
+                {totalNotifications === 0 
                   ? "Esperando nuevas notificaciones de tus plantas..." 
                   : "No hay notificaciones en esta categoría"}
               </p>
@@ -261,7 +260,7 @@ export default function NotificationsPage() {
           )}
         </div>
 
-        {filteredNotifications.length > PAGE_SIZE && (
+        {totalPages > 1 && (
           <div className="mt-8 flex items-center justify-between gap-4">
             <button
               onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}

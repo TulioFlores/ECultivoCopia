@@ -1,14 +1,46 @@
 import { Request, Response } from 'express';
 import { AlertaModel } from '../models/Alerta.model.js';
+import type { FiltroAlertas } from '../models/Alerta.model.js';
+
+const filtrosValidos = new Set<FiltroAlertas>([
+  'todas',
+  'criticos',
+  'advertencias',
+  'informacion',
+  'no-leidas'
+]);
+
+const parsePositiveInt = (value: unknown, fallback: number, max: number) => {
+  const parsed = Number.parseInt(String(value ?? ''), 10);
+  if (!Number.isFinite(parsed) || parsed < 1) return fallback;
+  return Math.min(parsed, max);
+};
 
 export const listarAlertas = async (req: Request, res: Response) => {
   try {
     const usuario_id = (req as any).user.id;
-    const alertas = await AlertaModel.listarPorUsuario(usuario_id);
+    const page = parsePositiveInt(req.query.page, 1, 100000);
+    const limit = parsePositiveInt(req.query.limit, 10, 100);
+    const days = parsePositiveInt(req.query.days, 7, 365);
+    const requestedFilter = String(req.query.filter ?? 'todas') as FiltroAlertas;
+    const filter = filtrosValidos.has(requestedFilter) ? requestedFilter : 'todas';
+    const resultado = await AlertaModel.listarPorUsuario(usuario_id, {
+      page,
+      limit,
+      days,
+      filter
+    });
     
     return res.status(200).json({
       success: true,
-      datos: alertas
+      datos: resultado.alertas,
+      unreadCount: resultado.unreadCount,
+      pagination: {
+        page: resultado.page,
+        limit: resultado.limit,
+        total: resultado.total,
+        totalPages: resultado.totalPages
+      }
     });
   } catch (error) {
     console.error('Error en listarAlertas:', error);
@@ -21,7 +53,7 @@ export const listarAlertas = async (req: Request, res: Response) => {
 
 export const marcarLeida = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const id = String(req.params.id);
     const usuario_id = (req as any).user.id;
     
     const alerta = await AlertaModel.marcarComoLeida(id, usuario_id);
