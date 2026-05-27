@@ -58,6 +58,7 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
     fetchUnreadCount();
 
     let socket: Socket | null = null;
+    let notificationHandler: (() => void) | null = null;
     const setupSockets = async () => {
       try {
         const response = await fetch('/api/dispositivos', { credentials: 'include' });
@@ -69,8 +70,7 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
             activeSocket.emit('join-device', device.id);
           });
 
-          // Incrementar contador si llega una alerta en tiempo real
-          activeSocket.on('notification', () => {
+          notificationHandler = () => {
             if (propUnreadCount === undefined) {
               setUnreadCount((prev) => {
                 const nextCount = prev + 1;
@@ -78,7 +78,9 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
                 return nextCount;
               });
             }
-          });
+          };
+
+          activeSocket.on('notification', notificationHandler);
         }
       } catch (err) {
         console.error("Error al configurar sockets en navbar:", err);
@@ -90,7 +92,7 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
     // Limpiar listener al desmontar el componente
     return () => {
       if (socket) {
-        socket.off('notification');
+        if (notificationHandler) socket.off('notification', notificationHandler);
       }
     };
   }, [propUnreadCount]);

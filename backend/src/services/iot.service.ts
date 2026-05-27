@@ -36,17 +36,63 @@ export const procesarMediciones = async (data: SensorData) => {
         temp_aire, hum_aire, hum_tierra, temp_tierra, luz, lluvia, gas, ph, nitrogeno, fosforo, potasio, conductividad, salinidad
     } = sensores;
 
-    const insertQuery = `
-        INSERT INTO perfiles_medicion (
-            tiempo, dispositivo_id, hum_tierra, temp_tierra, luz, lluvia, temp_aire, hum_aire, gas, ph, nitrogeno, fosforo, potasio, conductividad, salinidad
-        ) VALUES (NOW(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
-    `;
-
-    await db.query(insertQuery, [
+    const measurementValues = [
         dispositivo_id, hum_tierra ?? null, temp_tierra ?? null, luz ?? null, lluvia ?? null,
         temp_aire ?? null, hum_aire ?? null, gas ?? null, ph ?? null, nitrogeno ?? null,
         fosforo ?? null, potasio ?? null, conductividad ?? null, salinidad ?? null
-    ]);
+    ];
+
+    const client = await db.connect();
+    try {
+        await client.query('BEGIN');
+        await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`medicion:${dispositivo_id}`]);
+
+        const duplicateRes = await client.query(
+            `
+            SELECT id
+            FROM perfiles_medicion
+            WHERE dispositivo_id = $1
+              AND tiempo >= NOW() - INTERVAL '3 seconds'
+              AND hum_tierra IS NOT DISTINCT FROM $2
+              AND temp_tierra IS NOT DISTINCT FROM $3
+              AND luz IS NOT DISTINCT FROM $4
+              AND lluvia IS NOT DISTINCT FROM $5
+              AND temp_aire IS NOT DISTINCT FROM $6
+              AND hum_aire IS NOT DISTINCT FROM $7
+              AND gas IS NOT DISTINCT FROM $8
+              AND ph IS NOT DISTINCT FROM $9
+              AND nitrogeno IS NOT DISTINCT FROM $10
+              AND fosforo IS NOT DISTINCT FROM $11
+              AND potasio IS NOT DISTINCT FROM $12
+              AND conductividad IS NOT DISTINCT FROM $13
+              AND salinidad IS NOT DISTINCT FROM $14
+            LIMIT 1
+            `,
+            measurementValues
+        );
+
+        if (duplicateRes.rows.length > 0) {
+            await client.query('ROLLBACK');
+            console.warn(`Medicion duplicada ignorada para ${mac_oficial}`);
+            return { success: true, dispositivo_id, duplicate: true };
+        }
+
+        await client.query(
+            `
+            INSERT INTO perfiles_medicion (
+                tiempo, dispositivo_id, hum_tierra, temp_tierra, luz, lluvia, temp_aire, hum_aire, gas, ph, nitrogeno, fosforo, potasio, conductividad, salinidad
+            ) VALUES (NOW(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+            `,
+            measurementValues
+        );
+
+        await client.query('COMMIT');
+    } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+    } finally {
+        client.release();
+    }
 
     await DispositivoModel.actualizarConexion(dispositivo_id);
 
