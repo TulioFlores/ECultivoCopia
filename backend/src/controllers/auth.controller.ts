@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { UserModel } from '../models/User.model.js';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
 import { sendPasswordResetEmail } from '../services/mailer.service.js';
+import { getJwtSecret } from '../config/jwt.js';
 
 const getFrontendUrl = () => (process.env.FRONTEND_URL || 'http://localhost:3001').replace(/\/$/, '');
 
@@ -45,10 +46,9 @@ const getClearCookieOptions = () => {
 };
 
 const setSessionCookies = async (res: Response, user: any) => {
-  const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
   const token = jwt.sign(
     { id: user.id, email: user.email },
-    secret,
+    getJwtSecret(),
     { expiresIn: '24h' }
   );
 
@@ -162,10 +162,9 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
     }
 
     // 3. Generar el Token (JWT)
-    const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
     const token = jwt.sign(
       { id: user.id, email: user.email },
-      secret,
+      getJwtSecret(),
       { expiresIn: '24h' }
     );
 
@@ -314,8 +313,7 @@ export const solicitarCambioPassword = async (req: Request, res: Response): Prom
       res.status(200).json({ success: true, mensaje: 'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.' });
       return;
     }
-    const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
-    const token = jwt.sign({ id: user.id, email: user.email, type: 'reset' }, secret, { expiresIn: '1h' });
+    const token = jwt.sign({ id: user.id, email: user.email, type: 'reset' }, getJwtSecret(), { expiresIn: '1h' });
     await sendPasswordResetEmail(user.email, user.nombre, token);
     res.status(200).json({ success: true, mensaje: 'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.' });
   } catch (error) {
@@ -331,10 +329,9 @@ export const restablecerPassword = async (req: Request, res: Response): Promise<
       res.status(400).json({ success: false, mensaje: 'Token y nueva contraseña son requeridos' });
       return;
     }
-    const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
     let decoded: any;
     try {
-      decoded = jwt.verify(token, secret);
+      decoded = jwt.verify(token, getJwtSecret());
     } catch (err) {
       res.status(401).json({ success: false, mensaje: 'Enlace inválido o expirado' });
       return;

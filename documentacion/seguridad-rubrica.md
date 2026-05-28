@@ -112,3 +112,73 @@ https://api.ecultivo.xyz/api/auth/google/callback
 ```
 
 Si el callback se maneja pasando primero por el frontend y sus rewrites de Next.js, entonces la URL autorizada debe ser la del frontend con la misma ruta `/api/auth/google/callback`. Lo importante es que el valor configurado en `GOOGLE_REDIRECT_URI` y el valor registrado en Google sean identicos.
+
+## 2. Utilizacion de tokens para autenticacion JWT
+
+**Estado:** Cumple.
+
+El proyecto utiliza tokens JWT para autenticar sesiones de usuario. Cuando el usuario inicia sesion con correo y contrasena, o mediante Google OAuth, el backend genera un JWT firmado y lo entrega al navegador en la cookie segura `token`.
+
+El token contiene la identidad minima necesaria para la sesion:
+
+```ts
+{ id: user.id, email: user.email }
+```
+
+La sesion tiene expiracion configurada:
+
+```ts
+{ expiresIn: '24h' }
+```
+
+Los tokens se validan en el middleware de autenticacion antes de permitir el acceso a rutas protegidas:
+
+```ts
+const decoded = jwt.verify(token, getJwtSecret());
+```
+
+Archivos relacionados:
+
+- `backend/src/controllers/auth.controller.ts`
+- `backend/src/middlewares/auth.middleware.ts`
+- `backend/src/config/jwt.ts`
+
+### Llave JWT obligatoria
+
+El backend ya no usa una clave temporal o fallback inseguro. La funcion centralizada `getJwtSecret()` exige que exista la variable de entorno `JWT_SECRET`:
+
+```ts
+export const getJwtSecret = () => {
+  const secret = process.env.JWT_SECRET;
+
+  if (!secret) {
+    throw new Error('JWT_SECRET no esta configurado');
+  }
+
+  return secret;
+};
+```
+
+Esto evita que el sistema firme o valide tokens con una clave debil conocida. Si `JWT_SECRET` no esta configurado, el backend rechaza la operacion en lugar de usar un valor por defecto inseguro.
+
+Variable requerida:
+
+```env
+JWT_SECRET=clave_larga_aleatoria
+```
+
+Ejemplo para generar una clave:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(64).toString('base64'))"
+```
+
+### Transporte del JWT
+
+El JWT se transporta en una cookie protegida:
+
+| Cookie | Secure | HttpOnly | SameSite |
+| --- | --- | --- | --- |
+| `token` | Si | Si | Strict |
+
+Esto reduce el riesgo de robo de token por JavaScript malicioso y evita que la cookie se envie en solicitudes cross-site.
