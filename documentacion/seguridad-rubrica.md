@@ -55,6 +55,14 @@ Para evitar esa excepcion, se elimino la cookie `google_oauth_state`. Ahora el p
 
 Con este cambio, Google OAuth ya no depende de una cookie temporal `Lax`, por lo que las cookies propias del sistema pueden mantenerse con `SameSite=Strict`.
 
+Despues de validar el callback de Google, el backend redirige a una pagina intermedia del frontend:
+
+```txt
+/auth/oauth-complete
+```
+
+Esta pagina realiza una navegacion interna hacia `/home`. Esto evita depender de una redireccion inmediata desde Google hacia una ruta protegida, caso en el que algunos navegadores pueden no enviar todavia la cookie `SameSite=Strict` durante la misma cadena de redirecciones externas.
+
 Variable requerida para este flujo:
 
 ```env
@@ -79,3 +87,28 @@ FRONTEND_URL=https://tu-dominio.com
 OAUTH_STATE_SECRET=clave_larga_aleatoria
 ```
 
+### Configuracion pendiente en servidor
+
+Para que el login con Google funcione en el servidor, el contenedor `api` debe recibir las variables de OAuth desde `backend/.env`. El archivo `docker-compose.yml` ya carga ese archivo mediante:
+
+```yaml
+env_file:
+  - backend/.env
+```
+
+Por lo tanto, en el servidor se deben configurar estas variables dentro de `backend/.env`:
+
+```env
+GOOGLE_CLIENT_ID=cliente_de_google
+GOOGLE_CLIENT_SECRET=secreto_de_google
+GOOGLE_REDIRECT_URI=https://api.ecultivo.xyz/api/auth/google/callback
+OAUTH_STATE_SECRET=clave_larga_aleatoria
+```
+
+La URL `GOOGLE_REDIRECT_URI` debe coincidir exactamente con la URL autorizada en Google Cloud Console. En el despliegue contenerizado actual, Caddy expone el backend por HTTPS en `https://api.ecultivo.xyz`, por lo que el callback esperado del backend es:
+
+```txt
+https://api.ecultivo.xyz/api/auth/google/callback
+```
+
+Si el callback se maneja pasando primero por el frontend y sus rewrites de Next.js, entonces la URL autorizada debe ser la del frontend con la misma ruta `/api/auth/google/callback`. Lo importante es que el valor configurado en `GOOGLE_REDIRECT_URI` y el valor registrado en Google sean identicos.

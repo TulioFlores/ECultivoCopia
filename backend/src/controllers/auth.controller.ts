@@ -299,7 +299,7 @@ export const callbackGoogle = async (req: Request, res: Response): Promise<void>
     }
 
     await setSessionCookies(res, user);
-    res.redirect(`${getFrontendUrl()}/home`);
+    res.redirect(`${getFrontendUrl()}/auth/oauth-complete`);
   } catch (error) {
     console.error('Error en Google OAuth:', error);
     res.redirect(`${getFrontendUrl()}/login?error=google_auth`);
