@@ -38,6 +38,27 @@ function getPageTitle(pathname: string): string {
   return "Pagina no encontrada | ECultivo";
 }
 
+function canShowNotificationCount(pathname: string): boolean {
+  const notificationRoutes = [
+    "/analytics",
+    "/doctor-ebee",
+    "/home",
+    "/notifications",
+    "/planta",
+    "/profile",
+  ];
+
+  return notificationRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+}
+
+function hasSessionHint(): boolean {
+  try {
+    return Boolean(window.localStorage.getItem("user"));
+  } catch {
+    return false;
+  }
+}
+
 function formatTitle(title: string, notificationCount: number) {
   return notificationCount > 0 ? `(${notificationCount}) ${title}` : title;
 }
@@ -67,9 +88,11 @@ export default function PageTitle() {
   }, []);
 
   useEffect(() => {
-    const title = formatTitle(getPageTitle(pathname), notificationCount);
-
     const applyTitle = () => {
+      const visibleNotificationCount =
+        canShowNotificationCount(pathname) && hasSessionHint() ? notificationCount : 0;
+      const title = formatTitle(getPageTitle(pathname), visibleNotificationCount);
+
       if (document.title !== title) {
         document.title = title;
       }
@@ -87,6 +110,7 @@ export default function PageTitle() {
 
     window.addEventListener("pageshow", applyTitle);
     window.addEventListener("hashchange", applyTitle);
+    window.addEventListener("storage", applyTitle);
 
     return () => {
       window.cancelAnimationFrame(frameId);
@@ -94,6 +118,7 @@ export default function PageTitle() {
       titleObserver.disconnect();
       window.removeEventListener("pageshow", applyTitle);
       window.removeEventListener("hashchange", applyTitle);
+      window.removeEventListener("storage", applyTitle);
     };
   }, [pathname, notificationCount]);
 
