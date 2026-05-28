@@ -7,6 +7,7 @@ import { PasswordField } from '../UI/PasswordField';
 import { Button } from '../UI/Button';
 import { Alert } from '../UI/Alert';
 import { Modal } from '../UI/Modal';
+import { GoogleAuthButton } from '../UI/GoogleAuthButton';
 
 export default function SignupForm() {
   const router = useRouter();
@@ -96,6 +97,13 @@ export default function SignupForm() {
 
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-4">
+      <GoogleAuthButton label="Registrarse con Google" />
+
+      <div className="flex items-center gap-3">
+        <div className="h-px flex-1 bg-outline-strong" />
+        <span className="text-xs text-content-muted">o</span>
+        <div className="h-px flex-1 bg-outline-strong" />
+      </div>
 
       <Input
         label="Nombre(s)"

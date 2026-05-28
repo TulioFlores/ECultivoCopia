@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Input } from '../UI/Input';
 import { PasswordField } from '../UI/PasswordField';
 import { Button } from '../UI/Button';
 import { Alert } from '../UI/Alert';
+import { GoogleAuthButton } from '../UI/GoogleAuthButton';
 import Link from 'next/link';
 
 export default function LoginForm({
@@ -28,6 +29,23 @@ export default function LoginForm({
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const googleError = searchParams.get('error');
+    if (!googleError) return;
+
+    const messages: Record<string, string> = {
+      google_config: 'Falta configurar Google en el servidor.',
+      google_state: 'No pudimos validar la sesión de Google. Inténtalo de nuevo.',
+      google_token: 'Google no pudo completar el acceso. Inténtalo otra vez.',
+      google_profile: 'No pudimos obtener tu perfil de Google.',
+      google_email: 'Tu cuenta de Google no tiene un correo verificado.',
+      google_auth: 'Hubo un problema al iniciar sesión con Google.',
+    };
+
+    setError(messages[googleError] || 'Hubo un problema al iniciar sesión con Google.');
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,6 +126,14 @@ export default function LoginForm({
       <Button type="submit" isLoading={isLoading} loadingText="Iniciando sesión...">
         Iniciar sesión
       </Button>
+
+      <div className="flex items-center gap-3">
+        <div className="h-px flex-1 bg-outline-strong" />
+        <span className="text-xs text-content-muted">o</span>
+        <div className="h-px flex-1 bg-outline-strong" />
+      </div>
+
+      <GoogleAuthButton label="Continuar con Google" />
 
       <div className="text-center">
         <p className="text-sm text-content-main">

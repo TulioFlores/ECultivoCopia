@@ -1,9 +1,69 @@
 import { Request, Response } from 'express';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import crypto from 'node:crypto';
 import { UserModel } from '../models/User.model.js';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
 import { sendPasswordResetEmail } from '../services/mailer.service.js';
+
+const getCookieOptions = () => ({
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax' as const,
+  maxAge: 24 * 60 * 60 * 1000
+});
+
+const setSessionCookies = async (res: Response, user: any) => {
+  const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
+  const token = jwt.sign(
+    { id: user.id, email: user.email },
+    secret,
+    { expiresIn: '24h' }
+  );
+
+  const dispositivos = await DispositivoModel.listarPorUsuario(user.id);
+  const firstDeviceId = dispositivos.length > 0 ? dispositivos[0].id : null;
+  const cookieOptions = getCookieOptions();
+
+  res.cookie('token', token, { ...cookieOptions, httpOnly: true });
+  res.cookie('usuarioId', user.id, { ...cookieOptions, httpOnly: false });
+  if (firstDeviceId) {
+    res.cookie('dispositivoId', firstDeviceId, { ...cookieOptions, httpOnly: false });
+  }
+
+  return firstDeviceId;
+};
+
+const getFrontendUrl = () => (process.env.FRONTEND_URL || 'http://localhost:3001').replace(/\/$/, '');
+const getGoogleRedirectUri = () => process.env.GOOGLE_REDIRECT_URI || `${getFrontendUrl()}/api/auth/google/callback`;
+
+const splitMexicanLastNames = (familyName?: string) => {
+  const normalized = familyName?.trim().replace(/\s+/g, ' ') || '';
+  if (!normalized) {
+    return { apellidoPaterno: 'Sin apellido', apellidoMaterno: '' };
+  }
+
+  const parts = normalized.split(' ');
+  if (parts.length === 1) {
+    return { apellidoPaterno: parts[0], apellidoMaterno: '' };
+  }
+
+  const lowercaseParticles = new Set(['de', 'del', 'la', 'las', 'los', 'y']);
+  const firstLastNameParts = [parts[0]];
+  let nextIndex = 1;
+
+  while (
+    nextIndex < parts.length - 1 &&
+    lowercaseParticles.has(parts[nextIndex].toLocaleLowerCase('es-MX'))
+  ) {
+    firstLastNameParts.push(parts[nextIndex], parts[nextIndex + 1]);
+    nextIndex += 2;
+  }
+
+  return {
+    apellidoPaterno: firstLastNameParts.join(' '),
+    apellidoMaterno: parts.slice(nextIndex).join(' ')
+  };
+};
 
 export const loginUsuario = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -72,6 +132,118 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
   } catch (error) {
     console.error('Error en el login:', error);
     res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
+  }
+};
+
+export const iniciarLoginGoogle = (req: Request, res: Response): void => {
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+
+  if (!clientId) {
+    res.redirect(`${getFrontendUrl()}/login?error=google_config`);
+    return;
+  }
+
+  const state = crypto.randomBytes(24).toString('hex');
+  const params = new URLSearchParams({
+    client_id: clientId,
+    redirect_uri: getGoogleRedirectUri(),
+    response_type: 'code',
+    scope: 'openid email profile',
+    prompt: 'select_account',
+    state
+  });
+
+  res.cookie('google_oauth_state', state, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 10 * 60 * 1000
+  });
+
+  res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
+};
+
+export const callbackGoogle = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { code, state } = req.query;
+    const savedState = req.cookies.google_oauth_state;
+    res.clearCookie('google_oauth_state');
+
+    if (!code || !state || state !== savedState) {
+      res.redirect(`${getFrontendUrl()}/login?error=google_state`);
+      return;
+    }
+
+    const clientId = process.env.GOOGLE_CLIENT_ID;
+    const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
+    if (!clientId || !clientSecret) {
+      res.redirect(`${getFrontendUrl()}/login?error=google_config`);
+      return;
+    }
+
+    const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        code: String(code),
+        client_id: clientId,
+        client_secret: clientSecret,
+        redirect_uri: getGoogleRedirectUri(),
+        grant_type: 'authorization_code'
+      })
+    });
+
+    if (!tokenResponse.ok) {
+      res.redirect(`${getFrontendUrl()}/login?error=google_token`);
+      return;
+    }
+
+    const tokenData = await tokenResponse.json() as { access_token?: string };
+    if (!tokenData.access_token) {
+      res.redirect(`${getFrontendUrl()}/login?error=google_token`);
+      return;
+    }
+
+    const profileResponse = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: `Bearer ${tokenData.access_token}` }
+    });
+
+    if (!profileResponse.ok) {
+      res.redirect(`${getFrontendUrl()}/login?error=google_profile`);
+      return;
+    }
+
+    const googleProfile = await profileResponse.json() as {
+      email?: string;
+      email_verified?: boolean;
+      given_name?: string;
+      family_name?: string;
+      name?: string;
+    };
+
+    if (!googleProfile.email || googleProfile.email_verified === false) {
+      res.redirect(`${getFrontendUrl()}/login?error=google_email`);
+      return;
+    }
+
+    let user = await UserModel.buscarPorCorreo(googleProfile.email);
+    if (!user) {
+      const temporaryPasswordHash = await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 10);
+      const { apellidoPaterno, apellidoMaterno } = splitMexicanLastNames(googleProfile.family_name);
+      user = await UserModel.crearUsuarioOAuth(
+        googleProfile.given_name || googleProfile.name || 'Usuario',
+        apellidoPaterno,
+        apellidoMaterno,
+        googleProfile.email,
+        temporaryPasswordHash
+      );
+    }
+
+    await setSessionCookies(res, user);
+    res.redirect(`${getFrontendUrl()}/home`);
+  } catch (error) {
+    console.error('Error en Google OAuth:', error);
+    res.redirect(`${getFrontendUrl()}/login?error=google_auth`);
   }
 };
 
@@ -144,4 +316,4 @@ export const logoutUsuario = (req: Request, res: Response): void => {
   res.clearCookie('usuarioId');
   res.clearCookie('dispositivoId');
   res.status(200).json({ success: true, mensaje: 'Sesión cerrada exitosamente' });
-};
+};
