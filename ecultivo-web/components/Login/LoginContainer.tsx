@@ -98,7 +98,7 @@ export default function LoginContainer() {
   }, [mouseX, mouseY]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-0 md:p-8 relative bg-bg-main overflow-hidden">
+    <div className="min-h-dvh flex items-center justify-center p-0 md:p-8 relative bg-bg-main overflow-y-auto md:overflow-hidden">
       {/* Background Image with Blur */}
       {/* <div
         style={{
@@ -114,10 +114,10 @@ export default function LoginContainer() {
       <div className="absolute inset-0 z-10 bg-overlay/40" />
 
       {/* Main Split Card */}
-      <div className="w-full max-w-5xl min-h-screen md:min-h-0 md:h-full md:max-h-175 bg-bg-main md:bg-surface rounded-none md:rounded-[2.5rem] shadow-none md:shadow-2xl relative z-20 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden border-0 md:border border-outline-subtle">
+      <div className="w-full max-w-5xl min-h-dvh md:min-h-0 md:h-[calc(100dvh-2rem)] lg:h-[calc(100dvh-4rem)] md:max-h-[44rem] bg-bg-main md:bg-surface rounded-none md:rounded-[2.5rem] shadow-none md:shadow-2xl relative z-20 flex flex-col md:flex-row overflow-visible md:overflow-hidden border-0 md:border border-outline-subtle">
 
         {/* Left Section: Login Form */}
-        <div className="w-full md:w-1/2 p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-bg-main md:bg-surface flex-1">
+        <div className="w-full md:w-1/2 min-h-0 p-8 md:p-8 lg:p-12 xl:p-16 flex flex-col justify-center bg-bg-main md:bg-surface flex-1 overflow-y-auto md:overflow-hidden">
           <div className="w-full max-w-sm mx-auto">
             <LoginHeader />
             <LoginForm

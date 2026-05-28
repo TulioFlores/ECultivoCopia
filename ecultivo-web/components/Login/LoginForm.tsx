@@ -90,7 +90,7 @@ export default function LoginForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full space-y-6">
+    <form onSubmit={handleSubmit} className="w-full space-y-4 lg:space-y-6">
       <Alert message={error} variant="error" />
 
       <Input
