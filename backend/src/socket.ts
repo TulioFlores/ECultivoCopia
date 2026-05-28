@@ -3,10 +3,30 @@ import { Server as HttpServer } from 'http';
 
 let io: SocketServer;
 
+const getAllowedOrigins = () => {
+    const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:3001').replace(/\/$/, '');
+    const origins = new Set([frontendUrl]);
+
+    try {
+        const url = new URL(frontendUrl);
+        if (url.hostname.startsWith('www.')) {
+            url.hostname = url.hostname.replace(/^www\./, '');
+            origins.add(url.toString().replace(/\/$/, ''));
+        } else if (!['localhost', '127.0.0.1'].includes(url.hostname)) {
+            url.hostname = `www.${url.hostname}`;
+            origins.add(url.toString().replace(/\/$/, ''));
+        }
+    } catch {
+        // Mantener solo FRONTEND_URL si no se puede parsear.
+    }
+
+    return Array.from(origins);
+};
+
 export const initSocket = (server: HttpServer) => {
     io = new SocketServer(server, {
         cors: {
-            origin: process.env.FRONTEND_URL || 'http://localhost:3001',
+            origin: getAllowedOrigins(),
             methods: ['GET', 'POST'],
             credentials: true
         }

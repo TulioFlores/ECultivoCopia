@@ -25,6 +25,26 @@ const PORT = process.env.PORT || 3000;
 const app = express();
 const httpServer = createServer(app);
 
+const getAllowedOrigins = () => {
+    const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:3001').replace(/\/$/, '');
+    const origins = new Set([frontendUrl]);
+
+    try {
+        const url = new URL(frontendUrl);
+        if (url.hostname.startsWith('www.')) {
+            url.hostname = url.hostname.replace(/^www\./, '');
+            origins.add(url.toString().replace(/\/$/, ''));
+        } else if (!['localhost', '127.0.0.1'].includes(url.hostname)) {
+            url.hostname = `www.${url.hostname}`;
+            origins.add(url.toString().replace(/\/$/, ''));
+        }
+    } catch {
+        // Mantener solo FRONTEND_URL si no se puede parsear.
+    }
+
+    return Array.from(origins);
+};
+
 // Inicializar Socket.io
 initSocket(httpServer);
 
@@ -60,7 +80,7 @@ ensureColumns();
 
 // --- Middlewares Globales ---
 app.use(cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:3001',
+    origin: getAllowedOrigins(),
     credentials: true
 }));
 app.use(express.json());

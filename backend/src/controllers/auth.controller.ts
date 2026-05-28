@@ -6,11 +6,43 @@ import { UserModel } from '../models/User.model.js';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
 import { sendPasswordResetEmail } from '../services/mailer.service.js';
 
+const getFrontendUrl = () => (process.env.FRONTEND_URL || 'http://localhost:3001').replace(/\/$/, '');
+
+const getSharedCookieDomain = () => {
+  if (process.env.COOKIE_DOMAIN) return process.env.COOKIE_DOMAIN;
+
+  try {
+    const hostname = new URL(getFrontendUrl()).hostname.replace(/^www\./, '');
+    if (hostname === 'localhost' || /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname)) {
+      return undefined;
+    }
+    return `.${hostname}`;
+  } catch {
+    return undefined;
+  }
+};
+
+const shouldUseSecureCookies = () => {
+  if (process.env.NODE_ENV === 'production') return true;
+
+  try {
+    return new URL(getFrontendUrl()).protocol === 'https:';
+  } catch {
+    return false;
+  }
+};
+
 const getCookieOptions = () => ({
-  secure: process.env.NODE_ENV === 'production',
+  secure: shouldUseSecureCookies(),
   sameSite: 'lax' as const,
-  maxAge: 24 * 60 * 60 * 1000
+  maxAge: 24 * 60 * 60 * 1000,
+  domain: getSharedCookieDomain()
 });
+
+const getClearCookieOptions = () => {
+  const { maxAge, ...options } = getCookieOptions();
+  return options;
+};
 
 const setSessionCookies = async (res: Response, user: any) => {
   const secret = process.env.JWT_SECRET || 'secreto_temporal_ecultivo';
@@ -33,7 +65,6 @@ const setSessionCookies = async (res: Response, user: any) => {
   return firstDeviceId;
 };
 
-const getFrontendUrl = () => (process.env.FRONTEND_URL || 'http://localhost:3001').replace(/\/$/, '');
 const getGoogleRedirectUri = () => process.env.GOOGLE_REDIRECT_URI || `${getFrontendUrl()}/api/auth/google/callback`;
 
 const splitMexicanLastNames = (familyName?: string) => {
@@ -102,11 +133,7 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
     const firstDeviceId = dispositivos.length > 0 ? dispositivos[0].id : null;
 
     // 5. Establecer Cookies
-    const cookieOptions = {
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict' as const,
-      maxAge: 24 * 60 * 60 * 1000 // 1 día
-    };
+    const cookieOptions = getCookieOptions();
 
     // Cookie de sesión (HttpOnly)
     res.cookie('token', token, { ...cookieOptions, httpOnly: true });
@@ -312,8 +339,9 @@ export const restablecerPassword = async (req: Request, res: Response): Promise<
 };
 
 export const logoutUsuario = (req: Request, res: Response): void => {
-  res.clearCookie('token');
-  res.clearCookie('usuarioId');
-  res.clearCookie('dispositivoId');
+  const cookieOptions = getClearCookieOptions();
+  res.clearCookie('token', cookieOptions);
+  res.clearCookie('usuarioId', cookieOptions);
+  res.clearCookie('dispositivoId', cookieOptions);
   res.status(200).json({ success: true, mensaje: 'Sesión cerrada exitosamente' });
 };
