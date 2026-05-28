@@ -34,7 +34,7 @@ const shouldUseSecureCookies = () => {
 
 const getCookieOptions = () => ({
   secure: shouldUseSecureCookies(),
-  sameSite: 'lax' as const,
+  sameSite: 'strict' as const,
   maxAge: 24 * 60 * 60 * 1000,
   domain: getSharedCookieDomain()
 });
@@ -57,9 +57,9 @@ const setSessionCookies = async (res: Response, user: any) => {
   const cookieOptions = getCookieOptions();
 
   res.cookie('token', token, { ...cookieOptions, httpOnly: true });
-  res.cookie('usuarioId', user.id, { ...cookieOptions, httpOnly: false });
+  res.cookie('usuarioId', user.id, { ...cookieOptions, httpOnly: true });
   if (firstDeviceId) {
-    res.cookie('dispositivoId', firstDeviceId, { ...cookieOptions, httpOnly: false });
+    res.cookie('dispositivoId', firstDeviceId, { ...cookieOptions, httpOnly: true });
   }
 
   return firstDeviceId;
@@ -138,10 +138,10 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
     // Cookie de sesión (HttpOnly)
     res.cookie('token', token, { ...cookieOptions, httpOnly: true });
 
-    // Cookies de utilidad para el frontend (NO HttpOnly para que JS las lea)
-    res.cookie('usuarioId', user.id, { ...cookieOptions, httpOnly: false });
+    // Cookies de utilidad protegidas contra acceso desde JavaScript
+    res.cookie('usuarioId', user.id, { ...cookieOptions, httpOnly: true });
     if (firstDeviceId) {
-      res.cookie('dispositivoId', firstDeviceId, { ...cookieOptions, httpOnly: false });
+      res.cookie('dispositivoId', firstDeviceId, { ...cookieOptions, httpOnly: true });
     }
 
     // 6. Enviar respuesta al frontend
