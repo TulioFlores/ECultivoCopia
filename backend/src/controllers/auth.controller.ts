@@ -66,6 +66,47 @@ const setSessionCookies = async (res: Response, user: any) => {
 };
 
 const getGoogleRedirectUri = () => process.env.GOOGLE_REDIRECT_URI || `${getFrontendUrl()}/api/auth/google/callback`;
+const getOAuthStateSecret = () => process.env.OAUTH_STATE_SECRET;
+
+const signOAuthStatePayload = (encodedPayload: string, secret: string) =>
+  crypto.createHmac('sha256', secret).update(encodedPayload).digest('base64url');
+
+const createSignedOAuthState = () => {
+  const secret = getOAuthStateSecret();
+  if (!secret) return null;
+
+  const payload = {
+    nonce: crypto.randomBytes(24).toString('hex'),
+    iat: Date.now(),
+    exp: Date.now() + 10 * 60 * 1000
+  };
+
+  const encodedPayload = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const signature = signOAuthStatePayload(encodedPayload, secret);
+  return `${encodedPayload}.${signature}`;
+};
+
+const isValidSignedOAuthState = (state: unknown) => {
+  const secret = getOAuthStateSecret();
+  if (!secret || typeof state !== 'string') return false;
+
+  const [encodedPayload, signature, extra] = state.split('.');
+  if (!encodedPayload || !signature || extra !== undefined) return false;
+
+  const expectedSignature = signOAuthStatePayload(encodedPayload, secret);
+  const signatureBuffer = Buffer.from(signature, 'base64url');
+  const expectedBuffer = Buffer.from(expectedSignature, 'base64url');
+
+  if (signatureBuffer.length !== expectedBuffer.length) return false;
+  if (!crypto.timingSafeEqual(signatureBuffer, expectedBuffer)) return false;
+
+  try {
+    const payload = JSON.parse(Buffer.from(encodedPayload, 'base64url').toString('utf8')) as { exp?: number };
+    return typeof payload.exp === 'number' && Date.now() <= payload.exp;
+  } catch {
+    return false;
+  }
+};
 
 const splitMexicanLastNames = (familyName?: string) => {
   const normalized = familyName?.trim().replace(/\s+/g, ' ') || '';
@@ -164,13 +205,13 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
 
 export const iniciarLoginGoogle = (req: Request, res: Response): void => {
   const clientId = process.env.GOOGLE_CLIENT_ID;
+  const state = createSignedOAuthState();
 
-  if (!clientId) {
+  if (!clientId || !state) {
     res.redirect(`${getFrontendUrl()}/login?error=google_config`);
     return;
   }
 
-  const state = crypto.randomBytes(24).toString('hex');
   const params = new URLSearchParams({
     client_id: clientId,
     redirect_uri: getGoogleRedirectUri(),
@@ -180,23 +221,14 @@ export const iniciarLoginGoogle = (req: Request, res: Response): void => {
     state
   });
 
-  res.cookie('google_oauth_state', state, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    maxAge: 10 * 60 * 1000
-  });
-
   res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
 };
 
 export const callbackGoogle = async (req: Request, res: Response): Promise<void> => {
   try {
     const { code, state } = req.query;
-    const savedState = req.cookies.google_oauth_state;
-    res.clearCookie('google_oauth_state');
 
-    if (!code || !state || state !== savedState) {
+    if (!code || !isValidSignedOAuthState(state)) {
       res.redirect(`${getFrontendUrl()}/login?error=google_state`);
       return;
     }
