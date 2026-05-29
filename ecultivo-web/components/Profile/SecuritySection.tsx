@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import ChangePasswordModal from './ChangePasswordModal';
+import MfaSection from './MfaSection';
 
 export default function SecuritySection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -29,6 +30,7 @@ export default function SecuritySection() {
             Cambiar contraseña
           </button>
         </div>
+        <MfaSection />
       </div>
 
       <ChangePasswordModal 

@@ -22,6 +22,8 @@ CREATE TABLE usuarios (
     apellido_materno TEXT,
     email TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
+    mfa_enabled BOOLEAN DEFAULT FALSE,
+    mfa_secret TEXT,
     fecha_registro TIMESTAMPTZ DEFAULT NOW()
 );
 

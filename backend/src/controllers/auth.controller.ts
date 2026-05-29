@@ -6,6 +6,7 @@ import { UserModel } from '../models/User.model.js';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
 import { sendPasswordResetEmail } from '../services/mailer.service.js';
 import { getJwtPrivateKey, getJwtPublicKey, jwtSignOptions, jwtVerifyOptions } from '../config/jwt.js';
+import { verifyTotpCode } from '../utils/totp.js';
 
 const getFrontendUrl = () => (process.env.FRONTEND_URL || 'http://localhost:3001').replace(/\/$/, '');
 
@@ -139,7 +140,7 @@ const splitMexicanLastNames = (familyName?: string) => {
 
 export const loginUsuario = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { email, password } = req.body;
+    const { email, password, mfaCode } = req.body;
 
     // 0. Validar campos obligatorios
     if (!email || !password) {
@@ -161,28 +162,23 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
       return;
     }
 
-    // 3. Generar el Token (JWT)
-    const token = jwt.sign(
-      { id: user.id, email: user.email },
-      getJwtPrivateKey(),
-      { ...jwtSignOptions, expiresIn: '24h' }
-    );
+    if (user.mfa_enabled) {
+      if (!mfaCode) {
+        res.status(200).json({
+          success: true,
+          mfaRequired: true,
+          mensaje: 'Se requiere codigo de autenticacion'
+        });
+        return;
+      }
 
-    // 4. Buscar dispositivo (para la cookie inicial)
-    const dispositivos = await DispositivoModel.listarPorUsuario(user.id);
-    const firstDeviceId = dispositivos.length > 0 ? dispositivos[0].id : null;
-
-    // 5. Establecer Cookies
-    const cookieOptions = getCookieOptions();
-
-    // Cookie de sesión (HttpOnly)
-    res.cookie('token', token, { ...cookieOptions, httpOnly: true });
-
-    // Cookies de utilidad protegidas contra acceso desde JavaScript
-    res.cookie('usuarioId', user.id, { ...cookieOptions, httpOnly: true });
-    if (firstDeviceId) {
-      res.cookie('dispositivoId', firstDeviceId, { ...cookieOptions, httpOnly: true });
+      if (!user.mfa_secret || !verifyTotpCode(user.mfa_secret, mfaCode)) {
+        res.status(401).json({ success: false, mensaje: 'Codigo de autenticacion invalido' });
+        return;
+      }
     }
+
+    const firstDeviceId = await setSessionCookies(res, user);
 
     // 6. Enviar respuesta al frontend
     res.status(200).json({

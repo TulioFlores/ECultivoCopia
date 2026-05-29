@@ -28,6 +28,8 @@ export default function LoginForm({
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [mfaCode, setMfaCode] = useState('');
+  const [mfaRequired, setMfaRequired] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -58,7 +60,7 @@ export default function LoginForm({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, mfaCode: mfaRequired ? mfaCode : undefined }),
       });
 
       const data = await response.json();
@@ -69,6 +71,12 @@ export default function LoginForm({
         }
 
         throw new Error(data.mensaje || 'Error al iniciar sesión');
+      }
+
+      if (data.mfaRequired) {
+        setMfaRequired(true);
+        setMfaCode('');
+        return;
       }
 
       localStorage.setItem('user', JSON.stringify(data.user));
@@ -82,11 +90,15 @@ export default function LoginForm({
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setEmail(e.target.value);
+    setMfaRequired(false);
+    setMfaCode('');
     if (onType) onType();
   };
 
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setPassword(e.target.value);
+    setMfaRequired(false);
+    setMfaCode('');
     if (onType) onType();
   };
 
@@ -117,6 +129,20 @@ export default function LoginForm({
         onShowPasswordChange={onShowPasswordChange}
         required
       />
+
+      {mfaRequired && (
+        <Input
+          label="Codigo de autenticacion"
+          id="mfaCode"
+          type="text"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          placeholder="000000"
+          value={mfaCode}
+          onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+          required
+        />
+      )}
 
       <div className="flex items-center justify-end">
         <Link href="/forgot-password" className="text-sm link-brand">

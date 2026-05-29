@@ -1187,3 +1187,214 @@ Tambien se probo localmente la firma y verificacion de un JWT con RSA temporal:
 ```txt
 {"alg":"RS256","verified":true}
 ```
+
+## 12. Autenticacion con servicios externos OAuth2, OpenID o SSO
+
+**Estado:** Cumple.
+
+El proyecto implementa autenticacion externa con Google usando OAuth2/OpenID Connect. El usuario puede iniciar sesion o registrarse con su cuenta de Google, y despues el backend crea una sesion propia mediante JWT.
+
+### Frontend
+
+El frontend tiene un boton reutilizable para iniciar autenticacion con Google:
+
+- `ecultivo-web/components/UI/GoogleAuthButton.tsx`
+
+Este boton apunta a:
+
+```txt
+/api/auth/google
+```
+
+o, si existe `NEXT_PUBLIC_API_URL`, directamente a:
+
+```txt
+${NEXT_PUBLIC_API_URL}/api/auth/google
+```
+
+Se usa en:
+
+- `ecultivo-web/components/Login/LoginForm.tsx`
+- `ecultivo-web/components/Signup/SignupForm.tsx`
+
+Despues de completar OAuth, el backend redirige a:
+
+```txt
+/auth/oauth-complete
+```
+
+Y esa pantalla manda al usuario a:
+
+```txt
+/home
+```
+
+Archivo relacionado:
+
+- `ecultivo-web/app/auth/oauth-complete/page.tsx`
+
+### Backend
+
+El backend expone las rutas:
+
+```ts
+router.get('/google', iniciarLoginGoogle);
+router.get('/google/callback', callbackGoogle);
+```
+
+Archivo relacionado:
+
+- `backend/src/routes/auth.routes.ts`
+
+El flujo inicia en `iniciarLoginGoogle`, donde el backend redirige al usuario a Google:
+
+```ts
+res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
+```
+
+Los scopes solicitados son:
+
+```txt
+openid email profile
+```
+
+Esto cubre OpenID Connect porque se solicita `openid`, ademas de los datos basicos de perfil y correo.
+
+En el callback, el backend:
+
+- valida el `state` firmado;
+- intercambia el `code` por token en Google;
+- consulta el perfil en `https://www.googleapis.com/oauth2/v3/userinfo`;
+- valida que el correo exista y este verificado;
+- busca o crea el usuario local;
+- emite la sesion interna con JWT y cookie segura.
+
+Archivos relacionados:
+
+- `backend/src/controllers/auth.controller.ts`
+- `backend/src/models/User.model.ts`
+
+### Proteccion del flujo OAuth
+
+El parametro `state` no se guarda en una cookie `SameSite=Lax`. En su lugar, se firma con HMAC y expiracion:
+
+```ts
+const signature = signOAuthStatePayload(encodedPayload, secret);
+return `${encodedPayload}.${signature}`;
+```
+
+En el callback se valida que:
+
+- el `state` no haya sido alterado;
+- la firma sea valida;
+- no haya expirado.
+
+Esto protege el flujo OAuth contra manipulacion del estado y mantiene compatibilidad con cookies `SameSite=Strict`.
+
+### Variables requeridas
+
+Para que el flujo funcione en el servidor se requieren:
+
+```env
+GOOGLE_CLIENT_ID=cliente_de_google
+GOOGLE_CLIENT_SECRET=secreto_de_google
+GOOGLE_REDIRECT_URI=https://api.ecultivo.xyz/api/auth/google/callback
+OAUTH_STATE_SECRET=clave_larga_aleatoria
+```
+
+La URL de callback debe coincidir exactamente con la configurada en Google Cloud Console.
+
+### Resultado
+
+Con esta implementacion, el proyecto cumple el requisito de autenticacion con servicios externos porque permite autenticarse con Google mediante OAuth2/OpenID Connect, integrando esa identidad externa con la sesion local del sistema.
+
+## 13. Implementacion de multiples factores de autenticacion
+
+**Estado:** Cumple.
+
+El proyecto implementa autenticacion multifactor mediante codigos TOTP de 6 digitos, compatibles con aplicaciones como Microsoft Authenticator y Google Authenticator. Con esto, el inicio de sesion por correo y contrasena requiere dos factores cuando el usuario activa MFA:
+
+- algo que el usuario sabe: su contrasena;
+- algo que el usuario tiene: el codigo temporal generado por su app autenticadora.
+
+### Backend
+
+Se agrego soporte TOTP sin depender de servicios externos:
+
+- generacion de secreto TOTP en Base32;
+- generacion de URI `otpauth://` para registrar la cuenta en una app autenticadora;
+- verificacion de codigos temporales con ventana de tolerancia de tiempo;
+- comparacion segura del codigo esperado contra el codigo recibido.
+
+Archivo principal:
+
+- `backend/src/utils/totp.ts`
+
+El backend agrega las columnas necesarias en `usuarios`:
+
+```sql
+mfa_enabled BOOLEAN DEFAULT FALSE
+mfa_secret TEXT
+```
+
+Estas columnas se crean automaticamente al iniciar el servidor mediante `ensureColumns()` y tambien quedaron incluidas en `database/init.sql` para instalaciones nuevas.
+
+El secreto TOTP se guarda cifrado en base de datos usando el cifrado simetrico AES-256-GCM ya implementado con `DATA_ENCRYPTION_KEY`. Esto es importante porque el secreto TOTP no se puede hashear: el backend necesita recuperarlo para verificar los codigos.
+
+Rutas agregadas:
+
+```txt
+GET  /api/usuarios/mfa/status
+POST /api/usuarios/mfa/setup
+POST /api/usuarios/mfa/verify
+POST /api/usuarios/mfa/disable
+```
+
+Todas estas rutas estan protegidas con JWT y cookie de sesion. Las rutas `POST` tambien usan token CSRF porque modifican el estado de seguridad de la cuenta.
+
+### Activacion desde perfil
+
+En el frontend se agrego una seccion dentro de Perfil > Seguridad para:
+
+- consultar si MFA esta activo;
+- generar una clave para el autenticador;
+- copiar la clave manual o URI `otpauth://`;
+- verificar el primer codigo de 6 digitos;
+- desactivar MFA solicitando contrasena actual y codigo del autenticador.
+
+Archivos relacionados:
+
+- `ecultivo-web/components/Profile/MfaSection.tsx`
+- `ecultivo-web/components/Profile/SecuritySection.tsx`
+
+### Login con MFA
+
+Cuando el usuario inicia sesion con correo y contrasena, el backend primero valida la contrasena con `bcrypt`. Si la cuenta tiene MFA activo, no crea sesion todavia; responde:
+
+```json
+{
+  "success": true,
+  "mfaRequired": true
+}
+```
+
+El frontend muestra entonces el campo del codigo de 6 digitos. Solo si el codigo TOTP es valido, el backend genera el JWT y configura las cookies seguras de sesion.
+
+Archivo relacionado:
+
+- `ecultivo-web/components/Login/LoginForm.tsx`
+- `backend/src/controllers/auth.controller.ts`
+
+### Relacion con Google OAuth
+
+El MFA implementado aplica directamente al inicio de sesion propio del sistema con correo y contrasena. En el caso de Google OAuth/OpenID Connect, el segundo factor puede ser gestionado por Google si la cuenta de Google tiene verificacion en dos pasos activada. Por eso el proyecto cubre MFA dentro del sistema local y mantiene OAuth como autenticacion externa compatible con sus propios controles de seguridad.
+
+### Verificacion
+
+Se compilaron backend y frontend:
+
+```bash
+npx.cmd tsc --noEmit
+```
+
+Ambos proyectos compilaron sin errores.

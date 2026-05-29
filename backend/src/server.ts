@@ -76,6 +76,14 @@ const ensureColumns = async () => {
             CREATE INDEX IF NOT EXISTS idx_alertas_dispositivo_leido
             ON alertas (dispositivo_id, leido);
         `);
+        await db.query(`
+            ALTER TABLE usuarios
+            ADD COLUMN IF NOT EXISTS mfa_enabled BOOLEAN DEFAULT FALSE;
+        `);
+        await db.query(`
+            ALTER TABLE usuarios
+            ADD COLUMN IF NOT EXISTS mfa_secret TEXT;
+        `);
         if (isDataEncryptionConfigured()) {
             await UserModel.cifrarDatosPersonalesExistentes();
         }

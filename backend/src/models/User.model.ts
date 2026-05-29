@@ -1,6 +1,18 @@
 // src/models/User.model.ts
 import db from '../config/db.js';
-import { decryptUserPersonalData, encryptText, isEncryptedValue } from '../utils/encryption.js';
+import { decryptText, decryptUserPersonalData, encryptText, isEncryptedValue } from '../utils/encryption.js';
+
+const decryptUserData = (user: any) => {
+  const decryptedUser = decryptUserPersonalData(user);
+  if (!decryptedUser) return decryptedUser;
+
+  if (decryptedUser.mfa_secret === undefined) return decryptedUser;
+
+  return {
+    ...decryptedUser,
+    mfa_secret: decryptText(decryptedUser.mfa_secret)
+  };
+};
 
 export class UserModel {
 
@@ -8,7 +20,7 @@ export class UserModel {
   static async buscarPorCorreo(email: string) {
     const query = `SELECT * FROM usuarios WHERE email = $1;`;
     const resultado = await db.query(query, [email]);
-    return decryptUserPersonalData(resultado.rows[0]);
+    return decryptUserData(resultado.rows[0]);
   }
 
   // 2. Insertar el nuevo usuario con apellidos separados
@@ -32,7 +44,7 @@ export class UserModel {
       email,
       passwordHashed
     ]);
-    return decryptUserPersonalData(resultado.rows[0]);
+    return decryptUserData(resultado.rows[0]);
   }
 
   static async crearUsuarioOAuth(
@@ -55,21 +67,21 @@ export class UserModel {
       email,
       passwordHashed
     ]);
-    return decryptUserPersonalData(resultado.rows[0]);
+    return decryptUserData(resultado.rows[0]);
   }
 
   // 3. Buscar un usuario por ID
   static async buscarPorId(id: number) {
     const query = `SELECT id, nombre, apellido_paterno, apellido_materno, email FROM usuarios WHERE id = $1;`;
     const resultado = await db.query(query, [id]);
-    return decryptUserPersonalData(resultado.rows[0]);
+    return decryptUserData(resultado.rows[0]);
   }
 
   // 3b. Buscar un usuario por ID incluyendo password_hash
   static async buscarPorIdFull(id: number) {
     const query = `SELECT * FROM usuarios WHERE id = $1;`;
     const resultado = await db.query(query, [id]);
-    return decryptUserPersonalData(resultado.rows[0]);
+    return decryptUserData(resultado.rows[0]);
   }
 
   // 4. Actualizar datos del usuario
@@ -93,7 +105,7 @@ export class UserModel {
       encryptText(apellidoMaterno),
       email
     ]);
-    return decryptUserPersonalData(resultado.rows[0]);
+    return decryptUserData(resultado.rows[0]);
   }
 
   // 5. Actualizar contraseña del usuario
@@ -104,6 +116,39 @@ export class UserModel {
       WHERE id = $1;
     `;
     await db.query(query, [id, passwordHashed]);
+  }
+
+  static async guardarMfaSecret(id: number, secret: string) {
+    await db.query(
+      `
+      UPDATE usuarios
+      SET mfa_secret = $2, mfa_enabled = FALSE
+      WHERE id = $1;
+      `,
+      [id, encryptText(secret)]
+    );
+  }
+
+  static async habilitarMfa(id: number) {
+    await db.query(
+      `
+      UPDATE usuarios
+      SET mfa_enabled = TRUE
+      WHERE id = $1 AND mfa_secret IS NOT NULL;
+      `,
+      [id]
+    );
+  }
+
+  static async deshabilitarMfa(id: number) {
+    await db.query(
+      `
+      UPDATE usuarios
+      SET mfa_enabled = FALSE, mfa_secret = NULL
+      WHERE id = $1;
+      `,
+      [id]
+    );
   }
 
   static async cifrarDatosPersonalesExistentes() {

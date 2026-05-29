@@ -3,6 +3,7 @@ import { Request, Response } from 'express';
 import bcrypt from 'bcrypt';
 import { UserModel } from '../models/User.model.js';
 import { sendWelcomeEmail } from '../services/mailer.service.js';
+import { buildTotpUri, generateTotpSecret, verifyTotpCode } from '../utils/totp.js';
 
 const isValidPassword = (password: string): boolean => {
   if (password.length < 10) return false;
@@ -218,4 +219,126 @@ export const actualizarPassword = async (req: Request, res: Response): Promise<v
     console.error('❌ Error actualizando contraseña:', error);
     res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
   }
-};
+};
+
+export const obtenerEstadoMfa = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = (req as any).user?.id;
+    if (!userId) {
+      res.status(401).json({ success: false, mensaje: 'No autorizado' });
+      return;
+    }
+
+    const usuario = await UserModel.buscarPorIdFull(userId);
+    if (!usuario) {
+      res.status(404).json({ success: false, mensaje: 'Usuario no encontrado' });
+      return;
+    }
+
+    res.status(200).json({ success: true, enabled: Boolean(usuario.mfa_enabled) });
+  } catch (error) {
+    console.error('Error obteniendo estado MFA:', error);
+    res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
+  }
+};
+
+export const configurarMfa = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = (req as any).user?.id;
+    if (!userId) {
+      res.status(401).json({ success: false, mensaje: 'No autorizado' });
+      return;
+    }
+
+    const usuario = await UserModel.buscarPorIdFull(userId);
+    if (!usuario) {
+      res.status(404).json({ success: false, mensaje: 'Usuario no encontrado' });
+      return;
+    }
+
+    const secret = generateTotpSecret();
+    await UserModel.guardarMfaSecret(userId, secret);
+
+    res.status(200).json({
+      success: true,
+      secret,
+      otpauthUrl: buildTotpUri({
+        issuer: 'ECultivo',
+        accountName: usuario.email,
+        secret
+      })
+    });
+  } catch (error) {
+    console.error('Error configurando MFA:', error);
+    res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
+  }
+};
+
+export const verificarMfa = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = (req as any).user?.id;
+    const { code } = req.body;
+
+    if (!userId) {
+      res.status(401).json({ success: false, mensaje: 'No autorizado' });
+      return;
+    }
+
+    const usuario = await UserModel.buscarPorIdFull(userId);
+    if (!usuario?.mfa_secret) {
+      res.status(400).json({ success: false, mensaje: 'Primero configura el autenticador' });
+      return;
+    }
+
+    if (!verifyTotpCode(usuario.mfa_secret, code)) {
+      res.status(400).json({ success: false, mensaje: 'Codigo de autenticacion invalido' });
+      return;
+    }
+
+    await UserModel.habilitarMfa(userId);
+    res.status(200).json({ success: true, mensaje: 'MFA activado correctamente' });
+  } catch (error) {
+    console.error('Error verificando MFA:', error);
+    res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
+  }
+};
+
+export const deshabilitarMfa = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = (req as any).user?.id;
+    const { password, code } = req.body;
+
+    if (!userId) {
+      res.status(401).json({ success: false, mensaje: 'No autorizado' });
+      return;
+    }
+
+    if (!password || !code) {
+      res.status(400).json({ success: false, mensaje: 'La contrasena y el codigo son obligatorios' });
+      return;
+    }
+
+    const usuario = await UserModel.buscarPorIdFull(userId);
+    if (!usuario) {
+      res.status(404).json({ success: false, mensaje: 'Usuario no encontrado' });
+      return;
+    }
+
+    const passwordValido = await bcrypt.compare(password, usuario.password_hash);
+    if (!passwordValido) {
+      res.status(401).json({ success: false, mensaje: 'La contrasena es incorrecta' });
+      return;
+    }
+
+    if (!usuario.mfa_secret || !verifyTotpCode(usuario.mfa_secret, code)) {
+      res.status(400).json({ success: false, mensaje: 'Codigo de autenticacion invalido' });
+      return;
+    }
+
+    await UserModel.deshabilitarMfa(userId);
+    res.status(200).json({ success: true, mensaje: 'MFA desactivado correctamente' });
+  } catch (error) {
+    console.error('Error deshabilitando MFA:', error);
+    res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
+  }
+};

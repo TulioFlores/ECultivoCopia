@@ -1,6 +1,15 @@
 // src/routes/user.routes.ts
 import { Router } from 'express';
-import { registrarUsuario, obtenerPerfil, actualizarPerfil, actualizarPassword } from '../controllers/user.controller.js';
+import {
+  registrarUsuario,
+  obtenerPerfil,
+  actualizarPerfil,
+  actualizarPassword,
+  obtenerEstadoMfa,
+  configurarMfa,
+  verificarMfa,
+  deshabilitarMfa
+} from '../controllers/user.controller.js';
 import { authMiddleware } from '../middlewares/auth.middleware.js';
 
 const router = Router();
@@ -20,5 +29,10 @@ router.put('/perfil', authMiddleware, actualizarPerfil);
 // 📍 RUTA: Actualizar contraseña del usuario (Protegida)
 // PUT /api/usuarios/password
 router.put('/password', authMiddleware, actualizarPassword);
+
+router.get('/mfa/status', authMiddleware, obtenerEstadoMfa);
+router.post('/mfa/setup', authMiddleware, configurarMfa);
+router.post('/mfa/verify', authMiddleware, verificarMfa);
+router.post('/mfa/disable', authMiddleware, deshabilitarMfa);
 
 export default router;
