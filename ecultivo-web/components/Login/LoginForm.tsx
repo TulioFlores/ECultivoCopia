@@ -9,6 +9,7 @@ import { Alert } from '../UI/Alert';
 import { GoogleAuthButton } from '../UI/GoogleAuthButton';
 import Link from 'next/link';
 import { csrfFetch } from '@/lib/csrf';
+import { ArrowLeft, ShieldCheck } from 'lucide-react';
 
 export default function LoginForm({
   onEmailFocus,
@@ -102,6 +103,77 @@ export default function LoginForm({
     if (onType) onType();
   };
 
+  const handleMfaBack = () => {
+    setMfaRequired(false);
+    setMfaCode('');
+    setError('');
+  };
+
+  if (mfaRequired) {
+    return (
+      <form onSubmit={handleSubmit} className="w-full space-y-5">
+        <Alert message={error} variant="error" />
+
+        <div className="rounded-lg border border-outline-subtle bg-surface p-5">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand-dark">
+              <ShieldCheck size={22} />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-lg font-semibold text-content-main">Verifica tu identidad</h2>
+              <p className="mt-1 text-sm leading-5 text-content-muted">
+                Ingresa el codigo de 6 digitos que aparece en tu app autenticadora.
+              </p>
+              <p className="mt-3 truncate text-xs font-medium text-content-muted">
+                Cuenta: <span className="text-content-main">{email}</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-5">
+            <label htmlFor="mfaCode" className="label-form mb-2 block">
+              Codigo de autenticacion
+            </label>
+            <input
+              id="mfaCode"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              autoFocus
+              placeholder="000000"
+              value={mfaCode}
+              onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              className="input-field w-full text-center text-2xl font-semibold tracking-[0.45em]"
+              required
+            />
+            <p className="mt-2 text-xs text-content-muted">
+              El codigo cambia cada pocos segundos. Usa el mas reciente.
+            </p>
+          </div>
+        </div>
+
+        <Button
+          type="submit"
+          isLoading={isLoading}
+          loadingText="Verificando..."
+          disabled={mfaCode.length !== 6}
+        >
+          Verificar codigo
+        </Button>
+
+        <button
+          type="button"
+          onClick={handleMfaBack}
+          disabled={isLoading}
+          className="mx-auto flex items-center gap-2 text-sm font-medium text-content-muted transition-colors hover:text-content-main disabled:opacity-50"
+        >
+          <ArrowLeft size={16} />
+          Cambiar correo o contrasena
+        </button>
+      </form>
+    );
+  }
+
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-4 lg:space-y-6">
       <Alert message={error} variant="error" />
@@ -129,20 +201,6 @@ export default function LoginForm({
         onShowPasswordChange={onShowPasswordChange}
         required
       />
-
-      {mfaRequired && (
-        <Input
-          label="Codigo de autenticacion"
-          id="mfaCode"
-          type="text"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          placeholder="000000"
-          value={mfaCode}
-          onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-          required
-        />
-      )}
 
       <div className="flex items-center justify-end">
         <Link href="/forgot-password" className="text-sm link-brand">
