@@ -888,3 +888,127 @@ npx.cmd tsc --noEmit
 ```
 
 La compilacion paso sin errores.
+
+## 9. Transmision y almacenamiento seguro de datos con cifrado simetrico
+
+**Estado:** Cumple, con `DATA_ENCRYPTION_KEY` configurada en el backend.
+
+El proyecto cubre este punto en dos niveles:
+
+- transmision segura mediante HTTPS/TLS en despliegue con Caddy;
+- almacenamiento seguro mediante cifrado simetrico AES-256-GCM para datos personales de usuario.
+
+### Transmision segura
+
+En despliegue, Caddy expone la API por HTTPS. TLS usa cifrado simetrico durante la sesion segura despues del intercambio inicial de llaves, por lo que los datos transmitidos entre cliente y servidor viajan cifrados.
+
+En el contenedor actual, Caddy publica el backend con:
+
+```yaml
+command: caddy reverse-proxy --from api.ecultivo.xyz --to api:3000
+```
+
+Esto permite demostrar transmision segura usando HTTPS en la version contenerizada.
+
+### Almacenamiento seguro con AES-256-GCM
+
+Se agrego cifrado simetrico en backend para datos personales de usuario:
+
+- `nombre`;
+- `apellido_paterno`;
+- `apellido_materno`.
+
+Archivo principal:
+
+- `backend/src/utils/encryption.ts`
+
+El cifrado usa:
+
+```ts
+crypto.createCipheriv('aes-256-gcm', getDataEncryptionKey(), iv)
+```
+
+AES-256-GCM protege confidencialidad e integridad del dato cifrado, porque ademas del texto cifrado genera un `authTag`. Si el valor cifrado se altera en la base de datos, el descifrado falla.
+
+Los valores cifrados se guardan con prefijo:
+
+```txt
+enc:v1:
+```
+
+Esto permite distinguir datos ya cifrados de datos historicos en texto plano.
+
+### Dónde se aplica
+
+El cifrado y descifrado se centralizo en:
+
+- `backend/src/models/User.model.ts`
+
+Cuando se registra un usuario, se crea por Google OAuth o se actualiza el perfil, el backend cifra nombre y apellidos antes de guardar:
+
+```ts
+encryptText(nombre)
+encryptText(apellidoPaterno)
+encryptText(apellidoMaterno)
+```
+
+Cuando el backend lee el usuario, descifra esos campos antes de responder al frontend:
+
+```ts
+decryptUserPersonalData(resultado.rows[0])
+```
+
+Asi la logica del frontend no cambia: el usuario sigue viendo su nombre y apellidos normales, pero en la base de datos esos campos quedan cifrados.
+
+### Migracion de datos existentes
+
+Si `DATA_ENCRYPTION_KEY` esta configurada, al iniciar el backend se ejecuta una migracion ligera que cifra nombres y apellidos existentes que aun esten en texto plano:
+
+```ts
+if (isDataEncryptionConfigured()) {
+  await UserModel.cifrarDatosPersonalesExistentes();
+}
+```
+
+Esto evita que solo los usuarios nuevos queden protegidos.
+
+### Variable requerida
+
+El backend requiere una llave simetrica independiente:
+
+```env
+DATA_ENCRYPTION_KEY=clave_base64_de_32_bytes
+```
+
+Ejemplo para generarla:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+La llave debe mantenerse estable. Si se cambia despues de cifrar datos, el backend ya no podra descifrar los valores guardados con la llave anterior.
+
+### Por que no se cifra el correo
+
+El campo `email` se mantiene en texto claro porque el sistema lo usa para:
+
+- iniciar sesion;
+- validar unicidad con `UNIQUE`;
+- buscar usuarios por correo;
+- enviar correos de bienvenida y recuperacion.
+
+Cifrarlo con AES-GCM aleatorio romperia busquedas y unicidad, porque el mismo correo produciria un ciphertext distinto cada vez. Para cifrar email sin romper busquedas se requeriria un diseno adicional con indice ciego HMAC o cifrado deterministico, lo cual no es necesario para cubrir este punto sin alterar la logica principal.
+
+### Verificacion
+
+Se compilo el backend:
+
+```bash
+npx.cmd tsc --noEmit
+```
+
+Tambien se verifico cifrado y descifrado local con AES-256-GCM:
+
+```txt
+{"encrypted":true,"decrypted":"Tulio"}
+```

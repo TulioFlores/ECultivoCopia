@@ -5,10 +5,12 @@ import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
 import { validateRequestInput } from './middlewares/inputSecurity.middleware.js';
 import { csrfProtection, issueCsrfToken } from './middlewares/csrf.middleware.js';
+import { isDataEncryptionConfigured } from './utils/encryption.js';
 
 import db from './config/db.js'; // Conexión a PostgreSQL
 
 // Importación de rutas
+import { UserModel } from './models/User.model.js';
 import sensorRoutes from './routes/sensor.routes.js';
 import userRoutes from './routes/user.routes.js';
 import dispositivosRoutes from './routes/dispositivo.routes.js';
@@ -74,6 +76,9 @@ const ensureColumns = async () => {
             CREATE INDEX IF NOT EXISTS idx_alertas_dispositivo_leido
             ON alertas (dispositivo_id, leido);
         `);
+        if (isDataEncryptionConfigured()) {
+            await UserModel.cifrarDatosPersonalesExistentes();
+        }
         console.log('✅ Base de datos verificada (columnas: ultima_conexion, leido)');
     } catch (err) {
         console.error('⚠️ Error al verificar columnas:', err);
