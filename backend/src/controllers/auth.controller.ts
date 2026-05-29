@@ -9,6 +9,7 @@ import { getJwtPrivateKey, getJwtPublicKey, jwtSignOptions, jwtVerifyOptions } f
 import { verifyTotpCode } from '../utils/totp.js';
 
 const getFrontendUrl = () => (process.env.FRONTEND_URL || 'http://localhost:3001').replace(/\/$/, '');
+const OAUTH_MFA_COOKIE_NAME = 'oauthMfaToken';
 
 const getSharedCookieDomain = () => {
   if (process.env.COOKIE_DOMAIN) return process.env.COOKIE_DOMAIN;
@@ -44,6 +45,24 @@ const getCookieOptions = () => ({
 const getClearCookieOptions = () => {
   const { maxAge, ...options } = getCookieOptions();
   return options;
+};
+
+const setOAuthMfaCookie = (res: Response, user: any) => {
+  const token = jwt.sign(
+    { id: user.id, email: user.email, type: 'oauth_mfa' },
+    getJwtPrivateKey(),
+    { ...jwtSignOptions, expiresIn: '5m' }
+  );
+
+  res.cookie(OAUTH_MFA_COOKIE_NAME, token, {
+    ...getCookieOptions(),
+    maxAge: 5 * 60 * 1000,
+    httpOnly: true
+  });
+};
+
+const clearOAuthMfaCookie = (res: Response) => {
+  res.clearCookie(OAUTH_MFA_COOKIE_NAME, getClearCookieOptions());
 };
 
 const setSessionCookies = async (res: Response, user: any) => {
@@ -293,11 +312,77 @@ export const callbackGoogle = async (req: Request, res: Response): Promise<void>
       );
     }
 
+    if (user.mfa_enabled) {
+      if (!user.mfa_secret) {
+        res.redirect(`${getFrontendUrl()}/login?error=google_auth`);
+        return;
+      }
+
+      setOAuthMfaCookie(res, user);
+      res.redirect(`${getFrontendUrl()}/auth/mfa`);
+      return;
+    }
+
     await setSessionCookies(res, user);
     res.redirect(`${getFrontendUrl()}/auth/oauth-complete`);
   } catch (error) {
     console.error('Error en Google OAuth:', error);
     res.redirect(`${getFrontendUrl()}/login?error=google_auth`);
+  }
+};
+
+export const completarMfaGoogle = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { code } = req.body;
+    const pendingToken = req.cookies?.[OAUTH_MFA_COOKIE_NAME];
+
+    if (!pendingToken) {
+      res.status(401).json({ success: false, mensaje: 'La verificacion de Google expiro. Inicia sesion de nuevo.' });
+      return;
+    }
+
+    let decoded: any;
+    try {
+      decoded = jwt.verify(pendingToken, getJwtPublicKey(), jwtVerifyOptions);
+    } catch {
+      clearOAuthMfaCookie(res);
+      res.status(401).json({ success: false, mensaje: 'La verificacion de Google expiro. Inicia sesion de nuevo.' });
+      return;
+    }
+
+    if (decoded.type !== 'oauth_mfa' || !decoded.id) {
+      clearOAuthMfaCookie(res);
+      res.status(401).json({ success: false, mensaje: 'Verificacion MFA invalida' });
+      return;
+    }
+
+    const user = await UserModel.buscarPorIdFull(decoded.id);
+    if (!user?.mfa_enabled || !user.mfa_secret) {
+      clearOAuthMfaCookie(res);
+      res.status(401).json({ success: false, mensaje: 'Verificacion MFA invalida' });
+      return;
+    }
+
+    if (!verifyTotpCode(user.mfa_secret, code)) {
+      res.status(401).json({ success: false, mensaje: 'Codigo de autenticacion invalido' });
+      return;
+    }
+
+    const firstDeviceId = await setSessionCookies(res, user);
+    clearOAuthMfaCookie(res);
+    res.status(200).json({
+      success: true,
+      mensaje: 'Inicio de sesion exitoso',
+      user: {
+        id: user.id,
+        nombre: user.nombre,
+        email: user.email,
+        dispositivoId: firstDeviceId
+      }
+    });
+  } catch (error) {
+    console.error('Error completando MFA de Google:', error);
+    res.status(500).json({ success: false, mensaje: 'Error interno del servidor' });
   }
 };
 
@@ -372,5 +457,6 @@ export const logoutUsuario = (req: Request, res: Response): void => {
   res.clearCookie('token', cookieOptions);
   res.clearCookie('usuarioId', cookieOptions);
   res.clearCookie('dispositivoId', cookieOptions);
+  clearOAuthMfaCookie(res);
   res.status(200).json({ success: true, mensaje: 'Sesión cerrada exitosamente' });
 };

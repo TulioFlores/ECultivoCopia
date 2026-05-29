@@ -1387,7 +1387,22 @@ Archivo relacionado:
 
 ### Relacion con Google OAuth
 
-El MFA implementado aplica directamente al inicio de sesion propio del sistema con correo y contrasena. En el caso de Google OAuth/OpenID Connect, el segundo factor puede ser gestionado por Google si la cuenta de Google tiene verificacion en dos pasos activada. Por eso el proyecto cubre MFA dentro del sistema local y mantiene OAuth como autenticacion externa compatible con sus propios controles de seguridad.
+El MFA local tambien aplica cuando el usuario entra con Google OAuth. El flujo queda asi:
+
+1. Google valida la identidad externa del usuario.
+2. El backend recibe el callback de Google y busca la cuenta local.
+3. Si la cuenta tiene `mfa_enabled = true`, el backend no crea la sesion final todavia.
+4. El backend guarda una cookie temporal `oauthMfaToken`, `HttpOnly`, `Secure` en produccion y con expiracion de 5 minutos.
+5. El frontend redirige a `/auth/mfa` para solicitar el codigo TOTP local.
+6. Solo si el codigo es valido, el backend crea el JWT de sesion y las cookies definitivas.
+
+Esto evita que una cuenta con MFA activo pueda saltarse el segundo factor usando Google OAuth.
+
+Archivos relacionados:
+
+- `backend/src/controllers/auth.controller.ts`
+- `backend/src/routes/auth.routes.ts`
+- `ecultivo-web/app/auth/mfa/page.tsx`
 
 ### Verificacion
 
