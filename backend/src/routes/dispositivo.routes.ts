@@ -11,6 +11,7 @@ import {
   eliminarDispositivo 
 } from '../controllers/dispositivo.controller.js';
 import { authMiddleware } from '../middlewares/auth.middleware.js';
+import { validateRequestInput, validateUuidParam } from '../middlewares/inputSecurity.middleware.js';
 import multer from 'multer';
 
 const upload = multer({ dest: 'uploads/' });
@@ -20,21 +21,21 @@ const router = Router();
 router.get('/', authMiddleware, listarDispositivos);
 
 // Endpoint: GET /api/dispositivos/:id (Detalle de una planta)
-router.get('/:id', authMiddleware, obtenerDetallesDispositivo);
+router.get('/:id', authMiddleware, validateUuidParam('id'), obtenerDetallesDispositivo);
 
 // Endpoints de Control Remoto
 router.post('/bomba', activarBomba);
 router.post('/led', controlarLed);
 router.post('/intervalo', authMiddleware, configurarIntervaloDispositivo);
-router.post('/:id/control', authMiddleware, controlarDispositivoBridge);
+router.post('/:id/control', authMiddleware, validateUuidParam('id'), controlarDispositivoBridge);
 
 // Endpoint: POST /api/dispositivos (Registro con imagen)
-router.post('/', authMiddleware, upload.single('photo'), registrarDispositivo);
+router.post('/', authMiddleware, upload.single('photo'), validateRequestInput, registrarDispositivo);
 
 // Endpoint: PATCH /api/dispositivos/:id/imagen (Actualizar imagen)
-router.patch('/:id/imagen', authMiddleware, upload.single('photo'), actualizarImagenDispositivo);
+router.patch('/:id/imagen', authMiddleware, validateUuidParam('id'), upload.single('photo'), validateRequestInput, actualizarImagenDispositivo);
 
 // Endpoint: DELETE /api/dispositivos/:id
-router.delete('/:id', authMiddleware, eliminarDispositivo);
+router.delete('/:id', authMiddleware, validateUuidParam('id'), eliminarDispositivo);
 
 export default router;

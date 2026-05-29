@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { listarAlertas, marcarLeida, marcarTodasLeidas } from '../controllers/alerta.controller.js';
 import { authMiddleware } from '../middlewares/auth.middleware.js';
+import { validateUuidParam } from '../middlewares/inputSecurity.middleware.js';
 
 const router = Router();
 
@@ -11,7 +12,7 @@ router.use(authMiddleware);
 router.get('/', listarAlertas);
 
 // PATCH /api/notificaciones/:id/leido
-router.patch('/:id/leido', marcarLeida);
+router.patch('/:id/leido', validateUuidParam('id'), marcarLeida);
 
 // PATCH /api/notificaciones/marcar-todas
 router.patch('/marcar-todas', marcarTodasLeidas);

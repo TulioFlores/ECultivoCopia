@@ -182,3 +182,185 @@ El JWT se transporta en una cookie protegida:
 | `token` | Si | Si | Strict |
 
 Esto reduce el riesgo de robo de token por JavaScript malicioso y evita que la cookie se envie en solicitudes cross-site.
+
+## 3. Prevencion de inyecciones SQL, JavaScript u otro lenguaje ejecutable
+
+**Estado:** Cumple.
+
+El proyecto protege este punto con varias capas, no con una sola validacion aislada. La estrategia es:
+
+- validar entrada antes de llegar a los controladores;
+- usar consultas parametrizadas en base de datos;
+- usar listas blancas cuando una parte dinamica no puede parametrizarse;
+- validar IDs de rutas;
+- evitar insercion de HTML arbitrario en el frontend;
+- no usar ejecucion dinamica de codigo en el backend.
+
+### Middleware global de entrada
+
+Se agrego un middleware transversal en backend:
+
+- `backend/src/middlewares/inputSecurity.middleware.ts`
+
+Este middleware se aplica globalmente en:
+
+- `backend/src/server.ts`
+
+```ts
+app.use(validateRequestInput);
+```
+
+El middleware revisa `req.query` y `req.body` para bloquear:
+
+- claves peligrosas como `__proto__`, `prototype` y `constructor`, reduciendo riesgo de prototype pollution;
+- bytes nulos;
+- etiquetas y vectores comunes de XSS como `<script>`, `<iframe>`, `<object>`, `<embed>`, `<svg>`, `javascript:`, `vbscript:`, `data:text/html`;
+- atributos ejecutables tipo `onerror=`, `onclick=`, etc.;
+- patrones SQL evidentes en parametros de URL, como `UNION SELECT`, `DROP TABLE`, comentarios SQL y separadores `;`.
+
+Fragmento principal:
+
+```ts
+const executablePatterns = [
+  /<\s*script\b/i,
+  /<\s*\/\s*script\s*>/i,
+  /<\s*(iframe|object|embed|svg|math|meta|link)\b/i,
+  /\bon[a-z]+\s*=/i,
+  /\bjavascript\s*:/i,
+  /\bvbscript\s*:/i,
+  /\bdata\s*:\s*text\/html/i,
+  /\0/
+];
+```
+
+Las rutas con `multipart/form-data`, como carga de imagen de planta, tambien ejecutan `validateRequestInput` despues de `multer`, porque ahi `req.body` se llena despues de procesar el formulario:
+
+```ts
+router.post('/', authMiddleware, upload.single('photo'), validateRequestInput, registrarDispositivo);
+```
+
+### Validacion de parametros de ruta
+
+Los IDs principales del sistema son UUID. Se agrego `validateUuidParam()` para rechazar parametros de ruta que no tengan formato UUID valido antes de llegar al controlador.
+
+Ejemplos:
+
+```ts
+router.get('/:id', authMiddleware, validateUuidParam('id'), obtenerDetallesDispositivo);
+router.get('/:dispositivoId/ultimas', validateUuidParam('dispositivoId'), obtenerUltimasLecturas);
+router.patch('/:id/leido', validateUuidParam('id'), marcarLeida);
+```
+
+Archivos relacionados:
+
+- `backend/src/routes/dispositivo.routes.ts`
+- `backend/src/routes/sensor.routes.ts`
+- `backend/src/routes/alerta.routes.ts`
+- `backend/src/middlewares/inputSecurity.middleware.ts`
+
+### Prevencion de SQL Injection
+
+Las consultas a PostgreSQL usan parametros preparados mediante `pg`. Los valores del usuario no se concatenan directamente en el SQL:
+
+```ts
+const resultado = await db.query(query, [dispositivoId, usuarioId]);
+```
+
+Este patron se usa en modelos y controladores que consultan la base de datos, por ejemplo:
+
+- `backend/src/models/User.model.ts`
+- `backend/src/models/Dispositivo.model.ts`
+- `backend/src/models/Sensor.model.ts`
+- `backend/src/models/Alerta.model.ts`
+- `backend/src/controllers/ai.controller.ts`
+
+Cuando una parte del SQL no puede parametrizarse directamente, como nombres de columnas para graficas, se usa lista blanca. El controlador valida el codigo del sensor:
+
+```ts
+const columnaReal = mapeoColumnas[codigoSensorStr.toUpperCase()];
+if (!columnaReal) {
+  return res.status(400).json({
+    success: false,
+    mensaje: 'Codigo de sensor no valido'
+  });
+}
+```
+
+Y el modelo vuelve a validar que la columna pertenezca a una lista permitida antes de construir la consulta:
+
+```ts
+if (!columnasPermitidas.includes(columnaSensor)) {
+  throw new Error('Columna de sensor no valida');
+}
+```
+
+Con esto se evita que un usuario pueda enviar un nombre de columna malicioso para modificar la consulta.
+
+### Prevencion de XSS e inyeccion JavaScript en frontend
+
+El chatbot mostraba respuestas de IA usando `dangerouslySetInnerHTML`, lo cual podia permitir XSS si una respuesta contenia HTML o JavaScript malicioso.
+
+Se reemplazo por una funcion que genera elementos React seguros. React escapa el texto por defecto, por lo que cadenas como `<script>` o atributos HTML no se ejecutan en el navegador.
+
+Uso actual:
+
+```tsx
+<div>{renderSafeFormattedText(m.content)}</div>
+```
+
+Archivo relacionado:
+
+- `ecultivo-web/components/Home/Chatbot.tsx`
+
+Con este cambio se mantiene formato basico, como negritas, cursivas y saltos de linea, sin insertar HTML arbitrario en el DOM.
+
+### Entradas del frontend
+
+Los formularios e inputs del frontend se manejan como valores de React, por ejemplo mediante `value`, `onChange` y renderizado con llaves:
+
+```tsx
+{valor}
+```
+
+Cuando React renderiza un valor de texto de esta forma, escapa automaticamente caracteres especiales de HTML. Por ejemplo, si un usuario escribe:
+
+```html
+<script>alert('xss')</script>
+```
+
+React no lo interpreta como una etiqueta ejecutable; lo muestra como texto. El riesgo aparece cuando el proyecto inserta contenido manualmente en el DOM con APIs como:
+
+```tsx
+dangerouslySetInnerHTML
+```
+
+o:
+
+```ts
+element.innerHTML = valor
+```
+
+Por eso se elimino el uso de `dangerouslySetInnerHTML` del chatbot y se verifico que el codigo propio del frontend no use `innerHTML`, `eval()` ni `new Function()`.
+
+Ademas, aunque el frontend escape el contenido, el backend no confia solamente en el navegador: el middleware global `validateRequestInput` tambien rechaza payloads con patrones ejecutables antes de que lleguen a los controladores.
+
+### Limite: consola del navegador
+
+La consola del navegador es un caso diferente: si el propio usuario pega codigo manualmente en DevTools, el navegador lo ejecuta con los permisos de esa sesion. Eso se conoce como Self-XSS y no se mitiga con validacion de inputs. Este caso se documenta y se cubre en el punto especifico de advertencia Self-XSS en consola.
+
+### Verificacion
+
+Se verifico que en el codigo propio del frontend y backend no quede uso de:
+
+- `dangerouslySetInnerHTML`;
+- `innerHTML`;
+- `eval()`;
+- `new Function()`.
+
+Tambien se compilo backend y frontend con TypeScript:
+
+```bash
+npx.cmd tsc --noEmit
+```
+
+La compilacion paso sin errores en ambos proyectos.

@@ -95,7 +95,13 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
       'SALINIDAD': 'salinidad'
     };
 
-    const columnaReal = mapeoColumnas[codigoSensorStr.toUpperCase()] || codigoSensorStr;
+    const columnaReal = mapeoColumnas[codigoSensorStr.toUpperCase()];
+    if (!columnaReal) {
+      return res.status(400).json({
+        success: false,
+        mensaje: 'Codigo de sensor no valido'
+      });
+    }
 
     // 5. Caso especial: Tiempo Real (sin promedios)
     if (rangoValido === 'realtime') {

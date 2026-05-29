@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
+import { validateRequestInput } from './middlewares/inputSecurity.middleware.js';
 
 import db from './config/db.js'; // Conexión a PostgreSQL
 
@@ -85,6 +86,7 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(cookieParser());
+app.use(validateRequestInput);
 
 // --- Registro de Rutas ---
 app.use('/api/usuarios', userRoutes);

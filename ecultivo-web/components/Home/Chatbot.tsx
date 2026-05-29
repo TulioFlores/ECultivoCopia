@@ -11,6 +11,26 @@ interface Message {
   timestamp: Date;
 }
 
+const renderSafeFormattedText = (content: string) => {
+  const parts = content.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\n)/g);
+
+  return parts.map((part, index) => {
+    if (part === '\n') {
+      return <br key={index} />;
+    }
+
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={index}>{part.slice(2, -2)}</strong>;
+    }
+
+    if (part.startsWith('*') && part.endsWith('*')) {
+      return <em key={index}>{part.slice(1, -1)}</em>;
+    }
+
+    return <React.Fragment key={index}>{part}</React.Fragment>;
+  });
+};
+
 export const Chatbot = () => {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
@@ -218,14 +238,7 @@ export const Chatbot = () => {
                   {m.role === 'user' ? (
                     m.content
                   ) : (
-                    <div 
-                      dangerouslySetInnerHTML={{ 
-                        __html: m.content
-                          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                          .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                          .replace(/\n/g, '<br />') 
-                      }} 
-                    />
+                    <div>{renderSafeFormattedText(m.content)}</div>
                   )}
                 </div>
               </div>
