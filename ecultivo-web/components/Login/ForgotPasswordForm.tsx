@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Input } from '../UI/Input';
 import { Button } from '../UI/Button';
 import { Alert } from '../UI/Alert';
+import { csrfFetch } from '@/lib/csrf';
 
 export default function ForgotPasswordForm() {
   const [email, setEmail] = useState('');
@@ -20,7 +21,7 @@ export default function ForgotPasswordForm() {
     setMessage('');
 
     try {
-      const response = await fetch(`/api/auth/forgot-password`, {
+      const response = await csrfFetch(`/api/auth/forgot-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),

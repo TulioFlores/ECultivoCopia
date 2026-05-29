@@ -7,6 +7,7 @@ import Step2BluetoothDiscovery from './Step2BluetoothDiscovery';
 import Step3BluetoothPairing from './Step3BluetoothPairing';
 import Step2WiFiConnection from './Step2WiFiConnection'; // Usaremos este como base para Step 4
 import Step3SuccessConfirmation from './Step3SuccessConfirmation';
+import { csrfFetch } from '@/lib/csrf';
 
 export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: boolean; onClose: () => void; onSuccess?: () => void }) {
   const [currentStep, setCurrentStep] = useState(1);
@@ -154,7 +155,7 @@ export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: 
       }
 
       // Llamada directa al API (el rewrite en next.config maneja el proxy)
-      const response = await fetch('/api/dispositivos', {
+      const response = await csrfFetch('/api/dispositivos', {
         method: 'POST',
         body: data,
       });

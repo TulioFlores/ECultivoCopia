@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
 import { validateRequestInput } from './middlewares/inputSecurity.middleware.js';
+import { csrfProtection, issueCsrfToken } from './middlewares/csrf.middleware.js';
 
 import db from './config/db.js'; // Conexión a PostgreSQL
 
@@ -87,6 +88,8 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 app.use(validateRequestInput);
+app.get('/api/csrf-token', issueCsrfToken);
+app.use(csrfProtection);
 
 // --- Registro de Rutas ---
 app.use('/api/usuarios', userRoutes);

@@ -8,6 +8,7 @@ import { StatusBanner } from './StatusBanner';
 import { PlantaImageHandler } from './PlantaImageHandler';
 import { DeleteDeviceModal } from './DeleteDeviceModal';
 import { getSocket } from '@/lib/socket';
+import { csrfFetch } from '@/lib/csrf';
 
 interface PlantDetailCardProps {
   dispositivoId: string;
@@ -25,7 +26,7 @@ export const PlantDetailCard = ({ dispositivoId }: PlantDetailCardProps) => {
   const pathname = usePathname();
 
   const handleDeleteConfirm = async (password: string) => {
-    const response = await fetch(`/api/dispositivos/${dispositivoId}`, {
+    const response = await csrfFetch(`/api/dispositivos/${dispositivoId}`, {
       method: 'DELETE',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password })
@@ -63,7 +64,7 @@ export const PlantDetailCard = ({ dispositivoId }: PlantDetailCardProps) => {
 
     setIsUpdatingImage(true);
     try {
-      const response = await fetch(`/api/dispositivos/${dispositivoId}/imagen`, {
+      const response = await csrfFetch(`/api/dispositivos/${dispositivoId}/imagen`, {
         method: 'PATCH',
         body: formData,
       });

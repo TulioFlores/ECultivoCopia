@@ -8,6 +8,7 @@ import { Button } from '../UI/Button';
 import { Alert } from '../UI/Alert';
 import { GoogleAuthButton } from '../UI/GoogleAuthButton';
 import Link from 'next/link';
+import { csrfFetch } from '@/lib/csrf';
 
 export default function LoginForm({
   onEmailFocus,
@@ -53,7 +54,7 @@ export default function LoginForm({
     setError('');
 
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await csrfFetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

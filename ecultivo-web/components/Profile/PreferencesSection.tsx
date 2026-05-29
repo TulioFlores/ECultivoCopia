@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Lightbulb } from 'lucide-react';
+import { csrfFetch } from '@/lib/csrf';
 
 export default function PreferencesSection() {
   const [emailNotifications, setEmailNotifications] = useState(true);
@@ -17,7 +18,7 @@ export default function PreferencesSection() {
     const nuevoEstado = !ledOn ? 'ON' : 'OFF';
 
     try {
-      const response = await fetch('/api/dispositivos/led', {
+      const response = await csrfFetch('/api/dispositivos/led', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

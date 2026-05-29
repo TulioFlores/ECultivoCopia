@@ -5,6 +5,7 @@ import { X, Check, AlertCircle } from 'lucide-react';
 import { PasswordField } from '../UI/PasswordField';
 import { Button } from '../UI/Button';
 import { Alert } from '../UI/Alert';
+import { csrfFetch } from '@/lib/csrf';
 
 interface ChangePasswordModalProps {
   isOpen: boolean;
@@ -49,7 +50,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/usuarios/password', {
+      const response = await csrfFetch('/api/usuarios/password', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

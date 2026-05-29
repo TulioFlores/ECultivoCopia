@@ -364,3 +364,235 @@ npx.cmd tsc --noEmit
 ```
 
 La compilacion paso sin errores en ambos proyectos.
+
+## 4. Hashing o cifrado adecuado de contrasenas y claves de acceso
+
+**Estado:** Cumple para contrasenas de usuario del sistema web. Las credenciales WiFi del ESP32 quedan identificadas como excepcion/mejora futura.
+
+El backend no almacena contrasenas de usuario en texto plano. Las contrasenas se procesan con hashing usando `bcrypt`, que es el mecanismo adecuado para contrasenas porque permite verificar una contrasena ingresada sin necesitar recuperar la original.
+
+### Donde se aplica
+
+El hashing se aplica en los flujos principales de autenticacion:
+
+- registro de usuario;
+- inicio de sesion;
+- cambio de contrasena;
+- restablecimiento de contrasena;
+- usuarios creados mediante Google OAuth.
+
+En el registro y cambio de contrasena, el backend genera un hash antes de guardar:
+
+```ts
+const saltRounds = 10;
+const passwordHashed = await bcrypt.hash(password_hash, saltRounds);
+```
+
+En el inicio de sesion, el backend no compara contra una contrasena en texto plano. Compara la contrasena enviada por el usuario contra el hash almacenado:
+
+```ts
+const isMatch = await bcrypt.compare(password, user.password_hash);
+```
+
+En restablecimiento de contrasena tambien se genera un nuevo hash antes de actualizar la base de datos:
+
+```ts
+const salt = await bcrypt.genSalt(10);
+const passwordHashed = await bcrypt.hash(newPassword, salt);
+await UserModel.actualizarPassword(decoded.id, passwordHashed);
+```
+
+La tabla de usuarios almacena el resultado en la columna:
+
+```sql
+password_hash TEXT NOT NULL
+```
+
+Archivos relacionados:
+
+- `backend/src/controllers/user.controller.ts`
+- `backend/src/controllers/auth.controller.ts`
+- `backend/src/models/User.model.ts`
+- `database/init.sql`
+
+### Google OAuth
+
+Cuando se crea un usuario por Google OAuth, el sistema no guarda una contrasena real recibida del proveedor. Genera una contrasena temporal aleatoria y guarda su hash:
+
+```ts
+const temporaryPasswordHash = await bcrypt.hash(
+  crypto.randomBytes(32).toString('hex'),
+  10
+);
+```
+
+Esto evita que las cuentas OAuth queden con una clave fija, predecible o en texto plano.
+
+### Credenciales WiFi del ESP32
+
+El ESP32 recibe y guarda credenciales WiFi para poder reconectarse automaticamente. Esas credenciales no pueden protegerse con hashing porque el dispositivo necesita recuperar la contrasena original para conectarse a la red.
+
+Actualmente el firmware guarda esas credenciales en `Preferences`:
+
+```cpp
+preferences.putString("ssid", ssid);
+preferences.putString("pass", pass);
+```
+
+Por esa razon, este punto se considera cumplido para las contrasenas del sistema web, pero las credenciales WiFi del ESP32 quedan como excepcion tecnica y mejora futura. La medida profesional para cubrir esa excepcion seria activar NVS/Flash Encryption del ESP32 durante el proceso de compilacion y flasheo de firmware de produccion.
+
+### Conclusion
+
+El requisito se cumple para las contrasenas manejadas por el backend y la base de datos, ya que se aplica hashing con `bcrypt` y no se almacenan contrasenas de usuario en texto plano. Si se incluye dentro del alcance la contrasena WiFi almacenada localmente en el ESP32, entonces el punto debe considerarse parcialmente cubierto hasta aplicar cifrado de almacenamiento en el firmware de produccion.
+
+## 5. Prevencion de falsificacion de solicitudes entre sitios CSRF
+
+**Estado:** Cumple.
+
+El proyecto usa cookies para la sesion autenticada, por lo que se implemento proteccion CSRF para las solicitudes que modifican estado. La defensa combina:
+
+- cookies de sesion con `SameSite=Strict`;
+- token CSRF firmado por el backend;
+- envio del token en el encabezado `X-CSRF-Token`;
+- validacion obligatoria en metodos `POST`, `PUT`, `PATCH` y `DELETE`;
+- CORS restringido al frontend permitido.
+
+### Emision del token CSRF
+
+El backend expone un endpoint para emitir el token:
+
+```txt
+GET /api/csrf-token
+```
+
+Este endpoint genera un token firmado con HMAC y lo devuelve al frontend. Tambien lo guarda en una cookie segura:
+
+```ts
+res.cookie(CSRF_COOKIE_NAME, token, csrfCookieOptions());
+res.status(200).json({ success: true, csrfToken: token });
+```
+
+La cookie CSRF usa:
+
+```ts
+{
+  secure: shouldUseSecureCookies(),
+  httpOnly: true,
+  sameSite: 'strict'
+}
+```
+
+Archivo relacionado:
+
+- `backend/src/middlewares/csrf.middleware.ts`
+
+Variable requerida:
+
+```env
+CSRF_SECRET=clave_larga_aleatoria
+```
+
+Ejemplo para generar una clave:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+### Validacion en backend
+
+El middleware global `csrfProtection` permite metodos seguros como `GET`, `HEAD` y `OPTIONS`, pero valida token en metodos que cambian estado:
+
+```ts
+if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+  next();
+  return;
+}
+```
+
+Para `POST`, `PUT`, `PATCH` y `DELETE`, el backend exige:
+
+- cookie `csrfToken`;
+- encabezado `X-CSRF-Token`;
+- coincidencia exacta entre cookie y encabezado;
+- firma HMAC valida;
+- token no expirado.
+
+Si falta o no coincide, la solicitud se rechaza:
+
+```ts
+res.status(403).json({
+  success: false,
+  mensaje: 'Token CSRF invalido o ausente'
+});
+```
+
+El middleware se registra antes de las rutas API:
+
+```ts
+app.get('/api/csrf-token', issueCsrfToken);
+app.use(csrfProtection);
+```
+
+Archivo relacionado:
+
+- `backend/src/server.ts`
+
+### Uso en formularios y acciones del frontend
+
+El frontend usa un helper centralizado:
+
+- `ecultivo-web/lib/csrf.ts`
+
+Este helper obtiene el token desde `/api/csrf-token` y lo agrega automaticamente al encabezado `X-CSRF-Token` en metodos inseguros:
+
+```ts
+headers.set('X-CSRF-Token', token);
+```
+
+Las acciones de formularios y botones que modifican estado usan `csrfFetch`, por ejemplo:
+
+- login;
+- registro;
+- recuperar/restablecer contrasena;
+- cerrar sesion;
+- editar perfil;
+- cambiar contrasena;
+- registrar dispositivo/planta;
+- cambiar imagen de planta;
+- eliminar dispositivo;
+- controlar actuadores;
+- marcar notificaciones como leidas;
+- chat con IA.
+
+Archivos relacionados:
+
+- `ecultivo-web/components/Login/LoginForm.tsx`
+- `ecultivo-web/components/Signup/SignupForm.tsx`
+- `ecultivo-web/components/Login/ForgotPasswordForm.tsx`
+- `ecultivo-web/components/Login/ResetPasswordForm.tsx`
+- `ecultivo-web/components/Navbar.tsx`
+- `ecultivo-web/components/Profile/UserInfo.tsx`
+- `ecultivo-web/components/Profile/ChangePasswordModal.tsx`
+- `ecultivo-web/components/Home/AddPlantModal.tsx`
+- `ecultivo-web/components/Planta/PlantaDetailCard.tsx`
+- `ecultivo-web/app/notifications/page.tsx`
+
+### Excepcion tecnica
+
+La ruta:
+
+```txt
+POST /api/mediciones
+```
+
+queda excluida de CSRF porque no es un formulario ni una accion iniciada por navegador con sesion de usuario. Es una ruta de ingesta para dispositivos/mediciones. Aplicar CSRF ahi romperia el envio de datos de dispositivos que no participan en el flujo web de cookies y formularios.
+
+### Verificacion
+
+Se compilaron backend y frontend:
+
+```bash
+npx.cmd tsc --noEmit
+```
+
+Ambos proyectos compilaron sin errores.

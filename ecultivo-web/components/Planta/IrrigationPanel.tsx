@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Droplets, Beaker, Power, PowerOff, Loader2, type LucideIcon } from 'lucide-react';
+import { csrfFetch } from '@/lib/csrf';
 
 interface IrrigationPanelProps {
   dispositivoId: string;
@@ -36,7 +37,7 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
   const enviarOrden = async (accion: string) => {
     setLoadingAction(accion);
     try {
-      const response = await fetch(`/api/dispositivos/${dispositivoId}/control`, {
+      const response = await csrfFetch(`/api/dispositivos/${dispositivoId}/control`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

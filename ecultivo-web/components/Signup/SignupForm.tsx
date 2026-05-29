@@ -8,6 +8,7 @@ import { Button } from '../UI/Button';
 import { Alert } from '../UI/Alert';
 import { Modal } from '../UI/Modal';
 import { GoogleAuthButton } from '../UI/GoogleAuthButton';
+import { csrfFetch } from '@/lib/csrf';
 
 export default function SignupForm() {
   const router = useRouter();
@@ -64,7 +65,7 @@ export default function SignupForm() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`/api/usuarios/registro`, {
+      const response = await csrfFetch(`/api/usuarios/registro`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bell, BellRing, User, LogOut, Menu, X, Stethoscope } from "lucide-react";
 import { getSocket } from "@/lib/socket";
+import { csrfFetch } from "@/lib/csrf";
 import type { Socket } from "socket.io-client";
 import { publishNotificationCount } from "@/utils/notificationTitle";
 
@@ -120,7 +121,7 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
 
   const handleLogout = async () => {
     try {
-      await fetch(`/api/auth/logout`, {
+      await csrfFetch(`/api/auth/logout`, {
         method: 'POST',
         credentials: 'include',
       });

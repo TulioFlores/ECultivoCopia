@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Send, X, Minus, User, Bot, Loader2, MessageSquare } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { csrfFetch } from '@/lib/csrf';
 
 interface Message {
   id: string;
@@ -127,7 +128,7 @@ export const Chatbot = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/ai/chat', {
+      const response = await csrfFetch('/api/ai/chat', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json'

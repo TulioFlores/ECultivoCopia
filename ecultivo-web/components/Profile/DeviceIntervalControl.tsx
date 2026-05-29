@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Clock, Send } from 'lucide-react';
+import { csrfFetch } from '@/lib/csrf';
 
 interface Dispositivo {
   id: string | number;
@@ -86,7 +87,7 @@ export default function DeviceIntervalControl() {
     setMessage(null);
 
     try {
-      const response = await fetch('/api/dispositivos/intervalo', {
+      const response = await csrfFetch('/api/dispositivos/intervalo', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

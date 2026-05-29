@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { csrfFetch } from '@/lib/csrf';
 
 interface UserData {
   id: number;
@@ -78,7 +79,7 @@ export default function UserInfo({
     setLoading(true);
     setMessage(null);
     try {
-      const response = await fetch('/api/usuarios/perfil', {
+      const response = await csrfFetch('/api/usuarios/perfil', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -235,4 +236,4 @@ export default function UserInfo({
       </div>
     </div>
   );
-}
+}

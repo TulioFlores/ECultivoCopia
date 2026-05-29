@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import NotificationCard, { NotificationType, NotificationSeverity } from "@/components/Notifications/NotificationCard";
 import NotificationFilters from "@/components/Notifications/NotificationFilters";
 import { getSocket } from "@/lib/socket";
+import { csrfFetch } from "@/lib/csrf";
 import { publishNotificationCount } from "@/utils/notificationTitle";
 
 interface Notification {
@@ -204,7 +205,7 @@ export default function NotificationsPage() {
 
     // Sincronizar con el servidor
     try {
-      await fetch(`/api/notificaciones/${id}/leido`, {
+      await csrfFetch(`/api/notificaciones/${id}/leido`, {
         method: 'PATCH',
         credentials: 'include'
       });
@@ -220,7 +221,7 @@ export default function NotificationsPage() {
 
     // Sincronizar con el servidor
     try {
-      await fetch(`/api/notificaciones/marcar-todas`, {
+      await csrfFetch(`/api/notificaciones/marcar-todas`, {
         method: 'PATCH',
         credentials: 'include'
       });

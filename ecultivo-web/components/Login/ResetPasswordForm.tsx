@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { PasswordField } from '../UI/PasswordField';
 import { Button } from '../UI/Button';
 import { Alert } from '../UI/Alert';
+import { csrfFetch } from '@/lib/csrf';
 
 export default function ResetPasswordForm() {
   const router = useRouter();
@@ -51,7 +52,7 @@ export default function ResetPasswordForm() {
     setError('');
 
     try {
-      const response = await fetch(`/api/auth/reset-password`, {
+      const response = await csrfFetch(`/api/auth/reset-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, newPassword }),
