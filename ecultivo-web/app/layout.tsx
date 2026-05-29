@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 
 import { Chatbot } from "@/components/Home/Chatbot";
 import PageTitle from "@/components/PageTitle";
+import SelfXssWarning from "@/components/Security/SelfXssWarning";
 
 
 export default function RootLayout({
@@ -33,6 +34,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <PageTitle />
+        <SelfXssWarning />
         {children}
         <Chatbot />
         <Script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" strategy="afterInteractive" />

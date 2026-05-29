@@ -596,3 +596,48 @@ npx.cmd tsc --noEmit
 ```
 
 Ambos proyectos compilaron sin errores.
+
+## 6. Advertencia de ataques Self-XSS en consola del navegador
+
+**Estado:** Cumple.
+
+El proyecto muestra una advertencia global en la consola del navegador para prevenir ataques Self-XSS. Este tipo de ataque ocurre cuando un atacante convence al usuario de abrir DevTools y pegar codigo JavaScript manualmente. Como ese codigo se ejecuta dentro de la sesion del usuario, podria robar informacion, manipular la cuenta o realizar acciones autenticadas.
+
+Para cubrir este punto, se agrego un componente cliente global:
+
+- `ecultivo-web/components/Security/SelfXssWarning.tsx`
+
+Este componente se carga desde el layout raiz de Next.js:
+
+- `ecultivo-web/app/layout.tsx`
+
+Por estar en el layout raiz, la advertencia aplica a toda la aplicacion y no depende de una pantalla especifica. Cuando el usuario abre la consola, el navegador muestra mensajes como:
+
+```txt
+ALTO
+Esta consola es para desarrollo. Si alguien te pidio pegar codigo aqui, podria robar tu cuenta o tus datos.
+No pegues ni ejecutes comandos que no entiendas. ECultivo nunca te pedira instrucciones por consola.
+```
+
+Fragmento implementado:
+
+```tsx
+useEffect(() => {
+  console.log(
+    "%cALTO",
+    "color:#d32f2f;font-size:44px;font-weight:800;line-height:1.2;"
+  );
+  console.log(
+    "%cEsta consola es para desarrollo. Si alguien te pidio pegar codigo aqui, podria robar tu cuenta o tus datos.",
+    "color:#d32f2f;font-size:16px;font-weight:700;"
+  );
+  console.log(
+    "%cNo pegues ni ejecutes comandos que no entiendas. ECultivo nunca te pedira instrucciones por consola.",
+    "color:#444;font-size:14px;"
+  );
+}, []);
+```
+
+### Alcance
+
+Esta medida no impide tecnicamente que un usuario ejecute codigo desde DevTools, porque la consola del navegador esta bajo control del propio usuario. Su objetivo es advertir claramente del riesgo antes de que el usuario pegue instrucciones maliciosas. Por eso se considera una medida preventiva y de concientizacion, que es lo que solicita el punto de la rubrica.

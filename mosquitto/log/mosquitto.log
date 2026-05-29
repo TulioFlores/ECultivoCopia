@@ -3521,3 +3521,30 @@
 1780019508: Client mqttjs_dab6ff91 [172.18.0.5:34714] disconnected: connection closed by client.
 1780019512: New connection from 172.18.0.5:52676 on port 1883.
 1780019512: New client connected from 172.18.0.5:52676 as mqttjs_d2d9f776 (p4, c1, k60).
+1780020759: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1780021237: Client mqttjs_d2d9f776 [172.18.0.5:52676] disconnected: connection closed by client.
+1780021241: New connection from 172.18.0.5:54798 on port 1883.
+1780021241: New client connected from 172.18.0.5:54798 as mqttjs_2bacc8e5 (p4, c1, k60).
+1780021245: Client mqttjs_2bacc8e5 [172.18.0.5:54798] disconnected: connection closed by client.
+1780021248: New connection from 172.18.0.5:54812 on port 1883.
+1780021248: New client connected from 172.18.0.5:54812 as mqttjs_8e2205e2 (p4, c1, k60).
+1780022222: Client SIM_ESP32_ECultivo_DEADBEEF0001_1780018963486 [172.18.0.7:52598] disconnected.
+1780022223: Client mqttjs_8e2205e2 [172.18.0.5:54812] disconnected: connection closed by client.
+1780022223: Client auto-61328D6A-91BE-8509-F6A8-88D7681A2B91 [172.18.0.4:52809] disconnected: connection closed by client.
+1780022225: mosquitto version 2.1.2 terminating
+1780022225: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1780022227: mosquitto version 2.1.2 starting
+1780022227: Config loaded from /mosquitto/config/mosquitto.conf.
+1780022227: Bridge support available.
+1780022227: Persistence support available.
+1780022227: TLS support available.
+1780022227: TLS-PSK support available.
+1780022227: Websockets support available.
+1780022227: Opening ipv4 listen socket on port 1883.
+1780022227: mosquitto version 2.1.2 running
+1780022231: New connection from 172.18.0.6:59148 on port 1883.
+1780022231: New client connected from 172.18.0.6:59148 as SIM_ESP32_ECultivo_DEADBEEF0001_1780022231194 (p4, c1, k60).
+1780022234: New connection from 172.18.0.5:39876 on port 1883.
+1780022234: New client connected from 172.18.0.5:39876 as mqttjs_496bf4bd (p4, c1, k60).
+1780022246: New connection from 172.18.0.4:59767 on port 1883.
+1780022246: New client connected from 172.18.0.4:59767 as auto-AC6EACFF-5DD7-283E-5F3A-3E8851DDB228 (p4, c1, k60).
