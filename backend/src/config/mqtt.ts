@@ -1,6 +1,7 @@
 import mqtt from 'mqtt';
 import dotenv from 'dotenv';
 import { procesarMediciones } from '../services/iot.service.js';
+import { verifyMeasurementIntegrity } from '../utils/measurementIntegrity.js';
 
 dotenv.config();
 
@@ -23,7 +24,12 @@ mqttClient.on('connect', () => {
 mqttClient.on('message', async (topic, message) => {
     if (topic === 'cultivo/sensores') {
         try {
-            const payload = JSON.parse(message.toString());
+            const rawPayload = message.toString();
+            const payload = JSON.parse(rawPayload);
+            const integrity = verifyMeasurementIntegrity(rawPayload, payload);
+            if (!integrity.valid) {
+                throw new Error(integrity.reason || 'Integridad de medicion invalida');
+            }
             console.log('📥 Mensaje MQTT recibido:', payload);
             await procesarMediciones(payload);
         } catch (error: any) {

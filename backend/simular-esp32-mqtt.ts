@@ -1,5 +1,6 @@
 import mqtt from 'mqtt';
 import dotenv from 'dotenv';
+import crypto from 'node:crypto';
 
 dotenv.config();
 
@@ -49,6 +50,27 @@ const parseInterval = (value?: string) => {
 
 const clampInterval = (value: number) =>
   Math.min(Math.max(value, MIN_INTERVAL_MS), MAX_INTERVAL_MS);
+
+const signPayload = (payload: Record<string, unknown>) => {
+  const secret = process.env.MEASUREMENT_HMAC_SECRET;
+  if (!secret) return payload;
+
+  const timestamp = Date.now();
+  const unsignedPayload = {
+    ...payload,
+    timestamp_ms: timestamp,
+  };
+  const unsignedJson = JSON.stringify(unsignedPayload);
+  const signature = crypto
+    .createHmac('sha256', secret)
+    .update(`${timestamp}.${unsignedJson}`)
+    .digest('hex');
+
+  return {
+    ...unsignedPayload,
+    signature,
+  };
+};
 
 const escenarios: Escenario[] = [
   {
@@ -155,7 +177,8 @@ const publishStatus = (estado: string, detalle?: string) => {
 
 const publishMeasurement = () => {
   const payload = buildPayload();
-  client.publish(SENSOR_TOPIC, JSON.stringify(payload), (err) => {
+  const signedPayload = signPayload(payload);
+  client.publish(SENSOR_TOPIC, JSON.stringify(signedPayload), (err) => {
     if (err) {
       console.error('Error publicando medicion:', err.message);
       return;

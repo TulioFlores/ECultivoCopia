@@ -1,3 +1,4 @@
+#include "mbedtls/md.h"
 #include <NimBLEDevice.h>
 #include <Preferences.h>
 #include <PubSubClient.h>
@@ -42,8 +43,10 @@ void cargarCredenciales() {
 }
 
 // ─── CONFIGURACIÓN MQTT ESTÁTICO ─────────────────────────────────────────────
-const char* MQTT_HOST = "206.81.15.229";  // ← IP del broker desplegado
+const char *MQTT_HOST = "206.81.15.229"; // ← IP del broker desplegado
 const uint16_t MQTT_PORT = 1883;
+const char *MEASUREMENT_HMAC_SECRET =
+    "afWDrW5m+2Xlw0/yrxuI0KayWGZu0UDGwnyeWIPIB8I=";
 const unsigned long INTERVALO_DEFAULT_MS = 15UL * 60UL * 1000UL;
 const unsigned long INTERVALO_MIN_MS = 5UL * 1000UL;
 const unsigned long INTERVALO_MAX_MS = 24UL * 60UL * 60UL * 1000UL;
@@ -52,8 +55,39 @@ unsigned long intervalo = INTERVALO_DEFAULT_MS;
 unsigned long tiempoAnterior = 0;
 
 void configurarMQTT() {
-  Serial.println("Configurando Broker MQTT en: " + String(MQTT_HOST) + ":" + String(MQTT_PORT));
+  Serial.println("Configurando Broker MQTT en: " + String(MQTT_HOST) + ":" +
+                 String(MQTT_PORT));
   client.setServer(MQTT_HOST, MQTT_PORT);
+}
+
+String hmacSha256Hex(const String &message) {
+  byte hmac[32];
+  char hex[65];
+  const mbedtls_md_info_t *mdInfo =
+      mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
+  mbedtls_md_context_t ctx;
+
+  mbedtls_md_init(&ctx);
+  mbedtls_md_setup(&ctx, mdInfo, 1);
+  mbedtls_md_hmac_starts(&ctx, (const unsigned char *)MEASUREMENT_HMAC_SECRET,
+                         strlen(MEASUREMENT_HMAC_SECRET));
+  mbedtls_md_hmac_update(&ctx, (const unsigned char *)message.c_str(),
+                         message.length());
+  mbedtls_md_hmac_finish(&ctx, hmac);
+  mbedtls_md_free(&ctx);
+
+  for (int i = 0; i < 32; i++) {
+    sprintf(hex + (i * 2), "%02x", hmac[i]);
+  }
+  hex[64] = '\0';
+  return String(hex);
+}
+
+String firmarPayloadMedicion(String payload, const String &timestampMs) {
+  String signature = hmacSha256Hex(timestampMs + "." + payload);
+  payload.remove(payload.length() - 1);
+  payload += ",\"signature\":\"" + signature + "\"}";
+  return payload;
 }
 
 void cargarConfiguracion() {
@@ -76,30 +110,38 @@ void guardarIntervalo(unsigned long nuevoIntervalo) {
 
 long extraerNumeroJson(String mensaje, String llave) {
   int llaveIndex = mensaje.indexOf("\"" + llave + "\"");
-  if (llaveIndex < 0) llaveIndex = mensaje.indexOf(llave);
-  if (llaveIndex < 0) return -1;
+  if (llaveIndex < 0)
+    llaveIndex = mensaje.indexOf(llave);
+  if (llaveIndex < 0)
+    return -1;
 
   int dosPuntos = mensaje.indexOf(':', llaveIndex);
-  if (dosPuntos < 0) return -1;
+  if (dosPuntos < 0)
+    return -1;
 
   int inicio = dosPuntos + 1;
-  while (inicio < mensaje.length() && mensaje[inicio] == ' ') inicio++;
+  while (inicio < mensaje.length() && mensaje[inicio] == ' ')
+    inicio++;
 
   int fin = inicio;
-  while (fin < mensaje.length() && isDigit(mensaje[fin])) fin++;
+  while (fin < mensaje.length() && isDigit(mensaje[fin]))
+    fin++;
 
-  if (fin == inicio) return -1;
+  if (fin == inicio)
+    return -1;
   return mensaje.substring(inicio, fin).toInt();
 }
 
 void publicarEstadoConfig(String estado, String detalle = "") {
-  if (!client.connected() || WiFi.status() != WL_CONNECTED) return;
+  if (!client.connected() || WiFi.status() != WL_CONNECTED)
+    return;
 
   String topic = "cultivo/config/ack/" + WiFi.macAddress();
   String payload = "{";
   payload += "\"estado\":\"" + estado + "\",";
   payload += "\"intervalo_ms\":" + String(intervalo);
-  if (detalle.length() > 0) payload += ",\"detalle\":\"" + detalle + "\"";
+  if (detalle.length() > 0)
+    payload += ",\"detalle\":\"" + detalle + "\"";
   payload += "}";
 
   client.publish(topic.c_str(), payload.c_str());
@@ -114,7 +156,8 @@ void aplicarConfiguracion(String mensaje) {
   }
 
   if (intervaloMs < 0) {
-    Serial.println("Configuracion ignorada: falta intervalo_ms o intervalo_segundos");
+    Serial.println(
+        "Configuracion ignorada: falta intervalo_ms o intervalo_segundos");
     publicarEstadoConfig("error", "falta_intervalo");
     return;
   }
@@ -258,7 +301,8 @@ void setup() {
     }
 
     String topicConfig = "cultivo/config/" + WiFi.macAddress();
-    if (String(topic) == topicConfig || String(topic) == "cultivo/config/todos") {
+    if (String(topic) == topicConfig ||
+        String(topic) == "cultivo/config/todos") {
       aplicarConfiguracion(mensaje);
     }
   });
@@ -274,7 +318,8 @@ void loop() {
   if (WiFi.status() != WL_CONNECTED && wifiAnteriorConectado) {
     wifiAnteriorConectado = false;
     pAdvertising->start();
-    Serial.println("⚠️ Conexión WiFi perdida espontáneamente. Iniciando BLE para reconfiguración...");
+    Serial.println("⚠️ Conexión WiFi perdida espontáneamente. Iniciando BLE "
+                   "para reconfiguración...");
   }
   if (WiFi.status() == WL_CONNECTED && !wifiAnteriorConectado) {
     wifiAnteriorConectado = true;
@@ -306,12 +351,15 @@ void loop() {
       delay(2000);
       configurarMQTT();
 
-      pAdvertising->stop(); // <-- APAGAMOS el Bluetooth al conectar con éxito para evitar conflictos
+      pAdvertising->stop(); // <-- APAGAMOS el Bluetooth al conectar con éxito
+                            // para evitar conflictos
       wifiAnteriorConectado = true;
-      Serial.println("📡 BLE apagado para dar prioridad a WiFi (Evita caídas de MQTT)");
+      Serial.println(
+          "📡 BLE apagado para dar prioridad a WiFi (Evita caídas de MQTT)");
     } else {
       Serial.println("\n❌ Fallo WiFi. Envía nuevas credenciales por BLE.");
-      pAdvertising->start(); // <-- ENCENDEMOS el Bluetooth para poder configurar
+      pAdvertising
+          ->start(); // <-- ENCENDEMOS el Bluetooth para poder configurar
       wifiAnteriorConectado = false;
     }
   }
@@ -412,6 +460,7 @@ void loop() {
     escenario = (escenario + 1) % 6;
 
     String mac = WiFi.macAddress();
+    String timestampMs = String(millis());
     String payload = "{";
     payload += "\"mac_address\":\"" + mac + "\",";
     payload += "\"temp_aire\":" + String(temp_a) + ",";
@@ -426,8 +475,10 @@ void loop() {
     payload += "\"fosforo\":" + String(random(5, 40)) + ",";
     payload += "\"potasio\":" + String(random(50, 200)) + ",";
     payload += "\"conductividad\":" + String(random(100, 2000)) + ",";
-    payload += "\"salinidad\":" + String(random(0, 45) / 10.0);
+    payload += "\"salinidad\":" + String(random(0, 45) / 10.0) + ",";
+    payload += "\"timestamp_ms\":" + timestampMs;
     payload += "}";
+    payload = firmarPayloadMedicion(payload, timestampMs);
 
     if (client.publish("cultivo/sensores", payload.c_str())) {
       Serial.println("✅ " + payload);

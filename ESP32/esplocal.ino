@@ -1,8 +1,10 @@
+#include "mbedtls/md.h"
 #include <ESPmDNS.h>
 #include <NimBLEDevice.h>
 #include <Preferences.h>
 #include <PubSubClient.h>
 #include <WiFi.h>
+
 
 #define LED_WIFI 2
 #define LED_CONTROL 4
@@ -10,6 +12,8 @@
 WiFiClient espClient;
 PubSubClient client(espClient);
 Preferences preferences;
+const char *MEASUREMENT_HMAC_SECRET =
+    "afWDrW5m+2Xlw0/yrxuI0KayWGZu0UDGwnyeWIPIB8I=";
 
 #define SERVICE_UUID "4fafc201-1fb5-459e-8fcc-c5c9c331914b"
 #define WIFI_LIST_CHAR_UUID "beb5483e-36e1-4688-b7f5-ea07361b26a8"
@@ -24,6 +28,36 @@ NimBLEAdvertising *pAdvertising;
 volatile bool intentarConexionWiFi = false;
 String ssidDinamico = "";
 String passDinamica = "";
+
+String hmacSha256Hex(const String &message) {
+  byte hmac[32];
+  char hex[65];
+  const mbedtls_md_info_t *mdInfo =
+      mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
+  mbedtls_md_context_t ctx;
+
+  mbedtls_md_init(&ctx);
+  mbedtls_md_setup(&ctx, mdInfo, 1);
+  mbedtls_md_hmac_starts(&ctx, (const unsigned char *)MEASUREMENT_HMAC_SECRET,
+                         strlen(MEASUREMENT_HMAC_SECRET));
+  mbedtls_md_hmac_update(&ctx, (const unsigned char *)message.c_str(),
+                         message.length());
+  mbedtls_md_hmac_finish(&ctx, hmac);
+  mbedtls_md_free(&ctx);
+
+  for (int i = 0; i < 32; i++) {
+    sprintf(hex + (i * 2), "%02x", hmac[i]);
+  }
+  hex[64] = '\0';
+  return String(hex);
+}
+
+String firmarPayloadMedicion(String payload, const String &timestampMs) {
+  String signature = hmacSha256Hex(timestampMs + "." + payload);
+  payload.remove(payload.length() - 1);
+  payload += ",\"signature\":\"" + signature + "\"}";
+  return payload;
+}
 
 // ─── Preferencias ────────────────────────────────────────────────────────────
 
@@ -341,6 +375,7 @@ void loop() {
     escenario = (escenario + 1) % 6;
 
     String mac = WiFi.macAddress();
+    String timestampMs = String(millis());
     String payload = "{";
     payload += "\"mac_address\":\"" + mac + "\",";
     payload += "\"temp_aire\":" + String(temp_a) + ",";
@@ -355,8 +390,10 @@ void loop() {
     payload += "\"fosforo\":" + String(random(5, 40)) + ",";
     payload += "\"potasio\":" + String(random(50, 200)) + ",";
     payload += "\"conductividad\":" + String(random(100, 2000)) + ",";
-    payload += "\"salinidad\":" + String(random(0, 45) / 10.0);
+    payload += "\"salinidad\":" + String(random(0, 45) / 10.0) + ",";
+    payload += "\"timestamp_ms\":" + timestampMs;
     payload += "}";
+    payload = firmarPayloadMedicion(payload, timestampMs);
 
     if (client.publish("cultivo/sensores", payload.c_str())) {
       Serial.println("✅ " + payload);

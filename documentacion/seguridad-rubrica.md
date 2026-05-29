@@ -741,7 +741,7 @@ app.use(cors({
   origin: getAllowedOrigins(),
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token']
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token', 'X-ECultivo-Timestamp', 'X-ECultivo-Signature']
 }));
 ```
 
@@ -765,3 +765,126 @@ npx.cmd tsc --noEmit
 ```
 
 Ambos proyectos compilaron sin errores.
+
+## 8. Aseguramiento de integridad de datos transmitidos o almacenados con hashing
+
+**Estado:** Cumple.
+
+El proyecto usa hashing y HMAC para comprobar que datos sensibles o de control no hayan sido alterados. La integridad se cubre en tres areas principales:
+
+- mediciones transmitidas por ESP32;
+- tokens de seguridad usados por frontend/backend;
+- contrasenas almacenadas.
+
+### Integridad de mediciones transmitidas
+
+Las mediciones enviadas por el ESP32 ahora incluyen:
+
+- `timestamp_ms`: marca temporal generada por el dispositivo;
+- `signature`: firma HMAC-SHA256 del payload enviado.
+
+El ESP32 firma el contenido antes de publicarlo por MQTT:
+
+```cpp
+String signature = hmacSha256Hex(timestampMs + "." + payload);
+payload += ",\"signature\":\"" + signature + "\"}";
+```
+
+Archivos relacionados:
+
+- `ESP32/espdesplegado.ino`
+- `ESP32/esplocal.ino`
+- `backend/simular-esp32.ts`
+- `backend/simular-esp32-mqtt.ts`
+
+El backend valida esa firma antes de procesar la medicion:
+
+- `backend/src/utils/measurementIntegrity.ts`
+- `backend/src/config/mqtt.ts`
+- `backend/src/middlewares/measurementIntegrity.middleware.ts`
+- `backend/src/routes/mediciones.routes.ts`
+
+La validacion usa una llave compartida configurada por variable de entorno:
+
+```env
+MEASUREMENT_HMAC_SECRET=clave_larga_aleatoria
+```
+
+Ejemplo para generar la clave:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+El backend calcula nuevamente el HMAC con la misma llave y compara la firma recibida usando comparacion segura:
+
+```ts
+crypto
+  .createHmac('sha256', getMeasurementHmacSecret())
+  .update(`${timestamp}.${unsignedPayload}`)
+  .digest('hex');
+```
+
+Si el payload se altera en transito, por ejemplo cambiando humedad, temperatura o `mac_address`, el HMAC calculado por el backend ya no coincide con la firma enviada por el ESP32 y la medicion se rechaza.
+
+Esta validacion aplica a:
+
+- mensajes MQTT recibidos en `cultivo/sensores`;
+- endpoint HTTP `POST /api/mediciones`.
+
+### Modo de compatibilidad
+
+Para no romper inmediatamente los ESP32 ya desplegados, la validacion estricta se activa cuando existe:
+
+```env
+MEASUREMENT_HMAC_SECRET
+```
+
+Si esta variable no esta configurada, el backend sigue aceptando mediciones sin firma. Para considerar el punto completamente activo en despliegue, se debe:
+
+1. configurar `MEASUREMENT_HMAC_SECRET` en `backend/.env`;
+2. poner la misma clave en `MEASUREMENT_HMAC_SECRET` del firmware ESP32;
+3. volver a flashear el ESP32;
+4. reiniciar/reconstruir el backend.
+
+### Integridad de tokens de seguridad
+
+El proyecto tambien usa HMAC para proteger tokens de control:
+
+- CSRF: el token emitido por `/api/csrf-token` se firma con HMAC-SHA256 usando `CSRF_SECRET`.
+- Google OAuth: el parametro `state` se firma con HMAC-SHA256 usando `OAUTH_STATE_SECRET`.
+- JWT: los tokens de sesion se firman con `JWT_SECRET`, por lo que el backend detecta si el contenido del token fue modificado.
+
+Esto asegura que datos transmitidos como tokens de sesion, estado OAuth y token CSRF no puedan modificarse sin invalidar la firma.
+
+### Integridad de datos almacenados
+
+Para contrasenas almacenadas, el proyecto usa hashing con `bcrypt`:
+
+```ts
+const passwordHashed = await bcrypt.hash(password_hash, saltRounds);
+```
+
+La contrasena real no se almacena. En login o confirmacion de acciones sensibles, el backend verifica la entrada comparandola contra el hash:
+
+```ts
+const isMatch = await bcrypt.compare(password, user.password_hash);
+```
+
+Esto cubre la integridad y proteccion de contrasenas almacenadas, porque cualquier cambio directo al hash guardado impediria validar la contrasena original.
+
+### Por que no se usa `data_hash` por cada medicion almacenada
+
+No se agrego un hash persistente por cada fila de `perfiles_medicion` porque el proyecto genera muchas mediciones y ese campo tendria costo adicional de almacenamiento, escritura, calculo y mantenimiento. Ademas, un hash guardado en la misma base de datos que los valores no protege por si solo contra un atacante que pueda modificar ambos campos.
+
+Para este proyecto, la medida mas util es validar la integridad antes de aceptar la medicion, usando HMAC con una clave que no viaja en el mensaje. Asi el backend rechaza datos alterados antes de guardarlos, sin cargar la hipertabla de mediciones con un hash adicional por fila.
+
+### Verificacion
+
+Se compilo el backend:
+
+```bash
+npx.cmd tsc --noEmit
+```
+
+La compilacion paso sin errores.

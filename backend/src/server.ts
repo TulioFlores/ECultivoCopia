@@ -112,9 +112,13 @@ app.use(cors({
     origin: getAllowedOrigins(),
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token']
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token', 'X-ECultivo-Timestamp', 'X-ECultivo-Signature']
 }));
-app.use(express.json());
+app.use(express.json({
+    verify: (req, _res, buf) => {
+        (req as Request & { rawBody?: Buffer }).rawBody = Buffer.from(buf);
+    }
+}));
 app.use(cookieParser());
 app.use(validateRequestInput);
 app.get('/api/csrf-token', issueCsrfToken);
