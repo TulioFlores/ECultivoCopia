@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { getJwtSecret } from '../config/jwt.js';
+import { getJwtPublicKey, jwtVerifyOptions } from '../config/jwt.js';
 
 export const authMiddleware = (req: Request, res: Response, next: NextFunction): void => {
   // 1. Obtener el token de las cookies
@@ -13,7 +13,7 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction):
 
   try {
     // 2. Verificar el token
-    const decoded = jwt.verify(token, getJwtSecret());
+    const decoded = jwt.verify(token, getJwtPublicKey(), jwtVerifyOptions);
 
     // 3. Adjuntar la información del usuario al request (opcional, útil para controladores)
     (req as any).user = decoded;
@@ -33,7 +33,7 @@ export const optionalAuthMiddleware = (req: Request, res: Response, next: NextFu
   }
 
   try {
-    const decoded = jwt.verify(token, getJwtSecret());
+    const decoded = jwt.verify(token, getJwtPublicKey(), jwtVerifyOptions);
     (req as any).user = decoded;
   } catch (error) {
     // Si el token es inválido, simplemente ignoramos y continuamos como no autenticado

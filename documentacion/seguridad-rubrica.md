@@ -1012,3 +1012,178 @@ Tambien se verifico cifrado y descifrado local con AES-256-GCM:
 ```txt
 {"encrypted":true,"decrypted":"Tulio"}
 ```
+
+## 10. Implementacion de protocolos de transmision segura HTTPS con Docker
+
+**Estado:** Cumple.
+
+El proyecto usa HTTPS en su version contenerizada mediante Caddy como proxy inverso. Caddy recibe las conexiones externas por los puertos `80` y `443`, gestiona automaticamente TLS/SSL y redirige el trafico hacia el contenedor del backend.
+
+Configuracion en:
+
+- `docker-compose.yml`
+
+Servicio relacionado:
+
+```yaml
+caddy:
+  image: caddy:latest
+  container_name: caddy_proxy
+  restart: unless-stopped
+  ports:
+    - "80:80"
+    - "443:443"
+  volumes:
+    - caddy_data:/data
+    - caddy_config:/config
+  command: caddy reverse-proxy --from api.ecultivo.xyz --to api:3000
+  depends_on:
+    - api
+```
+
+Con esta configuracion:
+
+- el backend Node/Express corre dentro del contenedor `api` en el puerto interno `3000`;
+- Caddy expone publicamente `https://api.ecultivo.xyz`;
+- Caddy termina HTTPS/TLS y reenvia la solicitud al backend dentro de la red de Docker;
+- los certificados se gestionan automaticamente por Caddy;
+- los volumenes `caddy_data` y `caddy_config` conservan certificados y configuracion entre reinicios.
+
+El backend tambien esta configurado para trabajar con cookies seguras cuando se usa HTTPS:
+
+```env
+NODE_ENV=production
+FRONTEND_URL=https://tu-dominio.com
+```
+
+Y los encabezados de seguridad incluyen HSTS:
+
+```txt
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+```
+
+Esto refuerza el uso de HTTPS en navegadores que ya visitaron el sitio por canal seguro.
+
+### Evidencia de cumplimiento
+
+El punto se puede demostrar levantando la version contenerizada:
+
+```bash
+docker compose up -d
+```
+
+Y revisando los logs de Caddy:
+
+```bash
+docker compose logs -f caddy
+```
+
+La API publica esperada es:
+
+```txt
+https://api.ecultivo.xyz
+```
+
+### Alcance
+
+Este punto cubre la transmision web entre navegador/frontend y backend/API mediante HTTPS. El trafico interno entre contenedores ocurre dentro de la red privada de Docker. MQTT por puerto `1883` no queda cubierto por HTTPS porque es otro protocolo; para MQTT seguro se requeriria MQTTS/TLS en el broker, lo cual pertenece a una mejora distinta.
+
+## 11. Verificacion de autenticidad de datos con firmas digitales
+
+**Estado:** Cumple, con `JWT_PRIVATE_KEY` y `JWT_PUBLIC_KEY` configuradas.
+
+El proyecto ahora usa firmas digitales asimetricas para los JWT de sesion y recuperacion de contrasena. Esto permite verificar autenticidad: el backend firma los tokens con una llave privada y los valida con la llave publica correspondiente.
+
+Antes, los JWT se firmaban con `JWT_SECRET`, que funciona para integridad con secreto compartido, pero no es una firma digital asimetrica. Para cubrir estrictamente este punto de la rubrica, se cambio el esquema a:
+
+```txt
+RS256
+```
+
+RS256 usa RSA con SHA-256:
+
+- `JWT_PRIVATE_KEY`: firma tokens;
+- `JWT_PUBLIC_KEY`: verifica tokens.
+
+Archivo central:
+
+- `backend/src/config/jwt.ts`
+
+Configuracion implementada:
+
+```ts
+export const jwtSignOptions = {
+  algorithm: 'RS256'
+};
+
+export const jwtVerifyOptions = {
+  algorithms: ['RS256']
+};
+```
+
+### Donde se aplica
+
+Los tokens de sesion se firman con la llave privada:
+
+```ts
+jwt.sign(
+  { id: user.id, email: user.email },
+  getJwtPrivateKey(),
+  { ...jwtSignOptions, expiresIn: '24h' }
+);
+```
+
+Los tokens se verifican con la llave publica en el middleware de autenticacion:
+
+```ts
+jwt.verify(token, getJwtPublicKey(), jwtVerifyOptions);
+```
+
+Archivos relacionados:
+
+- `backend/src/controllers/auth.controller.ts`
+- `backend/src/middlewares/auth.middleware.ts`
+- `backend/src/config/jwt.ts`
+
+Tambien se aplica a tokens de recuperacion de contrasena, que se firman con RS256 y expiran en 1 hora.
+
+### Variables requeridas
+
+Se deben configurar dos variables en `backend/.env`:
+
+```env
+JWT_PRIVATE_KEY=-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----
+JWT_PUBLIC_KEY=-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----
+```
+
+El backend acepta las llaves PEM con saltos de linea escapados como `\n`.
+
+Comando para generar el par de llaves en formato listo para `.env`:
+
+```bash
+node -e "const {generateKeyPairSync}=require('crypto'); const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048}); console.log('JWT_PRIVATE_KEY='+privateKey.export({type:'pkcs8',format:'pem'}).toString().replace(/\n/g,'\\n')); console.log('JWT_PUBLIC_KEY='+publicKey.export({type:'spki',format:'pem'}).toString().replace(/\n/g,'\\n'));"
+```
+
+### Diferencia contra HMAC
+
+El proyecto tambien usa HMAC para CSRF, OAuth state y mediciones del ESP32. Eso es correcto para integridad con secreto compartido, pero no es lo mismo que firma digital asimetrica.
+
+La firma digital de este punto queda cubierta por JWT con RS256:
+
+- solo quien tiene la llave privada puede emitir tokens validos;
+- cualquiera con la llave publica configurada en el backend puede verificar que el token fue emitido por la llave privada correspondiente;
+- si el contenido del token se modifica, la verificacion falla.
+
+### Verificacion
+
+Se compilo el backend:
+
+```bash
+npx.cmd tsc --noEmit
+```
+
+Tambien se probo localmente la firma y verificacion de un JWT con RSA temporal:
+
+```txt
+{"alg":"RS256","verified":true}
+```
