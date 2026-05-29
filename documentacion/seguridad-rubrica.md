@@ -641,3 +641,127 @@ useEffect(() => {
 ### Alcance
 
 Esta medida no impide tecnicamente que un usuario ejecute codigo desde DevTools, porque la consola del navegador esta bajo control del propio usuario. Su objetivo es advertir claramente del riesgo antes de que el usuario pegue instrucciones maliciosas. Por eso se considera una medida preventiva y de concientizacion, que es lo que solicita el punto de la rubrica.
+
+## 7. Encabezados de seguridad para prevenir XSS y CSRF
+
+**Estado:** Cumple.
+
+El proyecto configura encabezados de seguridad tanto en el frontend Next.js como en el backend Express. Esto cubre la aplicacion web, las rutas de la API y las respuestas usadas por el navegador.
+
+### Frontend Next.js
+
+Los headers globales se definen en:
+
+- `ecultivo-web/next.config.ts`
+
+Se aplican a todas las rutas del frontend mediante:
+
+```ts
+async headers() {
+  return [
+    {
+      source: '/:path*',
+      headers: securityHeaders,
+    },
+  ];
+}
+```
+
+Encabezados configurados:
+
+| Header | Valor/estrategia | Proposito |
+| --- | --- | --- |
+| `Content-Security-Policy` | Politica restrictiva por origen | Reduce riesgo de XSS limitando scripts, imagenes, conexiones y recursos permitidos. |
+| `X-Frame-Options` | `DENY` | Evita que la app se cargue dentro de iframes, reduciendo clickjacking. |
+| `X-Content-Type-Options` | `nosniff` | Evita que el navegador interprete archivos con un tipo distinto al declarado. |
+| `X-XSS-Protection` | `1; mode=block` | Header heredado solicitado por la rubrica para navegadores antiguos. |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` | Limita informacion enviada en el encabezado `Referer`. |
+| `Permissions-Policy` | Bloquea permisos sensibles por defecto | Reduce superficie de abuso de APIs del navegador como camara, microfono, pagos, USB y geolocalizacion. |
+| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains; preload` | Obliga el uso de HTTPS en navegadores que ya visitaron el sitio por HTTPS. |
+
+La politica CSP permite solamente los recursos que el proyecto necesita:
+
+- scripts propios y `cdnjs.cloudflare.com` para Bodymovin/Lottie;
+- estilos propios e inline necesarios por Next/Tailwind;
+- imagenes propias, `data:`, `blob:` y Cloudinary;
+- conexiones al backend principal, WebSocket/Socket.io y servicio ML configurados;
+- bloqueo de `object-src`;
+- bloqueo de `frame-ancestors`.
+
+En produccion se agrega tambien:
+
+```txt
+upgrade-insecure-requests
+```
+
+Esto fuerza recursos inseguros a HTTPS en despliegue. No se aplica en desarrollo local para no romper llamadas a `http://localhost`.
+
+### Backend Express
+
+Los headers del backend se configuran en:
+
+- `backend/src/server.ts`
+
+Se usa `helmet`, que ya estaba instalado como dependencia del backend, para aplicar cabeceras defensivas:
+
+```ts
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'none'"],
+      baseUri: ["'none'"],
+      frameAncestors: ["'none'"],
+      formAction: ["'none'"]
+    }
+  },
+  hsts: {
+    maxAge: 31536000,
+    includeSubDomains: true,
+    preload: true
+  },
+  referrerPolicy: {
+    policy: 'no-referrer'
+  },
+  frameguard: {
+    action: 'deny'
+  }
+}));
+```
+
+Ademas se configura explicitamente:
+
+```ts
+res.setHeader('X-XSS-Protection', '1; mode=block');
+```
+
+La API tambien restringe CORS. No permite cualquier origen con `*`; solo acepta los origenes derivados de `FRONTEND_URL`:
+
+```ts
+app.use(cors({
+  origin: getAllowedOrigins(),
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token']
+}));
+```
+
+Esto genera `Access-Control-Allow-Origin` solamente para el frontend permitido, mantiene `credentials: true` para cookies seguras y permite el encabezado `X-CSRF-Token` usado por la proteccion CSRF.
+
+### Relacion con XSS y CSRF
+
+Estos encabezados no sustituyen las demas defensas del proyecto; funcionan como capa adicional:
+
+- XSS: CSP limita que scripts no autorizados se ejecuten o carguen desde dominios externos.
+- CSRF: CORS restringido, cookies `SameSite=Strict` y token `X-CSRF-Token` trabajan juntos para impedir solicitudes no autorizadas desde otros sitios.
+- Clickjacking: `X-Frame-Options` y `frame-ancestors 'none'` evitan que la app o la API se incrusten en iframes.
+- HTTPS: HSTS refuerza el uso de HTTPS en despliegue con Caddy.
+
+### Verificacion
+
+Se compilaron backend y frontend:
+
+```bash
+npx.cmd tsc --noEmit
+```
+
+Ambos proyectos compilaron sin errores.
