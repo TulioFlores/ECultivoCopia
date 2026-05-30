@@ -7,6 +7,7 @@ export default function ResetPasswordPage() {
     <AuthContainer 
       title="Crea una contraseña más fuerte."
       subtitle="La seguridad de tus cultivos es nuestra prioridad."
+      showMascot={false}
     >
       <Suspense fallback={<div>Cargando...</div>}>
         <ResetPasswordForm />
