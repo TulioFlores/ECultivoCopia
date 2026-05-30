@@ -2,11 +2,11 @@ import rateLimit from 'express-rate-limit';
 
 // Limitador para el inicio de sesión (prevenir fuerza bruta)
 export const loginLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutos
-    max: 5, // Limitar cada IP a 5 intentos de login por 'window'
+    windowMs: 10 * 60 * 1000, // 10 minutos
+    max: 10, // Limitar cada IP a 10 intentos de login por 'window'
     message: {
         success: false,
-        mensaje: 'Demasiados intentos de inicio de sesión. Por favor, intenta de nuevo en 15 minutos.'
+        mensaje: 'Demasiados intentos de inicio de sesión. Por favor, intenta de nuevo en 10 minutos.'
     },
     standardHeaders: true, // Retorna info del límite en los headers 'RateLimit-*'
     legacyHeaders: false, // Desactiva los headers 'X-RateLimit-*'
