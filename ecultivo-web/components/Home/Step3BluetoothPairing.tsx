@@ -40,13 +40,11 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
 
     for (let i = 1; i <= 5; i++) {
       try {
-        console.log(`Intento GATT ${i}/5...`);
         const server = await device.gatt!.connect();
 
         if (!server?.connected) {
           throw new Error('connect() completó pero server.connected = false');
         }
-        console.log('✅ GATT conectado. Estabilizando link BLE...');
 
         // Espera de estabilización: NimBLE necesita completar la negociación
         // de MTU y parámetros de conexión antes de que Chrome pueda leer
@@ -57,10 +55,8 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
           throw new Error('El link BLE se cayó durante la estabilización.');
         }
 
-        console.log('Obteniendo servicio primario...');
         // Sin await ajeno aquí — getPrimaryService va de inmediato
         const service = await server.getPrimaryService(serviceUUID.toLowerCase());
-        console.log('✅ Servicio obtenido.');
         return service;
 
       } catch (e: any) {
@@ -73,7 +69,6 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
 
         if (i < 5) {
           const espera = i * 1200;
-          console.log(`Esperando ${espera}ms antes del intento ${i + 1}...`);
           await new Promise(r => setTimeout(r, espera));
         }
       }
@@ -104,19 +99,16 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
         optionalServices: [SERVICE_UUID]
       });
       deviceRef.current = device;
-      console.log('Dispositivo seleccionado:', device.name);
 
       // 2. Conectar GATT + getPrimaryService en un solo bloque con reintentos
       const service = await conectarYObtenerServicio(device, SERVICE_UUID);
 
       // 3. Leer lista de redes WiFi
-      console.log('Leyendo redes WiFi...');
       const wifiChar = await service.getCharacteristic(WIFI_LIST_CHAR_UUID.toLowerCase());
       const wifiValue = await wifiChar.readValue();
 
       const decoder = new TextDecoder('utf-8');
       const rawData = decoder.decode(wifiValue);
-      console.log('WiFi raw:', rawData);
 
       let networks: string[] = [];
       let realMac = '';
@@ -130,14 +122,12 @@ export default function Step3BluetoothPairing({ onNext, onBack, isConfigMode = f
       }
 
       // 4. Leer MAC (misma sesión GATT activa)
-      console.log('Leyendo MAC address...');
       const macChar = await service.getCharacteristic(MAC_CHAR_UUID.toLowerCase());
       const macValue = await macChar.readValue();
       const rawMac = decoder.decode(macValue).trim();
 
       if (rawMac && rawMac !== '00:00:00:00:00:00') {
         realMac = rawMac;
-        console.log('✅ MAC obtenida:', realMac);
       }
 
       if (!realMac || realMac === '00:00:00:00:00:00') {

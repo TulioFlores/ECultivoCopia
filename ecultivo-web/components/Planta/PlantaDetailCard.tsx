@@ -137,7 +137,6 @@ export const PlantDetailCard = ({ dispositivoId }: PlantDetailCardProps) => {
     // Escuchar cambios de estado de la IA
     const handleStatusUpdate = (data: any) => {
       if (data.dispositivo_id === dispositivoId && data.prediccion) {
-        console.log("🟢 Actualización de estado IA:", data.prediccion);
         setCurrentStatus(statusMapping[data.prediccion] || data.prediccion);
       }
     };

@@ -168,7 +168,6 @@ export default function NotificationsPage() {
     const socket = getSocket();
 
     const handleNotification = (data: SocketNotificationPayload) => {
-      console.log("🔔 Notificación en tiempo real:", data);
       
       const title = data.title || "Nueva Alerta";
 

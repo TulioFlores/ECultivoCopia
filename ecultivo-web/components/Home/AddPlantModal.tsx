@@ -59,7 +59,6 @@ export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: 
     
     setIsRefreshing(true);
     try {
-      console.log('🔄 Refrescando lista de redes (AddPlant)...');
       const server = bleDevice.gatt?.connected 
         ? bleDevice.gatt 
         : await bleDevice.gatt?.connect();
@@ -90,7 +89,6 @@ export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: 
         wifiName: networks.length > 0 ? networks[0] : prev.wifiName
       }));
       
-      console.log('✅ Redes actualizadas');
     } catch (error) {
       console.error('❌ Error al refrescar redes:', error);
       alert("No se pudieron refrescar las redes.");
@@ -104,7 +102,6 @@ export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: 
     try {
       // --- NUEVO: Enviar credenciales al ESP32 vía Bluetooth ---
       if (bleDevice) {
-        console.log('--- Iniciando envío BLE ---');
         try {
           // Asegurar que estamos conectados
           const server = bleDevice.gatt?.connected 
@@ -113,10 +110,8 @@ export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: 
           
           if (!server || !server.connected) throw new Error("No se pudo establecer servidor GATT");
 
-          console.log('Buscando Servicio...');
           const service = await server.getPrimaryService("4fafc201-1fb5-459e-8fcc-c5c9c331914b");
           
-          console.log('Buscando Característica de Credenciales...');
           const characteristic = await service.getCharacteristic("a14b6279-d6eb-460e-927f-5a81e3a9fa0b");
 
           // Preparar datos: "SSID,PASS"
@@ -124,11 +119,9 @@ export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: 
           const credentialString = `${formData.wifiName},${formData.wifiPassword}`;
           const data = encoder.encode(credentialString);
 
-          console.log(`Enviando a ESP32: ${formData.wifiName}, ****`);
           
           // Usamos writeValueWithResponse para esperar confirmación del ESP32
           await characteristic.writeValueWithResponse(data);
-          console.log('✅ Bluetooth: Credenciales aceptadas por el ESP32');
           
         } catch (bleError) {
           console.error('❌ Error Bluetooth:', bleError);
@@ -165,8 +158,7 @@ export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: 
         throw new Error(errorData.mensaje || 'Error al registrar la planta');
       }
 
-      const result = await response.json();
-      console.log('Planta registrada con éxito:', result);
+      await response.json();
       
       // --- NUEVO: Refrescar la lista de plantas en el Dashboard ---
       if (onSuccess) {

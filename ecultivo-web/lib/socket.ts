@@ -10,14 +10,6 @@ export const getSocket = () => {
       withCredentials: true,
       transports: ['websocket', 'polling']
     });
-    
-    socket.on('connect', () => {
-      console.log('🔌 Conectado al servidor de Sockets');
-    });
-
-    socket.on('disconnect', () => {
-      console.log('🔌 Desconectado del servidor de Sockets');
-    });
   }
   return socket;
 };

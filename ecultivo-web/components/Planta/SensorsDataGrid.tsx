@@ -92,7 +92,6 @@ export const SensorReadingsGrid = ({ dispositivoId }: SensorReadingsGridProps) =
       // Solo procesamos si es para este dispositivo/registro específico
       if (data.dispositivo_id !== dispositivoId) return;
 
-      console.log("⚡ Actualización recibida en Grid:", data);
       setLastUpdate(new Date());
 
       setReadings(prevReadings => {

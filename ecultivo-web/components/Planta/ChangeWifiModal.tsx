@@ -41,7 +41,6 @@ export default function ChangeWifiModal({ isOpen, onClose, mode = 'change' }: Ch
     
     setIsRefreshing(true);
     try {
-      console.log('🔄 Refrescando lista de redes...');
       const server = bleDevice.gatt?.connected 
         ? bleDevice.gatt 
         : await bleDevice.gatt?.connect();
@@ -72,7 +71,6 @@ export default function ChangeWifiModal({ isOpen, onClose, mode = 'change' }: Ch
         wifiName: networks.length > 0 ? networks[0] : prev.wifiName
       }));
       
-      console.log('✅ Redes actualizadas');
     } catch (error) {
       console.error('❌ Error al refrescar redes:', error);
       alert("No se pudieron refrescar las redes. Asegúrate de que el dispositivo esté cerca.");
@@ -90,7 +88,6 @@ export default function ChangeWifiModal({ isOpen, onClose, mode = 'change' }: Ch
     setIsSubmitting(true);
     try {
       if (bleDevice) {
-        console.log('--- Iniciando actualización de Wi-Fi ---');
         
         const server = bleDevice.gatt?.connected 
           ? bleDevice.gatt 
@@ -104,9 +101,7 @@ export default function ChangeWifiModal({ isOpen, onClose, mode = 'change' }: Ch
         const encoder = new TextEncoder();
         const data = encoder.encode(`${formData.wifiName},${formData.wifiPassword}`);
 
-        console.log(`Enviando credenciales: ${formData.wifiName}, ****`);
         await characteristic.writeValueWithResponse(data);
-        console.log('✅ Credenciales enviadas con éxito');
         
         alert(isRegistration ? "¡Dispositivo configurado con éxito!" : "¡Configuración Wi-Fi actualizada con éxito!");
         onClose();
