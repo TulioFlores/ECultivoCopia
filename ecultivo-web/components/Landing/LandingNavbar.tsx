@@ -183,7 +183,7 @@ export default function Navbar({ forceLight = false, hideLandingLinks = false }:
         <Link href="/login" className={`${fontWeight} text-sm tracking-widest uppercase text-center py-4 border-b ${isLightMode ? "border-gray-100" : "border-white/10"}`} onClick={() => setIsMenuOpen(false)}>
           Iniciar sesión
         </Link>
-        <Link href="/registro" className={`${isLightMode ? "bg-gray-900 text-white" : "bg-white text-gray-900"} font-extrabold text-sm tracking-widest uppercase text-center py-4 rounded-full mt-4`} onClick={() => setIsMenuOpen(false)}>
+        <Link href="/signup" className={`${isLightMode ? "bg-gray-900 text-white" : "bg-white text-gray-900"} font-extrabold text-sm tracking-widest uppercase text-center py-4 rounded-full mt-4`} onClick={() => setIsMenuOpen(false)}>
           Registrarse
         </Link>
       </div>
