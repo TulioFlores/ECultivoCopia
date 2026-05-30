@@ -71,8 +71,8 @@ export default function Footer() {
           <nav className="flex flex-col gap-3">
             <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Sobre Nosotros</Link>
             <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Contacto</Link>
-            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Privacidad</Link>
-            <Link href="/#" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Términos</Link>
+            <Link href="/privacy" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Privacidad</Link>
+            <Link href="/terms" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">Términos</Link>
           </nav>
         </div>
       </div>
@@ -84,10 +84,10 @@ export default function Footer() {
         </p>
 
         <div className="flex gap-6">
-          <Link href="/privacidad" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">
+          <Link href="/privacy" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">
             Aviso de Privacidad
           </Link>
-          <Link href="/terminos" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">
+          <Link href="/terms" className="text-sm text-gray-600 hover:text-gray-900 hover:translate-x-1 transition-all duration-200 w-fit">
             Términos de Servicio
           </Link>
         </div>
