@@ -20,6 +20,11 @@ Tambien se protegieron cookies auxiliares como `usuarioId` y `dispositivoId`, qu
 
 Con esto se reduce el riesgo de robo de sesion por XSS y tambien se ayuda a prevenir ataques CSRF.
 
+Archivos que puedo mostrar:
+
+- `backend/src/controllers/auth.controller.ts`: configuracion de cookies y creacion de `token`, `usuarioId` y `dispositivoId`.
+- `documentacion/seguridad-rubrica.md`: explicacion extendida del punto.
+
 ## 3. JWT para autenticacion
 
 Para autenticar usuarios se usan tokens JWT.
@@ -29,6 +34,12 @@ Cuando un usuario inicia sesion correctamente, el backend genera un JWT con la i
 Ademas, el proyecto ya no usa una clave por defecto para firmar tokens. En su lugar, el backend exige llaves configuradas por variables de entorno.
 
 Tambien se mejoro la firma de JWT usando RS256, es decir, firma con llave privada y verificacion con llave publica. Esto permite demostrar autenticidad de los tokens mediante firmas digitales.
+
+Archivos que puedo mostrar:
+
+- `backend/src/controllers/auth.controller.ts`: generacion del JWT al iniciar sesion.
+- `backend/src/middlewares/auth.middleware.ts`: validacion del JWT en rutas protegidas.
+- `backend/src/config/jwt.ts`: configuracion de llaves y algoritmo RS256.
 
 ## 4. Prevencion de inyecciones SQL y JavaScript
 
@@ -42,6 +53,14 @@ En el frontend tambien se reviso el riesgo de XSS. El caso principal estaba en e
 
 En resumen, la prevencion se cubre en varias capas: validacion de entrada, consultas parametrizadas y renderizado seguro en frontend.
 
+Archivos que puedo mostrar:
+
+- `backend/src/middlewares/inputSecurity.middleware.ts`: validacion global contra patrones peligrosos.
+- `backend/src/models/User.model.ts`: consultas parametrizadas con `$1`, `$2`, etc.
+- `backend/src/models/Dispositivo.model.ts`: consultas parametrizadas y filtrado por usuario.
+- `backend/src/controllers/sensor.controller.ts`: validacion de codigos de sensor.
+- `ecultivo-web/components/Home/Chatbot.tsx`: renderizado seguro sin `dangerouslySetInnerHTML`.
+
 ## 5. Hashing de contrasenas
 
 Las contrasenas de usuario no se guardan en texto plano.
@@ -52,7 +71,13 @@ Esto es importante porque, si alguien llegara a ver la base de datos, no encontr
 
 Tambien para usuarios creados con Google OAuth se genera una contrasena temporal aleatoria y se guarda solo su hash, para evitar contrasenas fijas o predecibles.
 
-## 6. Proteccion CSRF
+Archivos que puedo mostrar:
+
+- `backend/src/controllers/user.controller.ts`: hashing con `bcrypt` en registro y cambio de contrasena.
+- `backend/src/controllers/auth.controller.ts`: comparacion con `bcrypt.compare` en login y hash temporal para usuarios OAuth.
+- `database/init.sql`: columna `password_hash`.
+
+## 6. Proteccion CSRF Cross-Site Request Forgery
 
 Como el proyecto usa cookies para la sesion, tambien se implemento proteccion contra CSRF.
 
@@ -62,6 +87,13 @@ El backend valida que el token exista, coincida y tenga una firma valida. Si el 
 
 La unica excepcion es la ruta de mediciones del ESP32, porque no es un formulario del navegador, sino una ruta usada por dispositivos.
 
+Archivos que puedo mostrar:
+
+- `backend/src/middlewares/csrf.middleware.ts`: emision y validacion del token CSRF.
+- `backend/src/server.ts`: registro global de `/api/csrf-token` y `csrfProtection`.
+- `ecultivo-web/lib/csrf.ts`: helper `csrfFetch` que agrega `X-CSRF-Token`.
+- `ecultivo-web/components/Login/LoginForm.tsx`: ejemplo de formulario usando `csrfFetch`.
+
 ## 7. Advertencia Self-XSS
 
 Tambien se agrego una advertencia contra Self-XSS en la consola del navegador.
@@ -69,6 +101,11 @@ Tambien se agrego una advertencia contra Self-XSS en la consola del navegador.
 Este ataque ocurre cuando una persona es enganada para copiar y pegar codigo en DevTools. No es algo que se pueda bloquear completamente desde el backend, porque el propio usuario estaria ejecutando codigo en su navegador.
 
 Por eso se agrego un mensaje visible en consola que advierte al usuario que no pegue codigo desconocido.
+
+Archivos que puedo mostrar:
+
+- `ecultivo-web/components/Security/SelfXssWarning.tsx`: advertencia que se imprime en consola.
+- `ecultivo-web/app/layout.tsx`: componente incluido globalmente en la aplicacion.
 
 ## 8. Encabezados de seguridad
 
@@ -87,6 +124,11 @@ En el frontend con Next.js tambien se agregaron headers como:
 
 Estos encabezados ayudan a reducir riesgos como XSS, clickjacking, carga de recursos no autorizados y uso innecesario de APIs sensibles del navegador.
 
+Archivos que puedo mostrar:
+
+- `backend/src/server.ts`: configuracion de `helmet`, HSTS, CORS y `X-XSS-Protection`.
+- `ecultivo-web/next.config.ts`: headers de seguridad del frontend, incluyendo CSP, `X-Frame-Options`, `Referrer-Policy` y `Permissions-Policy`.
+
 ## 9. Integridad de datos con hashing y HMAC
 
 Para proteger la integridad de datos transmitidos, especialmente las mediciones del ESP32, se agrego HMAC-SHA256.
@@ -96,6 +138,14 @@ El ESP32 envia las mediciones junto con una marca de tiempo y una firma. El back
 Tambien se usan firmas HMAC en otros tokens del sistema, como el token CSRF y el parametro `state` del flujo de Google OAuth.
 
 Para contrasenas almacenadas, el hashing con `bcrypt` tambien ayuda a detectar cambios, porque si el hash se altera, la contrasena real ya no valida.
+
+Archivos que puedo mostrar:
+
+- `backend/src/utils/measurementIntegrity.ts`: generacion y verificacion de HMAC.
+- `backend/src/middlewares/measurementIntegrity.middleware.ts`: validacion de mediciones por HTTP.
+- `backend/src/config/mqtt.ts`: validacion de mediciones recibidas por MQTT.
+- `ESP32/espdesplegado.ino` y `ESP32/esplocal.ino`: firma HMAC generada desde el dispositivo.
+- `backend/src/middlewares/csrf.middleware.ts`: otro ejemplo de HMAC en tokens CSRF.
 
 ## 10. Cifrado simetrico
 
@@ -109,6 +159,12 @@ No se cifra el correo porque se usa para iniciar sesion, validar unicidad y envi
 
 Ademas, AES-GCM incluye un tag de autenticacion. Eso significa que si alguien modifica el dato cifrado en la base de datos, el descifrado falla.
 
+Archivos que puedo mostrar:
+
+- `backend/src/utils/encryption.ts`: cifrado y descifrado AES-256-GCM.
+- `backend/src/models/User.model.ts`: cifrado de nombre y apellidos antes de guardar.
+- `backend/src/server.ts`: migracion ligera para cifrar datos personales existentes.
+
 ## 11. HTTPS con Docker y Caddy
 
 Para transmision segura, el despliegue usa HTTPS mediante Caddy en Docker.
@@ -118,6 +174,11 @@ El servicio de Caddy funciona como proxy inverso. Recibe trafico por los puertos
 Esto permite demostrar que la API se expone por HTTPS en la version contenerizada del proyecto.
 
 Ademas, las cookies `Secure` y el encabezado HSTS refuerzan el uso de HTTPS en produccion.
+
+Archivos que puedo mostrar:
+
+- `docker-compose.yml`: servicio `caddy`, puertos `80` y `443`, y reverse proxy hacia la API.
+- `backend/src/server.ts`: HSTS y configuracion de cookies seguras en produccion.
 
 ## 12. Firmas digitales
 
@@ -129,6 +190,12 @@ La diferencia con HMAC es que HMAC usa una clave compartida, mientras que RS256 
 
 Por eso este punto queda cubierto con la firma digital de los JWT.
 
+Archivos que puedo mostrar:
+
+- `backend/src/config/jwt.ts`: algoritmo RS256 y uso de llave privada/publica.
+- `backend/src/controllers/auth.controller.ts`: firma de JWT con la llave privada.
+- `backend/src/middlewares/auth.middleware.ts`: verificacion de JWT con la llave publica.
+
 ## 13. OAuth2 y OpenID Connect
 
 El proyecto tambien implementa autenticacion externa con Google.
@@ -138,6 +205,13 @@ El usuario puede iniciar sesion o registrarse usando su cuenta de Google. El bac
 El scope incluye `openid`, `email` y `profile`, por lo que se cubre OAuth2 y OpenID Connect.
 
 Tambien se protege el parametro `state` con HMAC y expiracion para evitar manipulacion durante el flujo de redireccion.
+
+Archivos que puedo mostrar:
+
+- `backend/src/routes/auth.routes.ts`: rutas `/google` y `/google/callback`.
+- `backend/src/controllers/auth.controller.ts`: flujo completo de Google OAuth, scopes `openid email profile` y validacion del perfil.
+- `ecultivo-web/components/UI/GoogleAuthButton.tsx`: boton de acceso con Google.
+- `ecultivo-web/app/auth/oauth-complete/page.tsx`: pantalla intermedia al terminar OAuth.
 
 ## 14. Autenticacion multifactor
 
@@ -150,12 +224,70 @@ Esto permite usar aplicaciones como Microsoft Authenticator o Google Authenticat
 
 El backend no crea la sesion hasta que ambos factores sean validos. Primero valida la contrasena con `bcrypt` y luego verifica el codigo TOTP.
 
+Tambien se aplico MFA al flujo de Google OAuth. Si el usuario entra con Google pero su cuenta local tiene MFA activo, el backend no crea la sesion final inmediatamente. Primero genera una cookie temporal `oauthMfaToken` de 5 minutos y redirige a `/auth/mfa`, donde se solicita el codigo TOTP local.
+
 El secreto TOTP se guarda cifrado en la base de datos, porque el backend necesita recuperarlo para verificar codigos y por eso no se puede guardar como hash.
 
-## 15. Cierre
+Archivos que puedo mostrar:
+
+- `backend/src/utils/totp.ts`: generacion y verificacion de codigos TOTP.
+- `backend/src/controllers/user.controller.ts`: activar, verificar y desactivar MFA.
+- `backend/src/routes/user.routes.ts`: rutas `/mfa/status`, `/mfa/setup`, `/mfa/verify` y `/mfa/disable`.
+- `backend/src/controllers/auth.controller.ts`: solicitud de MFA en login local y Google OAuth.
+- `ecultivo-web/components/Profile/MfaSection.tsx`: configuracion de MFA con QR.
+- `ecultivo-web/components/Login/LoginForm.tsx`: segundo paso de MFA en login.
+- `ecultivo-web/app/auth/mfa/page.tsx`: segundo paso de MFA despues de Google OAuth.
+
+## 15. Controles adicionales de seguridad
+
+Ademas de los puntos de la rubrica, el proyecto tiene otros controles que mejoran la seguridad general.
+
+Primero, se agrego rate limiting al inicio de sesion. Actualmente se permiten 10 intentos cada 10 minutos por IP. Esto ayuda a reducir fuerza bruta y ataques automatizados, incluso aunque exista MFA.
+
+Tambien se aplica una politica de contrasena fuerte. El backend exige minimo 10 caracteres, mayuscula, minuscula, numero, caracter especial y evita repeticiones excesivas.
+
+Otra mejora es la prevencion de enumeracion de usuarios. En registro y recuperacion de contrasena, el sistema responde de forma generica para no revelar facilmente si un correo existe o no.
+
+Los tokens de recuperacion de contrasena tienen expiracion de 1 hora y se firman con JWT RS256, asi que no pueden modificarse sin invalidarse.
+
+Tambien se restringio CORS. La API no acepta cualquier origen con `*`, sino solamente el frontend permitido por `FRONTEND_URL`.
+
+Finalmente, las rutas protegidas verifican que el usuario autenticado sea propietario de los datos que consulta o modifica, por ejemplo en dispositivos y lecturas.
+
+Archivos que puedo mostrar:
+
+- `backend/src/middlewares/rateLimit.middleware.ts`: limite de intentos de login.
+- `backend/src/controllers/user.controller.ts`: politica de contrasena y respuestas genericas en registro.
+- `backend/src/controllers/auth.controller.ts`: reset password con token firmado y expiracion.
+- `backend/src/server.ts`: CORS restringido a origenes permitidos.
+- `backend/src/models/Dispositivo.model.ts`: consultas filtradas por `usuario_id`.
+- `backend/src/controllers/dispositivo.controller.ts`: validaciones de propiedad antes de operar sobre dispositivos.
+
+## 16. Resumen de archivos para mostrar rapido
+
+Si necesito ir rapido en el video, mostraria estos archivos principales:
+
+| Punto | Archivo recomendado |
+| --- | --- |
+| Cookies seguras | `backend/src/controllers/auth.controller.ts` |
+| JWT | `backend/src/config/jwt.ts`, `backend/src/middlewares/auth.middleware.ts` |
+| Inyecciones SQL/JS | `backend/src/middlewares/inputSecurity.middleware.ts`, `ecultivo-web/components/Home/Chatbot.tsx` |
+| Hashing de contrasenas | `backend/src/controllers/user.controller.ts` |
+| CSRF | `backend/src/middlewares/csrf.middleware.ts`, `ecultivo-web/lib/csrf.ts` |
+| Self-XSS | `ecultivo-web/components/Security/SelfXssWarning.tsx` |
+| Headers | `backend/src/server.ts`, `ecultivo-web/next.config.ts` |
+| Integridad HMAC | `backend/src/utils/measurementIntegrity.ts`, `ESP32/espdesplegado.ino` |
+| Cifrado simetrico | `backend/src/utils/encryption.ts`, `backend/src/models/User.model.ts` |
+| HTTPS Docker | `docker-compose.yml` |
+| Firmas digitales | `backend/src/config/jwt.ts` |
+| OAuth/OpenID | `backend/src/controllers/auth.controller.ts`, `ecultivo-web/components/UI/GoogleAuthButton.tsx` |
+| MFA | `backend/src/utils/totp.ts`, `ecultivo-web/components/Profile/MfaSection.tsx` |
+| Controles extra | `backend/src/middlewares/rateLimit.middleware.ts`, `backend/src/server.ts` |
+
+## 17. Cierre
 
 En conclusion, ECultivo implementa controles de seguridad en autenticacion, sesiones, validacion de entradas, proteccion de datos, transmision segura e integridad.
 
-Las medidas principales son cookies seguras, JWT, CSRF, hashing de contrasenas, headers de seguridad, cifrado AES-256-GCM, HMAC para integridad, HTTPS con Caddy, firmas digitales con RS256, Google OAuth/OpenID Connect y MFA con TOTP.
+Las medidas principales son cookies seguras, JWT, CSRF, hashing de contrasenas, headers de seguridad, cifrado AES-256-GCM, HMAC para integridad, HTTPS con Caddy, firmas digitales con RS256, Google OAuth/OpenID Connect y MFA con TOTP. Como controles adicionales, tambien se agregaron rate limiting, politica de contrasena fuerte, prevencion de enumeracion de usuarios, CORS restringido y tokens temporales para MFA en OAuth.
 
 Con esto el proyecto cumple los puntos de seguridad solicitados en la actividad y queda preparado para demostrar cada caracteristica con codigo y configuracion real del sistema.

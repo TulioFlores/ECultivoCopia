@@ -7,6 +7,7 @@ import { NOTIFICATION_COUNT_EVENT, readStoredNotificationCount } from "@/utils/n
 
 const pageTitles: Record<string, string> = {
   "/": "Inicio | ECultivo",
+  "/auth/mfa": "Verificacion MFA | ECultivo",
   "/analytics": "Analiticas | ECultivo",
   "/auth/oauth-complete": "Completando inicio de sesion | ECultivo",
   "/doctor-ebee": "Doctor Ebee | ECultivo",
