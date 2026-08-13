@@ -4,7 +4,7 @@ import random
 from pathlib import Path
 
 def generar_dataset():
-    num_muestras = 10000
+    num_muestras = 20000
     datos = []
 
     for _ in range(num_muestras):
@@ -16,40 +16,59 @@ def generar_dataset():
         conductividad = random.uniform(800, 3000)
         luz = random.uniform(5000, 40000)
         gas = random.uniform(300, 1000)
-        
+
+        # Nuevas variables agronómicas (rangos reales de cultivos)
+        temp_tierra = random.uniform(14, 28)              # °C, temperatura del suelo
+        lluvia = random.uniform(0, 15)                    # mm/día, precipitación
+        nitrogeno = random.uniform(20, 200)               # ppm NO3-N
+        fosforo = random.uniform(10, 80)                  # ppm P (Olsen)
+        potasio = random.uniform(100, 400)                # ppm K disponible
+        salinidad = random.uniform(0.2, 3.5)              # dS/m, CE del suelo
+
         label = "normal"
-        
+
         # Inyectar anomalías (Forzar a que crucen la línea roja según tu tabla)
         prob = random.random()
-        
+
         if prob < 0.20:
             # Estrés hídrico (hum_tierra < 30%)
             hum_tierra = random.uniform(5, 29)
+            lluvia = random.uniform(0, 2)                 # escasez de lluvia
+            temp_tierra = random.uniform(18, 32)          # suelo caliente y seco
+            salinidad = random.uniform(1.5, 4.0)          # sales se concentran al secarse
             label = "estres_hidrico"
-            
+
         elif prob < 0.35:
             # Exceso de humedad (hum_tierra > 85%)
             hum_tierra = random.uniform(86, 100)
+            lluvia = random.uniform(20, 60)               # lluvias intensas
+            nitrogeno = random.uniform(10, 60)            # lixiviación de nitrógeno
             label = "exceso_humedad"
-            
+
         elif prob < 0.45:
             # Poca luz (luz < 2000 lx)
             luz = random.uniform(0, 1999)
+            temp_tierra = random.uniform(12, 18)          # suelo frío sin radiación
             label = "poca_luz"
-            
+
         elif prob < 0.50:
             # Riesgo químico / pH Anormal (< 5.5 o > 7.5)
             if random.random() < 0.5:
                 ph = random.uniform(0, 5.4)
             else:
                 ph = random.uniform(7.6, 14)
+            # pH extremo limita la disponibilidad de nutrientes
+            nitrogeno = random.uniform(10, 60)
+            fosforo = random.uniform(2, 15)
+            potasio = random.uniform(40, 120)
             label = "alerta_ph"
-            
+
         elif prob < 0.55:
             # Peligro Gas / Putrefacción (> 2000 ppm)
             gas = random.uniform(2001, 5000)
+            salinidad = random.uniform(1.0, 3.0)
             label = "alerta_gas"
-            
+
         # Para el resto (prob >= 0.55), se mantiene en "normal"
         # pero forzamos a que estén dentro de los rangos ideales de tu tabla para que la IA reconozca lo perfecto.
         if label == "normal":
@@ -60,12 +79,18 @@ def generar_dataset():
             conductividad = random.uniform(1000, 2500)
             luz = random.uniform(10000, 30000)
             gas = random.uniform(400, 800)
+            temp_tierra = random.uniform(15, 24)
+            lluvia = random.uniform(0, 10)
+            nitrogeno = random.uniform(40, 120)
+            fosforo = random.uniform(15, 50)
+            potasio = random.uniform(120, 300)
+            salinidad = random.uniform(0.3, 1.5)
 
         # OPCIÓN B: Lógica de Forecasting (Predicción del futuro)
         # Calculamos una "tasa de secado" (% de humedad que pierde por hora)
         # Hace más calor o más luz = se seca más rápido. Más humedad en el aire = se seca más lento.
         tasa_secado = (temp_aire * 0.05) + (luz * 0.00002) - (hum_aire * 0.01)
-        if tasa_secado < 0.1: 
+        if tasa_secado < 0.1:
             tasa_secado = random.uniform(0.1, 0.3) # Siempre hay un mínimo de secado
 
         # Calculamos cuántas horas faltan para llegar a la línea roja (humedad < 30)
@@ -78,24 +103,31 @@ def generar_dataset():
             "temp_aire": round(temp_aire, 1),
             "hum_aire": round(hum_aire, 1),
             "hum_tierra": round(hum_tierra, 1),
+            "temp_tierra": round(temp_tierra, 1),
             "ph": round(ph, 1),
             "conductividad": round(conductividad, 1),
             "luz": round(luz, 1),
             "gas": round(gas, 1),
+            "lluvia": round(lluvia, 1),
+            "nitrogeno": round(nitrogeno, 1),
+            "fosforo": round(fosforo, 1),
+            "potasio": round(potasio, 1),
+            "salinidad": round(salinidad, 2),
             "label": label,
             "horas_para_estres": round(horas_para_estres, 1)
         })
 
     df = pd.DataFrame(datos)
-    
+
     # Renombrar tu archivo de reglas para que no interfiera
     ruta_ml = Path("ml_service/ml")
     ruta_ml.mkdir(parents=True, exist_ok=True)
-    
+
     # Guardar el nuevo dataset de entrenamiento
     ruta_csv = ruta_ml / "dataset.csv"
     df.to_csv(ruta_csv, index=False)
     print(f"Dataset sintético generado con éxito en {ruta_csv} con {num_muestras} filas.")
+    print(f"Columnas: {list(df.columns)}")
     print("Muestra de los datos generados:")
     print(df.head(10))
 
