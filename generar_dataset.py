@@ -28,9 +28,13 @@ def generar_dataset():
         label = "normal"
 
         # Inyectar anomalías (Forzar a que crucen la línea roja según tu tabla)
+        # Distribución objetivo (balanceada): ninguna clase por debajo del 12%.
+        # Se sobremuestrean las clases minoritarias (poca_luz, alerta_ph, alerta_gas)
+        # hasta alcanzar el 15% cada una y se submuestra la mayoría "normal" al 22%.
+        # Objetivo: normal=22%, estres_hidrico=18%, exceso_humedad=15%, poca_luz=15%, alerta_ph=15%, alerta_gas=15%
         prob = random.random()
 
-        if prob < 0.20:
+        if prob < 0.18:
             # Estrés hídrico (hum_tierra < 30%)
             hum_tierra = random.uniform(5, 29)
             lluvia = random.uniform(0, 2)                 # escasez de lluvia
@@ -38,20 +42,20 @@ def generar_dataset():
             salinidad = random.uniform(1.5, 4.0)          # sales se concentran al secarse
             label = "estres_hidrico"
 
-        elif prob < 0.35:
+        elif prob < 0.33:
             # Exceso de humedad (hum_tierra > 85%)
             hum_tierra = random.uniform(86, 100)
             lluvia = random.uniform(20, 60)               # lluvias intensas
             nitrogeno = random.uniform(10, 60)            # lixiviación de nitrógeno
             label = "exceso_humedad"
 
-        elif prob < 0.45:
+        elif prob < 0.48:
             # Poca luz (luz < 2000 lx)
             luz = random.uniform(0, 1999)
             temp_tierra = random.uniform(12, 18)          # suelo frío sin radiación
             label = "poca_luz"
 
-        elif prob < 0.50:
+        elif prob < 0.63:
             # Riesgo químico / pH Anormal (< 5.5 o > 7.5)
             if random.random() < 0.5:
                 ph = random.uniform(0, 5.4)
@@ -63,13 +67,13 @@ def generar_dataset():
             potasio = random.uniform(40, 120)
             label = "alerta_ph"
 
-        elif prob < 0.55:
+        elif prob < 0.78:
             # Peligro Gas / Putrefacción (> 2000 ppm)
             gas = random.uniform(2001, 5000)
             salinidad = random.uniform(1.0, 3.0)
             label = "alerta_gas"
 
-        # Para el resto (prob >= 0.55), se mantiene en "normal"
+        # Para el resto (prob >= 0.78), se mantiene en "normal"
         # pero forzamos a que estén dentro de los rangos ideales de tu tabla para que la IA reconozca lo perfecto.
         if label == "normal":
             temp_aire = random.uniform(18, 26)
@@ -128,6 +132,20 @@ def generar_dataset():
     df.to_csv(ruta_csv, index=False)
     print(f"Dataset sintético generado con éxito en {ruta_csv} con {num_muestras} filas.")
     print(f"Columnas: {list(df.columns)}")
+
+    # Imprimir la distribución final de clases (criterio de aceptación)
+    print("\nDistribución final de clases:")
+    dist = df["label"].value_counts()
+    for clase, conteo in dist.items():
+        print(f"  {clase}: {conteo} muestras ({conteo / num_muestras * 100:.1f}%)")
+
+    min_pct = dist.min() / num_muestras * 100
+    print(f"\nClase con menor proporción: {dist.idxmin()} ({min_pct:.1f}%)")
+    if min_pct < 12.0:
+        print("ADVERTENCIA: hay clases por debajo del 12%, el balanceo no es suficiente.")
+    else:
+        print("OK: ninguna clase tiene menos del 12% del dataset.")
+
     print("Muestra de los datos generados:")
     print(df.head(10))
 
