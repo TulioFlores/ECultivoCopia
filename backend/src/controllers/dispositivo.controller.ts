@@ -44,6 +44,48 @@ export const obtenerDetallesDispositivo = async (req: Request, res: Response) =>
   }
 };
 
+export const obtenerParametrosOptimos = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const usuario_id = (req as any).user.id;
+
+    if (!id) {
+      return res.status(400).json({ success: false, mensaje: 'Falta el ID del dispositivo' });
+    }
+
+    const parametros = await DispositivoModel.obtenerParametrosOptimos(id as string | number, usuario_id);
+
+    if (parametros.length === 0) {
+      return res.status(404).json({
+        success: false,
+        mensaje: 'Dispositivo no encontrado o no tienes permisos para verlo'
+      });
+    }
+
+    const especie = parametros[0];
+    return res.status(200).json({
+      success: true,
+      mensaje: 'Parámetros óptimos recuperados con éxito',
+      datos: {
+        dispositivo_id: especie.dispositivo_id,
+        especie_id: especie.especie_id,
+        nombre_cientifico: especie.nombre_cientifico,
+        nombre_comun: especie.nombre_comun,
+        parametros: parametros.filter((p: any) => p.codigo).map((p: any) => ({
+          codigo: p.codigo,
+          sensor_nombre: p.sensor_nombre,
+          unidad_medida: p.unidad_medida,
+          magnitud: p.magnitud,
+          valor_optimo: p.valor_optimo
+        }))
+      }
+    });
+  } catch (error) {
+    console.error('Error en obtenerParametrosOptimos:', error);
+    return res.status(500).json({ success: false, mensaje: 'Error interno del servidor al obtener los parámetros óptimos' });
+  }
+};
+
 export const listarDispositivos = async (req: Request, res: Response) => {
   try {
     const usuario_id = (req as any).user.id;

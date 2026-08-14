@@ -54,6 +54,36 @@ export class DispositivoModel {
     return resultado.rows[0];
   }
 
+  // Parámetros óptimos por especie del dispositivo (solo lectura; los datos vienen de seed.sql)
+  static async obtenerParametrosOptimos(id: string | number, usuario_id: string | number) {
+    const query = `
+      SELECT
+        d.id AS dispositivo_id,
+        e.id AS especie_id,
+        e.nombre_cientifico,
+        (
+          SELECT nc.nombre_comun
+          FROM nombres_comunes nc
+          JOIN especie_nombres en ON nc.id = en.nombre_comun_id
+          WHERE en.especie_id = e.id
+          LIMIT 1
+        ) AS nombre_comun,
+        cs.codigo,
+        cs.nombre AS sensor_nombre,
+        cs.unidad_medida,
+        cs.magnitud,
+        ep.valor_optimo
+      FROM dispositivos d
+      LEFT JOIN especies e ON d.especie_id = e.id
+      LEFT JOIN especie_parametros ep ON ep.especie_id = e.id
+      LEFT JOIN catalogo_sensores cs ON cs.id = ep.sensor_id
+      WHERE d.id = $1 AND d.usuario_id = $2
+      ORDER BY cs.codigo;
+    `;
+    const resultado = await db.query(query, [id, usuario_id]);
+    return resultado.rows;
+  }
+
   // Listar todos los dispositivos de un usuario
   // Devuelve la misma información de detalle (alias, especie, imagen, estado y última conexión)
   // para que el frontend NO tenga que hacer una petición por planta.

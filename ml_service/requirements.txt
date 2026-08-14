@@ -5,6 +5,7 @@ pydantic-settings
 sqlalchemy
 psycopg2-binary
 pandas
+numpy
 scikit-learn
 paho-mqtt
 python-dotenv

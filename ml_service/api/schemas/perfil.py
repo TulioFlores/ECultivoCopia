@@ -30,3 +30,5 @@ class PrediccionOutput(BaseModel):
     # Modelo 3: Clusterer
     cluster_id: Optional[int] = None
     cluster_message: Optional[str] = None
+    # Valores óptimos de la especie del dispositivo
+    desviaciones_optimo: Optional[dict] = None

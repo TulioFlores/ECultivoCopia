@@ -1,8 +1,19 @@
+import json
+import re
+import numpy as np
 import joblib
 from pathlib import Path
+from datetime import datetime
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report
+from sklearn.model_selection import StratifiedKFold
+from sklearn.metrics import (
+    classification_report,
+    accuracy_score,
+    f1_score,
+    precision_score,
+    recall_score,
+    confusion_matrix
+)
 from sqlalchemy.orm import Session
 from core.config import settings
 from services.dataset_builder import DatasetBuilder, SENSORES_BASE
@@ -23,50 +34,143 @@ FEATURES = SENSORES_BASE + FEATURES_TENDENCIA + [
 class TrainerService:
 
     @staticmethod
-    def entrenar(db: Session, dispositivo_id: str):
-        # En lugar de usar la base de datos (que tiene datos falsos o incompletos),
-        # buscamos el archivo dataset.csv original que mencionaste en tus scripts.
+    def _siguiente_version(models_dir: Path) -> int:
+        """Calcula la siguiente versión de métricas según los archivos metrics_v*.json existentes."""
+        version = 1
+        if models_dir.exists():
+            for archivo in models_dir.glob("metrics_v*.json"):
+                m = re.match(r"metrics_v(\d+)\.json", archivo.name)
+                if m:
+                    version = max(version, int(m.group(1)) + 1)
+        return version
+
+    @staticmethod
+    def _preparar_dataframe(df) -> "pd.DataFrame":
+        """Aplica las features de tendencia y temporales a un dataframe crudo (CSV)."""
+        df = DatasetBuilder.agregar_features_tendencia(df)
+        df = DatasetBuilder.agregar_features_temporales(df)
+        return df
+
+    @staticmethod
+    def entrenar(db: Session, dispositivo_id: str, usar_db: bool = True):
         import pandas as pd
-        ruta_csv = Path("ml/dataset.csv")
-        
-        if not ruta_csv.exists():
-            print(f"[TRAINER] Archivo {ruta_csv} no encontrado. Omitiendo reentrenamiento.")
+
+        df = None
+        origen = None
+
+        # 1. Fuente primaria: datos reales del dispositivo desde la DB
+        if usar_db and db is not None:
+            try:
+                df = DatasetBuilder.build(db, dispositivo_id)
+                origen = f"DB del dispositivo {dispositivo_id}"
+                print(f"[TRAINER] Datos desde la DB ({origen}): {len(df)} filas")
+            except Exception as e:
+                print(f"[TRAINER] Error leyendo datos de la DB: {e}")
+                df = None
+
+        # 2. Fallback/complemento con CSV si la DB tiene pocos datos (< 100 filas)
+        if df is None or len(df) < 100:
+            ruta_csv = Path("ml/dataset.csv")
+            if ruta_csv.exists():
+                df_csv = pd.read_csv(ruta_csv)
+                df_csv = TrainerService._preparar_dataframe(df_csv)
+                print(f"[TRAINER] Complemento con CSV ({ruta_csv}): {len(df_csv)} filas")
+                if df is not None and len(df) > 0:
+                    df = pd.concat([df, df_csv], ignore_index=True)
+                    origen = "DB + CSV (complemento)"
+                else:
+                    df = df_csv
+                    origen = f"CSV ({ruta_csv})"
+            elif df is None:
+                print(f"[TRAINER] Archivo {ruta_csv} no encontrado y sin datos de DB. Omitiendo reentrenamiento.")
+                return
+
+        if df is None or df.empty:
+            print("[TRAINER] Sin datos para entrenar.")
             return
 
-        print(f"[TRAINER] Cargando datos reales desde {ruta_csv}...")
-        df = pd.read_csv(ruta_csv)
+        print(f"[TRAINER] Datos de entrenamiento ({origen}): {len(df)} filas")
 
-        # Extraer features de tendencia por sensor (deltas, media móvil, desviación)
-        df = DatasetBuilder.agregar_features_tendencia(df)
-
-        # Extraer features temporales desde el campo tiempo (si existe en el dataset)
-        df = DatasetBuilder.agregar_features_temporales(df)
         features_disponibles = [f for f in FEATURES if f in df.columns]
         print(f"[TRAINER] Features usadas ({len(features_disponibles)}): {features_disponibles}")
 
         if len(df) < 20:
-            print(f"[TRAINER] Dataset insuficiente en CSV: {len(df)} filas")
+            print(f"[TRAINER] Dataset insuficiente: {len(df)} filas")
             return
 
-        # 1. Entrenar Clasificador (Supervisado)
-        if "estado" in df.columns or "label" in df.columns:
-            columna_etiqueta = "estado" if "estado" in df.columns else "label"
+        # 1. Entrenar Clasificador (Supervisado) con validación cruzada 5-fold
+        columna_etiqueta = "estado" if "estado" in df.columns else ("label" if "label" in df.columns else None)
+        if columna_etiqueta:
             df_label = df.dropna(subset=[columna_etiqueta])
-        if len(df_label) >= 10:
-            X = df_label[features_disponibles].fillna(0)
-            y = df_label["label"]
-            
-            X_train, X_test, y_train, y_test = train_test_split(
-                X, y, test_size=0.2, random_state=42
-            )
+            if len(df_label) >= 10:
+                X = df_label[features_disponibles].fillna(0)
+                y = df_label[columna_etiqueta]
 
-            modelo = RandomForestClassifier(n_estimators=100, random_state=42)
-            modelo.fit(X_train, y_train)
+                modelo = RandomForestClassifier(n_estimators=100, random_state=42)
 
-            path = Path(settings.MODELS_PATH) / "modelo.pkl"
-            path.parent.mkdir(exist_ok=True)
-            joblib.dump(modelo, path)
-            print(f"[TRAINER] Modelo Clasificación guardado en {path}")
+                # 5-Fold Cross-Validation estratificada
+                skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+                y_total, y_pred_total = [], []
+                accs, f1s, precs, recs = [], [], [], []
+
+                for fold, (idx_train, idx_val) in enumerate(skf.split(X, y), start=1):
+                    y_val = y.iloc[idx_val]
+                    modelo.fit(X.iloc[idx_train], y.iloc[idx_train])
+                    y_pred = modelo.predict(X.iloc[idx_val])
+
+                    y_total.extend(y_val)
+                    y_pred_total.extend(y_pred)
+
+                    accs.append(accuracy_score(y_val, y_pred))
+                    f1s.append(f1_score(y_val, y_pred, average="macro", zero_division=0))
+                    precs.append(precision_score(y_val, y_pred, average="macro", zero_division=0))
+                    recs.append(recall_score(y_val, y_pred, average="macro", zero_division=0))
+
+                # Métricas agregadas de los 5 folds
+                accuracy = float(np.mean(accs))
+                f1_macro = float(np.mean(f1s))
+                precision_macro = float(np.mean(precs))
+                recall_macro = float(np.mean(recs))
+                clases = sorted(set(y_total))
+                matriz_confusion = confusion_matrix(y_total, y_pred_total, labels=clases).tolist()
+
+                # Reentrenar el modelo final con TODOS los datos
+                modelo.fit(X, y)
+                path = Path(settings.MODELS_PATH) / "modelo.pkl"
+                path.parent.mkdir(exist_ok=True)
+                joblib.dump(modelo, path)
+                print(f"[TRAINER] Modelo Clasificación guardado en {path}")
+
+                # Imprimir métricas y reporte completo
+                print("\n========== MÉTRICAS CLASIFICADOR (5-Fold CV) ==========")
+                print(f"Accuracy: {accuracy:.4f}")
+                print(f"F1 (macro): {f1_macro:.4f}")
+                print(f"Precision (macro): {precision_macro:.4f}")
+                print(f"Recall (macro): {recall_macro:.4f}")
+                print("Matriz de confusión (agregada en los 5 folds):")
+                print(matriz_confusion)
+                print("\nClassification Report completo:")
+                print(classification_report(y_total, y_pred_total, labels=clases, digits=4, zero_division=0))
+
+                # Guardar métricas en models/metrics_v{version}.json
+                version = TrainerService._siguiente_version(path.parent)
+                metricas = {
+                    "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                    "version": version,
+                    "modelo": "RandomForestClassifier",
+                    "n_muestras": int(len(y)),
+                    "n_features": int(X.shape[1]),
+                    "accuracy": accuracy,
+                    "f1_macro": f1_macro,
+                    "precision_macro": precision_macro,
+                    "recall_macro": recall_macro,
+                    "matriz_confusion": matriz_confusion,
+                    "clases": clases
+                }
+                ruta_metrics = path.parent / f"metrics_v{version}.json"
+                with open(ruta_metrics, "w", encoding="utf-8") as f:
+                    json.dump(metricas, f, indent=2, ensure_ascii=False)
+                print(f"[TRAINER] Métricas guardadas en {ruta_metrics}")
 
         # 2. Entrenar Clustering (No Supervisado)
         X_cluster = df[features_disponibles].fillna(0)

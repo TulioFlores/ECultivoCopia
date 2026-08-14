@@ -1,8 +1,68 @@
 import joblib
 import numpy as np
+import pandas as pd
 from pathlib import Path
+from datetime import datetime
 from core.config import settings
 from api.schemas.perfil import PerfilMedicionInput, PrediccionOutput
+from services.trainer import FEATURES, SENSORES_BASE
+from services.dataset_builder import CODIGO_A_COLUMNA
+
+# Valores por defecto por si el dispositivo no reporta un sensor
+_DEFAULTS = {
+    "temp_aire": 25.0,
+    "hum_aire": 50.0,
+    "hum_tierra": 50.0,
+    "temp_tierra": 25.0,
+    "ph": 7.0,
+    "conductividad": 1500.0,
+    "luz": 1000.0,
+    "gas": 400.0,
+    "lluvia": 0.0,
+    "nitrogeno": 20.0,
+    "fosforo": 15.0,
+    "potasio": 25.0,
+    "salinidad": 0.8,
+}
+
+
+def _valor(perfil: PerfilMedicionInput, col: str) -> float:
+    v = getattr(perfil, col, None)
+    if v is None:
+        v = _DEFAULTS.get(col, 0.0)
+    return float(v)
+
+
+def construir_vector_features(perfil: PerfilMedicionInput) -> np.ndarray:
+    """
+    Construye el vector de 70 features (13 base + 52 de tendencia + 5 temporales)
+    en el MISMO orden que el entrenamiento (FEATURES del trainer).
+    Para una lectura puntual, las features de tendencia se ponen en 0 (sin historial)
+    y las temporales se calculan del momento actual.
+    """
+    ahora = datetime.now()
+    base = {col: _valor(perfil, col) for col in SENSORES_BASE}
+
+    vector = []
+    for col in FEATURES:
+        if col in base:
+            vector.append(base[col])
+        elif col == "hora_dia":
+            vector.append(float(ahora.hour))
+        elif col == "dia_semana":
+            vector.append(float(ahora.weekday()))
+        elif col == "mes":
+            vector.append(float(ahora.month))
+        elif col == "es_noche":
+            vector.append(1.0 if base["luz"] < 1000 else 0.0)
+        elif col == "es_hora_pico_sol":
+            vector.append(1.0 if 10 <= ahora.hour <= 16 else 0.0)
+        else:
+            # features de tendencia (delta/media/desviación): 0 sin historial
+            vector.append(0.0)
+
+    return pd.DataFrame([vector], columns=FEATURES)
+
 
 class PredictorService:
     _model_cache = {}
@@ -16,34 +76,36 @@ class PredictorService:
         return cls._model_cache.get(nombre)
 
     @classmethod
-    def predecir(cls, perfil: PerfilMedicionInput) -> PrediccionOutput:
-        modelo = cls._cargar_modelo("modelo") # Cambiado de "estres_hidrico" a "modelo" para coincidir con entrenaminto.py
+    def predecir(cls, perfil: PerfilMedicionInput, valor_optimo: dict = None) -> PrediccionOutput:
+        modelo = cls._cargar_modelo("modelo")
         modelo_kmeans = cls._cargar_modelo("kmeans")
 
-        # Features para el modelo de clasificación (RandomForest)
-        features = np.array([[
-            perfil.temp_aire if perfil.temp_aire is not None else 25,
-            perfil.hum_aire if perfil.hum_aire is not None else 50,
-            perfil.hum_tierra if perfil.hum_tierra is not None else 50,
-            perfil.ph if perfil.ph is not None else 7.0,
-            perfil.conductividad if perfil.conductividad is not None else 1500, # EC
-            perfil.luz if perfil.luz is not None else 1000,
-            perfil.gas if perfil.gas is not None else 400 # CO2
-        ]])
+        # Vector de features consistente con el entrenamiento (70 features)
+        features = construir_vector_features(perfil)
 
         # 1. Obtener predicción desde el Modelo IA
         if modelo:
             prediccion_raw = modelo.predict(features)[0]
-            # El modelo determina qué es lo más importante basándose en su entrenamiento
             prediccion = str(prediccion_raw)
             try:
                 confianza = float(modelo.predict_proba(features).max())
-            except:
+            except Exception:
                 confianza = 1.0
         else:
-            # Si el modelo no está cargado, no aplicamos reglas manuales
             prediccion = "sin_modelo"
             confianza = 0.0
+
+        # 2. Fallback sin modelo: usar los valores óptimos de la especie
+        if prediccion == "sin_modelo" and valor_optimo:
+            oh = valor_optimo.get("HUM_TIERRA")
+            if oh:
+                ht = _valor(perfil, "hum_tierra")
+                if ht < 0.75 * oh:
+                    prediccion, confianza = "estres_hidrico", 0.8
+                elif ht > 1.20 * oh:
+                    prediccion, confianza = "exceso_humedad", 0.8
+                else:
+                    prediccion, confianza = "normal", 0.6
 
         # Clustering (opcional, para enriquecer la respuesta)
         grupo = -1
@@ -61,7 +123,10 @@ class PredictorService:
         modelo_forecaster = cls._cargar_modelo("forecaster")
         horas_estimadas = None
         if modelo_forecaster:
-            horas_estimadas = float(modelo_forecaster.predict(features)[0])
+            try:
+                horas_estimadas = float(modelo_forecaster.predict(features)[0])
+            except Exception:
+                horas_estimadas = None
 
         # Mapeo de acciones sugeridas
         acciones = {
@@ -72,6 +137,22 @@ class PredictorService:
 
         accion = acciones.get(prediccion, "MANTENER")
 
+        # Desviación de la lectura respecto al óptimo de la especie
+        desviaciones = None
+        if valor_optimo:
+            optimos_por_col = {
+                CODIGO_A_COLUMNA.get(codigo): valor
+                for codigo, valor in valor_optimo.items()
+                if codigo in CODIGO_A_COLUMNA
+            }
+            desviaciones = {
+                col: round(_valor(perfil, col) - optimo, 4)
+                for col, optimo in optimos_por_col.items()
+                if getattr(perfil, col, None) is not None
+            }
+            if not desviaciones:
+                desviaciones = None
+
         return PrediccionOutput(
             dispositivo_id=perfil.dispositivo_id,
             prediccion=prediccion,
@@ -79,5 +160,6 @@ class PredictorService:
             accion_sugerida=accion,
             horas_para_estres=horas_estimadas,
             cluster_id=grupo,
-            cluster_message=mensaje_cluster
+            cluster_message=mensaje_cluster,
+            desviaciones_optimo=desviaciones
         )

@@ -38,7 +38,7 @@ CREATE TABLE especies (
 -- 3. NOMBRES COMUNES (N:M con especies)
 CREATE TABLE nombres_comunes (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    nombre_comun TEXT NOT NULL,
+    nombre_comun TEXT NOT NULL UNIQUE,
     region TEXT
 );
 

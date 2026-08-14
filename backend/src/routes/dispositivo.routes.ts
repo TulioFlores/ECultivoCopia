@@ -8,7 +8,8 @@ import {
   actualizarImagenDispositivo, 
   controlarDispositivoBridge,
   configurarIntervaloDispositivo,
-  eliminarDispositivo 
+  eliminarDispositivo,
+  obtenerParametrosOptimos 
 } from '../controllers/dispositivo.controller.js';
 import { authMiddleware } from '../middlewares/auth.middleware.js';
 import { validateRequestInput, validateUuidParam } from '../middlewares/inputSecurity.middleware.js';
@@ -22,6 +23,9 @@ router.get('/', authMiddleware, listarDispositivos);
 
 // Endpoint: GET /api/dispositivos/:id (Detalle de una planta)
 router.get('/:id', authMiddleware, validateUuidParam('id'), obtenerDetallesDispositivo);
+
+// Endpoint: GET /api/dispositivos/:id/parametros-optimos (Valores óptimos por especie, solo lectura)
+router.get('/:id/parametros-optimos', authMiddleware, validateUuidParam('id'), obtenerParametrosOptimos);
 
 // Endpoints de Control Remoto
 router.post('/bomba', activarBomba);

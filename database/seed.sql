@@ -16,55 +16,100 @@ INSERT INTO catalogo_sensores (codigo, nombre, unidad_medida, magnitud) VALUES
     ('PH',          'Acidez del Suelo',                'pH',    'quimica'),
     ('NITROGENO',   'Nitrógeno (N)',                   'mg/kg', 'nutrientes'),
     ('FOSFORO',     'Fósforo (P)',                     'mg/kg', 'nutrientes'),
-    ('POTASIO',     'Potasio (K)',                     'mg/kg', 'nutrientes');
+    ('POTASIO',     'Potasio (K)',                     'mg/kg', 'nutrientes'),
+    ('CONDUCTIVIDAD','Conductividad Eléctrica (EC)',   'µS/cm', 'quimica'),
+    ('SALINIDAD',   'Salinidad',                       'dS/m',  'quimica');
+
+-- Asegurar que existan las especies usadas por los parámetros óptimos
+INSERT INTO especies (nombre_cientifico) VALUES
+    ('Solanum lycopersicum'),
+    ('Capsicum annuum'),
+    ('Lactuca sativa')
+ON CONFLICT (nombre_cientifico) DO NOTHING;
+
+INSERT INTO nombres_comunes (nombre_comun) VALUES
+    ('Tomate'), ('Chile'), ('Lechuga')
+ON CONFLICT (nombre_comun) DO NOTHING;
+
+INSERT INTO especie_nombres (especie_id, nombre_comun_id)
+SELECT e.id, nc.id
+FROM especies e
+JOIN nombres_comunes nc
+  ON nc.nombre_comun = CASE e.nombre_cientifico
+       WHEN 'Solanum lycopersicum' THEN 'Tomate'
+       WHEN 'Capsicum annuum' THEN 'Chile'
+       WHEN 'Lactuca sativa' THEN 'Lechuga'
+     END
+ON CONFLICT DO NOTHING;
          
 INSERT INTO especie_parametros (especie_id, sensor_id, valor_optimo)
 SELECT
     (SELECT id FROM especies WHERE nombre_cientifico = 'Solanum lycopersicum'),
     id,
     CASE codigo
-        WHEN 'TEMP_AIRE'   THEN 23.0
-        WHEN 'TEMP_TIERRA' THEN 21.0
-        WHEN 'HUM_TIERRA'  THEN 65.0
-        WHEN 'HUM_AIRE'    THEN 65.0
-        WHEN 'LUZ'         THEN 35000.0
-        WHEN 'LLUVIA'      THEN 5.0
-        WHEN 'GAS'         THEN 450.0
+        WHEN 'TEMP_AIRE'    THEN 23.0
+        WHEN 'TEMP_TIERRA'  THEN 21.0
+        WHEN 'HUM_TIERRA'   THEN 65.0
+        WHEN 'HUM_AIRE'     THEN 65.0
+        WHEN 'LUZ'          THEN 35000.0
+        WHEN 'LLUVIA'       THEN 5.0
+        WHEN 'GAS'          THEN 450.0
+        WHEN 'PH'           THEN 6.5
+        WHEN 'NITROGENO'    THEN 30.0
+        WHEN 'FOSFORO'      THEN 25.0
+        WHEN 'POTASIO'      THEN 30.0
+        WHEN 'CONDUCTIVIDAD' THEN 1800.0
+        WHEN 'SALINIDAD'    THEN 1.2
     END
 FROM catalogo_sensores
-WHERE codigo IN ('TEMP_AIRE', 'TEMP_TIERRA', 'HUM_TIERRA', 'HUM_AIRE', 'LUZ', 'LLUVIA', 'GAS');
+WHERE codigo IN ('TEMP_AIRE', 'TEMP_TIERRA', 'HUM_TIERRA', 'HUM_AIRE', 'LUZ', 'LLUVIA', 'GAS',
+                 'PH', 'NITROGENO', 'FOSFORO', 'POTASIO', 'CONDUCTIVIDAD', 'SALINIDAD');
 
 INSERT INTO especie_parametros (especie_id, sensor_id, valor_optimo)
 SELECT
     (SELECT id FROM especies WHERE nombre_cientifico = 'Capsicum annuum'),
     id,
     CASE codigo
-        WHEN 'TEMP_AIRE'   THEN 26.0
-        WHEN 'TEMP_TIERRA' THEN 24.0
-        WHEN 'HUM_TIERRA'  THEN 60.0
-        WHEN 'HUM_AIRE'    THEN 60.0
-        WHEN 'LUZ'         THEN 40000.0
-        WHEN 'LLUVIA'      THEN 4.0
-        WHEN 'GAS'         THEN 450.0
+        WHEN 'TEMP_AIRE'    THEN 26.0
+        WHEN 'TEMP_TIERRA'  THEN 24.0
+        WHEN 'HUM_TIERRA'   THEN 60.0
+        WHEN 'HUM_AIRE'     THEN 60.0
+        WHEN 'LUZ'          THEN 40000.0
+        WHEN 'LLUVIA'       THEN 4.0
+        WHEN 'GAS'          THEN 450.0
+        WHEN 'PH'           THEN 6.2
+        WHEN 'NITROGENO'    THEN 25.0
+        WHEN 'FOSFORO'      THEN 20.0
+        WHEN 'POTASIO'      THEN 25.0
+        WHEN 'CONDUCTIVIDAD' THEN 1500.0
+        WHEN 'SALINIDAD'    THEN 1.0
     END
 FROM catalogo_sensores
-WHERE codigo IN ('TEMP_AIRE', 'TEMP_TIERRA', 'HUM_TIERRA', 'HUM_AIRE', 'LUZ', 'LLUVIA', 'GAS');
+WHERE codigo IN ('TEMP_AIRE', 'TEMP_TIERRA', 'HUM_TIERRA', 'HUM_AIRE', 'LUZ', 'LLUVIA', 'GAS',
+                 'PH', 'NITROGENO', 'FOSFORO', 'POTASIO', 'CONDUCTIVIDAD', 'SALINIDAD');
 
 INSERT INTO especie_parametros (especie_id, sensor_id, valor_optimo)
 SELECT
     (SELECT id FROM especies WHERE nombre_cientifico = 'Lactuca sativa'),
     id,
     CASE codigo
-        WHEN 'TEMP_AIRE'   THEN 18.0
-        WHEN 'TEMP_TIERRA' THEN 17.0
-        WHEN 'HUM_TIERRA'  THEN 70.0
-        WHEN 'HUM_AIRE'    THEN 70.0
-        WHEN 'LUZ'         THEN 20000.0
-        WHEN 'LLUVIA'      THEN 6.0
-        WHEN 'GAS'         THEN 450.0
+        WHEN 'TEMP_AIRE'    THEN 18.0
+        WHEN 'TEMP_TIERRA'  THEN 17.0
+        WHEN 'HUM_TIERRA'   THEN 70.0
+        WHEN 'HUM_AIRE'     THEN 70.0
+        WHEN 'LUZ'          THEN 20000.0
+        WHEN 'LLUVIA'       THEN 6.0
+        WHEN 'GAS'          THEN 450.0
+        WHEN 'PH'           THEN 6.8
+        WHEN 'NITROGENO'    THEN 20.0
+        WHEN 'FOSFORO'      THEN 15.0
+        WHEN 'POTASIO'      THEN 20.0
+        WHEN 'CONDUCTIVIDAD' THEN 1200.0
+        WHEN 'SALINIDAD'    THEN 0.8
     END
 FROM catalogo_sensores
-WHERE codigo IN ('TEMP_AIRE', 'TEMP_TIERRA', 'HUM_TIERRA', 'HUM_AIRE', 'LUZ', 'LLUVIA', 'GAS');
+WHERE codigo IN ('TEMP_AIRE', 'TEMP_TIERRA', 'HUM_TIERRA', 'HUM_AIRE', 'LUZ', 'LLUVIA', 'GAS',
+                 'PH', 'NITROGENO', 'FOSFORO', 'POTASIO', 'CONDUCTIVIDAD', 'SALINIDAD');
 
 INSERT INTO dispositivos (mac_address, alias, usuario_id, especie_id)
 VALUES

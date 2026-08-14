@@ -11,6 +11,23 @@ SENSORES_BASE = [
 
 SUFIJOS_TENDENCIA = ["delta_1h", "delta_6h", "media_movil_3h", "desviacion_estandar_6h"]
 
+# Mapeo de códigos del catálogo de sensores (especie_parametros) a las columnas de perfiles_medicion
+CODIGO_A_COLUMNA = {
+    "HUM_TIERRA": "hum_tierra",
+    "TEMP_TIERRA": "temp_tierra",
+    "LUZ": "luz",
+    "LLUVIA": "lluvia",
+    "TEMP_AIRE": "temp_aire",
+    "HUM_AIRE": "hum_aire",
+    "GAS": "gas",
+    "PH": "ph",
+    "NITROGENO": "nitrogeno",
+    "FOSFORO": "fosforo",
+    "POTASIO": "potasio",
+    "CONDUCTIVIDAD": "conductividad",
+    "SALINIDAD": "salinidad",
+}
+
 class DatasetBuilder:
 
     @staticmethod
@@ -79,6 +96,70 @@ class DatasetBuilder:
         return df
 
     @staticmethod
+    def obtener_optimos(db, dispositivo_id) -> dict:
+        """
+        Devuelve {codigo_sensor: valor_optimo} de la especie del dispositivo
+        a partir de especie_parametros (seed.sql). Vacío si no hay especie o parámetros.
+        """
+        try:
+            query = text("""
+                SELECT cs.codigo, ep.valor_optimo
+                FROM especie_parametros ep
+                JOIN catalogo_sensores cs ON cs.id = ep.sensor_id
+                WHERE ep.especie_id = (
+                    SELECT especie_id FROM dispositivos WHERE id = :dispositivo_id
+                )
+            """)
+            filas = db.execute(query, {"dispositivo_id": str(dispositivo_id)}).fetchall()
+            return {fila[0]: float(fila[1]) for fila in filas}
+        except Exception:
+            return {}
+
+    @staticmethod
+    def etiquetar_por_optimos(df: pd.DataFrame, optimos: dict) -> pd.DataFrame:
+        """
+        Etiqueta las filas SIN etiqueta ('label' nula) usando los valores óptimos
+        de la especie del dispositivo. Los umbrales aproximan el criterio del
+        dataset sintético pero centrado en los óptimos reales de cada especie.
+        Las filas que ya tienen etiqueta se conservan tal cual.
+        """
+        if df is None or df.empty or not optimos:
+            return df
+        if 'label' not in df.columns:
+            df['label'] = None
+
+        def _decidir(row):
+            h = row.get('hum_tierra')
+            oh = optimos.get('HUM_TIERRA')
+            if h is not None and oh:
+                if h < 0.75 * oh:
+                    return 'estres_hidrico'
+                if h > 1.20 * oh:
+                    return 'exceso_humedad'
+
+            l = row.get('luz')
+            ol = optimos.get('LUZ')
+            if l is not None and ol and l < 0.30 * ol:
+                return 'poca_luz'
+
+            p = row.get('ph')
+            op = optimos.get('PH')
+            if p is not None and op and abs(p - op) > 0.7:
+                return 'alerta_ph'
+
+            g = row.get('gas')
+            og = optimos.get('GAS')
+            if g is not None and og and g > 1.50 * og:
+                return 'alerta_gas'
+
+            return 'normal'
+
+        mascara = df['label'].isna()
+        if mascara.any():
+            df.loc[mascara, 'label'] = df.loc[mascara].apply(_decidir, axis=1)
+        return df
+
+    @staticmethod
     def build(db: Session, dispositivo_id: str, dias: int = 30) -> pd.DataFrame:
         query = text("""
             SELECT
@@ -94,6 +175,8 @@ class DatasetBuilder:
                 pm.nitrogeno,
                 pm.fosforo,
                 pm.potasio,
+                pm.conductividad,
+                pm.salinidad,
                 et.label
             FROM perfiles_medicion pm
 
@@ -109,6 +192,11 @@ class DatasetBuilder:
             "dispositivo_id": dispositivo_id,
             "dias": dias
         })
+
+        # Etiquetar las filas sin etiqueta usando los valores óptimos de la especie
+        optimos = DatasetBuilder.obtener_optimos(db, dispositivo_id)
+        if optimos:
+            df = DatasetBuilder.etiquetar_por_optimos(df, optimos)
 
         # Convertir a zona horaria de México antes de enviar al JSON
         if not df.empty and 'tiempo' in df.columns:

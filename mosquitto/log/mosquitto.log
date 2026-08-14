@@ -3597,3 +3597,79 @@
 1780105824: Client auto-049EE766-60BC-13A2-CBE6-66E0C2D840D3 [172.18.0.4:38179] disconnected: connection closed by client.
 1780105826: mosquitto version 2.1.2 terminating
 1780105826: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1786717288: mosquitto version 2.1.2 starting
+1786717288: Config loaded from /mosquitto/config/mosquitto.conf.
+1786717288: Bridge support available.
+1786717288: Persistence support available.
+1786717288: TLS support available.
+1786717288: TLS-PSK support available.
+1786717288: Websockets support available.
+1786717288: Opening ipv4 listen socket on port 1883.
+1786717288: mosquitto version 2.1.2 running
+1786717293: New connection from 172.18.0.6:36932 on port 1883.
+1786717293: New client connected from 172.18.0.6:36932 as SIM_ESP32_ECultivo_DEADBEEF0001_1786717293539 (p4, c1, k60).
+1786717296: New connection from 172.18.0.4:45513 on port 1883.
+1786717296: New client connected from 172.18.0.4:45513 as auto-82C721B4-C72C-1348-9A29-415B9D93060C (p4, c1, k60).
+1786717298: New connection from 172.18.0.5:37606 on port 1883.
+1786717298: New client connected from 172.18.0.5:37606 as mqttjs_0a6f041e (p4, c1, k60).
+1786718083: Client SIM_ESP32_ECultivo_DEADBEEF0001_1786717293539 [172.18.0.6:36932] disconnected.
+1786718084: Client mqttjs_0a6f041e [172.18.0.5:37606] disconnected: connection closed by client.
+1786718086: Client auto-82C721B4-C72C-1348-9A29-415B9D93060C [172.18.0.4:45513] disconnected: connection closed by client.
+1786718087: mosquitto version 2.1.2 terminating
+1786718087: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1786718140: mosquitto version 2.1.2 starting
+1786718140: Config loaded from /mosquitto/config/mosquitto.conf.
+1786718140: Bridge support available.
+1786718140: Persistence support available.
+1786718140: TLS support available.
+1786718140: TLS-PSK support available.
+1786718140: Websockets support available.
+1786718140: Opening ipv4 listen socket on port 1883.
+1786718140: mosquitto version 2.1.2 running
+1786718148: New connection from 172.18.0.6:59236 on port 1883.
+1786718148: New client connected from 172.18.0.6:59236 as SIM_ESP32_ECultivo_DEADBEEF0001_1786718148346 (p4, c1, k60).
+1786718154: New connection from 172.18.0.5:45496 on port 1883.
+1786718154: New client connected from 172.18.0.5:45496 as mqttjs_3b19dcdf (p4, c1, k60).
+1786718156: New connection from 172.18.0.4:41679 on port 1883.
+1786718156: New client connected from 172.18.0.4:41679 as auto-DA18124E-40D1-A6B5-35FB-F6D118B3AA18 (p4, c1, k60).
+1786719083: Client mqttjs_3b19dcdf [172.18.0.5:45496] disconnected: connection closed by client.
+1786719090: New connection from 172.18.0.5:42494 on port 1883.
+1786719090: New client connected from 172.18.0.5:42494 as mqttjs_01835313 (p4, c1, k60).
+1786719091: Client mqttjs_01835313 [172.18.0.5:42494] disconnected: connection closed by client.
+1786719118: New connection from 172.18.0.5:60368 on port 1883.
+1786719118: New client connected from 172.18.0.5:60368 as mqttjs_6ccc8eb7 (p4, c1, k60).
+1786719119: Client mqttjs_6ccc8eb7 [172.18.0.5:60368] disconnected: connection closed by client.
+1786719125: New connection from 172.18.0.5:37718 on port 1883.
+1786719125: New client connected from 172.18.0.5:37718 as mqttjs_40e8d322 (p4, c1, k60).
+1786719127: Client mqttjs_40e8d322 [172.18.0.5:37718] disconnected: connection closed by client.
+1786719133: New connection from 172.18.0.5:34984 on port 1883.
+1786719133: New client connected from 172.18.0.5:34984 as mqttjs_26fba2ec (p4, c1, k60).
+1786719146: Client auto-DA18124E-40D1-A6B5-35FB-F6D118B3AA18 [172.18.0.4:41679] disconnected: connection closed by client.
+1786719159: New connection from 172.18.0.4:47763 on port 1883.
+1786719159: New client connected from 172.18.0.4:47763 as auto-F8690FD5-B2D0-8EDC-EF73-233F1D9B4642 (p4, c1, k60).
+1786719159: Client auto-F8690FD5-B2D0-8EDC-EF73-233F1D9B4642 [172.18.0.4:47763] disconnected: connection closed by client.
+1786719169: New connection from 172.18.0.4:54801 on port 1883.
+1786719169: New client connected from 172.18.0.4:54801 as auto-AA67DD11-4877-3789-DF67-1F21AA344F46 (p4, c1, k60).
+1786719169: Client auto-AA67DD11-4877-3789-DF67-1F21AA344F46 [172.18.0.4:54801] disconnected: connection closed by client.
+1786719178: New connection from 172.18.0.4:32833 on port 1883.
+1786719178: New client connected from 172.18.0.4:32833 as auto-4B2B34E0-4530-D91E-96B0-A6D573CEEF18 (p4, c1, k60).
+1786719191: Client auto-4B2B34E0-4530-D91E-96B0-A6D573CEEF18 [172.18.0.4:32833] disconnected: connection closed by client.
+1786719201: New connection from 172.18.0.4:54467 on port 1883.
+1786719201: New client connected from 172.18.0.4:54467 as auto-BA1ED218-1AA4-ED67-18D8-B69B18B1E6C3 (p4, c1, k60).
+1786719202: Client auto-BA1ED218-1AA4-ED67-18D8-B69B18B1E6C3 [172.18.0.4:54467] disconnected: connection closed by client.
+1786719212: New connection from 172.18.0.4:50935 on port 1883.
+1786719212: New client connected from 172.18.0.4:50935 as auto-BD8C68A8-2425-33FD-8C52-D61FF7EAADBE (p4, c1, k60).
+1786719212: Client auto-BD8C68A8-2425-33FD-8C52-D61FF7EAADBE [172.18.0.4:50935] disconnected: connection closed by client.
+1786719223: New connection from 172.18.0.4:49473 on port 1883.
+1786719223: New client connected from 172.18.0.4:49473 as auto-2F500AF4-3AAD-33F8-229E-CD6F72231E4D (p4, c1, k60).
+1786719332: Client auto-2F500AF4-3AAD-33F8-229E-CD6F72231E4D [172.18.0.4:49473] disconnected: connection closed by client.
+1786719337: New connection from 172.18.0.4:40207 on port 1883.
+1786719337: New client connected from 172.18.0.4:40207 as auto-23A362AD-1043-1813-81BE-6D27712A7F67 (p4, c1, k60).
+1786719337: Client auto-23A362AD-1043-1813-81BE-6D27712A7F67 [172.18.0.4:40207] disconnected: connection closed by client.
+1786719343: New connection from 172.18.0.4:42755 on port 1883.
+1786719343: New client connected from 172.18.0.4:42755 as auto-9F659B7B-3BA6-DCCB-2E54-934685EFF74C (p4, c1, k60).
+1786719560: Client SIM_ESP32_ECultivo_DEADBEEF0001_1786718148346 [172.18.0.6:59236] disconnected.
+1786719565: Client mqttjs_26fba2ec [172.18.0.5:34984] disconnected: connection closed by client.
+1786719570: Client auto-9F659B7B-3BA6-DCCB-2E54-934685EFF74C [172.18.0.4:42755] disconnected: connection closed by client.
+1786719571: mosquitto version 2.1.2 terminating
+1786719571: Saving in-memory database to /mosquitto/data//mosquitto.db.

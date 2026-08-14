@@ -5,6 +5,7 @@ from core.config import settings
 from core.database import SessionLocal
 from services.predictor import PredictorService
 from services.actuadores import ActuatorService
+from services.dataset_builder import DatasetBuilder
 from api.schemas.perfil import PerfilMedicionInput
 from sqlalchemy import text
 
@@ -13,19 +14,23 @@ def on_message(client, userdata, message):
         payload = json.loads(message.payload.decode())
 
         perfil = PerfilMedicionInput(**payload)
-        resultado = PredictorService.predecir(perfil)
 
         db = SessionLocal()
-        
-        # Obtener MAC address para el envío MQTT
-        dispositivo = db.execute(text("SELECT mac_address FROM dispositivos WHERE id = :id"), {"id": str(resultado.dispositivo_id)}).fetchone()
-        
-        if not dispositivo:
-            print(f"[MQTT WORKER] Dispositivo {resultado.dispositivo_id} no encontrado")
+
+        # Obtener MAC address y especie del dispositivo
+        fila = db.execute(text("SELECT mac_address FROM dispositivos WHERE id = :id"), {"id": str(perfil.dispositivo_id)}).fetchone()
+
+        if not fila:
+            print(f"[MQTT WORKER] Dispositivo {perfil.dispositivo_id} no encontrado")
             db.close()
             return
 
-        mac_address = dispositivo[0]
+        mac_address = fila[0]
+
+        # Parámetros óptimos de la especie del dispositivo (para la inferencia)
+        valor_optimo = DatasetBuilder.obtener_optimos(db, str(perfil.dispositivo_id)) or None
+
+        resultado = PredictorService.predecir(perfil, valor_optimo=valor_optimo)
 
         # Guardar la predicción en el historial (para re-entrenar con datos reales etiquetados)
         db.execute(text("""
