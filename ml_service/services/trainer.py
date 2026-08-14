@@ -9,7 +9,10 @@ from services.dataset_builder import DatasetBuilder
 
 from sklearn.cluster import KMeans
 
-FEATURES = ["temp_aire", "hum_aire", "hum_tierra", "ph", "conductividad", "luz", "gas"]
+FEATURES = [
+    "temp_aire", "hum_aire", "hum_tierra", "ph", "conductividad", "luz", "gas",
+    "hora_dia", "dia_semana", "mes", "es_noche", "es_hora_pico_sol"
+]
 
 class TrainerService:
 
@@ -27,6 +30,11 @@ class TrainerService:
         print(f"[TRAINER] Cargando datos reales desde {ruta_csv}...")
         df = pd.read_csv(ruta_csv)
 
+        # Extraer features temporales desde el campo tiempo (si existe en el dataset)
+        df = DatasetBuilder.agregar_features_temporales(df)
+        features_disponibles = [f for f in FEATURES if f in df.columns]
+        print(f"[TRAINER] Features usadas: {features_disponibles}")
+
         if len(df) < 20:
             print(f"[TRAINER] Dataset insuficiente en CSV: {len(df)} filas")
             return
@@ -36,7 +44,7 @@ class TrainerService:
             columna_etiqueta = "estado" if "estado" in df.columns else "label"
             df_label = df.dropna(subset=[columna_etiqueta])
         if len(df_label) >= 10:
-            X = df_label[FEATURES].fillna(0)
+            X = df_label[features_disponibles].fillna(0)
             y = df_label["label"]
             
             X_train, X_test, y_train, y_test = train_test_split(
@@ -52,7 +60,7 @@ class TrainerService:
             print(f"[TRAINER] Modelo Clasificación guardado en {path}")
 
         # 2. Entrenar Clustering (No Supervisado)
-        X_cluster = df[FEATURES].fillna(0)
+        X_cluster = df[features_disponibles].fillna(0)
         kmeans = KMeans(n_clusters=3, random_state=42)
         kmeans.fit(X_cluster)
         
@@ -65,7 +73,7 @@ class TrainerService:
         if "horas_para_estres" in df.columns:
             df_forecaster = df.dropna(subset=["horas_para_estres"])
             if len(df_forecaster) >= 10:
-                X_reg = df_forecaster[FEATURES].fillna(0)
+                X_reg = df_forecaster[features_disponibles].fillna(0)
                 y_reg = df_forecaster["horas_para_estres"]
                 
                 forecaster = RandomForestRegressor(n_estimators=100, random_state=42)

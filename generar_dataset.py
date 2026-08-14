@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 import random
+from datetime import datetime, timedelta
 from pathlib import Path
 
 def generar_dataset():
@@ -97,6 +98,15 @@ def generar_dataset():
         if tasa_secado < 0.1:
             tasa_secado = random.uniform(0.1, 0.3) # Siempre hay un mínimo de secado
 
+        # Timestamp sintético: cobertura uniforme de ~2 años para que las features
+        # temporales (hora, día de semana, mes, pico de sol) tengan todas sus variantes.
+        tiempo = datetime(2024, 1, 1) + timedelta(
+            days=random.uniform(0, 730),
+            hours=random.uniform(0, 24),
+            minutes=random.uniform(0, 60),
+            seconds=random.uniform(0, 60)
+        )
+
         # Calculamos cuántas horas faltan para llegar a la línea roja (humedad < 30)
         if hum_tierra <= 30:
             horas_para_estres = 0.0
@@ -104,6 +114,7 @@ def generar_dataset():
             horas_para_estres = (hum_tierra - 30) / tasa_secado
 
         datos.append({
+            "tiempo": tiempo,
             "temp_aire": round(temp_aire, 1),
             "hum_aire": round(hum_aire, 1),
             "hum_tierra": round(hum_tierra, 1),
