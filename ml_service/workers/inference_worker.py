@@ -27,6 +27,22 @@ def on_message(client, userdata, message):
 
         mac_address = dispositivo[0]
 
+        # Guardar la predicción en el historial (para re-entrenar con datos reales etiquetados)
+        db.execute(text("""
+            INSERT INTO predicciones_historial 
+                (tiempo, dispositivo_id, prediccion, confianza, accion_sugerida, horas_para_estres, cluster_id)
+            VALUES 
+                (NOW(), :dispositivo_id, :prediccion, :confianza, :accion_sugerida, :horas_para_estres, :cluster_id)
+        """), {
+            "dispositivo_id": str(resultado.dispositivo_id),
+            "prediccion": resultado.prediccion,
+            "confianza": resultado.confianza,
+            "accion_sugerida": resultado.accion_sugerida,
+            "horas_para_estres": resultado.horas_para_estres,
+            "cluster_id": resultado.cluster_id
+        })
+        db.commit()
+
         # Si hay riesgo alto o una acción sugerida clara, ejecutar actuador
         if resultado.confianza > 0.70 and resultado.accion_sugerida:
             ActuatorService.ejecutar_accion(

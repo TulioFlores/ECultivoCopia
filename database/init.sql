@@ -2,6 +2,7 @@
 DROP TABLE IF EXISTS actuadores CASCADE;
 DROP TABLE IF EXISTS alertas CASCADE;
 DROP TABLE IF EXISTS etiquetas_entrenamiento CASCADE;
+DROP TABLE IF EXISTS predicciones_historial CASCADE;
 DROP TABLE IF EXISTS perfiles_medicion CASCADE;
 DROP TABLE IF EXISTS dispositivos CASCADE;
 DROP TABLE IF EXISTS especie_parametros CASCADE;
@@ -109,7 +110,22 @@ SELECT create_hypertable('perfiles_medicion', 'tiempo');
 
 CREATE INDEX ON perfiles_medicion (dispositivo_id, tiempo DESC);
 
--- 9. ETIQUETAS DE ENTRENAMIENTO (Labels para ML supervisado)
+-- 9. HISTORIAL DE PREDICCIONES (Salida del inference worker por MQTT)
+-- Cada fila es una predicción del modelo, lista para re-entrenar con datos reales etiquetados.
+CREATE TABLE predicciones_historial (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tiempo TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    dispositivo_id UUID NOT NULL REFERENCES dispositivos(id),
+    prediccion TEXT NOT NULL,
+    confianza DOUBLE PRECISION,
+    accion_sugerida TEXT,
+    horas_para_estres DOUBLE PRECISION,
+    cluster_id INTEGER
+);
+
+CREATE INDEX ON predicciones_historial (dispositivo_id, tiempo DESC);
+
+-- 10. ETIQUETAS DE ENTRENAMIENTO (Labels para ML supervisado)
 -- Vinculadas al momento exacto de la lectura para construir (X, y)
 CREATE TABLE etiquetas_entrenamiento (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -121,7 +137,7 @@ CREATE TABLE etiquetas_entrenamiento (
 
 CREATE INDEX ON etiquetas_entrenamiento (dispositivo_id, tiempo DESC);
 
--- 10. ALERTAS
+-- 11. ALERTAS
 CREATE TABLE alertas (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     fecha_hora TIMESTAMPTZ DEFAULT NOW(),
@@ -138,7 +154,7 @@ CREATE TABLE alertas (
 CREATE INDEX idx_alertas_dispositivo_fecha ON alertas (dispositivo_id, fecha_hora DESC);
 CREATE INDEX idx_alertas_dispositivo_leido ON alertas (dispositivo_id, leido);
 
--- 11. ACTUADORES
+-- 12. ACTUADORES
 CREATE TABLE actuadores (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     nombre TEXT NOT NULL,

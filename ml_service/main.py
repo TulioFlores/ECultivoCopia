@@ -1,6 +1,6 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from api.routes import predict, dataset, training, expert
+from api.routes import predict, dataset, training, expert, predicciones
 from workers.inference_worker import start_mqtt_worker
 from fastapi.middleware.cors import CORSMiddleware
 import asyncio
@@ -33,6 +33,7 @@ app.include_router(predict.router,   prefix="/predict",  tags=["Inferencia"])
 app.include_router(dataset.router,   prefix="/dataset",  tags=["Dataset"])
 app.include_router(training.router,  prefix="/train",    tags=["Entrenamiento"])
 app.include_router(expert.router,    prefix="/expert",   tags=["Sistema Experto"])
+app.include_router(predicciones.router, prefix="/predicciones", tags=["Historial de Predicciones"])
 
 @app.get("/health")
 def health():
