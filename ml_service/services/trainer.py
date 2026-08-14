@@ -5,12 +5,18 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report
 from sqlalchemy.orm import Session
 from core.config import settings
-from services.dataset_builder import DatasetBuilder
+from services.dataset_builder import DatasetBuilder, SENSORES_BASE
 
 from sklearn.cluster import KMeans
 
-FEATURES = [
-    "temp_aire", "hum_aire", "hum_tierra", "ph", "conductividad", "luz", "gas",
+# Features base (13 sensores) + 4 de tendencia por sensor (52) + 5 temporales (total ~70)
+FEATURES_TENDENCIA = [
+    f"{sensor}_{sufijo}"
+    for sensor in SENSORES_BASE
+    for sufijo in ["delta_1h", "delta_6h", "media_movil_3h", "desviacion_estandar_6h"]
+]
+
+FEATURES = SENSORES_BASE + FEATURES_TENDENCIA + [
     "hora_dia", "dia_semana", "mes", "es_noche", "es_hora_pico_sol"
 ]
 
@@ -30,10 +36,13 @@ class TrainerService:
         print(f"[TRAINER] Cargando datos reales desde {ruta_csv}...")
         df = pd.read_csv(ruta_csv)
 
+        # Extraer features de tendencia por sensor (deltas, media móvil, desviación)
+        df = DatasetBuilder.agregar_features_tendencia(df)
+
         # Extraer features temporales desde el campo tiempo (si existe en el dataset)
         df = DatasetBuilder.agregar_features_temporales(df)
         features_disponibles = [f for f in FEATURES if f in df.columns]
-        print(f"[TRAINER] Features usadas: {features_disponibles}")
+        print(f"[TRAINER] Features usadas ({len(features_disponibles)}): {features_disponibles}")
 
         if len(df) < 20:
             print(f"[TRAINER] Dataset insuficiente en CSV: {len(df)} filas")

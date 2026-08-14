@@ -2,6 +2,15 @@ import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+# Sensores base registrados en perfiles_medicion (13 en total)
+SENSORES_BASE = [
+    "temp_aire", "hum_aire", "hum_tierra", "temp_tierra", "ph",
+    "conductividad", "luz", "gas", "lluvia", "nitrogeno",
+    "fosforo", "potasio", "salinidad"
+]
+
+SUFIJOS_TENDENCIA = ["delta_1h", "delta_6h", "media_movil_3h", "desviacion_estandar_6h"]
+
 class DatasetBuilder:
 
     @staticmethod
@@ -26,6 +35,46 @@ class DatasetBuilder:
             df['es_noche'] = (df['luz'] < 1000).astype(int)
         else:
             df['es_noche'] = 0
+
+        return df
+
+    @staticmethod
+    def agregar_features_tendencia(df: pd.DataFrame) -> pd.DataFrame:
+        """
+        Por cada sensor base calcula 4 features de tendencia usando ventanas de tiempo:
+        delta_1h (cambio en la última hora), delta_6h (cambio en las últimas 6 horas),
+        media_movil_3h (promedio de las últimas 3 horas) y
+        desviacion_estandar_6h (desviación estándar de las últimas 6 horas).
+        """
+        if df is None or df.empty or 'tiempo' not in df.columns:
+            return df
+
+        sensores = [c for c in SENSORES_BASE if c in df.columns]
+        if not sensores:
+            return df
+
+        df['tiempo'] = pd.to_datetime(df['tiempo'])
+
+        # Orden cronológico ascendente (las ventanas de tiempo lo requieren)
+        df_ordenado = df.sort_values('tiempo').reset_index(drop=True)
+        idx = df_ordenado.set_index('tiempo')
+
+        derivadas = pd.DataFrame(index=df_ordenado.index)
+        for col in sensores:
+            s = idx[col].astype(float)
+            valores_s = s.to_numpy()
+            valor_hace_1h = s.asof(s.index - pd.Timedelta(hours=1)).to_numpy()
+            valor_hace_6h = s.asof(s.index - pd.Timedelta(hours=6)).to_numpy()
+            derivadas[f"{col}_delta_1h"] = valores_s - valor_hace_1h
+            derivadas[f"{col}_delta_6h"] = valores_s - valor_hace_6h
+            derivadas[f"{col}_media_movil_3h"] = s.rolling('3h', min_periods=1).mean().to_numpy()
+            derivadas[f"{col}_desviacion_estandar_6h"] = s.rolling('6h', min_periods=2).std().to_numpy()
+
+        # Reordenar las features derivadas al orden original del dataframe
+        perm = df['tiempo'].argsort().to_numpy()
+        df = df.reset_index(drop=True)
+        for col in derivadas.columns:
+            df[col] = derivadas[col].iloc[perm].values
 
         return df
 
@@ -73,6 +122,9 @@ class DatasetBuilder:
 
             # Features temporales derivadas del momento de la medición
             df = DatasetBuilder.agregar_features_temporales(df)
+
+            # Features de tendencia por sensor (deltas, media móvil, desviación)
+            df = DatasetBuilder.agregar_features_tendencia(df)
 
             # Opcional: Convertir a string para evitar que FastAPI lo normalice de nuevo a UTC al serializar
             df['tiempo'] = df['tiempo'].dt.strftime('%Y-%m-%d %H:%M:%S')

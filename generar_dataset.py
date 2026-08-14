@@ -7,6 +7,7 @@ from pathlib import Path
 def generar_dataset():
     num_muestras = 20000
     datos = []
+    ultimo_tiempo = datetime(2024, 1, 1, 0, 0, 0)
 
     for _ in range(num_muestras):
         # Generar valores base (ligeramente fuera de lo ideal para que la IA aprenda rangos intermedios)
@@ -98,14 +99,11 @@ def generar_dataset():
         if tasa_secado < 0.1:
             tasa_secado = random.uniform(0.1, 0.3) # Siempre hay un mínimo de secado
 
-        # Timestamp sintético: cobertura uniforme de ~2 años para que las features
-        # temporales (hora, día de semana, mes, pico de sol) tengan todas sus variantes.
-        tiempo = datetime(2024, 1, 1) + timedelta(
-            days=random.uniform(0, 730),
-            hours=random.uniform(0, 24),
-            minutes=random.uniform(0, 60),
-            seconds=random.uniform(0, 60)
-        )
+        # Serie temporal cronológica: espaciado aleatorio de 3 a 10 minutos.
+        # Ordenada en el tiempo para que las features de tendencia
+        # (delta_1h, media_movil_3h, desviacion_estandar_6h) tengan ventanas pobladas.
+        ultimo_tiempo += timedelta(minutes=random.uniform(3, 10))
+        tiempo = ultimo_tiempo
 
         # Calculamos cuántas horas faltan para llegar a la línea roja (humedad < 30)
         if hum_tierra <= 30:
