@@ -5,6 +5,7 @@ import Footer from '@/components/Landing/Footer';
 import ProductDesigns from '@/components/Landing/ProductDesigns';
 import HowItWorks from '@/components/Landing/HowItWorks';
 import CallToAction from '@/components/Landing/CallToAction';
+import { ChatbotLauncher } from '@/components/Home/ChatbotLauncher';
 export default function Home() {
     return (
         <>
@@ -16,6 +17,7 @@ export default function Home() {
             <ProductDesigns />
             <CallToAction />
             <Footer />
+            <ChatbotLauncher />
         </>
 
     );

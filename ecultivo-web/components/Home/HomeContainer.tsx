@@ -4,12 +4,12 @@ import React, { useState, useEffect } from 'react';
 import Navbar from "@/components/Navbar";
 import AddPlantModal from "@/components/Home/AddPlantModal";
 import { HomeHeader } from "./HomeHeader";
-import { PlantGrid } from "./PlantGrid";
+import { PlantGrid, Plant } from "./PlantGrid";
 import { getCookie } from "@/lib/cookies";
 
 export const HomeContainer = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [plants, setPlants] = useState<{ dispositivoId: string }[]>([]);
+  const [plants, setPlants] = useState<Plant[]>([]);
 
   const fetchUserPlants = async () => {
     try {
@@ -17,8 +17,11 @@ export const HomeContainer = () => {
       const json = await response.json();
 
       if (response.ok && json.datos) {
+        // /api/dispositivos ya trae alias, especie, imagen, estado y ultima_conexion,
+        // así que las cards NO necesitan pedir el detalle planta por planta.
         const formattedPlants = json.datos.map((d: any) => ({
-          dispositivoId: d.id
+          dispositivoId: d.id,
+          plantData: d
         }));
         setPlants(formattedPlants);
       }

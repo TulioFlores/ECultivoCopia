@@ -2,6 +2,7 @@
 
 import { use } from "react";
 import { PlantaContainer } from "@/components/Planta/PlantaContainer";
+import { ChatbotLauncher } from "@/components/Home/ChatbotLauncher";
 
 export default function PlantaPage({ params }: { params: Promise<{ dispositivoId: string }> }) {
   const { dispositivoId } = use(params);
@@ -9,8 +10,11 @@ export default function PlantaPage({ params }: { params: Promise<{ dispositivoId
   if (!dispositivoId) return null;
 
   return (
-    <PlantaContainer
-      dispositivoId={dispositivoId}
-    />
+    <>
+      <PlantaContainer
+        dispositivoId={dispositivoId}
+      />
+      <ChatbotLauncher />
+    </>
   );
 }

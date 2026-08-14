@@ -9,22 +9,41 @@ interface SoilTempProps {
   dispositivoId: string;
   sensorCode?: string;
   rango?: 'realtime' | '24h' | '7d' | '30d';
+  datos?: { value: number, label: string }[];
+  cargando?: boolean;
 }
 
 export const SoilTemp = ({
   dispositivoId,
   sensorCode = 'TEMP_TIERRA',
-  rango = '30d'
+  rango = '30d',
+  datos,
+  cargando
 }: SoilTempProps) => {
 
-  const [chartData, setChartData] = useState<{ value: number, label: string }[]>([]);
+  // Modo controlado: el padre (AnalyticsGrid) trae los datos en UNA petición
+  const esControlado = datos !== undefined;
+
+  const [chartData, setChartData] = useState<{ value: number, label: string }[]>(esControlado ? (datos ?? []) : []);
   const [currentValue, setCurrentValue] = useState<string>("0");
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(!esControlado);
 
   const chartColor = "var(--color-sensor-soiltemp-icon)";
   const socketProp = 'temp_tierra';
 
   useEffect(() => {
+    // 0. Modo controlado: solo sincronizamos las props, sin fetch ni socket
+    if (esControlado) {
+      setChartData(datos ?? []);
+      if (datos && datos.length > 0) {
+        const ultimo = datos[datos.length - 1].value;
+        setCurrentValue(ultimo !== null && ultimo !== undefined ? ultimo.toString() : "0");
+      } else {
+        setCurrentValue("0");
+      }
+      return;
+    }
+
     const fetchDatos = async () => {
       setIsLoading(true);
       try {
@@ -72,10 +91,10 @@ export const SoilTemp = ({
         socket.off('new-measurement', handleNewMeasurement);
       };
     }
-  }, [dispositivoId, sensorCode, rango]);
+  }, [dispositivoId, sensorCode, rango, datos, esControlado]);
 
   // 4. ESTADO: CARGANDO
-  if (isLoading) {
+  if (isLoading || (esControlado && cargando)) {
     return (
       <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle h-64 flex flex-col justify-center items-center transition-colors">
         <Loader2 size={32} className="animate-spin text-sensor-soiltemp-icon" />

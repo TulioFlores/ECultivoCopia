@@ -3,6 +3,7 @@
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AnalyticsContainer } from '@/components/AnalyticsScreen/AnalyticsContainer';
+import { ChatbotLauncher } from '@/components/Home/ChatbotLauncher';
 
 function AnalyticsContent() {
   const searchParams = useSearchParams();
@@ -19,6 +20,7 @@ export default function AnalyticsScreen() {
   return (
     <Suspense fallback={null}>
       <AnalyticsContent />
+      <ChatbotLauncher />
     </Suspense>
   );
 }

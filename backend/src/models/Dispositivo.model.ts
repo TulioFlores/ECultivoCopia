@@ -55,14 +55,29 @@ export class DispositivoModel {
   }
 
   // Listar todos los dispositivos de un usuario
+  // Devuelve la misma información de detalle (alias, especie, imagen, estado y última conexión)
+  // para que el frontend NO tenga que hacer una petición por planta.
   static async listarPorUsuario(usuario_id: string | number) {
     const query = `
       SELECT 
-        d.id, 
+        d.id,
         d.alias, 
         d.mac_address, 
         d.image_url, 
         d.ultima_conexion,
+        d.estado_activo,
+        TO_CHAR(d.fecha_vinculacion, 'Mon FMDD, YYYY') AS fecha_vinculacion,
+        
+        e.id AS especie_id,
+        e.nombre_cientifico,
+        (
+          SELECT nc.nombre_comun 
+          FROM nombres_comunes nc
+          JOIN especie_nombres en ON nc.id = en.nombre_comun_id
+          WHERE en.especie_id = e.id
+          LIMIT 1
+        ) AS nombre_comun,
+        
         COALESCE(
           (
             SELECT 
@@ -85,6 +100,7 @@ export class DispositivoModel {
           'normal'
         ) AS ultima_prediccion
       FROM dispositivos d 
+      LEFT JOIN especies e ON d.especie_id = e.id
       WHERE d.usuario_id = $1 AND d.estado_activo = TRUE;
     `;
     const resultado = await db.query(query, [usuario_id]);

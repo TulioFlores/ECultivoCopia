@@ -1,6 +1,6 @@
 // src/routes/sensor.routes.ts
 import { Router } from 'express';
-import { obtenerUltimasLecturas, getGraficaPromedios } from '../controllers/sensor.controller.js';
+import { obtenerUltimasLecturas, getGraficaPromedios, getGraficasTodas } from '../controllers/sensor.controller.js';
 import { authMiddleware } from '../middlewares/auth.middleware.js';
 import { validateUuidParam } from '../middlewares/inputSecurity.middleware.js';
 
@@ -15,6 +15,8 @@ router.get(
   validateUuidParam('dispositivoId'),
   obtenerUltimasLecturas
 );
+// GET /api/sensores/:dispositivoId/graficas (todos los sensores en una sola petición)
+router.get('/:dispositivoId/graficas', validateUuidParam('dispositivoId'), getGraficasTodas);
 // GET /api/sensores/:dispositivoId/grafica/:codigoSensor
 router.get('/:dispositivoId/grafica/:codigoSensor', validateUuidParam('dispositivoId'), getGraficaPromedios);
 

@@ -12,14 +12,45 @@ import { csrfFetch } from '@/lib/csrf';
 
 interface PlantDetailCardProps {
   dispositivoId: string;
+  plantData?: PlantData;
 }
 
-export const PlantDetailCard = ({ dispositivoId }: PlantDetailCardProps) => {
+// Datos que /api/dispositivos ya incluye por planta (alias, especie, imagen, estado, conexión)
+export interface PlantData {
+  alias: string;
+  mac_address: string;
+  image_url?: string | null;
+  ultima_conexion?: string | null;
+  fecha_vinculacion?: string;
+  nombre_comun?: string | null;
+  ultima_prediccion?: string;
+  [key: string]: unknown;
+}
 
+// Mapeo de estados de la IA a etiquetas legibles
+const statusMapping: Record<string, string> = {
+  'normal': 'Saludable',
+  'estres_hidrico': 'Estrés Hídrico',
+  'exceso_humedad': 'Exceso Humedad',
+  'poca_luz': 'Poca Luz',
+  'alerta_ph': 'pH Anormal',
+  'alerta_gas': 'Gases Altos',
+  'sin_modelo': 'Sin Modelo'
+};
 
-  const [plantData, setPlantData] = useState<any>(null);
-  const [currentStatus, setCurrentStatus] = useState<string>('Cargando...');
-  const [isLoading, setIsLoading] = useState(true);
+export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: PlantDetailCardProps) => {
+
+  // Modo controlado: /api/dispositivos ya trajo alias, especie, imagen, estado y conexión,
+  // así que NO volvemos a pedir el detalle planta por planta.
+  const esControlado = initialPlantData !== undefined;
+
+  const [plantData, setPlantData] = useState<any>(esControlado ? initialPlantData : null);
+  const [currentStatus, setCurrentStatus] = useState<string>(
+    esControlado
+      ? (statusMapping[initialPlantData?.ultima_prediccion ?? 'normal'] || 'Saludable')
+      : 'Cargando...'
+  );
+  const [isLoading, setIsLoading] = useState(!esControlado);
   const [isUpdatingImage, setIsUpdatingImage] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
@@ -38,17 +69,6 @@ export const PlantDetailCard = ({ dispositivoId }: PlantDetailCardProps) => {
     } else {
       throw new Error(json.mensaje || 'Error al eliminar');
     }
-  };
-
-  // Mapeo de estados de la IA a etiquetas legibles
-  const statusMapping: Record<string, string> = {
-    'normal': 'Saludable',
-    'estres_hidrico': 'Estrés Hídrico',
-    'exceso_humedad': 'Exceso Humedad',
-    'poca_luz': 'Poca Luz',
-    'alerta_ph': 'pH Anormal',
-    'alerta_gas': 'Gases Altos',
-    'sin_modelo': 'Sin Modelo'
   };
 
   const handleImageChangeClick = () => {
@@ -89,6 +109,9 @@ export const PlantDetailCard = ({ dispositivoId }: PlantDetailCardProps) => {
   };
 
   useEffect(() => {
+    // Modo controlado: los datos ya vienen del listado /api/dispositivos
+    if (esControlado) return;
+
     const fetchPlantDetails = async () => {
       setIsLoading(true);
       try {
@@ -116,7 +139,15 @@ export const PlantDetailCard = ({ dispositivoId }: PlantDetailCardProps) => {
     if (dispositivoId) {
       fetchPlantDetails();
     }
-  }, [dispositivoId]);
+  }, [dispositivoId, esControlado]);
+
+  // Mantener sincronizados los datos si el padre refresca el listado
+  useEffect(() => {
+    if (esControlado && initialPlantData) {
+      setPlantData(initialPlantData);
+      setCurrentStatus(statusMapping[initialPlantData.ultima_prediccion ?? 'normal'] || 'Saludable');
+    }
+  }, [initialPlantData, esControlado]);
 
   // Suscribirse a actualizaciones en tiempo real para el estado de conexión e IA
   useEffect(() => {

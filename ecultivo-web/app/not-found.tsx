@@ -4,37 +4,40 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import Navbar from "@/components/Landing/LandingNavbar";
 
-declare global {
-  interface Window {
-    lottie?: {
-      loadAnimation: (options: {
-        container: HTMLDivElement | null;
-        renderer: "svg";
-        loop: boolean;
-        autoplay: boolean;
-        path: string;
-      }) => void;
-    };
-  }
-}
-
 export default function NotFound() {
   const lottieRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let isMounted = true;
+
     const loadAnimation = async () => {
-      if (typeof window !== "undefined" && window.lottie) {
-        window.lottie.loadAnimation({
-          container: lottieRef.current,
-          renderer: "svg",
-          loop: true,
-          autoplay: true,
-          path: "/animations/404.json",
-        });
-      }
+      const lottieModule = await import("lottie-web");
+      const lottie = lottieModule.default as {
+        loadAnimation: (options: {
+          container: HTMLDivElement | null;
+          renderer: "svg";
+          loop: boolean;
+          autoplay: boolean;
+          path: string;
+        }) => void;
+      };
+
+      if (!isMounted || !lottieRef.current) return;
+
+      lottie.loadAnimation({
+        container: lottieRef.current,
+        renderer: "svg",
+        loop: true,
+        autoplay: true,
+        path: "/animations/404.json",
+      });
     };
 
     loadAnimation();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return (

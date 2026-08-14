@@ -176,3 +176,82 @@ export const getGraficaPromedios = async (req: Request, res: Response): Promise<
     });
   }
 };
+
+// ==========================================
+// 📊 GET /api/sensores/:dispositivoId/graficas?rango=30d
+// Devuelve TODOS los sensores en UNA sola petición
+// ==========================================
+export const getGraficasTodas = async (req: Request, res: Response): Promise<any> => {
+  try {
+    const { dispositivoId } = req.params;
+    const usuario_id = (req as any).user.id;
+
+    const rangoSolicitado = (req.query.rango as string) || '7d';
+
+    let rangoValido: 'realtime' | '24h' | '7d' | '30d' = '7d';
+    if (['realtime', '24h', '7d', '30d'].includes(rangoSolicitado)) {
+      rangoValido = rangoSolicitado as 'realtime' | '24h' | '7d' | '30d';
+    } else {
+      console.warn(`⚠️ Rango inválido solicitado: ${rangoSolicitado}. Usando 7d por defecto.`);
+    }
+
+    const rawDatos = await SensorModel.obtenerDatosGraficasTodas(
+      String(dispositivoId),
+      rangoValido,
+      usuario_id
+    );
+
+    // Formatear etiquetas según el rango (realtime = hora con segundos, 24h = hora, resto = fecha)
+    const datosFormateados = rawDatos.map(d => {
+      const fecha = new Date(d.label);
+      let labelFormateada = "";
+
+      if (rangoValido === 'realtime') {
+        labelFormateada = fecha.toLocaleTimeString('es-MX', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          timeZone: 'America/Mexico_City'
+        });
+      } else if (rangoValido === '24h') {
+        labelFormateada = fecha.toLocaleTimeString('es-MX', {
+          hour: '2-digit',
+          minute: '2-digit',
+          timeZone: 'America/Mexico_City'
+        });
+      } else {
+        labelFormateada = fecha.toLocaleDateString('es-MX', {
+          day: '2-digit',
+          month: '2-digit',
+          timeZone: 'America/Mexico_City'
+        });
+      }
+
+      return { ...d, label: labelFormateada };
+    });
+
+    // Transformar a un mapa: { nombre_sensor: [{ value, label }, ...] }
+    const columnas = ['temp_aire', 'hum_aire', 'hum_tierra', 'temp_tierra', 'luz', 'lluvia', 'gas', 'ph', 'nitrogeno', 'fosforo', 'potasio', 'conductividad', 'salinidad'];
+    const sensores: Record<string, { value: number; label: string }[]> = {};
+
+    for (const columna of columnas) {
+      sensores[columna] = datosFormateados
+        .filter(f => f[columna] !== null && f[columna] !== undefined)
+        .map(f => ({ value: f[columna] as number, label: f.label }));
+    }
+
+    return res.json({
+      success: true,
+      mensaje: `Gráficas de todos los sensores para el rango de ${rangoValido}`,
+      rango: rangoValido,
+      sensores
+    });
+
+  } catch (error) {
+    console.error('❌ Error obteniendo gráficas de todos los sensores:', error);
+    res.status(500).json({
+      success: false,
+      mensaje: 'Error calculando los promedios'
+    });
+  }
+};

@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { PlantDetailCard } from "@/components/Planta/PlantaDetailCard";
+import { PlantDetailCard, PlantData } from "@/components/Planta/PlantaDetailCard";
 import { Sprout } from "lucide-react";
 
-interface Plant {
+export interface Plant {
   dispositivoId: string;
+  plantData?: PlantData;
 }
 
 interface PlantGridProps {
@@ -22,11 +23,12 @@ export const PlantGrid = ({ plants: initialPlants }: PlantGridProps) => {
       try {
         const response = await fetch(`/api/dispositivos`);
         const json = await response.json();
-        
+
         if (response.ok && json.datos) {
-          // Mapeamos los datos para que coincidan con la interfaz Plant
+          // Mapeamos los datos completos (alias, especie, imagen, estado, conexión)
           const formattedPlants = json.datos.map((d: any) => ({
-            dispositivoId: d.id
+            dispositivoId: d.id,
+            plantData: d
           }));
           setPlants(formattedPlants);
         }
@@ -75,6 +77,7 @@ export const PlantGrid = ({ plants: initialPlants }: PlantGridProps) => {
         <PlantDetailCard
           key={index}
           dispositivoId={plant.dispositivoId}
+          plantData={plant.plantData}
         />
       ))}
     </div>
