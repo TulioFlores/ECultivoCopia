@@ -80,7 +80,9 @@ services:
       - POSTGRES_DB=smart_ecultivo
     volumes:
       - timescale_data:/var/lib/postgresql/data
-      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ./database/especies.sql:/docker-entrypoint-initdb.d/02-especies.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/03-seed.sql
   mosquitto:
     image: eclipse-mosquitto
     container_name: mqtt_broker
