@@ -1,4 +1,14 @@
 -- 0. Limpieza total (Asegura que el script corra desde cero siempre)
+DROP MATERIALIZED VIEW IF EXISTS resumen_dispositivo;
+DROP MATERIALIZED VIEW IF EXISTS alertas_por_severidad;
+DROP FUNCTION IF EXISTS refresh_dashboard_views();
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'refresh_dashboard_views') THEN
+        PERFORM cron.unschedule('refresh_dashboard_views');
+    END IF;
+END
+$$;
 DROP TABLE IF EXISTS actuadores CASCADE;
 DROP TABLE IF EXISTS alertas CASCADE;
 DROP TABLE IF EXISTS etiquetas_entrenamiento CASCADE;
@@ -188,3 +198,109 @@ ALTER TABLE perfiles_medicion
     ADD CONSTRAINT chk_hum_aire   CHECK (hum_aire BETWEEN 0 AND 100),
     ADD CONSTRAINT chk_gas        CHECK (gas BETWEEN 0 AND 5000),
     ADD CONSTRAINT chk_ph         CHECK (ph BETWEEN 0 AND 14);
+
+-- 14. MATERIALIZED VIEWS (Dashboard)
+
+-- 14a. pg_cron para refresh automático
+CREATE EXTENSION IF NOT EXISTS pg_cron;
+
+-- 14b. resumen_dispositivo: promedio de cada sensor por dispositivo en las últimas 24h,
+--      última predicción, y estado del actuador.
+CREATE MATERIALIZED VIEW resumen_dispositivo AS
+SELECT
+    d.id AS dispositivo_id,
+    d.alias,
+    d.mac_address,
+    d.image_url,
+    d.ultima_conexion,
+    e.nombre_cientifico,
+    (SELECT nc.nombre_comun
+     FROM nombres_comunes nc
+     JOIN especie_nombres en ON nc.id = en.nombre_comun_id
+     WHERE en.especie_id = e.id
+     LIMIT 1) AS nombre_comun,
+
+    -- Promedios de sensores (últimas 24h)
+    ROUND(AVG(pm.hum_tierra)::numeric, 2)::double precision   AS avg_hum_tierra,
+    ROUND(AVG(pm.temp_tierra)::numeric, 2)::double precision  AS avg_temp_tierra,
+    ROUND(AVG(pm.luz)::numeric, 2)::double precision          AS avg_luz,
+    ROUND(AVG(pm.lluvia)::numeric, 2)::double precision       AS avg_lluvia,
+    ROUND(AVG(pm.temp_aire)::numeric, 2)::double precision    AS avg_temp_aire,
+    ROUND(AVG(pm.hum_aire)::numeric, 2)::double precision     AS avg_hum_aire,
+    ROUND(AVG(pm.gas)::numeric, 2)::double precision          AS avg_gas,
+    ROUND(AVG(pm.ph)::numeric, 2)::double precision           AS avg_ph,
+    ROUND(AVG(pm.nitrogeno)::numeric, 2)::double precision    AS avg_nitrogeno,
+    ROUND(AVG(pm.fosforo)::numeric, 2)::double precision      AS avg_fosforo,
+    ROUND(AVG(pm.potasio)::numeric, 2)::double precision      AS avg_potasio,
+    ROUND(AVG(pm.conductividad)::numeric, 2)::double precision AS avg_conductividad,
+    ROUND(AVG(pm.salinidad)::numeric, 2)::double precision    AS avg_salinidad,
+    COUNT(pm.*) AS lecturas_24h,
+
+    -- Última predicción del modelo
+    ph.prediccion AS ultima_prediccion,
+    ph.confianza,
+    ph.horas_para_estres,
+    ph.cluster_id,
+
+    -- Estado del actuador (más reciente por dispositivo)
+    a.estado AS actuador_estado,
+    a.tipo AS actuador_tipo,
+    a.ultima_actualizacion AS actuador_actualizado
+
+FROM dispositivos d
+LEFT JOIN especies e ON d.especie_id = e.id
+LEFT JOIN perfiles_medicion pm ON pm.dispositivo_id = d.id
+    AND pm.tiempo > NOW() - INTERVAL '24 hours'
+LEFT JOIN LATERAL (
+    SELECT prediccion, confianza, horas_para_estres, cluster_id
+    FROM predicciones_historial
+    WHERE dispositivo_id = d.id
+    ORDER BY tiempo DESC
+    LIMIT 1
+) ph ON TRUE
+LEFT JOIN LATERAL (
+    SELECT estado, tipo, ultima_actualizacion
+    FROM actuadores
+    WHERE dispositivo_id = d.id
+    ORDER BY ultima_actualizacion DESC
+    LIMIT 1
+) a ON TRUE
+WHERE d.estado_activo = TRUE
+GROUP BY d.id, d.alias, d.mac_address, d.image_url, d.ultima_conexion,
+         e.nombre_cientifico, e.id,
+         ph.prediccion, ph.confianza, ph.horas_para_estres, ph.cluster_id,
+         a.estado, a.tipo, a.ultima_actualizacion;
+
+CREATE UNIQUE INDEX idx_resumen_dispositivo_id ON resumen_dispositivo (dispositivo_id);
+
+-- 14c. alertas_por_severidad: conteo de alertas por severidad y dispositivo (últimos 30 días)
+CREATE MATERIALIZED VIEW alertas_por_severidad AS
+SELECT
+    d.id AS dispositivo_id,
+    d.alias,
+    a.severidad,
+    COUNT(*) AS total,
+    COUNT(*) FILTER (WHERE NOT a.leido) AS sin_leer,
+    MAX(a.fecha_hora) AS ultima_alerta
+FROM dispositivos d
+LEFT JOIN alertas a ON a.dispositivo_id = d.id
+    AND a.fecha_hora > NOW() - INTERVAL '30 days'
+WHERE d.estado_activo = TRUE
+GROUP BY d.id, d.alias, a.severidad;
+
+CREATE UNIQUE INDEX idx_alertas_severidad_idx ON alertas_por_severidad (dispositivo_id, severidad);
+
+-- 14d. Función de refresh y job de pg_cron (cada 15 minutos)
+CREATE OR REPLACE FUNCTION refresh_dashboard_views()
+RETURNS void AS $$
+BEGIN
+    REFRESH MATERIALIZED VIEW CONCURRENTLY resumen_dispositivo;
+    REFRESH MATERIALIZED VIEW CONCURRENTLY alertas_por_severidad;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT cron.schedule(
+    'refresh_dashboard_views',
+    '*/15 * * * *',
+    'SELECT refresh_dashboard_views()'
+);
