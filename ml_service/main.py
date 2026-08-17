@@ -2,15 +2,17 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from api.routes import predict, dataset, training, expert, predicciones, metrics
 from workers.inference_worker import start_mqtt_worker
+from workers.retrain_worker import start_retrain_worker
 from fastapi.middleware.cors import CORSMiddleware
 import asyncio
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Arranca el worker MQTT en background al iniciar FastAPI
-    task = asyncio.create_task(start_mqtt_worker())
+    task_mqtt = asyncio.create_task(start_mqtt_worker())
+    task_retrain = asyncio.create_task(start_retrain_worker())
     yield
-    task.cancel()
+    task_mqtt.cancel()
+    task_retrain.cancel()
 
 app = FastAPI(
     title="Ecultivo ML Service",
