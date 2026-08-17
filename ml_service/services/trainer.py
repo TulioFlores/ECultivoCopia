@@ -5,7 +5,7 @@ import joblib
 from pathlib import Path
 from datetime import datetime
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.model_selection import StratifiedKFold
+from sklearn.model_selection import StratifiedKFold, RandomizedSearchCV
 from sklearn.metrics import (
     classification_report,
     accuracy_score,
@@ -98,7 +98,7 @@ class TrainerService:
             print(f"[TRAINER] Dataset insuficiente: {len(df)} filas")
             return
 
-        # 1. Entrenar Clasificador (Supervisado) con validación cruzada 5-fold
+        # 1. Entrenar Clasificador (Supervisado) con RandomizedSearchCV
         columna_etiqueta = "estado" if "estado" in df.columns else ("label" if "label" in df.columns else None)
         if columna_etiqueta:
             df_label = df.dropna(subset=[columna_etiqueta])
@@ -106,14 +106,41 @@ class TrainerService:
                 X = df_label[features_disponibles].fillna(0)
                 y = df_label[columna_etiqueta]
 
-                modelo = RandomForestClassifier(n_estimators=100, random_state=42)
+                param_distributions = {
+                    "n_estimators": [50, 100, 200, 300],
+                    "max_depth": [None, 10, 20, 30],
+                    "min_samples_split": [2, 5, 10],
+                    "min_samples_leaf": [1, 2, 4],
+                }
 
-                # 5-Fold Cross-Validation estratificada
-                skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+                base_model = RandomForestClassifier(random_state=42)
+                skf = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
+
+                search = RandomizedSearchCV(
+                    estimator=base_model,
+                    param_distributions=param_distributions,
+                    n_iter=20,
+                    cv=skf,
+                    scoring="f1_macro",
+                    random_state=42,
+                    n_jobs=-1,
+                    verbose=1,
+                )
+                search.fit(X, y)
+
+                modelo = search.best_estimator_
+                mejores_params = search.best_params_
+                best_score = float(search.best_score_)
+
+                print(f"[TRAINER] Mejores hiperparámetros: {mejores_params}")
+                print(f"[TRAINER] Mejor F1 (macro) en CV: {best_score:.4f}")
+
+                # Evaluar el mejor modelo con 5-Fold estratificada completa
+                skf_eval = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
                 y_total, y_pred_total = [], []
                 accs, f1s, precs, recs = [], [], [], []
 
-                for fold, (idx_train, idx_val) in enumerate(skf.split(X, y), start=1):
+                for fold, (idx_train, idx_val) in enumerate(skf_eval.split(X, y), start=1):
                     y_val = y.iloc[idx_val]
                     modelo.fit(X.iloc[idx_train], y.iloc[idx_train])
                     y_pred = modelo.predict(X.iloc[idx_val])
@@ -126,7 +153,6 @@ class TrainerService:
                     precs.append(precision_score(y_val, y_pred, average="macro", zero_division=0))
                     recs.append(recall_score(y_val, y_pred, average="macro", zero_division=0))
 
-                # Métricas agregadas de los 5 folds
                 accuracy = float(np.mean(accs))
                 f1_macro = float(np.mean(f1s))
                 precision_macro = float(np.mean(precs))
@@ -141,7 +167,6 @@ class TrainerService:
                 joblib.dump(modelo, path)
                 print(f"[TRAINER] Modelo Clasificación guardado en {path}")
 
-                # Imprimir métricas y reporte completo
                 print("\n========== MÉTRICAS CLASIFICADOR (5-Fold CV) ==========")
                 print(f"Accuracy: {accuracy:.4f}")
                 print(f"F1 (macro): {f1_macro:.4f}")
@@ -152,12 +177,14 @@ class TrainerService:
                 print("\nClassification Report completo:")
                 print(classification_report(y_total, y_pred_total, labels=clases, digits=4, zero_division=0))
 
-                # Guardar métricas en models/metrics_v{version}.json
                 version = TrainerService._siguiente_version(path.parent)
                 metricas = {
                     "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     "version": version,
                     "modelo": "RandomForestClassifier",
+                    "hiperparametros": mejores_params,
+                    "best_cv_f1_macro": best_score,
+                    "n_iter_evaluadas": 20,
                     "n_muestras": int(len(y)),
                     "n_features": int(X.shape[1]),
                     "accuracy": accuracy,
@@ -165,7 +192,7 @@ class TrainerService:
                     "precision_macro": precision_macro,
                     "recall_macro": recall_macro,
                     "matriz_confusion": matriz_confusion,
-                    "clases": clases
+                    "clases": clases,
                 }
                 ruta_metrics = path.parent / f"metrics_v{version}.json"
                 with open(ruta_metrics, "w", encoding="utf-8") as f:
