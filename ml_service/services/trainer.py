@@ -227,6 +227,22 @@ class TrainerService:
         joblib.dump(best_gmm, path_gmm)
         print(f"[TRAINER] Modelo GMM guardado en {path_gmm}")
 
+        # 2b. Entrenar IsolationForest (Detección de anomalías en las 13 features base)
+        from sklearn.ensemble import IsolationForest
+        X_anomaly = df[SENSORES_BASE].fillna(0)
+        contamination = min(0.05, max(0.01, 1.0 / len(X_anomaly)))
+        iso_forest = IsolationForest(
+            n_estimators=200,
+            contamination=contamination,
+            random_state=42,
+            n_jobs=-1,
+        )
+        iso_forest.fit(X_anomaly)
+
+        path_anomaly = Path(settings.MODELS_PATH) / "anomaly_detector.pkl"
+        joblib.dump(iso_forest, path_anomaly)
+        print(f"[TRAINER] IsolationForest guardado en {path_anomaly} (contamination={contamination:.3f})")
+
         # 3. Entrenar Forecaster (Regresión - Opción B)
         from sklearn.ensemble import RandomForestRegressor
         if "horas_para_estres" in df.columns:

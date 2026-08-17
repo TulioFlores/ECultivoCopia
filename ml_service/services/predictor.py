@@ -80,6 +80,7 @@ class PredictorService:
                  df_historial: "pd.DataFrame" = None) -> PrediccionOutput:
         modelo = cls._cargar_modelo("modelo")
         modelo_gmm = cls._cargar_modelo("gmm")
+        modelo_anomaly = cls._cargar_modelo("anomaly_detector")
 
         # Vector de features consistente con el entrenamiento (70 features)
         features = construir_vector_features(perfil)
@@ -126,6 +127,19 @@ class PredictorService:
                 mensaje_cluster = "Análisis de patrones: Crecimiento óptimo detectado."
             else:
                 mensaje_cluster = "Análisis de patrones: Entorno estable."
+
+        # Anomaly Detection (IsolationForest con las 13 features base)
+        es_anomalia = False
+        score_anomalia = None
+        if modelo_anomaly:
+            X_13 = pd.DataFrame(
+                [{col: _valor(perfil, col) for col in SENSORES_BASE}],
+                columns=SENSORES_BASE,
+            )
+            prediction = int(modelo_anomaly.predict(X_13)[0])
+            score_raw = float(modelo_anomaly.decision_function(X_13)[0])
+            es_anomalia = prediction == -1
+            score_anomalia = round(score_raw, 6)
 
         # Opción B: Forecasting (Predecir tiempo hasta estrés)
         horas_estimadas = None
@@ -180,5 +194,7 @@ class PredictorService:
             horas_para_estres=horas_estimadas,
             cluster_id=grupo,
             cluster_message=mensaje_cluster,
+            es_anomalia=es_anomalia,
+            score_anomalia=score_anomalia,
             desviaciones_optimo=desviaciones
         )
