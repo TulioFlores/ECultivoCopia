@@ -166,3 +166,13 @@ CREATE TABLE actuadores (
 );
 
 -- Nota: Los datos de prueba (INSERTS) han sido movidos a seed.sql para mayor limpieza.
+
+-- 13. RESTRICCIONES DE RANGO PARA SENSORES (aplicables a DBs existentes)
+-- PostgreSQL aplica CHECK constraints solo a INSERT/UPDATE futuros, no afecta datos existentes.
+ALTER TABLE perfiles_medicion
+    ADD CONSTRAINT chk_hum_tierra  CHECK (hum_tierra BETWEEN 0 AND 100),
+    ADD CONSTRAINT chk_luz        CHECK (luz BETWEEN 0 AND 150000),
+    ADD CONSTRAINT chk_temp_aire  CHECK (temp_aire BETWEEN -10 AND 60),
+    ADD CONSTRAINT chk_hum_aire   CHECK (hum_aire BETWEEN 0 AND 100),
+    ADD CONSTRAINT chk_gas        CHECK (gas BETWEEN 0 AND 5000),
+    ADD CONSTRAINT chk_ph         CHECK (ph BETWEEN 0 AND 14);
