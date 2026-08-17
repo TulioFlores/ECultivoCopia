@@ -76,7 +76,8 @@ class PredictorService:
         return cls._model_cache.get(nombre)
 
     @classmethod
-    def predecir(cls, perfil: PerfilMedicionInput, valor_optimo: dict = None) -> PrediccionOutput:
+    def predecir(cls, perfil: PerfilMedicionInput, valor_optimo: dict = None,
+                 df_historial: "pd.DataFrame" = None) -> PrediccionOutput:
         modelo = cls._cargar_modelo("modelo")
         modelo_kmeans = cls._cargar_modelo("kmeans")
 
@@ -120,13 +121,24 @@ class PredictorService:
                 mensaje_cluster = "Análisis de patrones: Entorno estable."
 
         # Opción B: Forecasting (Predecir tiempo hasta estrés)
-        modelo_forecaster = cls._cargar_modelo("forecaster")
         horas_estimadas = None
-        if modelo_forecaster:
+
+        # 1) Forecaster LSTM: usa la secuencia de las últimas lecturas del dispositivo
+        if df_historial is not None:
             try:
-                horas_estimadas = float(modelo_forecaster.predict(features)[0])
+                from services.forecaster_lstm import predecir as predecir_lstm
+                horas_estimadas = predecir_lstm(df_historial)
             except Exception:
                 horas_estimadas = None
+
+        # 2) Fallback: RandomForest clásico (vector de features de una sola lectura)
+        if horas_estimadas is None:
+            modelo_forecaster = cls._cargar_modelo("forecaster")
+            if modelo_forecaster:
+                try:
+                    horas_estimadas = float(modelo_forecaster.predict(features)[0])
+                except Exception:
+                    horas_estimadas = None
 
         # Mapeo de acciones sugeridas
         acciones = {

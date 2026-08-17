@@ -194,4 +194,14 @@ class TrainerService:
                 
                 path_forecaster = Path(settings.MODELS_PATH) / "forecaster.pkl"
                 joblib.dump(forecaster, path_forecaster)
-                print(f"[TRAINER] Modelo Forecaster guardado en {path_forecaster}")
+                print(f"[TRAINER] Modelo Forecaster guardado en {path_forecaster}")
+
+        # 4. Entrenar Forecaster LSTM (secuencia de las últimas 24 lecturas -> horas_para_estres)
+        from services.forecaster_lstm import entrenar_forecaster
+        if 'label' in df.columns or 'horas_para_estres' in df.columns:
+            resultado_lstm = entrenar_forecaster(df)
+            if resultado_lstm:
+                print(
+                    f"[TRAINER] Forecaster LSTM OK: MAE {resultado_lstm['mae_lstm']:.4f} "
+                    f"(mejor que RF: {resultado_lstm['mae_lstm'] < resultado_lstm['mae_rf']})"
+                )

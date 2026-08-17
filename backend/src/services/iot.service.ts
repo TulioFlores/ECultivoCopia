@@ -8,21 +8,174 @@ import { AlertaModel } from '../models/Alerta.model.js';
 
 const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://ml_service:8000';
 
+// ---------- BUFFER POR DISPOSITIVO ----------
+// Se promedia antes de llamar al ML para suavizar espasmos.
 
-// Búfer en memoria para suavizar los datos (Opción A)
-const dataBuffer: Record<string, SensorData[]> = {};
+const BATCH_THRESHOLD = 10;   // flush inmediato al alcanzar estas lecturas
+const DEBOUNCE_MS = 30_000;   // flush forzado después de 30 s sin flush
+
+const dataBuffer:    Record<string, SensorData[]> = {};
+const deviceMeta:    Record<string, { mac: string; alias: string }> = {};
+const debounceTimers: Record<string, ReturnType<typeof setTimeout> | null> = {};
+
+const SENSOR_KEYS = [
+    'temp_aire', 'hum_aire', 'hum_tierra', 'temp_tierra', 'luz', 'lluvia',
+    'gas', 'ph', 'conductividad', 'nitrogeno', 'fosforo', 'potasio', 'salinidad',
+];
+
+function calcularPromedio(lecturas: SensorData[], key: string): number | null {
+    const vals = lecturas
+        .map(l => l[key] as number | undefined)
+        .filter((v): v is number => v != null && !isNaN(v));
+    return vals.length > 0 ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+}
+
+function calcularPromedios(lecturas: SensorData[]): Record<string, number> {
+    const out: Record<string, number> = {};
+    for (const key of SENSOR_KEYS) {
+        const v = calcularPromedio(lecturas, key);
+        if (v !== null) out[key] = v;
+    }
+    return out;
+}
+
+// ---------- PROCESAMIENTO IA ----------
+// Separado para que solo se ejecute cuando hay un batch listo.
+
+async function procesarConIA(
+    dispositivo_id: string,
+    promedios: Record<string, number>,
+    mac_oficial: string,
+    alias: string,
+) {
+    const io = getIO();
+
+    try {
+        const mlResponse = await axios.post(`${ML_SERVICE_URL}/predict/estres`, {
+            dispositivo_id,
+            ...promedios,
+        });
+
+        const { prediccion, accion_sugerida, horas_para_estres, cluster_message } = mlResponse.data;
+
+        const titulos: Record<string, string> = {
+            estres_hidrico: 'IA Diagnóstico: Estrés Hídrico',
+            exceso_humedad: 'IA Diagnóstico: Exceso de Humedad',
+            poca_luz:       'IA Diagnóstico: Iluminación Insuficiente',
+            alerta_ph:      'IA Diagnóstico: Nivel de pH Anormal',
+            alerta_gas:     'IA Diagnóstico: Peligro de Gases',
+            sin_modelo:     'ML: Modelo no entrenado',
+            normal:         'IA Diagnóstico: Planta Saludable',
+        };
+
+        const aliasPlanta = alias || 'Planta';
+        const msg1 = prediccion === 'normal'
+            ? 'Todos los parámetros están en rango óptimo.'
+            : `Estado detectado: ${prediccion}. Accion sugerida: ${accion_sugerida}`;
+        const titulo1 = `${aliasPlanta} | ${titulos[prediccion] || 'IA Diagnóstico'}`;
+
+        let sev1: 'critica' | 'media' | 'baja' = 'baja';
+        let socketType1: 'error' | 'warning' | 'info' | 'success' = 'success';
+        if (prediccion === 'normal') {
+            sev1 = 'baja'; socketType1 = 'success';
+        } else if (['estres_hidrico', 'alerta_ph', 'alerta_gas'].includes(prediccion)) {
+            sev1 = 'critica'; socketType1 = 'error';
+        } else {
+            sev1 = 'media'; socketType1 = 'warning';
+        }
+
+        const alertaClasificador = await AlertaModel.crear({
+            mensaje: msg1, severidad: sev1, dispositivo_id, titulo: titulo1,
+        });
+        io.to(dispositivo_id).emit('notification', {
+            id: alertaClasificador.id, title: titulo1, message: msg1,
+            type: socketType1, timestamp: new Date().toISOString(),
+        });
+
+        // Forecaster
+        if (horas_para_estres !== undefined && horas_para_estres !== null) {
+            const titulo2 = `${aliasPlanta} | IA Predictiva`;
+            const msg2 = horas_para_estres > 0
+                ? `Estimación: La planta entrará en estrés hídrico en aproximadamente ${horas_para_estres.toFixed(1)} horas.`
+                : 'Atención: La planta ya se encuentra en condiciones críticas.';
+            const alertaForecaster = await AlertaModel.crear({
+                mensaje: msg2, severidad: 'baja', dispositivo_id, titulo: titulo2,
+            });
+            io.to(dispositivo_id).emit('notification', {
+                id: alertaForecaster.id, title: titulo2, message: msg2,
+                type: 'info', timestamp: new Date().toISOString(),
+            });
+        }
+
+        // Clustering
+        if (cluster_message) {
+            const titulo3 = `${aliasPlanta} | IA Analítica`;
+            const alertaCluster = await AlertaModel.crear({
+                mensaje: cluster_message, severidad: 'baja', dispositivo_id, titulo: titulo3,
+            });
+            io.to(dispositivo_id).emit('notification', {
+                id: alertaCluster.id, title: titulo3, message: cluster_message,
+                type: 'info', timestamp: new Date().toISOString(),
+            });
+        }
+
+        // Actuadores MQTT
+        if (accion_sugerida === 'ACTIVAR_RIEGO') {
+            mqttClient.publish(`cultivo/bomba/${mac_oficial}`, '{"bomba": "ON"}', (err) => {
+                if (err) console.error('Error MQTT:', err);
+                else console.log(`Automático: BOMBA ON en ${mac_oficial}`);
+            });
+        } else if (accion_sugerida === 'DETENER_RIEGO') {
+            mqttClient.publish(`cultivo/bomba/${mac_oficial}`, '{"bomba": "OFF"}', (err) => {
+                if (err) console.error('Error MQTT:', err);
+                else console.log(`Automático: BOMBA OFF en ${mac_oficial}`);
+            });
+        }
+
+        io.to(dispositivo_id).emit('status-update', {
+            dispositivo_id, mac_address: mac_oficial,
+            prediccion, horas_para_estres, cluster_message,
+        });
+
+        console.log(`Multimodelo ML para ${mac_oficial}: ${prediccion} | Futuro: ${horas_para_estres}h`);
+    } catch (mlErr) {
+        console.error('Error al conectar con ML Service:', (mlErr as Error).message);
+    }
+}
+
+// ---------- FLUSH DEL BUFFER ----------
+
+async function flushBuffer(dispositivo_id: string) {
+    const lecturas = dataBuffer[dispositivo_id];
+    if (!lecturas || lecturas.length === 0) return;
+
+    // Vaciar buffer y cancelar timer pendiente ANTES de procesar
+    dataBuffer[dispositivo_id] = [];
+    if (debounceTimers[dispositivo_id]) {
+        clearTimeout(debounceTimers[dispositivo_id]!);
+        debounceTimers[dispositivo_id] = null;
+    }
+
+    const meta = deviceMeta[dispositivo_id];
+    const promedios = calcularPromedios(lecturas);
+
+    console.log(`[BUFFER] Flush ${dispositivo_id}: ${lecturas.length} lecturas → promedios`);
+    await procesarConIA(dispositivo_id, promedios, meta.mac, meta.alias);
+}
+
+// ---------- ENDPOINT PÚBLICO ----------
 
 export const procesarMediciones = async (data: SensorData) => {
     const { mac_address, ...sensores } = data;
 
     if (!mac_address) {
-        throw new Error("Falta mac_address");
+        throw new Error('Falta mac_address');
     }
 
     // 1. Buscar el dispositivo ACTIVO en la BD para obtener su ID real
     const deviceRes = await db.query(
         'SELECT id, mac_address, alias FROM dispositivos WHERE mac_address = $1 AND estado_activo = TRUE',
-        [mac_address]
+        [mac_address],
     );
 
     if (deviceRes.rows.length === 0) {
@@ -33,13 +186,14 @@ export const procesarMediciones = async (data: SensorData) => {
 
     // 2. Insertar en la hipertabla 'perfiles_medicion'
     const {
-        temp_aire, hum_aire, hum_tierra, temp_tierra, luz, lluvia, gas, ph, nitrogeno, fosforo, potasio, conductividad, salinidad
+        temp_aire, hum_aire, hum_tierra, temp_tierra, luz, lluvia,
+        gas, ph, nitrogeno, fosforo, potasio, conductividad, salinidad,
     } = sensores;
 
     const measurementValues = [
         dispositivo_id, hum_tierra ?? null, temp_tierra ?? null, luz ?? null, lluvia ?? null,
         temp_aire ?? null, hum_aire ?? null, gas ?? null, ph ?? null, nitrogeno ?? null,
-        fosforo ?? null, potasio ?? null, conductividad ?? null, salinidad ?? null
+        fosforo ?? null, potasio ?? null, conductividad ?? null, salinidad ?? null,
     ];
 
     const client = await db.connect();
@@ -48,42 +202,40 @@ export const procesarMediciones = async (data: SensorData) => {
         await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`medicion:${dispositivo_id}`]);
 
         const duplicateRes = await client.query(
-            `
-            SELECT 1
-            FROM perfiles_medicion
-            WHERE dispositivo_id = $1
-              AND tiempo >= NOW() - INTERVAL '3 seconds'
-              AND hum_tierra IS NOT DISTINCT FROM $2
-              AND temp_tierra IS NOT DISTINCT FROM $3
-              AND luz IS NOT DISTINCT FROM $4
-              AND lluvia IS NOT DISTINCT FROM $5
-              AND temp_aire IS NOT DISTINCT FROM $6
-              AND hum_aire IS NOT DISTINCT FROM $7
-              AND gas IS NOT DISTINCT FROM $8
-              AND ph IS NOT DISTINCT FROM $9
-              AND nitrogeno IS NOT DISTINCT FROM $10
-              AND fosforo IS NOT DISTINCT FROM $11
-              AND potasio IS NOT DISTINCT FROM $12
-              AND conductividad IS NOT DISTINCT FROM $13
-              AND salinidad IS NOT DISTINCT FROM $14
-            LIMIT 1
-            `,
-            measurementValues
+            `SELECT 1
+             FROM perfiles_medicion
+             WHERE dispositivo_id = $1
+               AND tiempo >= NOW() - INTERVAL '3 seconds'
+               AND hum_tierra   IS NOT DISTINCT FROM $2
+               AND temp_tierra  IS NOT DISTINCT FROM $3
+               AND luz          IS NOT DISTINCT FROM $4
+               AND lluvia       IS NOT DISTINCT FROM $5
+               AND temp_aire    IS NOT DISTINCT FROM $6
+               AND hum_aire     IS NOT DISTINCT FROM $7
+               AND gas          IS NOT DISTINCT FROM $8
+               AND ph           IS NOT DISTINCT FROM $9
+               AND nitrogeno    IS NOT DISTINCT FROM $10
+               AND fosforo      IS NOT DISTINCT FROM $11
+               AND potasio      IS NOT DISTINCT FROM $12
+               AND conductividad IS NOT DISTINCT FROM $13
+               AND salinidad    IS NOT DISTINCT FROM $14
+             LIMIT 1`,
+            measurementValues,
         );
 
         if (duplicateRes.rows.length > 0) {
             await client.query('ROLLBACK');
-            console.warn(`Medicion duplicada ignorada para ${mac_oficial}`);
+            console.warn(`Medición duplicada ignorada para ${mac_oficial}`);
             return { success: true, dispositivo_id, duplicate: true };
         }
 
         await client.query(
-            `
-            INSERT INTO perfiles_medicion (
-                tiempo, dispositivo_id, hum_tierra, temp_tierra, luz, lluvia, temp_aire, hum_aire, gas, ph, nitrogeno, fosforo, potasio, conductividad, salinidad
-            ) VALUES (NOW(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
-            `,
-            measurementValues
+            `INSERT INTO perfiles_medicion (
+                tiempo, dispositivo_id, hum_tierra, temp_tierra, luz, lluvia,
+                temp_aire, hum_aire, gas, ph, nitrogeno, fosforo, potasio,
+                conductividad, salinidad
+            ) VALUES (NOW(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
+            measurementValues,
         );
 
         await client.query('COMMIT');
@@ -96,164 +248,38 @@ export const procesarMediciones = async (data: SensorData) => {
 
     await DispositivoModel.actualizarConexion(dispositivo_id);
 
-    // 3. Emisión en tiempo real de datos crudos (Para las gráficas del frontend, no los retrasamos)
+    // 3. Emisión en tiempo real de datos crudos (Para las gráficas del frontend)
     const io = getIO();
     try {
-        const realTimeData = {
+        io.to(dispositivo_id).emit('new-measurement', {
             tiempo: new Date().toISOString(),
             ultima_conexion: new Date().toISOString(),
             ...sensores,
             mac_address: mac_oficial,
-            dispositivo_id
-        };
-        io.to(dispositivo_id).emit('new-measurement', realTimeData);
+            dispositivo_id,
+        });
     } catch (socketErr) {
-        console.warn('⚠️ No se pudo emitir por socket:', socketErr);
+        console.warn('No se pudo emitir por socket:', socketErr);
     }
 
-    // --- OPCIÓN A: SUAVIZADO DE DATOS (Promedio Móvil) ---
+    // 4. Acumular en el búfer y decidir cuándo procesar con IA
     if (!dataBuffer[dispositivo_id]) dataBuffer[dispositivo_id] = [];
     dataBuffer[dispositivo_id].push(sensores as SensorData);
+    deviceMeta[dispositivo_id] = { mac: mac_oficial, alias };
 
-    // Solo evaluar con IA cada 10 lecturas (aprox 20 segundos) para evitar espasmos
-    if (dataBuffer[dispositivo_id].length >= 1) {
-        const lecturas = dataBuffer[dispositivo_id];
-
-        // Calcular promedio de cada sensor
-        const promedios: any = {};
-        const keys = ['temp_aire', 'hum_aire', 'hum_tierra', 'luz', 'gas', 'ph', 'conductividad'];
-        for (const key of keys) {
-            const sum = lecturas.reduce((acc, curr) => acc + (curr[key as keyof SensorData] as number || 0), 0);
-            promedios[key] = sum / lecturas.length;
-        }
-
-        // Limpiar el búfer
-        dataBuffer[dispositivo_id] = [];
-
-        // 4. Inferencia con ML usando los PROMEDIOS suavizados
-        try {
-            const mlResponse = await axios.post(`${ML_SERVICE_URL}/predict/estres`, {
-                dispositivo_id,
-                ...promedios
-            });
-
-            const { prediccion, accion_sugerida, horas_para_estres, cluster_message } = mlResponse.data;
-
-            const titulos: Record<string, string> = {
-                'estres_hidrico': 'IA Diagnóstico: Estrés Hídrico',
-                'exceso_humedad': 'IA Diagnóstico: Exceso de Humedad',
-                'poca_luz': 'IA Diagnóstico: Iluminación Insuficiente',
-                'alerta_ph': 'IA Diagnóstico: Nivel de pH Anormal',
-                'alerta_gas': 'IA Diagnóstico: Peligro de Gases',
-                'sin_modelo': 'ML: Modelo no entrenado',
-                'normal': 'IA Diagnóstico: Planta Saludable'
-            };
-
-            // --- NOTIFICACIÓN 1: MODELO CLASIFICADOR (Estado Actual) ---
-            const aliasPlanta = alias || 'Planta';
-            const msg1 = prediccion === 'normal' ? 'Todos los parámetros están en rango óptimo.' : `Estado detectado: ${prediccion}. Accion sugerida: ${accion_sugerida}`;
-            const titulo1 = `${aliasPlanta} | ${titulos[prediccion] || 'IA Diagnóstico'}`;
-
-            // Mapeo preciso de severidad para DB y UI
-            let sev1: 'critica' | 'media' | 'baja' = 'baja';
-            let socketType1: 'error' | 'warning' | 'info' | 'success' = 'success';
-
-            if (prediccion === 'normal') {
-                sev1 = 'baja'; socketType1 = 'success';
-            } else if (['estres_hidrico', 'alerta_ph', 'alerta_gas'].includes(prediccion)) {
-                sev1 = 'critica'; socketType1 = 'error';
-            } else {
-                sev1 = 'media'; socketType1 = 'warning';
-            }
-            
-            const alertaClasificador = await AlertaModel.crear({
-                mensaje: msg1,
-                severidad: sev1,
-                dispositivo_id,
-                titulo: titulo1
-            });
-
-            io.to(dispositivo_id).emit('notification', {
-                id: alertaClasificador.id,
-                title: titulo1,
-                message: msg1,
-                type: socketType1,
-                timestamp: new Date().toISOString()
-            });
-
-            // --- NOTIFICACIÓN 2: MODELO FORECASTER (Predicción Futura) ---
-            if (horas_para_estres !== undefined && horas_para_estres !== null) {
-                const titulo2 = `${aliasPlanta} | IA Predictiva`;
-                const msg2 = horas_para_estres > 0 
-                    ? `Estimación: La planta entrará en estrés hídrico en aproximadamente ${horas_para_estres.toFixed(1)} horas.` 
-                    : 'Atención: La planta ya se encuentra en condiciones críticas.';
-                
-                const alertaForecaster = await AlertaModel.crear({
-                    mensaje: msg2,
-                    severidad: 'baja',
-                    dispositivo_id,
-                    titulo: titulo2
-                });
-
-                io.to(dispositivo_id).emit('notification', {
-                    id: alertaForecaster.id,
-                    title: titulo2,
-                    message: msg2,
-                    type: 'info',
-                    timestamp: new Date().toISOString()
-                });
-            }
-
-            // --- NOTIFICACIÓN 3: MODELO CLUSTERING (Patrones Ocultos) ---
-            if (cluster_message) {
-                const titulo3 = `${aliasPlanta} | IA Analítica`;
-                const alertaCluster = await AlertaModel.crear({
-                    mensaje: cluster_message,
-                    severidad: 'baja',
-                    dispositivo_id,
-                    titulo: titulo3
-                });
-
-                io.to(dispositivo_id).emit('notification', {
-                    id: alertaCluster.id,
-                    title: titulo3,
-                    message: cluster_message,
-                    type: 'info',
-                    timestamp: new Date().toISOString()
-                });
-            }
-
-            // B. Acciones Automáticas (MQTT) - Solo reaccionan a las alertas graves como Riego
-            if (accion_sugerida === 'ACTIVAR_RIEGO') {
-                const topic = `cultivo/bomba/${mac_oficial}`;
-                mqttClient.publish(topic, '{"bomba": "ON"}', (err) => {
-                    if (err) console.error('❌ Error enviando MQTT:', err);
-                    else console.log(`💡 Automático: BOMBA ON en ${mac_oficial} (Decisión Suavizada)`);
-                });
-            } else if (accion_sugerida === 'DETENER_RIEGO') {
-                const topic = `cultivo/bomba/${mac_oficial}`;
-                mqttClient.publish(topic, '{"bomba": "OFF"}', (err) => {
-                    if (err) console.error('❌ Error enviando MQTT:', err);
-                    else console.log(`🌑 Automático: BOMBA OFF en ${mac_oficial}`);
-                });
-            }
-
-            // --- EVENTO 4: ACTUALIZACIÓN DE ESTADO PARA CARDS ---
-            io.to(dispositivo_id).emit('status-update', {
-                dispositivo_id,
-                mac_address: mac_oficial,
-                prediccion,
-                horas_para_estres,
-                cluster_message
-            });
-
-            console.log(`📢 Multimodelo ML procesado para ${mac_oficial}: ${prediccion} | Futuro: ${horas_para_estres}h | Cluster: ${cluster_message}`);
-
-        } catch (mlErr) {
-            console.error('❌ Error al conectar con ML Service:', (mlErr as Error).message);
-        }
+    if (dataBuffer[dispositivo_id].length >= BATCH_THRESHOLD) {
+        // Batch listo: flush inmediato (sin await para no bloquear la respuesta)
+        flushBuffer(dispositivo_id).catch((e) =>
+            console.error('Error en flush del buffer:', e),
+        );
+    } else if (!debounceTimers[dispositivo_id]) {
+        // Primera lectura del batch: programar flush forzado
+        debounceTimers[dispositivo_id] = setTimeout(() => {
+            flushBuffer(dispositivo_id).catch((e) =>
+                console.error('Error en flush (debounce):', e),
+            );
+        }, DEBOUNCE_MS);
     }
 
     return { success: true, dispositivo_id };
 };
-

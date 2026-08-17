@@ -1,0 +1,26 @@
+{
+  "mae_lstm": 1.8017427921295166,
+  "mae_rf": 1.8767092136150234,
+  "mejor": "LSTM",
+  "n_muestras": 2840,
+  "window": 24,
+  "n_features": 13,
+  "columnas": [
+    "temp_aire",
+    "hum_aire",
+    "hum_tierra",
+    "temp_tierra",
+    "ph",
+    "conductividad",
+    "luz",
+    "gas",
+    "lluvia",
+    "nitrogeno",
+    "fosforo",
+    "potasio",
+    "salinidad"
+  ],
+  "timestamp": "2026-08-15 16:14:47",
+  "modelo": "LSTM(ONNX)",
+  "archivo": "forecaster_lstm.onnx"
+}

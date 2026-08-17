@@ -1,43 +1,69 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { ThermometerSun, Loader2 } from 'lucide-react';
+import { LucideIcon, Loader2 } from 'lucide-react';
 import { LineChart } from '../Charts/LineChart';
+import { BaseBarChart } from '../Charts/BaseBarChart';
 import { getSocket } from '@/lib/socket';
 
-interface AirTempProps {
+export interface SensorChartCardProps {
   dispositivoId: string;
-  sensorCode?: string;
+  sensorCode: string;
+  label: string;
+  unit: string;
+  icon: LucideIcon;
+  socketProp: string;
+  colorVar: string;
+  bgVar: string;
+  iconColorVar: string;
+  maxVal: number;
+  stepVal: number;
   rango?: 'realtime' | '24h' | '7d' | '30d';
-  datos?: { value: number, label: string }[];
+  datos?: { value: number; label: string }[];
   cargando?: boolean;
+  chartType?: 'line' | 'bar';
+  statusLabel?: string;
+  statusColor?: string;
+  statusBg?: string;
+  loadingMessage?: string;
+  emptyMessage?: string;
 }
 
-export const AirTemp = ({
+export const SensorChartCard = ({
   dispositivoId,
-  sensorCode = 'TEMP_AIRE',
+  sensorCode,
+  label,
+  unit,
+  icon: Icon,
+  socketProp,
+  colorVar,
+  bgVar,
+  iconColorVar,
+  maxVal,
+  stepVal,
   rango = '30d',
   datos,
-  cargando
-}: AirTempProps) => {
+  cargando,
+  chartType = 'line',
+  statusLabel = 'Óptimo',
+  statusColor = 'text-success-main',
+  statusBg = 'bg-success-main',
+  loadingMessage,
+  emptyMessage,
+}: SensorChartCardProps) => {
 
-  // Modo controlado: el padre (AnalyticsGrid) trae los datos en UNA petición
   const esControlado = datos !== undefined;
 
-  const [chartData, setChartData] = useState<{ value: number, label: string }[]>(esControlado ? (datos ?? []) : []);
+  const [chartData, setChartData] = useState<{ value: number; label: string }[]>(esControlado ? (datos ?? []) : []);
   const [currentValue, setCurrentValue] = useState<string>("0");
   const [isLoading, setIsLoading] = useState(!esControlado);
 
-  const chartColor = "var(--color-sensor-airtemp-icon)";
-  const socketProp = 'temp_aire';
-
   useEffect(() => {
-    // 0. Modo controlado: solo sincronizamos las props, sin fetch ni socket
     if (esControlado) {
       setChartData(datos ?? []);
       if (datos && datos.length > 0) {
         const ultimo = datos[datos.length - 1].value;
-        setCurrentValue(ultimo !== null && ultimo !== undefined ? ultimo.toString() : "0");
+        setCurrentValue(ultimo != null ? ultimo.toString() : "0");
       } else {
         setCurrentValue("0");
       }
@@ -55,11 +81,12 @@ export const AirTemp = ({
         if (json.datos) {
           setChartData(json.datos);
           if (json.datos.length > 0) {
-            setCurrentValue(json.datos[json.datos.length - 1].value.toString());
+            const lastValue = json.datos[json.datos.length - 1].value;
+            setCurrentValue(lastValue != null ? lastValue.toString() : "0");
           }
         }
       } catch (error: any) {
-        console.error(`Error cargando datos:`, error.message);
+        console.error(`Error cargando datos de ${label}:`, error.message);
       } finally {
         setIsLoading(false);
       }
@@ -82,7 +109,7 @@ export const AirTemp = ({
             const newData = [...prev, newValue];
             return newData.length > 20 ? newData.slice(newData.length - 20) : newData;
           });
-          setCurrentValue(data[socketProp].toString());
+          setCurrentValue(data[socketProp] != null ? data[socketProp].toString() : "0");
         }
       };
 
@@ -91,13 +118,15 @@ export const AirTemp = ({
         socket.off('new-measurement', handleNewMeasurement);
       };
     }
-  }, [dispositivoId, sensorCode, rango, datos, esControlado]);
+  }, [dispositivoId, sensorCode, rango, socketProp, datos, esControlado]);
 
   if (isLoading || (esControlado && cargando)) {
     return (
       <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle h-64 flex flex-col justify-center items-center transition-colors">
-        <Loader2 size={32} className="animate-spin text-sensor-airtemp-icon" />
-        <p className="text-content-muted mt-3 font-medium text-sm">Cargando temperatura del aire...</p>
+        <Loader2 size={32} className={`animate-spin ${iconColorVar}`} />
+        <p className="text-content-muted mt-3 font-medium text-sm">
+          {loadingMessage ?? `Cargando ${label.toLowerCase()}...`}
+        </p>
       </div>
     );
   }
@@ -105,9 +134,9 @@ export const AirTemp = ({
   if (chartData.length === 0) {
     return (
       <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle h-64 flex flex-col justify-center items-center transition-colors">
-        <ThermometerSun size={32} className="text-content-muted" />
+        <Icon size={32} className="text-content-muted" />
         <p className="text-content-muted font-medium text-center mt-3 text-sm">
-          Aún no hay mediciones de temperatura del aire.
+          {emptyMessage ?? `Sin mediciones de ${label.toLowerCase()}.`}
         </p>
       </div>
     );
@@ -117,32 +146,36 @@ export const AirTemp = ({
     <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle overflow-hidden w-full transition-colors">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center flex-1">
-          <div className="w-10 h-10 rounded-full flex items-center justify-center mr-3 bg-sensor-airtemp-bg text-sensor-airtemp-icon">
-            <ThermometerSun size={20} />
+          <div className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 ${bgVar} ${iconColorVar}`}>
+            <Icon size={20} />
           </div>
           <div>
-            <h3 className="text-content-muted font-medium text-sm">Temperatura del Aire</h3>
+            <h3 className="text-content-muted font-medium text-sm">{label}</h3>
             <div className="flex items-center mt-0.5">
-              <div className="w-2 h-2 rounded-full bg-success-main mr-1.5" />
-              <span className="text-success-main font-medium text-xs">Normal</span>
+              <div className={`w-2 h-2 rounded-full ${statusBg} mr-1.5`} />
+              <span className={`${statusColor} font-medium text-xs`}>{statusLabel}</span>
             </div>
           </div>
         </div>
 
         <div className="flex items-baseline text-right">
           <span className="text-3xl font-bold text-content-main tracking-tight">{currentValue}</span>
-          <span className="text-lg font-semibold text-content-muted ml-1">°C</span>
+          <span className="text-lg font-semibold text-content-muted ml-1">{unit}</span>
         </div>
       </div>
 
       <div className="mt-2 -mx-2">
-        <LineChart
-          data={chartData}
-          color={chartColor}
-          maxValue={50}
-          stepValue={10}
-          suffix="°C"
-        />
+        {chartType === 'bar' ? (
+          <BaseBarChart data={chartData} color={colorVar} suffix={` ${unit}`} />
+        ) : (
+          <LineChart
+            data={chartData}
+            color={colorVar}
+            maxValue={maxVal}
+            stepValue={stepVal}
+            suffix={` ${unit}`}
+          />
+        )}
       </div>
     </div>
   );

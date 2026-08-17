@@ -3743,3 +3743,22 @@
 1786809237: New client connected from 172.18.0.4:59133 as auto-7E050D25-66D9-8E62-DB1D-1EE86B8D186A (p4, c1, k60).
 1786809237: New connection from 172.18.0.5:43650 on port 1883.
 1786809237: New client connected from 172.18.0.5:43650 as mqttjs_2d16f0ed (p4, c1, k60).
+1786810084: Client auto-7E050D25-66D9-8E62-DB1D-1EE86B8D186A [172.18.0.4:59133] disconnected: connection closed by client.
+1786810096: New connection from 172.18.0.4:48177 on port 1883.
+1786810096: New client connected from 172.18.0.4:48177 as auto-5925D0FD-289C-1C8A-B3D9-8C6C76506B92 (p4, c1, k60).
+1786810096: Client auto-5925D0FD-289C-1C8A-B3D9-8C6C76506B92 [172.18.0.4:48177] disconnected: connection closed by client.
+1786810102: New connection from 172.18.0.4:46569 on port 1883.
+1786810102: New client connected from 172.18.0.4:46569 as auto-9CB07C2F-46F6-D2FB-1EDE-CE0F8EEC54E5 (p4, c1, k60).
+1786810102: Client auto-9CB07C2F-46F6-D2FB-1EDE-CE0F8EEC54E5 [172.18.0.4:46569] disconnected: connection closed by client.
+1786810108: New connection from 172.18.0.4:41643 on port 1883.
+1786810108: New client connected from 172.18.0.4:41643 as auto-BF174546-31FE-74D1-0434-F0DE02734EAE (p4, c1, k60).
+1786810109: Client auto-BF174546-31FE-74D1-0434-F0DE02734EAE [172.18.0.4:41643] disconnected: connection closed by client.
+1786810114: New connection from 172.18.0.4:38399 on port 1883.
+1786810114: New client connected from 172.18.0.4:38399 as auto-1148CE7A-44E2-8B59-1835-52C12ACFE753 (p4, c1, k60).
+1786810346: Client auto-1148CE7A-44E2-8B59-1835-52C12ACFE753 [172.18.0.4:38399] disconnected: connection closed by client.
+1786810353: New connection from 172.18.0.4:46265 on port 1883.
+1786810353: New client connected from 172.18.0.4:46265 as auto-697C35FF-ABF4-504C-B7B3-BB283B337076 (p4, c1, k60).
+1786810611: New connection from 172.18.0.4:42897 on port 1883.
+1786810611: New client connected from 172.18.0.4:42897 as auto-87A00C3B-E691-4A8E-5A65-A00D6AA4AEB0 (p4, c1, k60).
+1786810611: Client auto-87A00C3B-E691-4A8E-5A65-A00D6AA4AEB0 [172.18.0.4:42897] disconnected.
+1786811032: Saving in-memory database to /mosquitto/data//mosquitto.db.

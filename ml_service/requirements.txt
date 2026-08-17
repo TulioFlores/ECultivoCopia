@@ -10,3 +10,6 @@ scikit-learn
 paho-mqtt
 python-dotenv
 pyswip
+tensorflow-cpu
+tf2onnx
+onnxruntime

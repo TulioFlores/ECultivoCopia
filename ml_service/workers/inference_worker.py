@@ -30,7 +30,23 @@ def on_message(client, userdata, message):
         # Parámetros óptimos de la especie del dispositivo (para la inferencia)
         valor_optimo = DatasetBuilder.obtener_optimos(db, str(perfil.dispositivo_id)) or None
 
-        resultado = PredictorService.predecir(perfil, valor_optimo=valor_optimo)
+        # Últimas lecturas del dispositivo (para el forecaster LSTM)
+        df_historial = None
+        try:
+            import pandas as pd
+            from services.dataset_builder import SENSORES_BASE
+            columnas = ", ".join(SENSORES_BASE)
+            lecturas = db.execute(text(
+                f"SELECT tiempo, {columnas} FROM perfiles_medicion "
+                "WHERE dispositivo_id = :id ORDER BY tiempo DESC LIMIT 24"
+            ), {"id": str(perfil.dispositivo_id)}).fetchall()
+            if lecturas:
+                df_historial = pd.DataFrame(lecturas, columns=["tiempo"] + SENSORES_BASE)
+        except Exception as e:
+            print(f"[MQTT WORKER] No se pudo leer historial para LSTM: {e}")
+            df_historial = None
+
+        resultado = PredictorService.predecir(perfil, valor_optimo=valor_optimo, df_historial=df_historial)
 
         # Guardar la predicción en el historial (para re-entrenar con datos reales etiquetados)
         db.execute(text("""
