@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 from core.config import settings
 from services.dataset_builder import DatasetBuilder, SENSORES_BASE
 
-from sklearn.cluster import KMeans
+from sklearn.mixture import GaussianMixture
 
 # Features base (13 sensores) + 4 de tendencia por sensor (52) + 5 temporales (total ~70)
 FEATURES_TENDENCIA = [
@@ -199,14 +199,33 @@ class TrainerService:
                     json.dump(metricas, f, indent=2, ensure_ascii=False)
                 print(f"[TRAINER] Métricas guardadas en {ruta_metrics}")
 
-        # 2. Entrenar Clustering (No Supervisado)
+        # 2. Entrenar Clustering (GaussianMixture, selección de k por BIC)
         X_cluster = df[features_disponibles].fillna(0)
-        kmeans = KMeans(n_clusters=3, random_state=42)
-        kmeans.fit(X_cluster)
-        
-        path_km = Path(settings.MODELS_PATH) / "kmeans.pkl"
-        joblib.dump(kmeans, path_km)
-        print(f"[TRAINER] Modelo Clustering guardado en {path_km}")
+        best_bic = np.inf
+        best_k = 2
+        best_gmm = None
+        bic_scores = {}
+
+        for k in range(2, 9):
+            try:
+                gmm = GaussianMixture(n_components=k, covariance_type="full", random_state=42, n_init=3)
+                gmm.fit(X_cluster)
+                bic = float(gmm.bic(X_cluster))
+                bic_scores[k] = bic
+                print(f"[TRAINER] GMM k={k}: BIC={bic:.2f}")
+                if bic < best_bic:
+                    best_bic = bic
+                    best_k = k
+                    best_gmm = gmm
+            except Exception as e:
+                print(f"[TRAINER] GMM k={k} falló: {e}")
+
+        print(f"[TRAINER] Mejor k por BIC: {best_k} (BIC={best_bic:.2f})")
+
+        path_gmm = Path(settings.MODELS_PATH) / "gmm.pkl"
+        path_gmm.parent.mkdir(exist_ok=True)
+        joblib.dump(best_gmm, path_gmm)
+        print(f"[TRAINER] Modelo GMM guardado en {path_gmm}")
 
         # 3. Entrenar Forecaster (Regresión - Opción B)
         from sklearn.ensemble import RandomForestRegressor

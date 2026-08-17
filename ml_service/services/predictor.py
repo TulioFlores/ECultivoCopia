@@ -79,7 +79,7 @@ class PredictorService:
     def predecir(cls, perfil: PerfilMedicionInput, valor_optimo: dict = None,
                  df_historial: "pd.DataFrame" = None) -> PrediccionOutput:
         modelo = cls._cargar_modelo("modelo")
-        modelo_kmeans = cls._cargar_modelo("kmeans")
+        modelo_gmm = cls._cargar_modelo("gmm")
 
         # Vector de features consistente con el entrenamiento (70 features)
         features = construir_vector_features(perfil)
@@ -108,12 +108,19 @@ class PredictorService:
                 else:
                     prediccion, confianza = "normal", 0.6
 
-        # Clustering (opcional, para enriquecer la respuesta)
+        # Clustering (GaussianMixture con detección de anomalías)
+        ANOMALY_THRESHOLD = 0.3
         grupo = -1
         mensaje_cluster = "Estado de salud general estable"
-        if modelo_kmeans:
-            grupo = int(modelo_kmeans.predict(features)[0])
-            if grupo == 0:
+        if modelo_gmm:
+            probs = modelo_gmm.predict_proba(features)[0]
+            max_prob = float(np.max(probs))
+            grupo = int(np.argmax(probs))
+
+            if max_prob < ANOMALY_THRESHOLD:
+                grupo = -1
+                mensaje_cluster = "Lectura anómala: patrón fuera de los clusters conocidos."
+            elif grupo == 0:
                 mensaje_cluster = "Análisis de patrones: Se detectó una posible desviación en nutrientes."
             elif grupo == 1:
                 mensaje_cluster = "Análisis de patrones: Crecimiento óptimo detectado."
