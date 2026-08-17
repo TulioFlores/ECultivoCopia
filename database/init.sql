@@ -110,6 +110,18 @@ SELECT create_hypertable('perfiles_medicion', 'tiempo');
 
 CREATE INDEX ON perfiles_medicion (dispositivo_id, tiempo DESC);
 
+-- 8b. Compresión automática: datos > 24h se comprimen (mantiene las últimas 24h sin comprimir)
+ALTER TABLE perfiles_medicion SET (
+    timescaledb.compress,
+    timescaledb.compress_segmentby = 'dispositivo_id',
+    timescaledb.compress_orderby = 'tiempo DESC'
+);
+
+SELECT add_compression_policy('perfiles_medicion', INTERVAL '1 day');
+
+-- 8c. Eliminación automática: chunks > 180 días se borran mensualmente
+SELECT add_retention_policy('perfiles_medicion', INTERVAL '180 days');
+
 -- 9. HISTORIAL DE PREDICCIONES (Salida del inference worker por MQTT)
 -- Cada fila es una predicción del modelo, lista para re-entrenar con datos reales etiquetados.
 CREATE TABLE predicciones_historial (
