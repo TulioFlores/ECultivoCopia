@@ -56,7 +56,7 @@ async function procesarConIA(
             ...promedios,
         });
 
-        const { prediccion, accion_sugerida, horas_para_estres, cluster_message } = mlResponse.data;
+        const { prediccion, accion_sugerida, horas_para_estres, cluster_message, confianza, cluster_id } = mlResponse.data;
 
         const titulos: Record<string, string> = {
             estres_hidrico: 'IA Diagnóstico: Estrés Hídrico',
@@ -134,7 +134,7 @@ async function procesarConIA(
 
         io.to(dispositivo_id).emit('status-update', {
             dispositivo_id, mac_address: mac_oficial,
-            prediccion, horas_para_estres, cluster_message,
+            prediccion, confianza, horas_para_estres, cluster_id, cluster_message,
         });
 
         console.log(`Multimodelo ML para ${mac_oficial}: ${prediccion} | Futuro: ${horas_para_estres}h`);

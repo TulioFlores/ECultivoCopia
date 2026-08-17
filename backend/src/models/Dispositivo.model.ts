@@ -23,30 +23,20 @@ export class DispositivoModel {
           LIMIT 1
         ) AS nombre_comun,
         
-        COALESCE(
-          (
-            SELECT 
-              CASE 
-                WHEN a.mensaje = 'Todos los parámetros están en rango óptimo.' THEN 'normal'
-                WHEN a.mensaje LIKE 'Estado detectado: estres_hidrico%' THEN 'estres_hidrico'
-                WHEN a.mensaje LIKE 'Estado detectado: exceso_humedad%' THEN 'exceso_humedad'
-                WHEN a.mensaje LIKE 'Estado detectado: poca_luz%' THEN 'poca_luz'
-                WHEN a.mensaje LIKE 'Estado detectado: alerta_ph%' THEN 'alerta_ph'
-                WHEN a.mensaje LIKE 'Estado detectado: alerta_gas%' THEN 'alerta_gas'
-                WHEN a.mensaje LIKE 'Estado detectado: sin_modelo%' THEN 'sin_modelo'
-                ELSE 'normal'
-              END
-            FROM alertas a 
-            WHERE a.dispositivo_id = d.id 
-              AND (a.mensaje = 'Todos los parámetros están en rango óptimo.' OR a.mensaje LIKE 'Estado detectado: %')
-            ORDER BY a.fecha_hora DESC 
-            LIMIT 1
-          ),
-          'normal'
-        ) AS ultima_prediccion
+        COALESCE(ph.prediccion, 'normal') AS ultima_prediccion,
+        ph.confianza,
+        ph.horas_para_estres,
+        ph.cluster_id
         
       FROM dispositivos d
       LEFT JOIN especies e ON d.especie_id = e.id
+      LEFT JOIN LATERAL (
+        SELECT prediccion, confianza, horas_para_estres, cluster_id
+        FROM predicciones_historial
+        WHERE dispositivo_id = d.id
+        ORDER BY tiempo DESC
+        LIMIT 1
+      ) ph ON TRUE
       WHERE d.id = $1 AND d.usuario_id = $2;
     `;
 
@@ -108,29 +98,20 @@ export class DispositivoModel {
           LIMIT 1
         ) AS nombre_comun,
         
-        COALESCE(
-          (
-            SELECT 
-              CASE 
-                WHEN a.mensaje = 'Todos los parámetros están en rango óptimo.' THEN 'normal'
-                WHEN a.mensaje LIKE 'Estado detectado: estres_hidrico%' THEN 'estres_hidrico'
-                WHEN a.mensaje LIKE 'Estado detectado: exceso_humedad%' THEN 'exceso_humedad'
-                WHEN a.mensaje LIKE 'Estado detectado: poca_luz%' THEN 'poca_luz'
-                WHEN a.mensaje LIKE 'Estado detectado: alerta_ph%' THEN 'alerta_ph'
-                WHEN a.mensaje LIKE 'Estado detectado: alerta_gas%' THEN 'alerta_gas'
-                WHEN a.mensaje LIKE 'Estado detectado: sin_modelo%' THEN 'sin_modelo'
-                ELSE 'normal'
-              END
-            FROM alertas a 
-            WHERE a.dispositivo_id = d.id 
-              AND (a.mensaje = 'Todos los parámetros están en rango óptimo.' OR a.mensaje LIKE 'Estado detectado: %')
-            ORDER BY a.fecha_hora DESC 
-            LIMIT 1
-          ),
-          'normal'
-        ) AS ultima_prediccion
+        COALESCE(ph.prediccion, 'normal') AS ultima_prediccion,
+        ph.confianza,
+        ph.horas_para_estres,
+        ph.cluster_id
+        
       FROM dispositivos d 
       LEFT JOIN especies e ON d.especie_id = e.id
+      LEFT JOIN LATERAL (
+        SELECT prediccion, confianza, horas_para_estres, cluster_id
+        FROM predicciones_historial
+        WHERE dispositivo_id = d.id
+        ORDER BY tiempo DESC
+        LIMIT 1
+      ) ph ON TRUE
       WHERE d.usuario_id = $1 AND d.estado_activo = TRUE;
     `;
     const resultado = await db.query(query, [usuario_id]);

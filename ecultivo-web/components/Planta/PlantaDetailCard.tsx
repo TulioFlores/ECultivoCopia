@@ -24,6 +24,9 @@ export interface PlantData {
   fecha_vinculacion?: string;
   nombre_comun?: string | null;
   ultima_prediccion?: string;
+  confianza?: number | null;
+  horas_para_estres?: number | null;
+  cluster_id?: number | null;
   [key: string]: unknown;
 }
 
@@ -49,6 +52,15 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
     esControlado
       ? (statusMapping[initialPlantData?.ultima_prediccion ?? 'normal'] || 'Saludable')
       : 'Cargando...'
+  );
+  const [confianza, setConfianza] = useState<number | null>(
+    esControlado ? (initialPlantData?.confianza ?? null) : null
+  );
+  const [horasParaEstres, setHorasParaEstres] = useState<number | null>(
+    esControlado ? (initialPlantData?.horas_para_estres ?? null) : null
+  );
+  const [clusterId, setClusterId] = useState<number | null>(
+    esControlado ? (initialPlantData?.cluster_id ?? null) : null
   );
   const [isLoading, setIsLoading] = useState(!esControlado);
   const [isUpdatingImage, setIsUpdatingImage] = useState(false);
@@ -129,6 +141,9 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
         setPlantData(json.datos);
         const initialPred = json.datos?.ultima_prediccion || 'normal';
         setCurrentStatus(statusMapping[initialPred] || 'Saludable');
+        setConfianza(json.datos?.confianza ?? null);
+        setHorasParaEstres(json.datos?.horas_para_estres ?? null);
+        setClusterId(json.datos?.cluster_id ?? null);
       } catch (error: any) {
         console.error('Error cargando detalles de la planta:', error);
       } finally {
@@ -146,6 +161,9 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
     if (esControlado && initialPlantData) {
       setPlantData(initialPlantData);
       setCurrentStatus(statusMapping[initialPlantData.ultima_prediccion ?? 'normal'] || 'Saludable');
+      setConfianza(initialPlantData.confianza ?? null);
+      setHorasParaEstres(initialPlantData.horas_para_estres ?? null);
+      setClusterId(initialPlantData.cluster_id ?? null);
     }
   }, [initialPlantData, esControlado]);
 
@@ -169,6 +187,9 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
     const handleStatusUpdate = (data: any) => {
       if (data.dispositivo_id === dispositivoId && data.prediccion) {
         setCurrentStatus(statusMapping[data.prediccion] || data.prediccion);
+        if (data.confianza != null) setConfianza(data.confianza);
+        if (data.horas_para_estres != null) setHorasParaEstres(data.horas_para_estres);
+        if (data.cluster_id != null) setClusterId(data.cluster_id);
       }
     };
 
@@ -286,7 +307,12 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
 
         {/* Status Banner */}
         <div className="w-full mt-2">
-          <StatusBanner status={currentStatus} />
+          <StatusBanner
+            status={currentStatus}
+            confianza={confianza}
+            horasParaEstres={horasParaEstres}
+            clusterId={clusterId}
+          />
         </div>
 
         {/* Botón Ver Detalles (Solo en /home) */}
