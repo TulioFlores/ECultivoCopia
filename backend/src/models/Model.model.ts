@@ -13,4 +13,13 @@ export class ModelModel {
     const { data } = await axios.get(`${ML_SERVICE_URL}/internal/metrics/${version}`, { timeout: 5000 });
     return data;
   }
+
+  static async iniciarReentrenamiento(dispositivo_id: string) {
+    const { data } = await axios.post(
+      `${ML_SERVICE_URL}/train/${dispositivo_id}`,
+      {},
+      { timeout: 10000 },
+    );
+    return data;
+  }
 }

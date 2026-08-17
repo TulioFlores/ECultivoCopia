@@ -27,3 +27,17 @@ export const obtenerMetricaVersion = async (req: Request, res: Response) => {
     return res.status(502).json({ success: false, mensaje: 'No se pudieron obtener las métricas del servicio ML' });
   }
 };
+
+export const reiniciarModelo = async (req: Request, res: Response) => {
+  try {
+    const { dispositivo_id } = req.body;
+    if (!dispositivo_id) {
+      return res.status(400).json({ success: false, mensaje: 'Falta dispositivo_id en el body' });
+    }
+    const resultado = await ModelModel.iniciarReentrenamiento(dispositivo_id);
+    return res.status(202).json({ success: true, mensaje: 'Reentrenamiento iniciado', datos: resultado });
+  } catch (error: any) {
+    console.error('Error al iniciar reentrenamiento:', error.message);
+    return res.status(502).json({ success: false, mensaje: 'No se pudo iniciar el reentrenamiento' });
+  }
+};

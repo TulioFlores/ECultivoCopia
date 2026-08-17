@@ -25,3 +25,20 @@ export const apiLimiter = rateLimit({
     legacyHeaders: false,
     statusCode: 429,
 });
+
+// Limitador para reentrenamiento: 1 cada 30 minutos por usuario
+export const retrainLimiter = rateLimit({
+    windowMs: 30 * 60 * 1000,
+    max: 1,
+    keyGenerator: (req) => {
+        const user = (req as any).user;
+        return user?.id || req.ip;
+    },
+    message: {
+        success: false,
+        mensaje: 'Solo puedes reentrenar una vez cada 30 minutos. Intenta más tarde.'
+    },
+    standardHeaders: true,
+    legacyHeaders: false,
+    statusCode: 429,
+});
