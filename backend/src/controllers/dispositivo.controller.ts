@@ -438,3 +438,21 @@ export const eliminarDispositivo = async (req: Request, res: Response) => {
     return res.status(500).json({ success: false, mensaje: 'Error interno del servidor al intentar eliminar el dispositivo' });
   }
 };
+
+export const obtenerHistorialPredicciones = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const usuario_id = (req as any).user.id;
+    const limit = Math.min(parseInt(req.query.limit as string) || 50, 200);
+
+    const historial = await DispositivoModel.obtenerHistorialPredicciones(id as string, usuario_id, limit);
+
+    return res.status(200).json({
+      success: true,
+      datos: historial
+    });
+  } catch (error) {
+    console.error('Error en obtenerHistorialPredicciones:', error);
+    return res.status(500).json({ success: false, mensaje: 'Error al obtener historial de predicciones' });
+  }
+};

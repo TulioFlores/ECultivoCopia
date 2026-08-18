@@ -183,11 +183,25 @@ export class DispositivoModel {
     const query = `
       UPDATE dispositivos 
       SET estado_activo = FALSE 
-      WHERE id = $1 AND usuario_id = $2 
-      RETURNING *;
+      WHERE id = $1 AND usuario_id = $2 AND estado_activo = TRUE
+      RETURNING alias;
     `;
     const resultado = await db.query(query, [id, usuario_id]);
     return resultado.rows[0];
   }
+
+  static async obtenerHistorialPredicciones(id: string | number, usuario_id: string | number, limit: number = 50) {
+    const query = `
+      SELECT ph.tiempo, ph.prediccion, ph.confianza, ph.horas_para_estres, ph.cluster_id
+      FROM predicciones_historial ph
+      JOIN dispositivos d ON ph.dispositivo_id = d.id
+      WHERE d.id = $1 AND d.usuario_id = $2
+      ORDER BY ph.tiempo DESC
+      LIMIT $3;
+    `;
+    const resultado = await db.query(query, [id, usuario_id, limit]);
+    return resultado.rows;
+  }
 }
+
 

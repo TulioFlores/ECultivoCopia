@@ -9,7 +9,8 @@ import {
   controlarDispositivoBridge,
   configurarIntervaloDispositivo,
   eliminarDispositivo,
-  obtenerParametrosOptimos 
+  obtenerParametrosOptimos,
+  obtenerHistorialPredicciones
 } from '../controllers/dispositivo.controller.js';
 import { authMiddleware } from '../middlewares/auth.middleware.js';
 import { validateRequestInput, validateUuidParam } from '../middlewares/inputSecurity.middleware.js';
@@ -26,6 +27,9 @@ router.get('/:id', authMiddleware, validateUuidParam('id'), obtenerDetallesDispo
 
 // Endpoint: GET /api/dispositivos/:id/parametros-optimos (Valores óptimos por especie, solo lectura)
 router.get('/:id/parametros-optimos', authMiddleware, validateUuidParam('id'), obtenerParametrosOptimos);
+
+// Endpoint: GET /api/dispositivos/:id/predicciones (Historial de predicciones del ML)
+router.get('/:id/predicciones', authMiddleware, validateUuidParam('id'), obtenerHistorialPredicciones);
 
 // Endpoints de Control Remoto
 router.post('/bomba', activarBomba);
