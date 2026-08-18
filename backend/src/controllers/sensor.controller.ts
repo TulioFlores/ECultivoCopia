@@ -255,3 +255,43 @@ export const getGraficasTodas = async (req: Request, res: Response): Promise<any
     });
   }
 };
+
+// ==========================================
+// 📊 GET /api/sensores/:dispositivoId/comparar?periodo=7d
+// Devuelve periodo actual vs anterior para todos los sensores
+// ==========================================
+export const compararPeriodo = async (req: Request, res: Response): Promise<any> => {
+  try {
+    const { dispositivoId } = req.params;
+    const usuario_id = (req as any).user.id;
+
+    const periodoSolicitado = (req.query.periodo as string) || '7d';
+
+    let periodoValido: '24h' | '7d' | '30d' = '7d';
+    if (['24h', '7d', '30d'].includes(periodoSolicitado)) {
+      periodoValido = periodoSolicitado as '24h' | '7d' | '30d';
+    } else {
+      console.warn(`⚠️ Período inválido: ${periodoSolicitado}. Usando 7d por defecto.`);
+    }
+
+    const sensores = await SensorModel.compararPeriodo(
+      String(dispositivoId),
+      periodoValido,
+      usuario_id
+    );
+
+    return res.json({
+      success: true,
+      mensaje: `Comparación de periodo ${periodoValido}: actual vs anterior`,
+      periodo: periodoValido,
+      sensores
+    });
+
+  } catch (error) {
+    console.error('❌ Error comparando periodos:', error);
+    res.status(500).json({
+      success: false,
+      mensaje: 'Error calculando la comparación de periodos'
+    });
+  }
+};

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { LucideIcon, Loader2 } from 'lucide-react';
 import { LineChart } from '../Charts/LineChart';
+import { ComparisonChart } from '../Charts/ComparisonChart';
 import { BaseBarChart } from '../Charts/BaseBarChart';
 import { getSocket } from '@/lib/socket';
 
@@ -27,6 +28,7 @@ export interface SensorChartCardProps {
   statusBg?: string;
   loadingMessage?: string;
   emptyMessage?: string;
+  comparacion?: { actual: any[]; anterior: any[] } | null;
 }
 
 export const SensorChartCard = ({
@@ -50,6 +52,7 @@ export const SensorChartCard = ({
   statusBg = 'bg-success-main',
   loadingMessage,
   emptyMessage,
+  comparacion,
 }: SensorChartCardProps) => {
 
   const esControlado = datos !== undefined;
@@ -165,7 +168,16 @@ export const SensorChartCard = ({
       </div>
 
       <div className="mt-2 -mx-2">
-        {chartType === 'bar' ? (
+        {comparacion ? (
+          <ComparisonChart
+            actual={comparacion.actual}
+            anterior={comparacion.anterior}
+            color={colorVar}
+            maxValue={maxVal}
+            stepValue={stepVal}
+            suffix={` ${unit}`}
+          />
+        ) : chartType === 'bar' ? (
           <BaseBarChart data={chartData} color={colorVar} suffix={` ${unit}`} />
         ) : (
           <LineChart
