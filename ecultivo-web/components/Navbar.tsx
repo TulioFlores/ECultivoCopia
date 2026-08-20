@@ -46,9 +46,7 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
         const response = await fetch('/api/notificaciones?page=1&limit=1&days=7', { credentials: 'include' });
         const json = await response.json() as NotificationsSummaryResponse;
         if (response.ok) {
-          const nextCount = json.unreadCount ?? 0;
-          setUnreadCount(nextCount);
-          publishNotificationCount(nextCount);
+          setUnreadCount(json.unreadCount ?? 0);
         }
       } catch (err) {
         console.error("Error al cargar contador de notificaciones:", err);
@@ -72,11 +70,7 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
 
           notificationHandler = () => {
             if (propUnreadCount === undefined) {
-              setUnreadCount((prev) => {
-                const nextCount = prev + 1;
-                publishNotificationCount(nextCount);
-                return nextCount;
-              });
+              setUnreadCount((prev) => prev + 1);
             }
           };
 
@@ -96,6 +90,14 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
       }
     };
   }, [propUnreadCount]);
+
+  // Publicar el contador (título de la pestaña + PageTitle) cuando cambie.
+  // Se hace en un effect para no despachar eventos durante el render.
+  useEffect(() => {
+    if (propUnreadCount === undefined) {
+      publishNotificationCount(unreadCount);
+    }
+  }, [unreadCount, propUnreadCount]);
 
   useEffect(() => {
     if (navRef.current && activeRoute) {
