@@ -58,6 +58,19 @@ async function procesarConIA(
 
         const { prediccion, accion_sugerida, horas_para_estres, cluster_message, confianza, cluster_id } = mlResponse.data;
 
+        // Persistir la predicción para historial, re-entrenamiento y gráficas
+        try {
+            await db.query(
+                `INSERT INTO predicciones_historial
+                    (dispositivo_id, prediccion, confianza, accion_sugerida, horas_para_estres, cluster_id)
+                 VALUES ($1, $2, $3, $4, $5, $6)`,
+                [dispositivo_id, prediccion, confianza ?? null, accion_sugerida ?? null,
+                 horas_para_estres ?? null, cluster_id ?? null],
+            );
+        } catch (dbErr) {
+            console.error('Error persistiendo predicción en historial:', (dbErr as Error).message);
+        }
+
         const titulos: Record<string, string> = {
             estres_hidrico: 'IA Diagnóstico: Estrés Hídrico',
             exceso_humedad: 'IA Diagnóstico: Exceso de Humedad',

@@ -32,7 +32,7 @@ services:
     environment:
       - MQTT_HOST=mosquitto
       - MQTT_PORT=1883
-      - SIM_ESP32_MAC=DE:AD:BE:EF:00:01
+      - SIM_ESP32_MAC=24:0A:C4:00:01:10
       - SIM_ESP32_INTERVAL=15m
     depends_on:
       - api
