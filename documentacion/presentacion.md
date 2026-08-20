@@ -87,9 +87,10 @@ backgroundColor: #f5f5f5
 * **Elementos Visuales clave:**
   * Gráfico o tarjetas claras con los precios, costos y márgenes de ganancia.
 * **Puntos clave de soporte:**
-  * **Hardware (Kit Pro):** Costo de manufactura: \$3,014 MXN | Precio de Venta sugerido: \$4,220 MXN (Margen bruto del 40%).
-  * **SaaS Recurrente (Agrónomo IA):** Suscripción mensual de \$299 MXN para diagnósticos avanzados, almacenamiento analítico histórico ilimitado y recomendaciones de optimización.
-  * **Estrategia de Entrada:** 2 años incluidos de la plataforma base gratis con la compra del hardware para fidelizar e iniciar la tracción de usuarios.
+  * **Hardware (Kit Pro):** Precio fijo de lanzamiento: \$5,490 MXN. Costo estimado de producción: \$3,650 MXN por unidad en un lote de 100. Incluye PCB personalizada, sensor, sistema solar, bombas y carcasa de plástico inyectado.
+  * **Molde de inyección:** Inversión inicial estimada de \$30,000 MXN, amortizable a \$300 por unidad en el primer lote; la carcasa después del molde se estima en \$260 por pieza.
+  * **SaaS Recurrente (Agrónomo IA):** Suscripción mensual de \$299 MXN para diagnósticos avanzados, históricos analíticos, alertas y recomendaciones de optimización.
+  * **Estrategia de Entrada:** 3 meses del plan base incluidos con la compra; el precio y el costo se validarán con cotizaciones de proveedores antes de escalar.
 
 ---
 
@@ -121,4 +122,3 @@ backgroundColor: #f5f5f5
   * **Modelo de Utilidad (Hardware):** Registro ante el IMPI para proteger el diseño tridimensional del bastón de campo integrado, soporte físico y acomodo del panel solar.
   * **Secreto Industrial (Software e IA):** Protección del motor inferencial agrónomo escrito en Prolog y el pipeline conversacional y de RAG de EBee.
   * **Llamada a la Acción (Cierre):** *“Únanse a la revolución del campo inteligente: ECultivo democratiza la salud de nuestros suelos.”* ¿Qué recursos se requieren actualmente para avanzar? (ej. alianzas estratégicas de validación en campo).
-  

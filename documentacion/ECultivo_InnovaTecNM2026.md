@@ -88,19 +88,34 @@ Asistente con arquitectura RAG. Respuestas contextualizadas con los datos reales
 
 ## 05 — Modelo de Negocios
 
-### Modelo Híbrido: Hardware + SaaS Freemium
+### Modelo Híbrido: Hardware + SaaS
 
-**Hardware — $4,220 MXN (pago único)**
-- Costo de producción: $3,014 MXN
-- Margen: 40% = $1,206 MXN/unidad
-- Incluye 24 meses de plataforma base
+**Kit Pro — $5,490 MXN (pago único)**
+
+Estimación para un lote inicial de 100 unidades. Los importes deben validarse con cotizaciones antes de fabricar:
+
+| Concepto por unidad | Costo estimado |
+|---|---:|
+| PCB personalizada y ensamble electrónico | $850 MXN |
+| Sensor de suelo 8-en-1 | $550 MXN |
+| Panel solar, batería y BMS | $700 MXN |
+| Bombas peristálticas, tubos y conexiones | $520 MXN |
+| Carcasa de plástico inyectado | $260 MXN |
+| Conectores, cableado y fijaciones | $180 MXN |
+| Ensamble, programación y pruebas | $300 MXN |
+| Empaque y logística de salida | $140 MXN |
+| Reserva para garantía y merma | $150 MXN |
+| **Costo estimado de producción** | **$3,650 MXN** |
+
+El molde para inyección se considera una inversión inicial independiente. Con un molde estimado de $30,000 MXN amortizado en 100 unidades, se agregarían $300 MXN por unidad durante el primer lote; no debe confundirse con el costo recurrente de la carcasa. El precio de lanzamiento de $5,490 MXN deja $1,840 MXN de contribución por unidad antes de impuestos y gastos comerciales (33.5% sobre venta).
 
 **Suscripción SaaS — $299 MXN / mes · Agrónomo IA**
-- EBee IA: asesoría agrícola 24/7
-- Análisis histórico avanzado
-- Alto margen (costos = API + infra)
+- Plan base incluido durante 3 meses con la compra del kit.
+- EBee IA: asesoría agrícola 24/7 y recomendaciones contextualizadas.
+- Históricos, alertas avanzadas y reportes exportables.
+- El costo mensual debe revisarse con el consumo real de API, almacenamiento y soporte.
 
-> Modelo escalable: la venta de hardware recupera la inversión inicial · la suscripción genera ingreso recurrente · a mayor base de usuarios, mayor rentabilidad del SaaS.
+> La venta del hardware recupera la inversión física; la suscripción genera ingresos recurrentes para operar y mejorar el SaaS. La carcasa inyectada reduce el costo unitario cuando aumenta el volumen, pero exige financiar el molde al inicio.
 
 ---
 
