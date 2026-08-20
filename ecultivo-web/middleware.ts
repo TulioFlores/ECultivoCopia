@@ -8,7 +8,7 @@ export function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
     // 2. Definir rutas
-    const protectedRoutes = ['/home', '/planta', '/analytics', '/profile', '/notifications', '/doctor-ebee'];
+    const protectedRoutes = ['/home', '/planta', '/analytics', '/profile', '/notifications'];
     const authRoutes = ['/login', '/signup'];
 
     const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route));

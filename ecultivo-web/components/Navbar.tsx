@@ -3,14 +3,14 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Bell, BellRing, User, LogOut, Menu, X, Stethoscope } from "lucide-react";
+import { Bell, BellRing, User, LogOut, Menu, X } from "lucide-react";
 import { getSocket } from "@/lib/socket";
 import { csrfFetch } from "@/lib/csrf";
 import type { Socket } from "socket.io-client";
 import { publishNotificationCount } from "@/utils/notificationTitle";
 
 type NavbarProps = {
-  activeRoute?: "notificaciones" | "perfil" | "doctor-ebee";
+  activeRoute?: "notificaciones" | "perfil";
   unreadCount?: number;
 };
 
@@ -35,7 +35,6 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
 
   const navItems = [
     { id: "notificaciones", label: "Notificaciones", href: "/notifications", icon: Bell },
-    { id: "doctor-ebee", label: "Dr. Ebee", href: "/doctor-ebee", icon: Stethoscope },
     { id: "perfil", label: "Perfil", href: "/profile", icon: User },
   ];
 
@@ -106,8 +105,6 @@ export default function Navbar({ activeRoute, unreadCount: propUnreadCount }: Na
         activeElement = navRef.current.querySelector('a[href*="notifications"]') as HTMLElement;
       } else if (activeRoute === 'perfil') {
         activeElement = navRef.current.querySelector('a[href*="profile"]') as HTMLElement;
-      } else if (activeRoute === 'doctor-ebee') {
-        activeElement = navRef.current.querySelector('a[href*="doctor-ebee"]') as HTMLElement;
       }
 
       if (activeElement) {

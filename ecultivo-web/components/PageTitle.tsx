@@ -10,8 +10,6 @@ const pageTitles: Record<string, string> = {
   "/auth/mfa": "Verificacion MFA | ECultivo",
   "/analytics": "Analiticas | ECultivo",
   "/auth/oauth-complete": "Completando inicio de sesion | ECultivo",
-  "/doctor-ebee": "Doctor Ebee | ECultivo",
-  "/ebeenator": "Ebeenator | ECultivo",
   "/forgot-password": "Recuperar contrasena | ECultivo",
   "/home": "Panel | ECultivo",
   "/login": "Iniciar sesion | ECultivo",
@@ -43,7 +41,6 @@ function getPageTitle(pathname: string): string {
 function canShowNotificationCount(pathname: string): boolean {
   const notificationRoutes = [
     "/analytics",
-    "/doctor-ebee",
     "/home",
     "/notifications",
     "/planta",
