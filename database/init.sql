@@ -2,10 +2,22 @@
 DROP MATERIALIZED VIEW IF EXISTS resumen_dispositivo;
 DROP MATERIALIZED VIEW IF EXISTS alertas_por_severidad;
 DROP FUNCTION IF EXISTS refresh_dashboard_views();
+
+-- pg_cron es opcional: algunas imágenes de PostgreSQL no lo incluyen.
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'refresh_dashboard_views') THEN
-        PERFORM cron.unschedule('refresh_dashboard_views');
+    IF EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'pg_cron') THEN
+        CREATE EXTENSION IF NOT EXISTS pg_cron;
+    END IF;
+END
+$$;
+
+DO $$
+BEGIN
+    IF to_regclass('cron.job') IS NOT NULL THEN
+        IF EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'refresh_dashboard_views') THEN
+            PERFORM cron.unschedule('refresh_dashboard_views');
+        END IF;
     END IF;
 END
 $$;
@@ -201,8 +213,7 @@ ALTER TABLE perfiles_medicion
 
 -- 14. MATERIALIZED VIEWS (Dashboard)
 
--- 14a. pg_cron para refresh automático
-CREATE EXTENSION IF NOT EXISTS pg_cron;
+-- 14a. pg_cron para refresh automático (la extensión se inicializa al principio)
 
 -- 14b. resumen_dispositivo: promedio de cada sensor por dispositivo en las últimas 24h,
 --      última predicción, y estado del actuador.
@@ -299,8 +310,14 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-SELECT cron.schedule(
-    'refresh_dashboard_views',
-    '*/15 * * * *',
-    'SELECT refresh_dashboard_views()'
-);
+DO $$
+BEGIN
+    IF to_regclass('cron.job') IS NOT NULL THEN
+        PERFORM cron.schedule(
+            'refresh_dashboard_views',
+            '*/15 * * * *',
+            'SELECT refresh_dashboard_views()'
+        );
+    END IF;
+END
+$$;
