@@ -96,7 +96,8 @@ export const LineChart = ({
               strokeWidth={3} 
               fillOpacity={1} 
               fill={`url(#${gradientId})`} 
-              dot={false} 
+              // Con 1-2 puntos la línea es invisible: mostrar puntos para datos escasos
+              dot={data.length <= 3 ? { r: 4, fill: color, strokeWidth: 0 } : false} 
               activeDot={{ 
                 r: 6, 
                 fill: color, 

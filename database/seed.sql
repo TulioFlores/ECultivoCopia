@@ -1515,7 +1515,7 @@ VALUES
 INSERT INTO perfiles_medicion (
     tiempo, dispositivo_id,
     hum_tierra, temp_tierra, luz, lluvia, temp_aire, hum_aire, gas,
-    ph, nitrogeno, fosforo, potasio
+    ph, nitrogeno, fosforo, potasio, conductividad, salinidad
 )
 SELECT
     t,
@@ -1530,14 +1530,16 @@ SELECT
     round((random()*(8-5.5)+5.5)::numeric,2),
     round((random()*(50-10)+10)::numeric,2),
     round((random()*(30-5)+5)::numeric,2),
-    round((random()*(40-10)+10)::numeric,2)
+    round((random()*(40-10)+10)::numeric,2),
+    round((random()*(2000-100)+100)::numeric,2),
+    round((random()*(4.5-0.2)+0.2)::numeric,2)
 FROM generate_series(NOW()-INTERVAL'30 days', NOW(), INTERVAL'15 minutes') t;
 
 -- Dispositivo 2 (Pimiento)
 INSERT INTO perfiles_medicion (
     tiempo, dispositivo_id,
     hum_tierra, temp_tierra, luz, lluvia, temp_aire, hum_aire, gas,
-    ph, nitrogeno, fosforo, potasio
+    ph, nitrogeno, fosforo, potasio, conductividad, salinidad
 )
 SELECT
     t,
@@ -1552,7 +1554,9 @@ SELECT
     round((random()*(7-5)+5)::numeric,2),
     round((random()*(40-5)+5)::numeric,2),
     round((random()*(25-2)+2)::numeric,2),
-    round((random()*(35-5)+5)::numeric,2)
+    round((random()*(35-5)+5)::numeric,2),
+    round((random()*(1800-100)+100)::numeric,2),
+    round((random()*(3.5-0.1)+0.1)::numeric,2)
 FROM generate_series(NOW()-INTERVAL'30 days', NOW(), INTERVAL'15 minutes') t;
 
 -- ==========================================

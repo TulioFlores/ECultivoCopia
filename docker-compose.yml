@@ -51,6 +51,7 @@ services:
       - DATABASE_URL=postgresql://user:1234@timescaledb:5432/smart_ecultivo
       - MQTT_HOST=mosquitto
       - MQTT_PORT=1883
+      - RETRAIN_MIN_NEW_ROWS=999999999
     depends_on:
       - timescaledb
       - mosquitto
@@ -67,7 +68,6 @@ services:
     command: caddy reverse-proxy --from api.ecultivo.xyz --to api:3000
     depends_on:
       - api
-
 
   timescaledb:
     image: timescale/timescaledb:latest-pg14

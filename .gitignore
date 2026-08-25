@@ -14,3 +14,6 @@ mosquitto/log/
 # 4. Archivos de compilación
 build/
 dist/
+
+# 5. Modelos generados localmente
+ml_service/models/forecaster.pkl

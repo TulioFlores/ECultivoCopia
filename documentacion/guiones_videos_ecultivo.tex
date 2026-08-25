@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.2cm, headheight=14pt}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\definecolor{ecgreen}{HTML}{1D5C43}
+\definecolor{ecgreenlight}{HTML}{EAF4EE}
+\definecolor{ecmint}{HTML}{7BCB86}
+\definecolor{ecgold}{HTML}{E9B923}
+\definecolor{ecblue}{HTML}{145A7B}
+\definecolor{ecblueLight}{HTML}{EAF4F8}
+\definecolor{ecgray}{HTML}{4F5D55}
+\definecolor{ecred}{HTML}{9D3434}
+\definecolor{ecredlight}{HTML}{FBECEC}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ecgreen,
+  urlcolor=ecblue,
+  hypertexnames=false,
+  pdftitle={Guiones de los videos de ECultivo},
+  pdfauthor={Equipo ECultivo}
+}
+
+\titleformat{\section}
+  {\Large\bfseries\color{ecgreen}}
+  {\thesection.}{0.5em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{ecblue}}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .5ex minus .2ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.4ex plus .4ex minus .2ex}{.6ex}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ecgreen}\bfseries ECultivo}
+\fancyhead[R]{\color{ecblue}\small Guiones de videos | InnovaTecNM 2026}
+\fancyfoot[C]{\color{ecgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtcolorbox{statusbox}{
+  colback=ecgreenlight,
+  colframe=ecgreen,
+  arc=2mm,
+  boxrule=0.8pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm
+}
+
+\newtcolorbox{warningbox}{
+  colback=ecredlight,
+  colframe=ecred,
+  arc=2mm,
+  boxrule=0.8pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm
+}
+
+\newtcolorbox{scriptbox}[1]{
+  colback=white,
+  colframe=ecblue,
+  colbacktitle=ecblue,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title={#1},
+  arc=2mm,
+  boxrule=0.8pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm
+}
+
+\newtcolorbox{visualbox}[1]{
+  colback=ecblueLight,
+  colframe=ecblue,
+  colbacktitle=ecblue,
+  coltitle=white,
+  fonttitle=\bfseries,
+  title={#1},
+  arc=2mm,
+  boxrule=0.8pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm
+}
+
+\newcommand{\fillin}[1]{\textcolor{ecred}{\textit{[#1]}}}
+\newcommand{\checked}{\makebox[1.2em][l]{\(\square\)}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{1.2cm}
+  {\fontsize{42}{48}\selectfont\bfseries\color{ecgreen} ECultivo\par}
+  \vspace{0.35cm}
+  {\Large\color{ecblue} El lenguaje de tus plantas, directo en tu celular\par}
+  \vspace{1.5cm}
+  {\Huge\bfseries Guiones de los videos\par}
+  \vspace{0.3cm}
+  {\Large Desarrollo y funcionamiento del prototipo\par}
+  \vspace{0.15cm}
+  {\Large Pitch del proyecto\par}
+  \vfill
+  \begin{tcolorbox}[colback=ecgreenlight,colframe=ecgreen,arc=2mm,width=0.86\textwidth]
+    \centering
+    \large
+    Certamen de Proyectos InnovaTecNM 2026\\
+    Sector Agroindustrial\\[0.3cm]
+    \textbf{Instituto Tecnológico de Colima}
+  \end{tcolorbox}
+  \vfill
+  {\large Documento de preparación y grabación\par}
+  {\large \today\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Propósito del documento}
+
+Este documento contiene la estructura y el guion de los dos videos solicitados para la Etapa Regional del InnovaTecNM 2026. El contenido está adaptado al estado actual de ECultivo y evita presentar como validadas funciones que todavía se encuentran en desarrollo.
+
+\begin{statusbox}
+\textbf{Estado actual que debe reflejarse en ambos videos:} ECultivo cuenta con captura de variables mediante sensores, transmisión y visualización de datos en la aplicación, además de activación manual de bombas. La automatización mediante modelos de aprendizaje automático y la validación autónoma prolongada todavía están pendientes.
+\end{statusbox}
+
+\subsection{Requisitos generales}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Grabar ambos videos en orientación horizontal.
+  \item Entregar únicamente en formato MP4 y resolución HD o Full HD.
+  \item Utilizar cámara fija o tripié, audio claro e iluminación frontal.
+  \item Incorporar subtítulos legibles para accesibilidad.
+  \item Usar material original del equipo. Las imágenes externas solo deben utilizarse como apoyo indispensable y con su fuente.
+  \item Realizar al menos un ensayo completo de cada video.
+  \item Verificar que el enlace de Drive tenga acceso libre para el jurado.
+\end{itemize}
+
+\begin{warningbox}
+\textbf{Regla de honestidad técnica:} no utilizar las expresiones ``100\% funcional'', ``autónomo'', ``validado en campo'', ``preciso'' o ``reduce el consumo'' si todavía no existe una prueba documentada que lo demuestre. En esos casos utilizar ``en desarrollo'', ``resultado esperado'' o ``pendiente de validación''.
+\end{warningbox}
+
+\section{Video 1: Pitch}
+
+\subsection{Características}
+\begin{tabular}{@{}>{\bfseries\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{11.6cm}@{}}
+\toprule
+Duración & Entre 2 minutos 30 segundos y 3 minutos.\\
+Presentación & Una persona realiza la exposición principal.\\
+Objetivo & Explicar la relevancia del problema, la solución, el valor diferencial y el impacto medible.\\
+Prototipo & No mostrar el prototipo físico durante el pitch.\\
+Apoyo visual & Utilizar un póster, flyer o infografía original; evitar convertir el video en una presentación de diapositivas extensa.\\
+\bottomrule
+\end{tabular}
+
+\subsection{Estructura y tiempos}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{p{2.1cm} p{3.1cm} p{8.2cm}}
+\toprule
+\textbf{Tiempo} & \textbf{Parte} & \textbf{Propósito}\\
+\midrule
+0:00--0:15 & Identificación & Nombre del proyecto, institución y categoría.\\
+0:15--0:30 & Gancho & Pregunta directa sobre tomar decisiones agrícolas sin datos.\\
+0:30--1:00 & Problema & Consecuencias de decidir con observación o experiencia empírica.\\
+1:00--1:35 & Solución & Qué es ECultivo y qué funciones están disponibles actualmente.\\
+1:35--2:10 & Diferenciación & Integración de sensado, plataforma y actuación manual; evolución prevista.\\
+2:10--2:40 & Impacto medible & Indicadores actuales y resultados que deberán validarse.\\
+2:40--2:55 & Cierre & Beneficio principal y siguiente etapa.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Guion completo}
+
+\begin{scriptbox}{Identificación del proyecto | 0:00--0:15}
+Hola, somos el equipo ECultivo del Instituto Tecnológico de Colima, del Tecnológico Nacional de México. Nuestro proyecto pertenece al Sector Agroindustrial y busca acercar la agricultura de precisión a pequeños y medianos productores.
+\end{scriptbox}
+
+\begin{visualbox}{Apoyo visual}
+Mostrar el nombre ECultivo, el logotipo, la institución y la categoría. Puede aparecer el equipo, pero no el prototipo físico.
+\end{visualbox}
+
+\begin{scriptbox}{Gancho | 0:15--0:30}
+¿Cómo puede un agricultor saber cuándo regar o fertilizar si no conoce las condiciones reales de su suelo en tiempo oportuno?
+\end{scriptbox}
+
+\begin{visualbox}{Apoyo visual}
+Mostrar una infografía propia sobre decisiones de riego sin datos. Si se utiliza un dato estadístico, incluir la fuente visible y utilizar únicamente una cifra verificada.
+\end{visualbox}
+
+\begin{scriptbox}{Problema y contexto | 0:30--1:00}
+Muchos productores toman decisiones basándose principalmente en la observación, calendarios fijos o experiencia empírica. Esto puede provocar riego excesivo o insuficiente, aplicación inadecuada de fertilizantes y respuestas tardías ante el estrés del cultivo.
+
+El problema afecta el rendimiento y los costos de producción, y también puede generar desperdicio de agua, uso ineficiente de insumos y deterioro del suelo. Nuestro usuario objetivo son pequeños y medianos agricultores que necesitan información clara y accesible para apoyar sus decisiones.
+
+\textit{Si existe validación con usuarios, agregar:} En nuestro diagnóstico realizado con \fillin{número real de usuarios o productores}, identificamos que \fillin{hallazgo comprobable}.
+\end{scriptbox}
+
+\begin{scriptbox}{Solución propuesta | 1:00--1:35}
+Para atender esta necesidad desarrollamos ECultivo, un sistema de monitoreo agrícola basado en Internet de las Cosas.
+
+El sistema captura variables del suelo y del microclima, transmite la información a una plataforma web y permite controlar actuadores de riego y dosificación.
+
+En nuestro estado actual ya logramos captar variables, visualizarlas en la aplicación y activar manualmente las bombas. La automatización mediante modelos de aprendizaje automático todavía está en desarrollo y deberá validarse en una siguiente etapa.
+\end{scriptbox}
+
+\begin{visualbox}{Apoyo visual}
+Mostrar una infografía original con el flujo: sensores \(\rightarrow\) ESP32 \(\rightarrow\) plataforma \(\rightarrow\) control de actuadores. No mostrar el prototipo físico ni una demostración de la aplicación.
+\end{visualbox}
+
+\begin{scriptbox}{Diferenciación y propuesta de valor | 1:35--2:10}
+ECultivo no se limita a colocar sensores. Integra la captura de datos, la visualización en una plataforma y el control de actuadores dentro de una misma solución.
+
+Su propuesta de valor consiste en transformar datos técnicos en información comprensible para el productor, sin exigirle conocimientos especializados de programación.
+
+A diferencia de alternativas fragmentadas o de mayor costo, ECultivo está diseñado para ser accesible, escalable y adaptable a diferentes parcelas. La solución contempla una evolución hacia el análisis mediante aprendizaje automático y la operación con energía solar, funciones que todavía deben probarse y validarse de manera completa.
+\end{scriptbox}
+
+\begin{scriptbox}{Impacto medible | 2:10--2:40}
+El impacto se medirá mediante indicadores como el porcentaje de lecturas recibidas correctamente, el tiempo de actualización de los datos, el tiempo de respuesta de las bombas y el volumen de agua o solución nutritiva suministrado.
+
+En una siguiente etapa compararemos estos resultados con una operación convencional para determinar si ECultivo puede reducir el uso de agua y fertilizantes. Actualmente no afirmamos un porcentaje de ahorro, porque esa validación todavía está pendiente.
+\end{scriptbox}
+
+\begin{scriptbox}{Cierre | 2:40--2:55}
+ECultivo busca que los productores pasen de decisiones basadas únicamente en la intuición a decisiones respaldadas por datos. Hoy contamos con un prototipo funcional parcial y una plataforma operativa; nuestro siguiente objetivo es validar la automatización inteligente en condiciones reales de cultivo.
+\end{scriptbox}
+
+\subsection{Lista de verificación del pitch}
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item \checked{}Duración entre 2:30 y 3:00 minutos.
+  \item \checked{}Una sola persona mantiene la exposición principal.
+  \item \checked{}No aparece el prototipo físico.
+  \item \checked{}Se identifica el problema, el usuario y la consecuencia.
+  \item \checked{}La solución se explica con lenguaje claro.
+  \item \checked{}Se diferencia lo que ya funciona de lo que está en desarrollo.
+  \item \checked{}El impacto se expresa mediante indicadores medibles.
+  \item \checked{}Las cifras utilizadas tienen fuente o evidencia real.
+  \item \checked{}El cierre es directo y no incluye promesas no validadas.
+\end{itemize}
+
+\newpage
+\section{Video 2: Desarrollo y funcionamiento del prototipo}
+
+\subsection{Características}
+\begin{tabular}{@{}>{\bfseries\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{11.6cm}@{}}
+\toprule
+Duración & Entre 4 y 6 minutos. Se recomienda una duración aproximada de 5 minutos 30 segundos.\\
+Objetivo & Demostrar técnicamente lo que el equipo diseñó, construyó y logró hacer funcionar.\\
+Evidencia & El prototipo debe verse en operación; las mediciones deben ser legibles en cámara.\\
+Estado que se presenta & Captura y visualización de variables, más activación manual de actuadores.\\
+Funciones pendientes & Automatización con ML, calibración y validación autónoma prolongada.\\
+Participación & Se recomienda que aparezcan todos los integrantes con roles diferentes.\\
+\bottomrule
+\end{tabular}
+
+\begin{statusbox}
+\textbf{Mensaje técnico del video:} ECultivo ya demuestra la cadena ``sensor \(\rightarrow\) dato en la aplicación \(\rightarrow\) orden manual \(\rightarrow\) bomba funcionando''. La cadena de decisión autónoma todavía no debe presentarse como validada.
+\end{statusbox}
+
+\subsection{Estructura y tiempos}
+\begin{longtable}{p{2.1cm} p{3.1cm} p{8.2cm}}
+\toprule
+\textbf{Tiempo} & \textbf{Parte} & \textbf{Evidencia principal}\\
+\midrule
+0:00--0:30 & Presentación general & Prototipo completo, ensamblado y en posición de operación.\\
+0:30--1:15 & Componentes & ESP32, sensores, alimentación, módulos de control y bombas.\\
+1:15--2:05 & Principio de funcionamiento & Entrada, proceso y salida del sistema.\\
+2:05--2:50 & Captura y visualización & Cambio de una condición y actualización visible en la aplicación.\\
+2:50--3:35 & Activación manual & Orden manual, relevador, bomba y salida física.\\
+3:35--4:20 & Pruebas y mediciones & Variable, instrumento, repeticiones, valor y unidades.\\
+4:20--4:55 & Entorno de prueba & Laboratorio, entorno relevante o cultivo real, según corresponda.\\
+4:55--5:25 & Estado y TRL & Funciones operativas, limitaciones, TRL y siguiente etapa.\\
+5:25--5:40 & Conclusión técnica & Resultado principal y próximo objetivo.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Guion completo}
+
+\begin{scriptbox}{Presentación general | 0:00--0:30}
+En este video mostramos el desarrollo y funcionamiento del prototipo ECultivo. El sistema integra sensores, un microcontrolador ESP32, comunicación IoT, una plataforma web y actuadores para monitorear y controlar condiciones del cultivo.
+
+Actualmente contamos con captura y visualización de variables, además de activación manual de las bombas. La automatización mediante modelos de aprendizaje automático todavía se encuentra en desarrollo.
+\end{scriptbox}
+
+\begin{visualbox}{Evidencia visual}
+Mostrar el prototipo completo, ensamblado y preparado para la prueba. Incluir una toma general donde se observe su escala y ubicación de operación.
+\end{visualbox}
+
+\begin{scriptbox}{Componentes y materiales | 0:30--1:15}
+El ESP32 funciona como unidad de procesamiento y comunicación. Los sensores instalados capturan las variables que actualmente se encuentran integradas en el sistema, como \fillin{mencionar solo las variables realmente operativas}.
+
+También utilizamos \fillin{mencionar panel solar y batería solo si están conectados y se mostrarán}, módulos de control, relevadores, una bomba de riego y bombas peristálticas para la dosificación.
+
+Cada componente cumple una función dentro del flujo de adquisición, visualización o actuación del prototipo.
+\end{scriptbox}
+
+\begin{visualbox}{Evidencia visual}
+Acercar la cámara a cada componente mientras se nombra. Utilizar etiquetas o flechas sencillas. No cubrir sensores, conexiones ni lecturas con las manos.
+\end{visualbox}
+
+\begin{scriptbox}{Principio de funcionamiento | 1:15--2:05}
+El funcionamiento actual puede explicarse mediante tres etapas: entrada, proceso y salida.
+
+La entrada corresponde a las lecturas obtenidas por los sensores. El ESP32 recibe estos datos y los transmite hacia la plataforma. La aplicación muestra la información recibida para que el usuario pueda consultarla.
+
+La salida actual del sistema consiste en la visualización de las variables y en la activación manual de los actuadores. En esta etapa, el sistema todavía no toma de manera autónoma la decisión de regar o dosificar.
+\end{scriptbox}
+
+\begin{visualbox}{Evidencia visual}
+Mostrar la lectura del sensor, el monitor serial o proceso de transmisión si está disponible, la aplicación recibiendo el dato y el actuador preparado para responder.
+\end{visualbox}
+
+\begin{scriptbox}{Captura y visualización | 2:05--2:50}
+A continuación demostraremos la captura y transmisión de una variable.
+
+La variable medida es \fillin{variable}. El instrumento utilizado es \fillin{sensor o instrumento de referencia} y el valor inicial obtenido es \fillin{valor inicial} \fillin{unidades}.
+
+Ahora modificaremos la condición medida mediante \fillin{acción realizada}. Como puede observarse, el valor cambia a \fillin{valor final} \fillin{unidades} y la actualización aparece en la aplicación.
+
+Esta prueba demuestra que el sistema puede capturar la variable, transmitirla y visualizarla en la plataforma.
+\end{scriptbox}
+
+\begin{visualbox}{Evidencia visual}
+La modificación de la condición debe ocurrir frente a la cámara. Mostrar la lectura antes y después, y mantener la aplicación visible el tiempo suficiente para que el cambio sea legible.
+\end{visualbox}
+
+\begin{scriptbox}{Activación manual de una bomba | 2:50--3:35}
+Ahora mostraremos el control manual de un actuador.
+
+Desde la aplicación seleccionamos la bomba de \fillin{riego o nutriente} y enviamos la orden de activación. La orden llega al módulo de control, el relevador cambia de estado y la bomba comienza a funcionar.
+
+En este momento puede observarse la salida física de \fillin{agua o solución nutritiva}. Esta activación es manual; el sistema todavía no decide automáticamente cuándo realizar el riego o la dosificación.
+\end{scriptbox}
+
+\begin{visualbox}{Evidencia visual}
+Intentar encuadrar la aplicación y la bomba en la misma toma. Si no es posible, grabar una toma de la orden en la aplicación y otra del relevador y la salida física, manteniendo continuidad temporal.
+\end{visualbox}
+
+\begin{scriptbox}{Pruebas y mediciones | 3:35--4:20}
+Para evaluar el funcionamiento actual medimos \fillin{variable} utilizando \fillin{instrumento}. Realizamos \fillin{número} repeticiones y obtuvimos \fillin{resultado} \fillin{unidades}.
+
+También medimos el tiempo de respuesta entre la orden enviada desde la aplicación y la activación de la bomba. El resultado fue de \fillin{valor} segundos.
+
+Estas mediciones corresponden al funcionamiento actual del prototipo y no representan todavía una validación completa de autonomía, precisión agronómica o desempeño de los modelos de aprendizaje automático.
+\end{scriptbox}
+
+\begin{visualbox}{Formato obligatorio de cada medición}
+Decir siempre: variable medida, instrumento utilizado, número de repeticiones, valor obtenido y unidades. Mostrar el instrumento o la pantalla con la lectura visible.
+\end{visualbox}
+
+\begin{scriptbox}{Entorno de prueba | 4:20--4:55}
+\textbf{Si la prueba se realiza en una planta, huerto o parcela:}
+
+Esta prueba se realiza en \fillin{lugar} sobre el cultivo de \fillin{cultivo}. El sensor fue colocado en el suelo y se verificó la transmisión de los datos hacia la aplicación. Posteriormente se activó manualmente la bomba para observar la respuesta del sistema en condiciones de operación.
+
+\textbf{Si la prueba se realiza en laboratorio:}
+
+Esta demostración se realizó en un entorno controlado de laboratorio. La prueba permite comprobar la captura, transmisión, visualización y activación manual. Aún está pendiente realizar una validación prolongada en condiciones reales de cultivo.
+\end{scriptbox}
+
+\begin{scriptbox}{Estado actual, limitaciones y TRL | 4:55--5:25}
+En el estado actual, ECultivo cuenta con captura de variables, transmisión de datos, visualización en la aplicación y control manual de los actuadores.
+
+La automatización mediante modelos de aprendizaje automático aún no alcanza el desempeño esperado, por lo que no afirmamos que el sistema opere de manera autónoma. Tampoco se ha completado una validación prolongada de precisión, consumo energético o desempeño agronómico.
+
+De acuerdo con nuestro avance, el proyecto se encuentra en una etapa de prototipo funcional parcial o prueba de concepto integrada. El nivel TRL definitivo será determinado y respaldado con nuestra bitácora de desarrollo: \fillin{indicar nivel TRL confirmado por el equipo y asesor}.
+\end{scriptbox}
+
+\begin{scriptbox}{Conclusión técnica | 5:25--5:40}
+ECultivo ha demostrado que puede captar variables del entorno, transmitirlas y mostrarlas en una aplicación, además de activar manualmente los actuadores.
+
+El siguiente paso es calibrar los sensores, recopilar datos de operación, mejorar los modelos de aprendizaje automático y validar el funcionamiento autónomo en condiciones reales de cultivo.
+\end{scriptbox}
+
+\subsection{Pruebas mínimas antes de grabar}
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item Realizar tres o más lecturas repetidas de las variables que sí estén operativas.
+  \item Cambiar de forma controlada una condición, como humedad o luminosidad, y registrar el cambio.
+  \item Activar manualmente una bomba al menos tres veces.
+  \item Medir el tiempo de respuesta de la bomba.
+  \item Medir el volumen entregado, si cuentan con probeta o recipiente graduado.
+  \item Confirmar que los datos llegan y se visualizan en la aplicación.
+  \item Guardar fotografías, videos y resultados en la bitácora de desarrollo.
+\end{enumerate}
+
+\subsection{Lista de verificación del video del prototipo}
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item \checked{}Duración entre 4 y 6 minutos.
+  \item \checked{}Prototipo completo visible y en posición de operación.
+  \item \checked{}Componentes principales identificados físicamente.
+  \item \checked{}Entrada, proceso y salida explicados.
+  \item \checked{}Lectura real del sensor visible.
+  \item \checked{}Dato actualizado en la aplicación visible.
+  \item \checked{}Activación manual de bomba visible.
+  \item \checked{}Mediciones con instrumento, repeticiones, valores y unidades.
+  \item \checked{}Entorno de prueba descrito correctamente.
+  \item \checked{}ML y autonomía presentados como funciones pendientes si no están validados.
+  \item \checked{}TRL coherente con la bitácora.
+  \item \checked{}Todos los resultados son reales y verificables.
+\end{itemize}
+
+\section{Preparación de la grabación}
+
+\subsection{Roles sugeridos}
+\begin{tabular}{@{}>{\bfseries\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{11.6cm}@{}}
+\toprule
+Rol & Responsabilidad\\
+\midrule
+Presentador o presentadora & Mantener la explicación y controlar el tiempo.\\
+Operación & Manipular sensores, aplicación, relevadores y bombas.\\
+Medición & Leer el instrumento y anunciar valores y unidades.\\
+Cámara & Mantener encuadres estables y realizar acercamientos.\\
+Continuidad & Confirmar que cada toma muestre la evidencia solicitada.\\
+\bottomrule
+\end{tabular}
+
+\subsection{Revisión técnica final}
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+  \item Probar audio, iluminación y enfoque antes de iniciar.
+  \item Mantener las mediciones visibles durante varios segundos.
+  \item No mostrar contraseñas, tokens, claves MQTT, claves HMAC ni datos personales.
+  \item Evitar ruido de ventiladores, maquinaria o conversaciones externas.
+  \item Grabar tomas generales y después tomas cercanas de sensores, pantallas y actuadores.
+  \item Respaldar el material original antes de editar.
+  \item Exportar en MP4, HD o Full HD, con subtítulos.
+  \item Abrir el enlace de Drive desde una cuenta o navegador externo para comprobar el acceso del jurado.
+\end{itemize}
+
+\begin{statusbox}
+\textbf{Frase central para recordar:} ``ECultivo ya convierte una lectura del cultivo en información visible y permite una acción manual; el siguiente avance es validar la decisión autónoma con datos reales.''
+\end{statusbox}
+
+\end{document}

@@ -128,7 +128,7 @@ export const AnalyticsGrid = ({ dispositivoId, rango }: AnalyticsGridProps) => {
         comparacion={datosComparacion?.conductividad ?? null}
       />
       <SensorChartCard
-        dispositivoId={dispositivoId} sensorCode="SALINIDAD" label="Salinidad del Suelo" unit="ppm"
+        dispositivoId={dispositivoId} sensorCode="SALINIDAD" label="Salinidad del Suelo" unit="dS/m"
         icon={Waves} socketProp="salinidad" colorVar="var(--color-sensor-salinity-icon)"
         bgVar="bg-sensor-salinity-bg" iconColorVar="text-sensor-salinity-icon"
         maxVal={10} stepVal={2} rango={rango} datos={sensores?.salinidad ?? []} cargando={cargando}
