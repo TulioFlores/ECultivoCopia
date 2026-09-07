@@ -146,6 +146,11 @@ const publicarMqtt = (topic: string, mensaje: string) =>
     });
   });
 
+const PUMP_ML_PER_SECOND = Number(process.env.RIEGO_BOMBA_ML_POR_SEGUNDO || 1);
+const MIN_DOSIS_ML = 1;
+const MAX_DOSIS_ML = 500;
+const MAX_DOSIS_DURATION_MS = 120_000;
+
 export const configurarIntervaloDispositivo = async (req: Request, res: Response) => {
   try {
     const usuario_id = (req as any).user.id;
@@ -204,10 +209,41 @@ export const configurarIntervaloDispositivo = async (req: Request, res: Response
 
 export const controlarDispositivoBridge = async (req: Request, res: Response) => {
   const { id } = req.params;
-  const { accion } = req.body; 
+  const { accion, mililitros } = req.body; 
 
   if (!id || !accion) {
     return res.status(400).json({ success: false, mensaje: 'Faltan parámetros: id o accion' });
+  }
+
+  if (accion === 'DOSIFICAR_RIEGO') {
+    const dosisMl = Number(mililitros);
+
+    if (!Number.isFinite(dosisMl) || dosisMl < MIN_DOSIS_ML || dosisMl > MAX_DOSIS_ML) {
+      return res.status(400).json({
+        success: false,
+        mensaje: `La dosis debe estar entre ${MIN_DOSIS_ML} y ${MAX_DOSIS_ML} ml`
+      });
+    }
+
+    if (!Number.isFinite(PUMP_ML_PER_SECOND) || PUMP_ML_PER_SECOND <= 0) {
+      return res.status(500).json({
+        success: false,
+        mensaje: 'Caudal de bomba no configurado correctamente'
+      });
+    }
+
+    const duracionMs = Math.min(
+      Math.round((dosisMl / PUMP_ML_PER_SECOND) * 1000),
+      MAX_DOSIS_DURATION_MS
+    );
+
+    req.body.payloadMqtt = JSON.stringify({
+      accion,
+      bomba: 'RIEGO',
+      mililitros: dosisMl,
+      duracion_ms: duracionMs,
+      ml_por_segundo: PUMP_ML_PER_SECOND
+    });
   }
 
   try {
@@ -224,14 +260,20 @@ export const controlarDispositivoBridge = async (req: Request, res: Response) =>
 
     const { mac_address } = result.rows[0];
     const topic = `cultivo/actuadores/${mac_address}`;
+    const mensajeMqtt = req.body.payloadMqtt || accion;
     
-    mqttClient.publish(topic, accion, (err) => {
+    mqttClient.publish(topic, mensajeMqtt, (err) => {
       if (err) {
         console.error('Error al publicar MQTT:', err);
         return res.status(500).json({ success: false, mensaje: 'Error al enviar comando al dispositivo' });
       }
-      console.log(`📤 Comando [${accion}] enviado a [${mac_address}] vía MQTT (ID: ${id})`);
-      return res.status(200).json({ success: true, mensaje: "Orden enviada exitosamente" });
+      console.log(`📤 Comando [${mensajeMqtt}] enviado a [${mac_address}] vía MQTT (ID: ${id})`);
+      return res.status(200).json({
+        success: true,
+        mensaje: accion === 'DOSIFICAR_RIEGO'
+          ? `Dosis de ${Number(mililitros)} ml enviada exitosamente`
+          : "Orden enviada exitosamente"
+      });
     });
   } catch (error) {
     console.error('Error en controlarDispositivoBridge:', error);

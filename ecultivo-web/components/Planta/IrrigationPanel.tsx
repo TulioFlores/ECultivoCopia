@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Droplets, Beaker, Power, PowerOff, Loader2, type LucideIcon } from 'lucide-react';
+import { Droplets, Beaker, Power, PowerOff, Loader2, Send, type LucideIcon } from 'lucide-react';
 import { csrfFetch } from '@/lib/csrf';
 
 interface IrrigationPanelProps {
@@ -33,15 +33,17 @@ const readControlResponse = async (response: Response): Promise<ControlResponse 
 
 export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
+  const [dosisMl, setDosisMl] = useState(25);
 
-  const enviarOrden = async (accion: string) => {
+  const enviarOrden = async (accion: string, mililitros?: number) => {
     setLoadingAction(accion);
     try {
       const response = await csrfFetch(`/api/dispositivos/${dispositivoId}/control`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          accion: accion
+          accion,
+          ...(mililitros !== undefined ? { mililitros } : {})
         })
       });
 
@@ -56,6 +58,17 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
     } finally {
       setLoadingAction(null);
     }
+  };
+
+  const dosificarRiego = async () => {
+    const dosis = Math.round(Number(dosisMl));
+
+    if (!Number.isFinite(dosis) || dosis < 1 || dosis > 500) {
+      alert('Ingresa una dosis entre 1 y 500 ml');
+      return;
+    }
+
+    await enviarOrden('DOSIFICAR_RIEGO', dosis);
   };
 
   const PumpControl = ({ label, onAction, offAction, icon: Icon }: PumpControlProps) => (
@@ -102,6 +115,36 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
             offAction="B_NORMAL_OFF"
             icon={Droplets}
           />
+          <div className="mt-3 bg-surface-hover p-4 rounded-xl border border-outline-subtle flex flex-col gap-3 transition-colors">
+            <div className="flex items-center gap-2 text-content-main font-semibold text-sm">
+              <Droplets size={16} className="text-brand-main" />
+              Dosificar por ml
+            </div>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <label className="flex-1">
+                <span className="sr-only">Mililitros de riego</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={500}
+                  step={1}
+                  value={dosisMl}
+                  onChange={(event) => setDosisMl(Number(event.target.value))}
+                  className="w-full h-10 rounded-lg border border-outline-subtle bg-surface px-3 text-sm font-semibold text-content-main outline-none transition-colors focus:border-brand-main"
+                />
+              </label>
+              <button
+                onClick={dosificarRiego}
+                disabled={!!loadingAction}
+                className="h-10 sm:w-36 bg-brand-main hover:bg-brand-main/90 text-white rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                {loadingAction === 'DOSIFICAR_RIEGO'
+                  ? <Loader2 size={14} className="animate-spin" />
+                  : <Send size={14} />}
+                Dosificar ml
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Bombas Peristálticas */}
@@ -122,4 +165,3 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
     </div>
   );
 };
-

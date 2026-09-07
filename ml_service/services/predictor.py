@@ -7,6 +7,7 @@ from core.config import settings
 from api.schemas.perfil import PerfilMedicionInput, PrediccionOutput
 from services.trainer import FEATURES, SENSORES_BASE
 from services.dataset_builder import CODIGO_A_COLUMNA
+from services.fertilization import FertilizationController
 
 # Valores por defecto por si el dispositivo no reporta un sensor
 _DEFAULTS = {
@@ -170,6 +171,12 @@ class PredictorService:
 
         accion = acciones.get(prediccion, "MANTENER")
 
+        recomendacion_fertilizacion = FertilizationController.recomendar(
+            perfil,
+            valor_optimo=valor_optimo,
+            historial=df_historial,
+        )
+
         # Desviación de la lectura respecto al óptimo de la especie
         desviaciones = None
         if valor_optimo:
@@ -196,5 +203,11 @@ class PredictorService:
             cluster_message=mensaje_cluster,
             es_anomalia=es_anomalia,
             score_anomalia=score_anomalia,
-            desviaciones_optimo=desviaciones
+            desviaciones_optimo=desviaciones,
+            accion_fertilizacion=recomendacion_fertilizacion["accion"],
+            nutriente_fertilizacion=recomendacion_fertilizacion["nutriente"],
+            canal_fertilizacion=recomendacion_fertilizacion["canal"],
+            dosis_fertilizacion_ml=recomendacion_fertilizacion["dosis_ml"],
+            confianza_fertilizacion=recomendacion_fertilizacion["confianza"],
+            motivo_fertilizacion=recomendacion_fertilizacion["motivo"],
         )

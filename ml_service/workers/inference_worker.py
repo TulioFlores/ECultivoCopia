@@ -74,6 +74,25 @@ def on_message(client, userdata, message):
                 resultado.accion_sugerida
             )
 
+        # La fertilizacion usa un canal independiente y tiene cooldown propio.
+        if resultado.confianza_fertilizacion and resultado.confianza_fertilizacion >= 0.70:
+            caudal_fertilizante = max(float(settings.FERTILIZANTE_ML_POR_SEGUNDO), 0.01)
+            ActuatorService.ejecutar_accion(
+                db,
+                client,
+                str(resultado.dispositivo_id),
+                mac_address,
+                resultado.accion_fertilizacion,
+                parametros={
+                    "dosis_ml": resultado.dosis_fertilizacion_ml,
+                    "duracion_ms": int(
+                        resultado.dosis_fertilizacion_ml
+                        / caudal_fertilizante
+                        * 1000
+                    ),
+                },
+            )
+
         # Si hay riesgo alto, insertar alerta automáticamente
         if resultado.confianza > 0.85 and resultado.prediccion != "normal":
             db.execute(text("""

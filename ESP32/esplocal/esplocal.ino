@@ -2,12 +2,13 @@
 #include <ESPmDNS.h>
 #include <NimBLEDevice.h>
 #include <Preferences.h>
+#define MQTT_MAX_PACKET_SIZE 768
 #include <PubSubClient.h>
 #include <WiFi.h>
 
 
 #define LED_WIFI 2
-#define LED_CONTROL 4
+#define BOMBA_NORMAL 5
 
 WiFiClient espClient;
 PubSubClient client(espClient);
@@ -158,15 +159,85 @@ class CallbacksCredenciales : public NimBLECharacteristicCallbacks {
 // ─── Setup ───────────────────────────────────────────────────────────────────
 
 unsigned long tiempoAnterior = 0;
-const long intervalo = 900000;
+const unsigned long intervalo = 900000UL;
+const unsigned long DOSIS_MAX_MS = 120000UL;
+unsigned long finDosificacionRiego = 0;
+bool medicionPendiente = true;
+bool dosificandoRiego = false;
+
+long extraerNumeroJson(const String &mensaje, const String &llave) {
+  String patron = String("\"") + llave + "\"";
+  int llaveIndex = mensaje.indexOf(patron);
+  if (llaveIndex < 0) {
+    return -1;
+  }
+
+  int dosPuntos = mensaje.indexOf(':', llaveIndex);
+  if (dosPuntos < 0) {
+    return -1;
+  }
+
+  int inicio = dosPuntos + 1;
+  while (inicio < mensaje.length() &&
+         (mensaje[inicio] == ' ' || mensaje[inicio] == '\t')) {
+    inicio++;
+  }
+
+  int fin = inicio;
+  while (fin < mensaje.length() && isDigit(mensaje[fin])) {
+    fin++;
+  }
+
+  if (fin == inicio) {
+    return -1;
+  }
+  return mensaje.substring(inicio, fin).toInt();
+}
+
+void controlarBombaNormal(bool encendida) {
+  pinMode(BOMBA_NORMAL, OUTPUT);
+  digitalWrite(BOMBA_NORMAL, encendida ? HIGH : LOW);
+  Serial.println(encendida ? "BOMBA_NORMAL GPIO 5 HIGH" : "BOMBA_NORMAL GPIO 5 LOW");
+}
+
+void detenerDosificacionRiego() {
+  dosificandoRiego = false;
+  finDosificacionRiego = 0;
+  controlarBombaNormal(false);
+  Serial.println("Dosificacion de riego detenida.");
+}
+
+void iniciarDosificacionRiego(unsigned long duracionMs) {
+  if (duracionMs == 0 || duracionMs > DOSIS_MAX_MS) {
+    Serial.println("Dosificacion ignorada: duracion fuera de rango");
+    return;
+  }
+
+  dosificandoRiego = true;
+  finDosificacionRiego = millis() + duracionMs;
+  controlarBombaNormal(true);
+  Serial.println("Dosificando riego por " + String(duracionMs) + " ms");
+}
+
+void procesarComandoActuador(const String &mensaje) {
+  if (mensaje == "B_NORMAL_ON") {
+    dosificandoRiego = false;
+    controlarBombaNormal(true);
+  } else if (mensaje == "B_NORMAL_OFF") {
+    detenerDosificacionRiego();
+  }
+}
 
 void setup() {
   Serial.begin(115200);
   delay(500);
 
+  // El payload firmado supera el búfer MQTT predeterminado de 256 bytes.
+  client.setBufferSize(768);
+  client.setKeepAlive(60);
+
   pinMode(LED_WIFI, OUTPUT);
-  pinMode(LED_CONTROL, OUTPUT);
-  digitalWrite(LED_CONTROL, LOW);
+  controlarBombaNormal(false);
 
   cargarCredenciales();
   if (ssidDinamico.length() > 0) {
@@ -228,12 +299,27 @@ void setup() {
 
     Serial.println("MQTT recibido [" + String(topic) + "]: " + mensaje);
 
-    if (String(topic) == "cultivo/bomba/" + WiFi.macAddress()) {
+    String topicBomba = "cultivo/bomba/" + WiFi.macAddress();
+    String topicActuadores = "cultivo/actuadores/" + WiFi.macAddress();
+
+    if (String(topic) == topicBomba || String(topic) == topicActuadores) {
       // El backend de ML envía un JSON: {"bomba": "ON"}
-      if (mensaje.indexOf("\"ON\"") >= 0 || mensaje == "ON")
-        digitalWrite(LED_CONTROL, HIGH);
+      if (mensaje.indexOf("\"accion\":\"DOSIFICAR_RIEGO\"") >= 0) {
+        long duracionMs = extraerNumeroJson(mensaje, "duracion_ms");
+        if (duracionMs >= 0)
+          iniciarDosificacionRiego((unsigned long)duracionMs);
+        return;
+      }
+      if (mensaje == "B_NORMAL_ON" || mensaje == "B_NORMAL_OFF") {
+        procesarComandoActuador(mensaje);
+        return;
+      }
+      if (mensaje.indexOf("\"ON\"") >= 0 || mensaje == "ON") {
+        dosificandoRiego = false;
+        controlarBombaNormal(true);
+      }
       if (mensaje.indexOf("\"OFF\"") >= 0 || mensaje == "OFF")
-        digitalWrite(LED_CONTROL, LOW);
+        detenerDosificacionRiego();
     }
   });
 
@@ -289,7 +375,10 @@ void loop() {
       if (client.connect(clientId.c_str())) {
         Serial.println("✅ MQTT conectado con ID: " + clientId);
         String topicBomba = "cultivo/bomba/" + WiFi.macAddress();
+        String topicActuadores = "cultivo/actuadores/" + WiFi.macAddress();
         client.subscribe(topicBomba.c_str());
+        client.subscribe(topicActuadores.c_str());
+        medicionPendiente = true;
       } else {
         Serial.println("❌ Fallo MQTT (rc=" + String(client.state()) +
                        "). Redescubriendo broker...");
@@ -304,9 +393,10 @@ void loop() {
 
   // 3. SENSORES Y PUBLICACIÓN
   unsigned long tiempoActual = millis();
-  if (tiempoActual - tiempoAnterior >= intervalo) {
-    tiempoAnterior = tiempoActual;
+  if (client.connected() &&
+      (medicionPendiente || tiempoActual - tiempoAnterior >= intervalo)) {
 
+    // Datos de demostración. Este sketch no lee sensores físicos.
     // Alternar entre 6 escenarios para forzar todas las alertas que la IA puede
     // clasificar: 0: Normal, 1: Estrés Hídrico, 2: Exceso de Humedad, 3: Alerta
     // de Gas, 4: Alerta de pH, 5: Poca Luz
@@ -396,10 +486,19 @@ void loop() {
     payload = firmarPayloadMedicion(payload, timestampMs);
 
     if (client.publish("cultivo/sensores", payload.c_str())) {
+      tiempoAnterior = tiempoActual;
+      medicionPendiente = false;
       Serial.println("✅ " + payload);
     } else {
-      Serial.println("❌ Error al publicar");
+      medicionPendiente = true;
+      Serial.println("❌ Error al publicar. Bytes del payload: " +
+                     String(payload.length()));
+      delay(1000);
     }
+  }
+
+  if (dosificandoRiego && (long)(tiempoActual - finDosificacionRiego) >= 0) {
+    detenerDosificacionRiego();
   }
 
   // 4. LED estado WiFi

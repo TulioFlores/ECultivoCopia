@@ -1,8 +1,13 @@
 // simular-esp32.ts
 import crypto from 'node:crypto';
 import dotenv from 'dotenv';
+import fs from 'node:fs';
 
 dotenv.config();
+if (process.env.NODE_ENV !== 'production' && !fs.existsSync('/.dockerenv')) {
+    dotenv.config({ path: '.env.local', override: true });
+}
+
 // ⚠️ IMPORTANTE: Pon la MAC que tienes guardada en tu Base de Datos
 const mac_address = "24:0A:C4:00:01:10";
 

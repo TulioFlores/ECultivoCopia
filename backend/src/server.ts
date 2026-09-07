@@ -1,7 +1,7 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import dotenv from 'dotenv';
+import './config/env.js';
 import cookieParser from 'cookie-parser';
 import { validateRequestInput } from './middlewares/inputSecurity.middleware.js';
 import { csrfProtection, issueCsrfToken } from './middlewares/csrf.middleware.js';
@@ -26,7 +26,6 @@ import { createServer } from 'http';
 import { initSocket } from './socket.js';
 
 // Inicialización
-dotenv.config();
 const PORT = process.env.PORT || 3000;
 const app = express();
 const httpServer = createServer(app);

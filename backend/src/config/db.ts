@@ -1,9 +1,6 @@
 // src/config/db.ts
 import { Pool } from 'pg';
-import dotenv from 'dotenv';
-
-// Cargamos las variables del archivo .env
-dotenv.config();
+import './env.js';
 
 // Creamos el "Pool" de conexiones usando las variables de entorno
 const pool = new Pool({
@@ -11,7 +8,7 @@ const pool = new Pool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  port: 5432,
+  port: Number(process.env.DB_PORT || 5432),
   
   // Configuraciones extra recomendadas para producción
   max: 20, // Máximo de clientes (ventanillas) abiertas al mismo tiempo

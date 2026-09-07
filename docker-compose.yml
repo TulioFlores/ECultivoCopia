@@ -3,6 +3,7 @@ services:
     build: ./backend
     env_file:
       - backend/.env
+      - backend/.env.local
     container_name: backend_node
     command: npm run dev
     ports:
@@ -12,6 +13,7 @@ services:
       - /app/node_modules
     environment:
       - DB_HOST=timescaledb
+      - DB_PORT=5432
       - MQTT_HOST=mosquitto
       - ML_SERVICE_URL=http://ml_service:8000
     depends_on:
@@ -23,6 +25,7 @@ services:
     build: ./backend
     env_file:
       - backend/.env
+      - backend/.env.local
     container_name: esp32_simulator
     command: npm run sim:esp32
     restart: unless-stopped

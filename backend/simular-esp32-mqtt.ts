@@ -1,8 +1,12 @@
 import mqtt from 'mqtt';
 import dotenv from 'dotenv';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 
 dotenv.config();
+if (process.env.NODE_ENV !== 'production' && !fs.existsSync('/.dockerenv')) {
+  dotenv.config({ path: '.env.local', override: true });
+}
 
 type Escenario = {
   nombre: string;
@@ -219,9 +223,10 @@ const applyConfig = (message: string) => {
 
 client.on('connect', () => {
   const bombaTopic = `cultivo/bomba/${macAddress}`;
+  const actuadoresTopic = `cultivo/actuadores/${macAddress}`;
   const configTopic = `cultivo/config/${macAddress}`;
 
-  client.subscribe([bombaTopic, configTopic, 'cultivo/config/todos'], (err) => {
+  client.subscribe([bombaTopic, actuadoresTopic, configTopic, 'cultivo/config/todos'], (err) => {
     if (err) {
       console.error('Error suscribiendo topicos:', err.message);
       return;
@@ -232,6 +237,7 @@ client.on('connect', () => {
     console.log(`Broker: mqtt://${mqttHost}:${mqttPort}`);
     console.log(`Publica en: ${SENSOR_TOPIC}`);
     console.log(`Escucha config en: ${configTopic}`);
+    console.log(`Escucha actuadores en: ${actuadoresTopic}`);
     console.log(`Intervalo inicial: ${intervaloMs} ms`);
     publishStatus('conectado');
     publishMeasurement();
@@ -249,6 +255,29 @@ client.on('message', (topic, buffer) => {
 
   if (topic === `cultivo/bomba/${macAddress}`) {
     console.log(`Comando de bomba recibido: ${message}`);
+    return;
+  }
+
+  if (topic === `cultivo/actuadores/${macAddress}`) {
+    try {
+      const payload = JSON.parse(message);
+      if (payload.accion === 'DOSIFICAR_RIEGO') {
+        console.log(
+          `Dosificacion recibida: ${payload.mililitros} ml durante ${payload.duracion_ms} ms`
+        );
+        return;
+      }
+      if (payload.accion === 'DOSIFICAR_FERTILIZANTE') {
+        console.log(
+          `Fertilizacion recibida: canal ${payload.canal}, ${payload.dosis_ml} ml durante ${payload.duracion_ms} ms`
+        );
+        return;
+      }
+    } catch {
+      // Los comandos manuales llegan como texto plano.
+    }
+
+    console.log(`Comando de actuador recibido: ${message}`);
   }
 });
 

@@ -1,9 +1,7 @@
 import mqtt from 'mqtt';
-import dotenv from 'dotenv';
+import './env.js';
 import { procesarMediciones } from '../services/iot.service.js';
 import { verifyMeasurementIntegrity } from '../utils/measurementIntegrity.js';
-
-dotenv.config();
 
 const MQTT_HOST = process.env.MQTT_HOST || 'localhost';
 const mqttClient = mqtt.connect(`mqtt://${MQTT_HOST}:1883`);

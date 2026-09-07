@@ -35,3 +35,10 @@ class PrediccionOutput(BaseModel):
     score_anomalia: Optional[float] = None
     # Valores óptimos de la especie del dispositivo
     desviaciones_optimo: Optional[dict] = None
+    # Control nutricional basado en NPK y los valores óptimos de la especie
+    accion_fertilizacion: Optional[str] = None
+    nutriente_fertilizacion: Optional[str] = None
+    canal_fertilizacion: Optional[int] = None
+    dosis_fertilizacion_ml: Optional[float] = None
+    confianza_fertilizacion: Optional[float] = None
+    motivo_fertilizacion: Optional[str] = None

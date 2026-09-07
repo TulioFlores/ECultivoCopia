@@ -60,3 +60,13 @@ Comando ¿Qué hace?  ¿Cuándo usarlo?
 "docker-compose up -d --build" Reconstruye los contenedores. Obligatorio después de instalar una nueva librería (npm install).
 "docker-compose down -v"⚠️ NUCLEAR: Apaga todo y BORRA la base de datos. Si la BD se corrompió o quieres empezar de cero (development).
 "docker-compose build --no-cache api" Fuerza una reinstalación limpia desde cero.Si te sale error module not found o nodemon not found.
+
+## 💧 Dosificación de riego por ml
+
+La app web puede enviar una dosis específica en mililitros desde el panel de control de la planta. El backend convierte esos ml a tiempo de encendido usando la variable:
+
+```bash
+RIEGO_BOMBA_ML_POR_SEGUNDO=1
+```
+
+Para calibrarla, enciende la bomba durante 10 segundos, mide cuántos ml entregó y divide entre 10. Por ejemplo, si en 10 segundos entregó 85 ml, configura `RIEGO_BOMBA_ML_POR_SEGUNDO=8.5`. Después reinicia el backend para aplicar el nuevo valor.
