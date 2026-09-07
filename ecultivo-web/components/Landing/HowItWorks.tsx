@@ -57,24 +57,24 @@ const steps: Step[] = [
 
 export default function HowItWorks() {
     return (
-        <section className="py-24 bg-white overflow-hidden" id="como-funciona">
+        <section className="py-24 bg-[#f0f5f0] overflow-hidden" id="como-funciona">
             <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
                 {/* Encabezado */}
-                <div className="text-center max-w-3xl mx-auto mb-20">
-                    <h2 className="text-sm font-bold tracking-widest text-gray-500 uppercase mb-3">
-                        El Proceso
-                    </h2>
-                    <h3 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">
-                        Cómo funciona Smart ECultivo
-                    </h3>
-                    <p className="text-lg text-gray-600">
-                        Desde la lectura del subsuelo hasta la pantalla de tu celular. Hemos diseñado un ecosistema donde la tecnología trabaja para la naturaleza.
+                <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-24 items-end mb-24">
+                    <div>
+                        <p className="text-xs font-bold tracking-[0.28em] text-[#dd4444] uppercase mb-6">02 — El sistema</p>
+                        <h2 className="text-5xl md:text-7xl font-serif text-[#1a3a2a] tracking-tight leading-[.95]">
+                            Del suelo a tu pantalla.
+                        </h2>
+                    </div>
+                    <p className="text-lg md:text-xl text-[#556655] leading-relaxed max-w-lg pb-1">
+                        ECultivo convierte señales invisibles del cultivo en decisiones claras para cuidar mejor cada planta.
                     </p>
                 </div>
 
                 {/* Pasos en Zig-Zag */}
-                <div className="space-y-24">
+                <div className="relative space-y-20 before:absolute before:left-[1.25rem] before:top-8 before:bottom-8 before:w-px before:bg-[#c5ddc0] lg:before:left-1/2">
                     {steps.map((step, index) => {
                         const isEven = index % 2 === 1;
                         const Icon = step.icon;
@@ -82,17 +82,16 @@ export default function HowItWorks() {
                         return (
                             <div
                                 key={step.id}
-                                className={`flex flex-col gap-10 lg:gap-16 items-center ${isEven ? "lg:flex-row-reverse" : "lg:flex-row"
+                                className={`relative flex flex-col gap-8 lg:gap-16 items-center ${isEven ? "lg:flex-row-reverse" : "lg:flex-row"
                                     }`}
                             >
 
                                 {/* Lado de la Imagen */}
                                 <div className="w-full lg:w-1/2">
-                                    <div className="relative aspect-[4/3] rounded-3xl bg-gray-100 overflow-hidden shadow-lg border border-gray-200 group">
+                                    <div className={`relative aspect-[16/10] rounded-[2rem] overflow-hidden shadow-xl border-2 group lg:rotate-[-1deg] hover:rotate-0 transition-transform duration-500 ${index === 1 ? "bg-[#d9eeeb] border-[#2a8a7a]" : index === 2 ? "bg-[#f5dddd] border-[#dd4444]" : index === 3 ? "bg-[#fff1bd] border-[#e8b800]" : "bg-[#e8f0e5] border-[#3a7a4a]"}`}>
                                         {/* Número de paso flotante gigante */}
-                                        <div className="absolute -top-6 -left-6 text-[12rem] font-black text-gray-200/50 leading-none z-0 pointer-events-none select-none">
-                                            {step.id}
-                                        </div>
+                                        <div className={`absolute top-5 left-6 text-sm font-bold tracking-[0.25em] z-20 ${index === 1 ? "text-[#2a8a7a]" : index === 2 ? "text-[#dd4444]" : "text-[#e8b800]"}`}>0{step.id}</div>
+                                        <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#1a3a2a]/35 to-transparent pointer-events-none" />
 
                                         {/* Media Content */}
                                         <div className="absolute inset-0 z-10 group-hover:scale-105 transition-transform duration-700">
@@ -120,22 +119,22 @@ export default function HowItWorks() {
 
                                 {/* Lado del Texto */}
                                 <div className="w-full lg:w-1/2 flex flex-col justify-center">
-                                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gray-900 text-white mb-6 shadow-md">
+                                    <div className={`relative z-10 inline-flex items-center justify-center w-12 h-12 rounded-full border mb-6 shadow-md bg-[#f0f5f0] ${index === 1 ? "border-[#2a8a7a] text-[#2a8a7a]" : index === 2 ? "border-[#dd4444] text-[#dd4444]" : index === 3 ? "border-[#e8b800] text-[#e8b800]" : "border-[#3a7a4a] text-[#3a7a4a]"}`}>
                                         <Icon className="w-6 h-6" />
                                     </div>
 
-                                    <h4 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                                    <h4 className="text-3xl md:text-4xl font-serif text-[#1a3a2a] mb-4">
                                         {step.title}
                                     </h4>
 
-                                    <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                                    <p className="text-lg text-[#556655] mb-8 leading-relaxed">
                                         {step.description}
                                     </p>
 
                                     <ul className="space-y-3">
                                         {step.features.map((feature, i) => (
-                                            <li key={i} className="flex items-center text-gray-700 font-medium">
-                                                <svg className="w-5 h-5 text-gray-900 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <li key={i} className="flex items-center text-[#1a3a2a] font-medium">
+                                                <svg className={`w-5 h-5 mr-3 flex-shrink-0 ${index === 1 ? "text-[#2a8a7a]" : index === 2 ? "text-[#dd4444]" : index === 3 ? "text-[#e8b800]" : "text-[#3a7a4a]"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                                 </svg>
                                                 {feature}

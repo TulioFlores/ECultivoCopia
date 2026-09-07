@@ -48,15 +48,16 @@ const designs = [
 
 export default function ProductDesigns() {
     return (
-        <section className="py-24 bg-gray-50" id="diseños">
+        <section className="py-24 bg-[#1a3a2a]" id="diseños">
             <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
                 {/* Encabezado de la sección */}
                 <div className="mb-16 text-center md:text-left">
-                    <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">
+                    <p className="text-xs font-bold tracking-[0.28em] text-[#e8b800] uppercase mb-4">03 — Diseños</p>
+                    <h2 className="text-4xl md:text-6xl font-serif text-[#f0f5f0] tracking-tight mb-4">
                         Un diseño para cada espacio
                     </h2>
-                    <p className="text-lg text-gray-600 max-w-2xl">
+                    <p className="text-lg text-[#c5ddc0] max-w-2xl leading-relaxed">
                         Elige la edición de Smart ECultivo que mejor se integre en tu entorno. Cada módulo cuenta con autonomía energética completa y conectividad inteligente para cuidar de tus plantas sin esfuerzo.
                     </p>
                 </div>
@@ -81,7 +82,7 @@ export default function ProductDesigns() {
 
                             {/* Botón de Guardar (Corazón) Arriba a la derecha */}
                             <button
-                                className="absolute top-5 right-5 z-20 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm text-gray-900 transition-transform hover:scale-110"
+                                className="absolute top-5 right-5 z-20 w-10 h-10 bg-[#f0f5f0] rounded-full flex items-center justify-center shadow-sm text-[#1a3a2a] transition-transform hover:scale-110"
                                 aria-label="Guardar en favoritos"
                             >
                                 <Heart className="w-5 h-5" />

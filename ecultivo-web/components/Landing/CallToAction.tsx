@@ -4,18 +4,19 @@ import { Leaf, Building2, ArrowRight, Mail } from "lucide-react";
 
 export default function CallToAction() {
     return (
-        <section className="py-24 bg-white relative overflow-hidden" id="cta">
+        <section className="py-24 bg-[#f0f5f0] relative overflow-hidden" id="cta">
             {/* Fondo decorativo sutil */}
-            <div className="absolute inset-0 bg-gray-50/50" />
+            <div className="absolute inset-0 bg-[#f2f5ed]" />
             <div className="absolute -top-24 -right-24 w-96 h-96 bg-green-100/50 rounded-full blur-3xl pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
 
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
+                    <p className="text-xs font-bold tracking-[0.28em] text-[#dd4444] uppercase mb-4">04 — Siguiente paso</p>
+                    <h2 className="text-4xl md:text-6xl font-serif text-[#1a3a2a] tracking-tight mb-4">
                         El futuro de tu cultivo empieza hoy
                     </h2>
-                    <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                    <p className="text-lg text-[#557064] max-w-2xl mx-auto">
                         Elige la opción que mejor se adapte a tus necesidades y únete a la nueva era de la agricultura inteligente y sostenible.
                     </p>
                 </div>
@@ -52,7 +53,7 @@ export default function CallToAction() {
                     </div>
 
                     {/* Tarjeta 2: Solución Personalizada (B2B / Gran Escala) */}
-                    <div className="bg-white rounded-3xl p-8 md:p-12 text-gray-900 shadow-xl border border-gray-200 flex flex-col justify-between hover:border-green-500/30 transition-colors duration-300">
+                    <div className="bg-[#e0eadb] rounded-3xl p-8 md:p-12 text-[#123b29] shadow-xl border border-[#c9dac4] flex flex-col justify-between hover:border-[#5caf50] transition-colors duration-300">
                         <div>
                             <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-green-50 text-green-600 mb-6 border border-green-100">
                                 <Building2 className="w-7 h-7" />

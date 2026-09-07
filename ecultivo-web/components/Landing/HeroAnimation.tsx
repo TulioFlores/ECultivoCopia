@@ -15,7 +15,7 @@ export const HeroAnimation = () => {
       id="hero"
       ref={containerRef}
       className="relative w-full h-[600px] md:h-screen overflow-hidden"
-      style={{ background: "linear-gradient(to bottom, #c7cbce 0%, #cfd3d6 50%, #eeeff1 100%)" }}
+      style={{ background: "linear-gradient(135deg, #071f16 0%, #103d2b 52%, #1d6038 100%)" }}
     >
       {/* 
         Comentado por cambio a video:
@@ -36,7 +36,7 @@ export const HeroAnimation = () => {
 
 
       {/* Capa de oscurecimiento para legibilidad (Opcional, similar a la que tenía BackgroundSequence) */}
-      <div className="absolute inset-0 z-10 bg-black/40 pointer-events-none" />
+      <div className="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(5,25,18,.94)_0%,rgba(8,42,28,.76)_42%,rgba(8,42,28,.22)_100%)] pointer-events-none" />
 
       <CardsLayer currentStep={currentStep} />
     </div>
