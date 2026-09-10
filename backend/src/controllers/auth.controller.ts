@@ -82,7 +82,7 @@ const setSessionCookies = async (res: Response, user: any) => {
     res.cookie('dispositivoId', firstDeviceId, { ...cookieOptions, httpOnly: true });
   }
 
-  return firstDeviceId;
+  return { token, firstDeviceId };
 };
 
 const getGoogleRedirectUri = () => process.env.GOOGLE_REDIRECT_URI || `${getFrontendUrl()}/api/auth/google/callback`;
@@ -197,12 +197,13 @@ export const loginUsuario = async (req: Request, res: Response): Promise<void> =
       }
     }
 
-    const firstDeviceId = await setSessionCookies(res, user);
+    const { token, firstDeviceId } = await setSessionCookies(res, user);
 
-    // 6. Enviar respuesta al frontend
+    // 6. Enviar respuesta al frontend (token para clientes nativos sin cookies)
     res.status(200).json({
       success: true,
       mensaje: 'Inicio de sesión exitoso',
+      token,
       user: {
         id: user.id,
         nombre: user.nombre,

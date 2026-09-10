@@ -1,50 +1,95 @@
-# Welcome to your Expo app 👋
+# ECultivo · App Móvil (Expo / React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App Android/iOS de **ECultivo**, plataforma IoT para monitoreo agronómico. Replica las funciones de la aplicación web: autenticación (login + MFA con TOTP), monitoreo en tiempo real vía Socket.io, detalle de planta con sensores y control de riego, análisis con gráficas históricas, notificaciones, perfil (MFA, contraseña, intervalo del ESP32), vinculación del ESP32 por Bluetooth Low Energy (BLE) y chatbot agronómico "EBee".
 
-## Get started
+## Stack
 
-1. Install dependencies
+- **Expo SDK 54** + **expo-router** (file-based routing) + **React 19** / **React Native 0.81**
+- **NativeWind 4** (Tailwind CSS para RN)
+- **react-native-gifted-charts** (gráficas de sensores)
+- **Socket.io-client** (tiempo real: mediciones, estado y notificaciones)
+- **react-native-ble-plx** (BLE con ESP32), **expo-secure-store** (JWT), **expo-image-picker** (fotos), **react-native-qrcode-svg** (QR de MFA)
 
-   ```bash
-   npm install
-   ```
+## Requisitos
 
-2. Start the app
+- Node 20+ y npm
+- Para **BLE** (vincular planta / cambiar Wi-Fi) se necesita una **build de desarrollo** (no Expo Go):
 
-   ```bash
-   npx expo start
-   ```
+  ```bash
+  npx expo run:android
+  ```
 
-In the output, you'll find options to open the app in a
+  Todas las demás funciones funcionan en Expo Go. Si BLE no está disponible, la app lo detecta y muestra un aviso.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Configuración
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+La URL del backend se toma de la variable de entorno `EXPO_PUBLIC_API_URL`. Si no está definida, usa:
 
-## Get a fresh project
+- Emulador Android: `http://10.0.2.2:3000`
+- Otros entornos: `http://localhost:3000`
 
-When you're ready, run:
+Crea un archivo `.env` en la raíz si el backend no está en `localhost`:
 
-```bash
-npm run reset-project
+```
+EXPO_PUBLIC_API_URL=http://192.168.1.50:3000
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Puesta en marcha
 
-## Learn more
+```bash
+npm install
+npx expo start        # o npx expo run:android para build de desarrollo
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Verificación de calidad:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx tsc --noEmit       # tipado
+npm run lint           # ESLint
+npx expo export --platform android
+```
 
-## Join the community
+## Backend
 
-Join our community of developers creating universal apps.
+La app consume la API REST de `backend/` y registra cambios aditivos ya aplicados:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `POST /api/auth/login` devuelve `token` (JWT) en el cuerpo; si el usuario tiene MFA activo responde `mfaRequired: true`.
+- El middleware de auth acepta tanto cookies como el header `Authorization: Bearer <token>` (`extractToken`).
+- El middleware de CSRF no valida peticiones con header `Authorization` (método móvil).
+
+La sesión móvil persiste el JWT en **SecureStore** (el cookie store nativo de Android en React Native solo es en memoria) y envía `Authorization: Bearer` + `X-CSRF-Token`. El socket NO usa JWT (mismo comportamiento que la web): cada cliente entra a su sala con `join-device`.
+
+## Estructura
+
+```
+app/
+  _layout.tsx                 AuthProvider + NotificationsProvider (SplashScreen)
+  index.tsx                   Gate de autenticación
+  login.tsx / signup.tsx      Login (con paso MFA) y registro
+  forgot-password.tsx         reset-password.tsx
+  privacy.tsx / terms.tsx
+  (tabs)/                     Inicio (Mis Plantas), Notificaciones, Perfil
+  planta/[dispositivoId]/     Detalle de planta y Analítica
+  agregar-planta.tsx          Onboarding de 5 pasos con BLE
+components/
+  brand/                      Logo y abeja (SVG → RN)
+  ui/                         Button, Input, PasswordField, Alert, Modal, Spinner, EmptyState, Screen
+  planta/                     PlantCard, SensorsGrid, IrrigationPanel, StatusBanner, ChangeWifiModal
+  charts/                     SensorChartCard (gifted-charts)
+  chatbot/                    ChatbotLauncher (EBee flotante → POST /api/ai/chat)
+  notifications/  profile/
+lib/
+  api.ts                      Cliente REST (Bearer + CSRF)
+  auth.tsx / auth-token.ts    Contexto de sesión + persistencia SecureStore
+  socket.ts                   Cliente Socket.io
+  sensores.ts                 Catálogo de 13 sensores
+  ble.ts                      BLE con UUIDs del ESP32 de ECultivo
+  notifications.tsx           Proveedor de notificaciones en tiempo real
+```
+
+## Vinculación BLE del ESP32
+
+1. Escanea dispositivos cuyo nombre empiece con `ECultivo`.
+2. Conecta y lee `MAC` y la lista de redes Wi-Fi (características BLE del servicio `4fafc201-...`).
+3. Escribe SSID/contraseña en la característica de configuración.
+4. Registra la planta en el backend (`POST /api/dispositivos` con `FormData: alias, especie_nombre, nombre_cientifico, mac_address, photo?`); el ESP32 se reconectará a Wi-Fi y publicará en MQTT (`cultivo/config/<MAC>`).

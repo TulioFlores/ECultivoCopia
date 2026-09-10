@@ -1,0 +1,155 @@
+import React, { useState } from "react";
+import { View, Text, TextInput, Pressable } from "react-native";
+import { Feather } from "@expo/vector-icons";
+import Alert from "@/components/ui/Alert";
+import * as api from "@/lib/api";
+
+interface IrrigationPanelProps {
+  dispositivoId: string;
+}
+
+const BOMBAS = [
+  { key: "B1", label: "Bomba 1" },
+  { key: "B2", label: "Bomba 2" },
+  { key: "B3", label: "Bomba 3" },
+  { key: "B4", label: "Bomba 4" },
+];
+
+export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps) {
+  const [loadingAccion, setLoadingAccion] = useState<string | null>(null);
+  const [mililitros, setMililitros] = useState("");
+  const [dosificando, setDosificando] = useState(false);
+  const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  const send = async (accion: string) => {
+    setMessage(null);
+    setLoadingAccion(accion);
+    try {
+      const res = await api.controlarDispositivo(dispositivoId, accion);
+      setMessage({ type: "success", text: res.mensaje ?? "Comando enviado" });
+    } catch (e) {
+      setMessage({ type: "error", text: e instanceof Error ? e.message : "No se pudo enviar el comando" });
+    } finally {
+      setLoadingAccion(null);
+    }
+  };
+
+  const dosificar = async () => {
+    const ml = Number(mililitros);
+    if (!ml || ml < 1 || ml > 500) {
+      setMessage({ type: "error", text: "Ingresa un valor entre 1 y 500 ml" });
+      return;
+    }
+    setMessage(null);
+    setDosificando(true);
+    try {
+      const res = await api.controlarDispositivo(dispositivoId, "DOSIFICAR_RIEGO", ml);
+      setMessage({ type: "success", text: res.mensaje ?? `Dosificando ${ml} ml` });
+    } catch (e) {
+      setMessage({ type: "error", text: e instanceof Error ? e.message : "No se pudo dosificar" });
+    } finally {
+      setDosificando(false);
+    }
+  };
+
+  return (
+    <View className="bg-white rounded-3xl border border-outline-subtle p-5">
+      <View className="flex-row items-center gap-2 mb-4">
+        <Feather name="droplet" size={20} color="#228B22" />
+        <Text className="text-lg font-bold text-content-main">Panel de Control de Bombas</Text>
+      </View>
+
+      {message ? (
+        <View className="mb-4">
+          <Alert variant={message.type} message={message.text} />
+        </View>
+      ) : null}
+
+      {/* Bomba principal de riego */}
+      <Text className="text-sm font-semibold text-content-main mb-2">Bomba de riego</Text>
+      <View className="flex-row gap-2 mb-4">
+        <ToggleButton
+          label="ON"
+          active
+          loading={loadingAccion === "B_NORMAL_ON"}
+          onPress={() => send("B_NORMAL_ON")}
+        />
+        <ToggleButton
+          label="OFF"
+          active={false}
+          loading={loadingAccion === "B_NORMAL_OFF"}
+          onPress={() => send("B_NORMAL_OFF")}
+        />
+      </View>
+
+      {/* Bombas peristálticas */}
+      <Text className="text-sm font-semibold text-content-main mb-2">Bombas de nutrientes</Text>
+      <View className="gap-2.5">
+        {BOMBAS.map((b) => (
+          <View key={b.key} className="flex-row items-center justify-between">
+            <Text className="text-content-main text-sm font-medium">{b.label}</Text>
+            <View className="flex-row gap-2">
+              <ToggleButton label="ON" active loading={loadingAccion === `${b.key}_ON`} onPress={() => send(`${b.key}_ON`)} small />
+              <ToggleButton label="OFF" active={false} loading={loadingAccion === `${b.key}_OFF`} onPress={() => send(`${b.key}_OFF`)} small />
+            </View>
+          </View>
+        ))}
+      </View>
+
+      {/* Dosificador */}
+      <View className="mt-5 bg-bg-main rounded-2xl p-4">
+        <Text className="text-sm font-semibold text-content-main mb-2">Dosificar riego</Text>
+        <Text className="text-xs text-content-muted mb-3">
+          Cantidad en mililitros que inyectará la bomba de riego (1 a 500 ml).
+        </Text>
+        <View className="flex-row gap-2">
+          <TextInput
+            value={mililitros}
+            onChangeText={(t) => setMililitros(t.replace(/[^0-9]/g, "").slice(0, 3))}
+            placeholder="ml"
+            placeholderTextColor="#9CA3AF"
+            keyboardType="number-pad"
+            className="flex-1 bg-white border border-outline-strong rounded-lg px-4 py-3 text-content-main"
+          />
+          <Pressable
+            onPress={dosificar}
+            disabled={dosificando}
+            className="bg-brand-main rounded-lg px-5 py-3 items-center justify-center active:opacity-80 disabled:opacity-50"
+          >
+            <Text className="text-white font-semibold">
+              {dosificando ? "Enviando..." : "Dosificar"}
+            </Text>
+          </Pressable>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+function ToggleButton({
+  label,
+  active,
+  loading,
+  onPress,
+  small,
+}: {
+  label: string;
+  active: boolean;
+  loading?: boolean;
+  onPress: () => void;
+  small?: boolean;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={loading}
+      className={`rounded-lg px-4 py-2 active:opacity-80 disabled:opacity-50 ${small ? "px-3 py-1.5" : ""} ${
+        active ? "bg-success-subtle" : "bg-error-subtle"
+      }`}
+    >
+      <Text className={`font-bold ${small ? "text-xs" : "text-sm"} ${active ? "text-success-main" : "text-error-main"}`}>
+        {loading ? "..." : label}
+      </Text>
+    </Pressable>
+  );
+}

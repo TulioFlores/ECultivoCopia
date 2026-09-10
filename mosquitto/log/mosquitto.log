@@ -3922,3 +3922,18 @@
 1788468925: New connection from 172.18.0.1:59992 on port 1883.
 1788468925: New client connected from 172.18.0.1:59992 as ESP32_ECultivo_A0:B7:65:DD:F4:48 (p4, c1, k60).
 1788469884: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1789021218: mosquitto version 2.1.2 starting
+1789021218: Config loaded from /mosquitto/config/mosquitto.conf.
+1789021218: Bridge support available.
+1789021218: Persistence support available.
+1789021218: TLS support available.
+1789021218: TLS-PSK support available.
+1789021218: Websockets support available.
+1789021218: Opening ipv4 listen socket on port 1883.
+1789021218: mosquitto version 2.1.2 running
+1789021219: New connection from 172.18.0.3:43802 on port 1883.
+1789021219: New client connected from 172.18.0.3:43802 as SIM_ESP32_ECultivo_240AC4000110_1789021180183 (p4, c1, k60).
+1789021221: New connection from 172.18.0.4:40638 on port 1883.
+1789021221: New client connected from 172.18.0.4:40638 as mqttjs_40be591e (p4, c1, k60).
+1789021224: New connection from 172.18.0.5:58405 on port 1883.
+1789021224: New client connected from 172.18.0.5:58405 as auto-7AB56E00-AC4E-8178-6EE2-683B6F841E81 (p4, c1, k60).

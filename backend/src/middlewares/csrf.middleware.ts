@@ -88,6 +88,14 @@ export const csrfProtection = (req: Request, res: Response, next: NextFunction):
     return;
   }
 
+  // Los clientes nativos (app movil) autentican con Bearer, no con cookies:
+  // no hay riesgo CSRF porque el token se envia explicitamente en el header.
+  const authHeader = req.get('authorization');
+  if (authHeader?.startsWith('Bearer ')) {
+    next();
+    return;
+  }
+
   const cookieToken = req.cookies?.[CSRF_COOKIE_NAME];
   const headerToken = req.get(CSRF_HEADER_NAME);
 

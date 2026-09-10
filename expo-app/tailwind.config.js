@@ -1,48 +1,71 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}"],
+  content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}", "./lib/**/*.{js,jsx,ts,tsx}"],
   presets: [require("nativewind/preset")],
   theme: {
     extend: {
       colors: {
-        // Tu marca "PlantEar" basada en las capturas
+        // Tema basado en ecultivo-web (globals.css tema claro)
+        bg: {
+          main: "#F9FAFB",
+        },
+        surface: {
+          DEFAULT: "#FFFFFF",
+          hover: "#F3F4F6",
+        },
+        outline: {
+          subtle: "#F3F4F6",
+          strong: "#E5E7EB",
+        },
+        content: {
+          main: "#111827",
+          muted: "#4B5563",
+        },
         brand: {
-          DEFAULT: '#10B981', // El verde del logo y botón "Add Plant"
-          dark: '#059669',    // Un tono más oscuro para :hover
-          light: '#D1FAE5',   // El verde menta muy suave del fondo en Profile
-          muted: '#6EE7B7',   // Para iconos secundarios o bordes suaves
+          main: "#228B22",
+          hover: "#1B6F1B",
+          subtle: "#F1FAF1",
+          strong: "#145314",
         },
-        // Colores semánticos para las tarjetas de las plantas
-        status: {
-          healthy: {
-            bg: '#DCFCE7',   // Fondo pastilla "Healthy"
-            text: '#166534'  // Texto pastilla "Healthy"
-          },
-          attention: {
-            bg: '#FEF3C7',   // Fondo pastilla "Needs Attention"
-            text: '#B45309'  // Texto pastilla "Needs Attention"
-          },
-          critical: {
-            bg: '#FEE2E2',   // Fondo pastilla "Critical"
-            text: '#991B1B'  // Texto pastilla "Critical"
-          }
+        error: {
+          main: "#D32F2F",
+          hover: "#B71C1C",
+          subtle: "#FFEBEE",
         },
-        // Grises neutros para textos y bordes
+        success: {
+          main: "#44A944",
+          subtle: "#E3F5E3",
+        },
+        warning: {
+          main: "#F59E0B",
+          subtle: "#FEF3C7",
+        },
+        info: {
+          main: "#3B82F6",
+          subtle: "#EFF6FF",
+        },
+        bee: {
+          DEFAULT: "#FBBF10",
+          dark: "#854D0E",
+          light: "#FEF9C3",
+        },
         neutral: {
-          50: '#F9FAFB',     // Fondo de las tarjetas (casi blanco)
-          100: '#F3F4F6',    // Fondo general grisaceo
-          200: '#E5E7EB',    // Bordes de los inputs
-          500: '#6B7280',    // Texto secundario (nombres científicos)
-          800: '#1F2937',    // Texto principal (títulos)
-        }
+          50: "#F9FAFB",
+          100: "#F3F4F6",
+          200: "#E5E7EB",
+          300: "#D1D5DB",
+          400: "#9CA3AF",
+          500: "#6B7280",
+          600: "#4B5563",
+          700: "#374151",
+          800: "#1F2937",
+          900: "#111827",
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'], // La tipografía se ve limpia como Inter
+        sans: ["System"],
       },
-      boxShadow: {
-        'card': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)', // Sombra suave de las cards
-      }
     },
   },
   plugins: [],
-}
+};
