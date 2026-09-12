@@ -27,9 +27,9 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: "#228B22",
-        tabBarInactiveTintColor: "#9CA3AF",
-        tabBarStyle: { borderTopColor: "#F3F4F6" },
+        // La navegación visible de la app vive en AppHeader.
+        // Ocultamos la barra inferior para evitar tener dos navbars.
+        tabBarStyle: { display: "none" },
       }}
     >
       <Tabs.Screen

@@ -1,15 +1,23 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, X, Minus, User, Bot, Loader2, MessageSquare } from 'lucide-react';
+import { Send, X, Minus, User, Bot, Loader2, MessageSquare, ImagePlus, Trash2 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { csrfFetch } from '@/lib/csrf';
+
+interface ImageAttachment {
+  data: string;   // base64 sin prefijo
+  type: string;   // image/jpeg, image/png, etc.
+  name: string;
+  preview: string; // data URL para mostrar en UI
+}
 
 interface Message {
   id: string;
   role: 'user' | 'assistant';
   content: string;
   timestamp: Date;
+  images?: ImageAttachment[];
 }
 
 const renderSafeFormattedText = (content: string) => {
@@ -32,10 +40,23 @@ const renderSafeFormattedText = (content: string) => {
   });
 };
 
+const fileToBase64 = (file: File): Promise<{ data: string; type: string; preview: string }> =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result as string;
+      const base64 = result.split(',')[1];
+      resolve({ data: base64, type: file.type, preview: result });
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+
 export const Chatbot = () => {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -58,17 +79,12 @@ export const Chatbot = () => {
     };
   }, []);
   
-  // Limitar visibilidad a rutas específicas
   const allowedPaths = ['/', '/home', '/planta', '/analytics'];
   const isAllowed = allowedPaths.some(path => 
     pathname === path || pathname.startsWith(path + '/')
   );
 
-
-
   const isLanding = pathname === '/';
-
-
 
   const [viewState, setViewState] = useState<'closed' | 'minimized' | 'open'>(
     isLanding ? 'minimized' : 'closed'
@@ -87,6 +103,7 @@ export const Chatbot = () => {
 
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [pendingImages, setPendingImages] = useState<ImageAttachment[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const landingSuggestionsList = [
@@ -107,24 +124,48 @@ export const Chatbot = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-
-  // EL RETURN CONDICIONAL DEBE IR AQUÍ, DESPUÉS DE TODOS LOS HOOKS
   if (!mounted || !isAllowed) return null;
 
+  const handleImageSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const remaining = 5 - pendingImages.length;
+    const toProcess = Array.from(files).slice(0, remaining);
+
+    const processed = await Promise.all(toProcess.map(fileToBase64));
+    setPendingImages(prev => [
+      ...prev,
+      ...processed.map((p, i) => ({
+        ...p,
+        name: toProcess[i].name,
+      }))
+    ]);
+
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const removePendingImage = (index: number) => {
+    setPendingImages(prev => prev.filter((_, i) => i !== index));
+  };
 
   const handleSend = async (textOverride?: string) => {
     const textToSend = typeof textOverride === 'string' ? textOverride : input;
-    if (!textToSend.trim() || isLoading) return;
+    if ((!textToSend.trim() && pendingImages.length === 0) || isLoading) return;
+
+    const imagesToSend = pendingImages.map(({ preview, ...rest }) => rest);
 
     const userMessage: Message = {
       id: Date.now().toString(),
       role: 'user',
-      content: textToSend,
+      content: textToSend || (imagesToSend.length > 0 ? 'Analiza esta imagen.' : ''),
       timestamp: new Date(),
+      images: pendingImages.length > 0 ? [...pendingImages] : undefined,
     };
 
     setMessages(prev => [...prev, userMessage]);
     if (typeof textOverride !== 'string') setInput('');
+    setPendingImages([]);
     setIsLoading(true);
 
     try {
@@ -135,14 +176,14 @@ export const Chatbot = () => {
         },
         credentials: 'include',
         body: JSON.stringify({
-          message: textToSend,
+          message: textToSend || undefined,
+          images: imagesToSend.length > 0 ? imagesToSend : undefined,
           context: {
             pathname: pathname,
           },
           history: messages.map(m => ({ role: m.role, content: m.content }))
         }),
       });
-
 
       const data = await response.json();
 
@@ -168,7 +209,6 @@ export const Chatbot = () => {
       };
       setMessages(prev => [...prev, errorMessage]);
     } finally {
-
       setIsLoading(false);
     }
   };
@@ -180,16 +220,12 @@ export const Chatbot = () => {
       {viewState === 'open' && (
         <div className="w-[calc(100vw-2rem)] sm:w-[400px] h-[75vh] sm:h-[550px] max-h-[550px] bg-white/95 backdrop-blur-sm rounded-[1.5rem] shadow-[0_10px_40px_rgba(0,0,0,0.08)] flex flex-col overflow-hidden border border-zinc-100 animate-in fade-in slide-in-from-bottom-4 duration-300 pointer-events-auto">
 
-          {/* Header del Widget */}
+          {/* Header */}
           <div className="p-4 flex items-center justify-between border-b border-zinc-50 bg-white/50">
             <div className="flex items-center gap-3">
               <div className="relative">
                 <div className="w-10 h-10 bg-zinc-50 rounded-full flex items-center justify-center overflow-hidden border border-zinc-100 p-1">
-                  <img
-                    src="/abeja.svg"
-                    alt="Assistant"
-                    className="w-8 h-8 object-contain"
-                  />
+                  <img src="/abeja.svg" alt="Assistant" className="w-8 h-8 object-contain" />
                 </div>
                 <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-white rounded-full"></div>
               </div>
@@ -225,17 +261,26 @@ export const Chatbot = () => {
               >
                 {m.role === 'assistant' && (
                   <div className="w-7 h-7 rounded-full bg-white flex-shrink-0 flex items-center justify-center border border-zinc-100 p-0.5 shadow-sm">
-                    <img
-                      src="/abeja.svg"
-                      alt="AI"
-                      className="w-5 h-5 object-contain"
-                    />
+                    <img src="/abeja.svg" alt="AI" className="w-5 h-5 object-contain" />
                   </div>
                 )}
                 <div className={`p-3.5 rounded-[1.2rem] text-[14px] leading-relaxed shadow-sm max-w-[85%] ${m.role === 'user'
                     ? 'bg-[#fef9c3] text-[#854d0e] rounded-tr-none border border-[#fef08a]'
                     : 'bg-white text-zinc-600 border border-zinc-100 rounded-tl-none'
                   }`}>
+                  {/* Imágenes en el mensaje */}
+                  {m.images && m.images.length > 0 && (
+                    <div className="flex flex-wrap gap-2 mb-2">
+                      {m.images.map((img, i) => (
+                        <img
+                          key={i}
+                          src={img.preview}
+                          alt={img.name}
+                          className="w-20 h-20 object-cover rounded-lg border border-[#fef08a]"
+                        />
+                      ))}
+                    </div>
+                  )}
                   {m.role === 'user' ? (
                     m.content
                   ) : (
@@ -262,9 +307,26 @@ export const Chatbot = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input del Widget */}
-          <div className="p-5 pt-0 bg-white/50">
-            <div className="flex gap-2 mb-4 overflow-x-auto pb-1 no-scrollbar">
+          {/* Preview de imágenes pendientes */}
+          {pendingImages.length > 0 && (
+            <div className="px-5 pt-2 flex gap-2 overflow-x-auto no-scrollbar">
+              {pendingImages.map((img, i) => (
+                <div key={i} className="relative flex-shrink-0 group">
+                  <img src={img.preview} alt={img.name} className="w-16 h-16 object-cover rounded-lg border border-zinc-200" />
+                  <button
+                    onClick={() => removePendingImage(i)}
+                    className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow"
+                  >
+                    <Trash2 size={10} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Input */}
+          <div className="p-5 pt-3 bg-white/50">
+            <div className="flex gap-2 mb-3 overflow-x-auto pb-1 no-scrollbar">
               {isLanding ? (
                 <>
                   {currentLandingSuggestions.map(s => (
@@ -272,7 +334,6 @@ export const Chatbot = () => {
                       key={s.id}
                       onClick={() => {
                         handleSend(s.text);
-                        // Avanzamos el índice para descartar todas las preguntas hasta la que se hizo clic
                         const clickedIndex = landingSuggestionsList.findIndex(item => item.id === s.id);
                         if (clickedIndex >= landingSuggestionIndex && clickedIndex < landingSuggestionsList.length - 1) {
                           setLandingSuggestionIndex(clickedIndex + 1);
@@ -302,33 +363,48 @@ export const Chatbot = () => {
               )}
             </div>
 
-
-            <div className="relative flex items-center">
+            <div className="relative flex items-center gap-2">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleImageSelect}
+                className="hidden"
+              />
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isLoading || pendingImages.length >= 5}
+                className="p-3 text-zinc-400 hover:text-[#fbbf10] hover:bg-[#fef9c3] rounded-xl transition-colors disabled:opacity-30"
+                title="Adjuntar imagen (máx. 5)"
+              >
+                <ImagePlus size={18} />
+              </button>
               <input
                 type="text"
-                placeholder="Escribe un mensaje..."
+                placeholder={pendingImages.length > 0 ? "Describe qué ver en la imagen..." : "Escribe un mensaje..."}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-                className="w-full px-5 py-3.5 bg-white border border-zinc-100 rounded-2xl text-[14px] focus:outline-none focus:border-[#fbbf10] focus:ring-2 focus:ring-[#fbbf10]/10 transition-all placeholder:text-zinc-300 shadow-sm"
+                className="flex-1 px-5 py-3.5 bg-white border border-zinc-100 rounded-2xl text-[14px] focus:outline-none focus:border-[#fbbf10] focus:ring-2 focus:ring-[#fbbf10]/10 transition-all placeholder:text-zinc-300 shadow-sm"
               />
               <button
                 onClick={() => handleSend()}
-                disabled={!input.trim() || isLoading}
-                className="absolute right-2 p-2 bg-[#fbbf10] text-white rounded-xl hover:bg-[#f2ac09] active:scale-95 disabled:opacity-30 transition-all shadow-md"
+                disabled={(!input.trim() && pendingImages.length === 0) || isLoading}
+                className="p-3.5 bg-[#fbbf10] text-white rounded-xl hover:bg-[#f2ac09] active:scale-95 disabled:opacity-30 transition-all shadow-md"
               >
                 <Send size={16} fill="currentColor" />
               </button>
             </div>
 
             <p className="mt-3 text-[10px] text-center text-zinc-300">
-              Impulsado por <span className="text-[#fbbf10] font-bold">ECultivo AI</span>
+              Impulsado por <span className="text-[#fbbf10] font-bold">ECultivo AI</span> · Analiza imágenes de plantas 🌿
             </p>
           </div>
         </div>
       )}
 
-      {/* 2. ESTADO: MINIMIZADO (Barra inferior) */}
+      {/* 2. ESTADO: MINIMIZADO */}
       {viewState === 'minimized' && (
         <div
           onClick={() => setViewState('open')}

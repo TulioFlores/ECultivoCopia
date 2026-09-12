@@ -128,6 +128,7 @@ app.use(cors({
     allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token', 'X-ECultivo-Timestamp', 'X-ECultivo-Signature']
 }));
 app.use(express.json({
+    limit: '10mb',
     verify: (req, _res, buf) => {
         (req as Request & { rawBody?: Buffer }).rawBody = Buffer.from(buf);
     }

@@ -41,7 +41,6 @@ export default function Navbar({ forceLight = false, hideLandingLinks = false }:
   const headerBg = "bg-transparent";
 
   const textColor = isLightMode ? "text-gray-900" : "text-white";
-  const fontWeight = isLightMode ? "font-bold" : "font-normal";
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-5 md:px-10 ${isScrolled ? "bg-[#1a3a2a]/90 backdrop-blur-sm" : headerBg} py-2 md:py-2.5`}>
@@ -120,23 +119,25 @@ export default function Navbar({ forceLight = false, hideLandingLinks = false }:
       </div>
 
       {/* 3. MENÚ MÓVIL DESPLEGABLE */}
-      <div className={`md:hidden absolute top-[100%] left-4 right-4 border p-6 flex flex-col gap-2 transition-all duration-300 origin-top bg-[#123b29] border-white/20 text-white shadow-2xl ${isMenuOpen ? "opacity-100 scale-y-100" : "opacity-0 scale-y-50 pointer-events-none"}`}>
-        {!hideLandingLinks && (
-          <>
-            <Link href="/#nosotros" className={`${fontWeight} text-sm tracking-widest uppercase text-center py-4 border-b ${isLightMode ? "border-gray-100" : "border-white/10"}`} onClick={() => setIsMenuOpen(false)}>
-              Como funciona
-            </Link>
-            <Link href="/#servicios" className={`${fontWeight} text-sm tracking-widest uppercase text-center py-4 border-b ${isLightMode ? "border-gray-100" : "border-white/10"}`} onClick={() => setIsMenuOpen(false)}>
-              Servicios
-            </Link>
-          </>
-        )}
-        <Link href="/login" className={`${fontWeight} text-sm tracking-widest uppercase text-center py-4 border-b ${isLightMode ? "border-gray-100" : "border-white/10"}`} onClick={() => setIsMenuOpen(false)}>
-          Iniciar sesión
-        </Link>
-        <Link href="/signup" className="bg-[#e8b800] text-[#1a3a2a] font-extrabold text-sm tracking-widest uppercase text-center py-4 rounded-full mt-4" onClick={() => setIsMenuOpen(false)}>
-          Registrarse
-        </Link>
+      <div className={`md:hidden absolute top-[100%] left-0 right-0 border-b transition-all duration-300 ease-in-out overflow-hidden bg-[#0f2e1e]/98 backdrop-blur-md border-white/10 text-white shadow-2xl ${isMenuOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}>
+        <nav className="flex flex-col px-6 py-2">
+          {!hideLandingLinks && (
+            <>
+              <a href="/#como-funciona" className="text-sm tracking-widest uppercase py-4 border-b border-white/10 text-left hover:text-[#e8b800] transition-colors" onClick={() => setIsMenuOpen(false)}>
+                Cómo funciona
+              </a>
+              <a href="/#diseños" className="text-sm tracking-widest uppercase py-4 border-b border-white/10 text-left hover:text-[#e8b800] transition-colors" onClick={() => setIsMenuOpen(false)}>
+                Diseños
+              </a>
+            </>
+          )}
+          <a href="/login" className="text-sm tracking-widest uppercase py-4 border-b border-white/10 text-left hover:text-[#e8b800] transition-colors" onClick={() => setIsMenuOpen(false)}>
+            Iniciar sesión
+          </a>
+          <a href="/signup" className="bg-[#e8b800] text-[#1a3a2a] font-extrabold text-sm tracking-widest uppercase text-center py-4 rounded-full mt-3 mb-1 hover:bg-[#f4cf3f] transition-colors" onClick={() => setIsMenuOpen(false)}>
+            Registrarse
+          </a>
+        </nav>
       </div>
 
     </header>

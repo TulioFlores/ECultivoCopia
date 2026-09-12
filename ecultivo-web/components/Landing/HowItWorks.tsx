@@ -74,7 +74,7 @@ export default function HowItWorks() {
                 </div>
 
                 {/* Pasos en Zig-Zag */}
-                <div className="relative space-y-20 before:absolute before:left-[1.25rem] before:top-8 before:bottom-8 before:w-px before:bg-[#c5ddc0] lg:before:left-1/2">
+                <div className="relative space-y-20 before:absolute before:hidden lg:before:block before:left-1/2 before:top-8 before:bottom-8 before:w-px before:bg-[#c5ddc0]">
                     {steps.map((step, index) => {
                         const isEven = index % 2 === 1;
                         const Icon = step.icon;

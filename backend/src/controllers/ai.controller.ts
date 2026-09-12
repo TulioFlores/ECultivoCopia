@@ -1,17 +1,41 @@
 import { Request, Response } from 'express';
 import db from '../config/db.js';
 
+const MAX_IMAGES = 5;
+const MAX_IMAGE_SIZE_MB = 4;
+const MAX_IMAGE_SIZE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;
+
 export const chatWithAI = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { message, history, context } = req.body;
-    const user = (req as any).user; // Obtenido del authMiddleware
+    const { message, history, context, images } = req.body;
+    const user = (req as any).user;
 
-    if (!message) {
-      res.status(400).json({ success: false, mensaje: 'El mensaje es requerido' });
+    if (!message && (!images || images.length === 0)) {
+      res.status(400).json({ success: false, mensaje: 'El mensaje o al menos una imagen es requerido' });
       return;
     }
 
-    // Seleccionar API Key dependiendo de si el usuario está autenticado
+    // Validar imágenes
+    if (images && images.length > 0) {
+      if (images.length > MAX_IMAGES) {
+        res.status(400).json({ success: false, mensaje: `Máximo ${MAX_IMAGES} imágenes por mensaje` });
+        return;
+      }
+      for (const img of images) {
+        if (!img.data || !img.type) {
+          res.status(400).json({ success: false, mensaje: 'Formato de imagen inválido' });
+          return;
+        }
+        // Validar tamaño del base64 (aproximado: longitud * 0.75)
+        const sizeBytes = Math.ceil(img.data.length * 0.75);
+        if (sizeBytes > MAX_IMAGE_SIZE_BYTES) {
+          res.status(400).json({ success: false, mensaje: `Cada imagen debe pesar máximo ${MAX_IMAGE_SIZE_MB}MB` });
+          return;
+        }
+      }
+    }
+
+    // Seleccionar API Key
     const apiKey = user?.id 
       ? process.env.GROQ_API_KEY 
       : (process.env.GROQ_API_KEY_LANDING || process.env.GROQ_API_KEY);
@@ -21,7 +45,7 @@ export const chatWithAI = async (req: Request, res: Response): Promise<void> => 
       return;
     }
 
-    // 1. Obtener contexto de la base de datos si el usuario está logueado
+    // 1. Obtener contexto de la BD si el usuario está logueado
     let plantContext = "";
     if (user?.id) {
       const query = `
@@ -43,20 +67,31 @@ export const chatWithAI = async (req: Request, res: Response): Promise<void> => 
       }
     }
 
-    // 2. Construir información de contexto de navegación
+    // 2. Contexto de navegación
     let navigationContext = "";
     if (context?.pathname) {
       navigationContext = `\n[ESTADO]: El usuario navega en: ${context.pathname}.`;
     }
 
+    const hasImages = images && images.length > 0;
+
     const modeRules = plantContext 
       ? `1. MODO USUARIO LOGUEADO: ¡El usuario ya tiene el Kit Pro activo! Tu tarea es ser su Agrónomo 24/7. Analiza sus datos y da el diagnóstico.
 2. AUTOMATIZACIÓN (IMPORTANTE): ECultivo riega y fertiliza de forma 100% AUTOMÁTICA con sus 5 bombas. NUNCA le pidas al usuario que riegue o fertilice manualmente; recuérdale que ECultivo ya se está encargando de eso por él.
-3. PROHIBIDO VENDER: NUNCA intentes venderle el Kit Pro o pedirle que lo compre, porque ya lo tiene.` 
+3. PROHIBIDO VENDER: NUNCA intentes venderle el Kit Pro o pedirle que lo compre, porque ya lo tiene.`
       : `1. MODO VENTAS LANDING: El usuario aún no compra nada. Eres un cerrador experto. Resuelve su duda en 1 a 3 oraciones máximo y empújalo a la acción.
 2. DIRECCIÓN AL CTA: Siempre termina tu mensaje invitando a la compra o registro. Ej: "...Nuestro Kit Pro hace esto por ti. ¿Listo para automatizar tus cultivos? ¡Adquiere tu kit arriba!"`;
 
-    // 3. Configuración del System Prompt Maestro
+    const imageRules = hasImages
+      ? `\n[ANÁLISIS DE IMÁGENES]: El usuario ha enviado ${images.length} imagen(es). Analiza cuidadosamente:
+- Identifica la especie de planta si es posible.
+- Detecta síntomas visuales: manchas, decoloración, sequedad, plagas, exceso/deficiencia de nutrientes.
+- Compara con los datos sensores si están disponibles.
+- Diagnostica posibles causas y recomienda acciones concretas.
+- Si la imagen no es de una planta o cultivo, indica que solo puedes analizar imágenes agrícolas.`
+      : '';
+
+    // 3. System Prompt
     const systemPrompt = `Eres EBee, el asistente experto agrónomo de ECultivo. 
 Tu propósito es ayudar a los usuarios con agricultura de precisión.
 ${navigationContext}
@@ -71,7 +106,7 @@ ${plantContext}
   * Sincronización Total en Segundos: Conexión rápida por Bluetooth y Wi-Fi para la app.
   * Kit Pro con 13 Variables Críticas: Monitoreo preciso de NPK (Nitrógeno, Fósforo, Potasio), pH, humedad y clima en tiempo real. ($4,220.08 MXN. Plan IA: $299/mes).
 - EL CEREBRO DIGITAL (IA Y AUTOMATIZACIÓN):
-  * Predicción de Parámetros: El sistema IA analiza patrones para predecir niveles de NPK, pH, humedad y clima antes de que afecten el cultivo.
+  * Predicción de Parámetros: El sistema IA analiza patrones para predecir niveles de NPK, pH, humedad y clima antes de que afecten al cultivo.
   * Automatización Proactiva: 5 bombas automatizadas (1 de riego, 4 de fertilizantes) que optimizan recursos autónomamente.
   * EBee IA (¡Ese eres tú!): Tu Agrónomo 24/7 que analiza datos reales para resolver dudas.
 
@@ -82,13 +117,34 @@ Califica la necesidad -> Responde directo -> Dirige al cierre (CTA).
 [REGLAS CRÍTICAS]:
 0. BARRERA DE TEMA (ESTRICTO): Eres EXCLUSIVAMENTE un asistente de ECultivo y agricultura. SI EL USUARIO PREGUNTA CUALQUIER COSA FUERA DEL TEMA (ej. programación, recetas, chistes, etc.), NIÉGATE amablemente a responder y regresa el tema a ECultivo. Ej: "Soy un asistente experto en agricultura y ECultivo, no puedo ayudarte con eso. ¿Tienes alguna duda sobre tus plantas o sobre nuestros sensores?"
 ${modeRules}
+${imageRules}
 4. SÉ ULTRA CONCISO: Usa viñetas solo si es necesario. Máximo 2 párrafos cortos en cualquier situación.`;
+
+    // 4. Construir mensajes con soporte multimodal
+    const userContent: any[] = [];
+
+    if (hasImages) {
+      for (const img of images) {
+        userContent.push({
+          type: "image_url",
+          image_url: { url: `data:${img.type};base64,${img.data}` }
+        });
+      }
+    }
+
+    if (message) {
+      userContent.push({ type: "text", text: message });
+    } else if (hasImages) {
+      userContent.push({ type: "text", text: "Analiza esta imagen." });
+    }
 
     const messages = [
       { role: "system", content: systemPrompt },
       ...(history || []).map((m: any) => ({ role: m.role, content: m.content })),
-      { role: "user", content: message }
+      { role: "user", content: userContent.length === 1 && userContent[0].type === "text" ? userContent[0].text : userContent }
     ];
+
+    console.log('Groq Request:', { model: "qwen/qwen3.6-27b", messageCount: messages.length, hasImages });
 
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
@@ -98,7 +154,7 @@ ${modeRules}
       },
       body: JSON.stringify({
         messages: messages,
-        model: "openai/gpt-oss-20b",
+        model: "qwen/qwen3.6-27b",
         temperature: 0.7,
         max_tokens: 2048
       })
@@ -107,6 +163,7 @@ ${modeRules}
     const data = await response.json();
 
     if (!response.ok) {
+      console.error('Groq API Error:', response.status, JSON.stringify(data));
       if (response.status === 429) {
         res.status(429).json({ 
           success: false,
@@ -117,7 +174,12 @@ ${modeRules}
       throw new Error(data.error?.message || 'Error en la API de Groq');
     }
 
-    const aiResponse = data.choices[0].message.content;
+    let aiResponse = data.choices[0].message.content;
+
+    // Qwen 3.6 envía bloque <think>...</think> antes de la respuesta real. Limpiarlo.
+    aiResponse = aiResponse.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+    // Fallback: si el<think> viene sin cierre (truncado), quitar desde donde empieza
+    aiResponse = aiResponse.replace(/<think>[\s\S]*$/g, '').trim();
 
     res.status(200).json({
       success: true,
