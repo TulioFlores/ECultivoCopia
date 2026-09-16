@@ -13,6 +13,26 @@ import { useNotifications } from "@/lib/notifications";
 import type { PlantData, StatusUpdateSocket, MedicionSocket } from "@/lib/types";
 import { useRouter } from "expo-router";
 
+// Modo demostración para capturas/publicidad. No modifica backend ni base de datos.
+// Cambiar a false al terminar la sesión de fotos para volver a datos reales.
+const DEMO_MODE = true;
+const DEMO_PLANT: PlantData = {
+  id: "demo-invernadero-principal",
+  alias: "Mi tomate",
+  mac_address: "24:0A:C4:00:01:10",
+  image_url: "https://res.cloudinary.com/dgve05w75/image/upload/v1787198563/ecultivo/plantas/migyhobit4dgwovpjm7z.jpg",
+  ultima_conexion: new Date().toISOString(),
+  estado_activo: true,
+  fecha_vinculacion: "2026-08-15T12:00:00.000Z",
+  especie_id: 1,
+  nombre_cientifico: "Solanum lycopersicum",
+  nombre_comun: "Tomate",
+  ultima_prediccion: "normal",
+  confianza: 0.96,
+  horas_para_estres: 48,
+  cluster_id: 1,
+};
+
 export default function HomeScreen() {
   const router = useRouter();
   const { joinDevices } = useNotifications();
@@ -28,6 +48,13 @@ export default function HomeScreen() {
   }, [plants]);
 
   const load = useCallback(async () => {
+    if (DEMO_MODE) {
+      setPlants([DEMO_PLANT]);
+      setError(null);
+      setLoading(false);
+      joinDevices([DEMO_PLANT]);
+      return;
+    }
     try {
       const res = await api.listarDispositivos();
       const datos = res.datos ?? [];
@@ -106,7 +133,12 @@ export default function HomeScreen() {
               {loading ? "Cargando..." : `Monitoreando ${plants.length} ${plants.length === 1 ? "planta" : "plantas"}`}
             </Text>
           </View>
-          <Button title="+ Agregar Planta" onPress={() => router.push("/agregar-planta")} className="w-auto px-4 py-2" />
+          <Button
+            title="+ Planta"
+            onPress={() => router.push("/agregar-planta")}
+            className="px-3 py-2.5"
+            style={{ width: 116, flexShrink: 0 }}
+          />
         </View>
 
         {loading ? (

@@ -4008,3 +4008,22 @@
 1789191299: Client auto-B0C3B797-7042-7307-C39A-C40A1D33D580 [172.18.0.4:43323] disconnected: connection closed by client.
 1789191299: mosquitto version 2.1.2 terminating
 1789191299: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1789277754: mosquitto version 2.1.2 starting
+1789277754: Config loaded from /mosquitto/config/mosquitto.conf.
+1789277754: Bridge support available.
+1789277754: Persistence support available.
+1789277754: TLS support available.
+1789277754: TLS-PSK support available.
+1789277754: Websockets support available.
+1789277754: Opening ipv4 listen socket on port 1883.
+1789277754: mosquitto version 2.1.2 running
+1789277759: New connection from 172.18.0.6:55670 on port 1883.
+1789277759: New client connected from 172.18.0.6:55670 as SIM_ESP32_ECultivo_240AC4000110_1789277758826 (p4, c1, k60).
+1789277764: New connection from 172.18.0.5:33466 on port 1883.
+1789277764: New client connected from 172.18.0.5:33466 as mqttjs_7db799dc (p4, c1, k60).
+1789277766: New connection from 172.18.0.4:50611 on port 1883.
+1789277766: New client connected from 172.18.0.4:50611 as auto-E8ABDECC-C146-416B-5CC7-4E3F73F63431 (p4, c1, k60).
+1789278634: Client SIM_ESP32_ECultivo_240AC4000110_1789277758826 [172.18.0.6:55670] disconnected.
+1789278640: New connection from 172.18.0.6:52616 on port 1883.
+1789278640: New client connected from 172.18.0.6:52616 as SIM_ESP32_ECultivo_240AC4000110_1789278639833 (p4, c1, k60).
+1789279554: Saving in-memory database to /mosquitto/data//mosquitto.db.

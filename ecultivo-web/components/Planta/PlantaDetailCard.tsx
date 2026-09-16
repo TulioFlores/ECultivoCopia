@@ -285,7 +285,7 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
             <div className="min-w-0">
               <p className="text-xs text-content-muted font-medium">Dispositivo</p>
               <p className="text-sm text-content-main font-semibold truncate">
-                {plantData.mac_address.substring(0, 5)}:XX:XX:XX:{plantData.mac_address.substring(14)}
+                {plantData.mac_address.split(':').slice(0, 2).join(':')}:XX:XX:...
               </p>
             </div>
           </div>
@@ -299,7 +299,11 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
             <div className="min-w-0">
               <p className="text-xs text-content-muted font-medium">Registrado</p>
               <p className="text-sm text-content-main font-semibold truncate">
-                {plantData.fecha_vinculacion}
+                {plantData.fecha_vinculacion
+                  ? new Date(plantData.fecha_vinculacion).toLocaleDateString('en-US', {
+                    month: 'short', day: 'numeric', year: 'numeric'
+                  })
+                  : '—'}
               </p>
             </div>
           </div>

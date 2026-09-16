@@ -39,7 +39,7 @@ export default function PlantCard({ plant, onDelete, showActions = true }: Plant
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      mediaTypes: "images",
       allowsEditing: true,
       aspect: [4, 3],
       quality: 0.7,
@@ -98,10 +98,10 @@ export default function PlantCard({ plant, onDelete, showActions = true }: Plant
 
       {/* Alias + conexión */}
       <View className="flex-row items-center justify-between mt-3">
-        <Text className="text-lg font-bold text-content-main">{plant.alias}</Text>
+        <Text className="text-xl font-bold text-content-main">{plant.alias}</Text>
         <View className="flex-row items-center gap-1.5 rounded-full bg-bg-main border border-outline-subtle px-2.5 py-1">
           <View className={`w-2 h-2 rounded-full ${online ? "bg-green-500" : "bg-neutral-300"}`} />
-          <Text className="text-[10px] font-bold uppercase text-content-muted">
+          <Text className="text-xs font-bold uppercase text-content-muted">
             {online ? "En Línea" : "Desconectado"}
           </Text>
         </View>
@@ -110,7 +110,7 @@ export default function PlantCard({ plant, onDelete, showActions = true }: Plant
       {/* Especie */}
       <View className="flex-row items-center gap-1.5 mt-1">
         <Feather name="feather" size={14} color="#228B22" />
-        <Text className="text-content-muted text-sm italic">
+        <Text className="text-content-muted text-base italic">
           {plant.nombre_comun || plant.nombre_cientifico}
         </Text>
       </View>
@@ -119,11 +119,11 @@ export default function PlantCard({ plant, onDelete, showActions = true }: Plant
       <View className="flex-row gap-3 mt-3">
         <View className="flex-1 flex-row items-center gap-2 bg-blue-50 rounded-lg px-3 py-2">
           <Feather name="wifi" size={16} color="#3B82F6" />
-          <Text className="text-content-muted text-xs font-medium">{enmascararMac(plant.mac_address)}</Text>
+          <Text className="text-sm text-content-muted font-medium">{enmascararMac(plant.mac_address)}</Text>
         </View>
         <View className="flex-1 flex-row items-center gap-2 bg-purple-50 rounded-lg px-3 py-2">
           <Feather name="calendar" size={16} color="#9333EA" />
-          <Text className="text-content-muted text-xs font-medium">{formatoFechaEs(plant.fecha_vinculacion)}</Text>
+          <Text className="text-sm text-content-muted font-medium">{formatoFechaEs(plant.fecha_vinculacion)}</Text>
         </View>
       </View>
 
@@ -142,11 +142,11 @@ export default function PlantCard({ plant, onDelete, showActions = true }: Plant
             onPress={() => router.push(`/planta/${plant.id}`)}
             className="flex-row items-center gap-1"
           >
-            <Text className="text-success-main font-semibold">Ver Detalles</Text>
-            <Feather name="chevron-right" size={18} color="#44A944" />
+            <Text className="text-base text-success-main font-semibold">Ver Detalles</Text>
+            <Feather name="chevron-right" size={20} color="#44A944" />
           </Pressable>
           <Pressable onPress={() => setDeleteOpen(true)} className="p-2">
-            <Feather name="trash-2" size={18} color="#D32F2F" />
+            <Feather name="trash-2" size={20} color="#D32F2F" />
           </Pressable>
         </View>
       ) : null}

@@ -1,6 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
+import dynamic from "next/dynamic";
+const ProductModelDialog = dynamic(() => import("./ProductModelDialog"), { ssr: false });
 import { ArrowRight, Sun, Wifi, Droplets, Heart } from "lucide-react";
 
 // Datos de prueba: Diferentes colores/acabados del módulo Smart ECultivo
@@ -11,6 +14,8 @@ const designs = [
         badge: "Más Vendido",
         description: "Un diseño clásico y acogedor en forma de cabaña. Se integra de manera hogareña y elegante en tu jardín o huerto familiar.",
         image: "/productsimages/casa_916.png",
+        model: "/3Dmodels/casita_web.glb",
+        framing: { scale: 1, x: "1.5%", y: "-2%" },
         price: "$4,220.08",
         specs: [
             { icon: Sun, value: "Energía", label: "Autónoma" },
@@ -24,6 +29,8 @@ const designs = [
         badge: "Nuevo",
         description: "Su divertida silueta de seta se camufla a la perfección entre la tierra y tus plantas, dándole un toque mágico y orgánico a tu cultivo.",
         image: "/productsimages/hongo_916.png",
+        model: "/3Dmodels/hongo_web.glb",
+        framing: { scale: 1.22, x: "0%", y: "-3%" },
         price: "$4,220.08",
         specs: [
             { icon: Sun, value: "Energía", label: "Autónoma" },
@@ -37,6 +44,8 @@ const designs = [
         badge: "Edición Limitada",
         description: "Un cuerpo amigable y vibrante en forma de rana, aportando vida y personalidad a tu huerto mientras monitorea todo silenciosamente.",
         image: "/productsimages/rana_916.png",
+        model: "/3Dmodels/rana_web.glb",
+        framing: { scale: 1.18, x: "1%", y: "-5%" },
         price: "$4,420.99",
         specs: [
             { icon: Sun, value: "Energía", label: "Autónoma" },
@@ -47,6 +56,7 @@ const designs = [
 ];
 
 export default function ProductDesigns() {
+    const [selectedDesign, setSelectedDesign] = useState<(typeof designs)[number] | null>(null);
     return (
         <section className="py-24 bg-[#1a3a2a]" id="diseños">
             <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -69,13 +79,21 @@ export default function ProductDesigns() {
                             key={design.id}
                             className="relative w-full aspect-[9/16] rounded-[2.5rem] overflow-hidden group shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] ring-1 ring-black/5"
                         >
-                            {/* Imagen de fondo ocupando el 100% */}
+                            {/* Compensa el margen exportado de cada modelo sin deformarlo.
+                                El hover vive en otra capa para conservar este encuadre. */}
+                            <div className="absolute inset-0 z-0 transition-transform duration-700 motion-safe:group-hover:scale-105">
                             <Image
                                 src={design.image}
                                 alt={design.name}
                                 fill
-                                className="object-cover absolute inset-0 z-0 transition-transform duration-700 group-hover:scale-105"
+                                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                                className="object-cover"
+                                style={{
+                                    transform: `translate(${design.framing.x}, ${design.framing.y}) scale(${design.framing.scale})`,
+                                    transformOrigin: "50% 55%",
+                                }}
                             />
+                            </div>
 
                             {/* Gradiente oscuro inferior para dar legibilidad al texto (como en la imagen) */}
                             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none z-10 transition-opacity duration-300" />
@@ -129,6 +147,8 @@ export default function ProductDesigns() {
                                         Añadir al carrito
                                     </button>
                                     <button
+                                        onClick={() => setSelectedDesign(design)}
+                                        aria-haspopup="dialog"
                                         className="flex-1 border border-white/60 text-white font-semibold py-3.5 px-4 rounded-full hover:bg-white/10 transition-colors text-sm text-center"
                                     >
                                         Detalles
@@ -140,6 +160,7 @@ export default function ProductDesigns() {
                 </div>
 
             </div>
+            {selectedDesign && <ProductModelDialog key={selectedDesign.id} name={selectedDesign.name} model={selectedDesign.model} image={selectedDesign.image} onClose={() => setSelectedDesign(null)} />}
         </section>
     );
 }

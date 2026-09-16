@@ -6,7 +6,7 @@ export function formatoFechaEs(input?: string | null): string {
   if (!input) return "—";
   const d = new Date(input);
   if (isNaN(d.getTime())) return "—";
-  return d.toLocaleDateString("es-MX", {
+  return d.toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -41,7 +41,7 @@ export function formatoTiempoEs(input?: string | null): string {
 export function enmascararMac(mac: string): string {
   const parts = (mac || "").split(":");
   if (parts.length < 3) return mac;
-  return `${parts[0]}:${parts[1]}:${parts[2]}:XX:XX:XX`;
+  return `${parts[0]}:${parts[1]}:XX:XX:...`;
 }
 
 export function esDispositivoEnLinea(ultimaConexion?: string | null): boolean {

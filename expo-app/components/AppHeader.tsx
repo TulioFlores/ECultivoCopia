@@ -1,5 +1,5 @@
 import React from "react";
-import { Pressable, Text, View } from "react-native";
+import { Platform, Pressable, StatusBar, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import Logo from "@/components/brand/Logo";
@@ -17,7 +17,10 @@ export default function AppHeader() {
   };
 
   return (
-    <View className="flex-row items-center justify-between bg-white px-5 py-3 border-b border-outline-subtle">
+    <View
+      className="flex-row items-center justify-between bg-white px-5 pb-3 border-b border-outline-subtle"
+      style={{ paddingTop: (Platform.OS === "android" ? StatusBar.currentHeight ?? 0 : 0) + 12 }}
+    >
       <Pressable onPress={() => router.replace("/(tabs)")} className="flex-row items-center gap-2">
         <Logo width={34} height={36} />
         <Text className="text-xl font-bold text-content-main">ECultivo</Text>

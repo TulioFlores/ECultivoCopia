@@ -46,12 +46,12 @@ export default function StatusBanner({
             size={16}
             color={saludable ? "#44A944" : "#D32F2F"}
           />
-          <Text className={`text-sm font-bold ${saludable ? "text-success-main" : "text-error-main"}`}>
+          <Text className={`text-base font-bold ${saludable ? "text-success-main" : "text-error-main"}`}>
             {saludable ? "Saludable" : etiqueta}
           </Text>
         </View>
         {confidence != null ? (
-          <Text className="text-xs font-bold text-content-main">{confidence}%</Text>
+          <Text className="text-sm font-bold text-content-main">{confidence}%</Text>
         ) : null}
       </View>
 
@@ -66,7 +66,7 @@ export default function StatusBanner({
       {horas != null ? (
         <View className="flex-row items-center gap-2">
           <Feather name="clock" size={14} color="#4B5563" />
-          <Text className="text-content-muted text-xs">
+          <Text className="text-content-muted text-sm">
             {critico
               ? "En condiciones críticas"
               : `Estrés estimado en ${horas.toFixed(1)}h`}
@@ -77,7 +77,7 @@ export default function StatusBanner({
       {/* Cluster */}
       {cluster && clusterId != null && clusterId >= 0 ? (
         <View className="flex-row items-center gap-2">
-          <Text className="text-content-muted text-xs">
+          <Text className="text-content-muted text-sm">
             {cluster.emoji} {cluster.label}
           </Text>
         </View>

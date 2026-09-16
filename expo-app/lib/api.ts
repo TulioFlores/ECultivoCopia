@@ -403,12 +403,13 @@ export async function buscarEspecies(
 export async function chatAI(
   message: string,
   history: Array<{ role: string; content: string }>,
-  pathname = "/home"
+  pathname = "/home",
+  images: Array<{ type: string; data: string }> = []
 ): Promise<{ response: string }> {
   const headers = await authHeaders("POST");
   return request("/ai/chat", {
     method: "POST",
     headers,
-    body: JSON.stringify({ message, context: { pathname }, history }),
+    body: JSON.stringify({ message, context: { pathname }, history, images }),
   });
 }

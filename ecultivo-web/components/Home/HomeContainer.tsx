@@ -5,34 +5,25 @@ import Navbar from "@/components/Navbar";
 import AddPlantModal from "@/components/Home/AddPlantModal";
 import { HomeHeader } from "./HomeHeader";
 import { PlantGrid, Plant } from "./PlantGrid";
-import { getCookie } from "@/lib/cookies";
+const DEMO_PLANT: Plant = {
+  dispositivoId: "demo-invernadero-principal",
+  plantData: {
+    alias: "Mi tomate",
+    mac_address: "24:0A:C4:00:01:10",
+    image_url: "https://res.cloudinary.com/dgve05w75/image/upload/v1787198563/ecultivo/plantas/migyhobit4dgwovpjm7z.jpg",
+    ultima_conexion: new Date().toISOString(),
+    fecha_vinculacion: "2026-08-15T12:00:00.000Z",
+    nombre_comun: "Tomate",
+    ultima_prediccion: "normal",
+    confianza: 0.96,
+    horas_para_estres: 48,
+    cluster_id: 1,
+  },
+};
 
 export const HomeContainer = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [plants, setPlants] = useState<Plant[]>([]);
-
-  const fetchUserPlants = async () => {
-    try {
-      const response = await fetch(`/api/dispositivos`);
-      const json = await response.json();
-
-      if (response.ok && json.datos) {
-        // /api/dispositivos ya trae alias, especie, imagen, estado y ultima_conexion,
-        // así que las cards NO necesitan pedir el detalle planta por planta.
-        const formattedPlants = json.datos.map((d: any) => ({
-          dispositivoId: d.id,
-          plantData: d
-        }));
-        setPlants(formattedPlants);
-      }
-    } catch (error) {
-      console.error("Error cargando plantas en HomeContainer:", error);
-    }
-  };
-
-  useEffect(() => {
-    fetchUserPlants();
-  }, []);
+  const [plants] = useState<Plant[]>([DEMO_PLANT]);
 
 
   return (
@@ -50,7 +41,7 @@ export const HomeContainer = () => {
         <AddPlantModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          onSuccess={fetchUserPlants}
+          onSuccess={() => undefined}
         />
       </main>
     </div>

@@ -14,6 +14,24 @@ import ChatbotLauncher from "@/components/chatbot/ChatbotLauncher";
 import * as api from "@/lib/api";
 import type { PlantData } from "@/lib/types";
 
+const DEMO_DEVICE_ID = "demo-invernadero-principal";
+const DEMO_PLANT: PlantData = {
+  id: DEMO_DEVICE_ID,
+  alias: "Mi tomate",
+  mac_address: "24:0A:C4:00:01:10",
+  image_url: "https://res.cloudinary.com/dgve05w75/image/upload/v1787198563/ecultivo/plantas/migyhobit4dgwovpjm7z.jpg",
+  ultima_conexion: new Date().toISOString(),
+  estado_activo: true,
+  fecha_vinculacion: "2026-08-15T12:00:00.000Z",
+  especie_id: 1,
+  nombre_cientifico: "Solanum lycopersicum",
+  nombre_comun: "Tomate",
+  ultima_prediccion: "normal",
+  confianza: 0.96,
+  horas_para_estres: 48,
+  cluster_id: 1,
+};
+
 export default function PlantaDetailScreen() {
   const { dispositivoId } = useLocalSearchParams<{ dispositivoId: string }>();
   const router = useRouter();
@@ -24,6 +42,11 @@ export default function PlantaDetailScreen() {
 
   useEffect(() => {
     if (!dispositivoId) return;
+    if (dispositivoId === DEMO_DEVICE_ID) {
+      setPlant(DEMO_PLANT);
+      setLoading(false);
+      return;
+    }
     api
       .obtenerDispositivo(dispositivoId as string)
       .then((res) => setPlant(res.datos))
@@ -33,19 +56,21 @@ export default function PlantaDetailScreen() {
 
   return (
     <Screen padded={false}>
-      <View className="flex-row items-center justify-between px-5 py-3 bg-white border-b border-outline-subtle">
+      <View className="px-5 py-3 bg-white border-b border-outline-subtle">
         <Pressable onPress={() => router.back()} className="flex-row items-center">
           <Feather name="arrow-left" size={22} color="#374151" />
           <Text className="text-gray-700 ml-2 font-medium">Volver</Text>
         </Pressable>
-        <Text className="text-xl font-bold text-content-main">Detalle de la planta</Text>
-        <Pressable
-          onPress={() => setChangeWifi(true)}
-          className="flex-row items-center gap-1 bg-blue-50 border border-blue-200 rounded-lg px-3 py-1.5"
-        >
-          <Feather name="wifi" size={14} color="#2563EB" />
-          <Text className="text-blue-600 font-semibold text-xs">Cambiar Red Wi-Fi</Text>
-        </Pressable>
+        <View className="flex-row items-center justify-between mt-4">
+          <Text className="text-xl font-bold text-content-main">Detalle de la planta</Text>
+          <Pressable
+            onPress={() => setChangeWifi(true)}
+            className="flex-row items-center gap-1 bg-blue-50 border border-blue-200 rounded-lg px-3 py-1.5"
+          >
+            <Feather name="wifi" size={14} color="#2563EB" />
+            <Text className="text-blue-600 font-semibold text-xs">Cambiar Wi-Fi</Text>
+          </Pressable>
+        </View>
       </View>
 
       {loading ? (

@@ -81,13 +81,12 @@ export default function AnalyticsScreen() {
 
   return (
     <Screen padded={false}>
-      <View className="flex-row items-center justify-between px-5 py-3 bg-white border-b border-outline-subtle">
+      <View className="px-5 py-3 bg-white border-b border-outline-subtle">
         <Pressable onPress={() => router.back()} className="flex-row items-center">
           <Feather name="arrow-left" size={22} color="#374151" />
           <Text className="text-gray-700 ml-2 font-medium">Volver</Text>
         </Pressable>
-        <Text className="text-xl font-bold text-content-main">Análisis de Sensores</Text>
-        <View className="w-16" />
+        <Text className="text-xl font-bold text-content-main mt-4">Análisis de Sensores</Text>
       </View>
 
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }}>

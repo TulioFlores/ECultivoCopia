@@ -11,12 +11,30 @@ interface PlantaContentProps {
   dispositivoId: string;
 }
 
+const DEMO_DEVICE_ID = "demo-invernadero-principal";
+const DEMO_PLANT = {
+  alias: "Mi tomate",
+  mac_address: "24:0A:C4:00:01:10",
+  image_url: "https://res.cloudinary.com/dgve05w75/image/upload/v1787198563/ecultivo/plantas/migyhobit4dgwovpjm7z.jpg",
+  ultima_conexion: new Date().toISOString(),
+  fecha_vinculacion: "2026-08-15T12:00:00.000Z",
+  nombre_comun: "Tomate",
+  ultima_prediccion: "normal",
+  confianza: 0.96,
+  horas_para_estres: 48,
+  cluster_id: 1,
+};
+
 export const PlantaContent = ({ dispositivoId }: PlantaContentProps) => {
   const [isWifiModalOpen, setIsWifiModalOpen] = useState(false);
   const [macAddress, setMacAddress] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchMac = async () => {
+      if (dispositivoId === DEMO_DEVICE_ID) {
+        setMacAddress(DEMO_PLANT.mac_address);
+        return;
+      }
       try {
         const response = await fetch(`/api/dispositivos/${dispositivoId}`);
         const json = await response.json();
@@ -46,6 +64,7 @@ export const PlantaContent = ({ dispositivoId }: PlantaContentProps) => {
         <div className="lg:col-span-1 flex flex-col gap-6 min-w-0">
           <PlantDetailCard
             dispositivoId={dispositivoId}
+            plantData={dispositivoId === DEMO_DEVICE_ID ? DEMO_PLANT : undefined}
           />
           <IrrigationPanel dispositivoId={dispositivoId} />
         </div>
@@ -64,4 +83,3 @@ export const PlantaContent = ({ dispositivoId }: PlantaContentProps) => {
     </>
   );
 };
-
