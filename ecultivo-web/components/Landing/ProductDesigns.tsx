@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 const ProductModelDialog = dynamic(() => import("./ProductModelDialog"), { ssr: false });
-import { ArrowRight, Sun, Wifi, Droplets, Heart } from "lucide-react";
+import { Sun, Wifi, Droplets } from "lucide-react";
 
 // Datos de prueba: Diferentes colores/acabados del módulo Smart ECultivo
 const designs = [
@@ -98,17 +99,9 @@ export default function ProductDesigns() {
                             {/* Gradiente oscuro inferior para dar legibilidad al texto (como en la imagen) */}
                             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none z-10 transition-opacity duration-300" />
 
-                            {/* Botón de Guardar (Corazón) Arriba a la derecha */}
-                            <button
-                                className="absolute top-5 right-5 z-20 w-10 h-10 bg-[#f0f5f0] rounded-full flex items-center justify-center shadow-sm text-[#1a3a2a] transition-transform hover:scale-110"
-                                aria-label="Guardar en favoritos"
-                            >
-                                <Heart className="w-5 h-5" />
-                            </button>
-
                             {/* Badge Arriba a la izquierda si existe */}
                             {design.badge && (
-                                <div className="absolute top-6 left-6 z-20 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-bold text-gray-900 shadow-sm">
+                                <div className="absolute top-6 left-6 z-20 bg-[#e8b800] border border-[#e8b800]/40 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide text-[#1a3a2a]">
                                     {design.badge}
                                 </div>
                             )}
@@ -117,7 +110,7 @@ export default function ProductDesigns() {
                             <div className="absolute bottom-0 left-0 right-0 p-6 z-20 flex flex-col justify-end">
 
                                 <h3 className="text-[26px] leading-tight font-semibold text-white mb-2">{design.name}</h3>
-                                <p className="text-sm text-gray-300 line-clamp-2 mb-4 font-light mr-4">
+                                <p className="text-sm text-gray-300 mb-4 font-light leading-relaxed mr-4">
                                     {design.description}
                                 </p>
 
@@ -141,15 +134,16 @@ export default function ProductDesigns() {
 
                                 {/* Botones (Add to Cart / Quick View) */}
                                 <div className="flex items-center gap-3">
-                                    <button
-                                        className="flex-[1.5] bg-white text-gray-900 font-semibold py-3.5 px-4 rounded-full hover:bg-gray-100 transition-colors text-sm text-center"
+                                    <Link
+                                        href="/comprar"
+                                        className="flex-[1.5] bg-white text-gray-900 font-semibold py-3.5 px-4 rounded-full hover:bg-gray-100 transition-colors text-sm text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                                     >
-                                        Añadir al carrito
-                                    </button>
+                                        Comprar
+                                    </Link>
                                     <button
                                         onClick={() => setSelectedDesign(design)}
                                         aria-haspopup="dialog"
-                                        className="flex-1 border border-white/60 text-white font-semibold py-3.5 px-4 rounded-full hover:bg-white/10 transition-colors text-sm text-center"
+                                        className="flex-1 border border-white/60 text-white font-semibold py-3.5 px-4 rounded-full hover:bg-white/10 transition-colors text-sm text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                                     >
                                         Detalles
                                     </button>

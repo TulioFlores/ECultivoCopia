@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, X, Minus, User, Bot, Loader2, MessageSquare, ImagePlus, Trash2 } from 'lucide-react';
+import { Send, Minus, User, Bot, Loader2, ImagePlus, Trash2 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { csrfFetch } from '@/lib/csrf';
 
@@ -242,13 +242,6 @@ export const Chatbot = () => {
               >
                 <Minus size={18} />
               </button>
-              <button
-                onClick={(e) => { e.stopPropagation(); setViewState('closed'); }}
-                className="p-1.5 text-zinc-400 hover:bg-red-50 hover:text-red-400 rounded-lg transition-colors"
-                title="Cerrar"
-              >
-                <X size={18} />
-              </button>
             </div>
           </div>
 
@@ -364,22 +357,26 @@ export const Chatbot = () => {
             </div>
 
             <div className="relative flex items-center gap-2">
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                multiple
-                onChange={handleImageSelect}
-                className="hidden"
-              />
-              <button
-                onClick={() => fileInputRef.current?.click()}
-                disabled={isLoading || pendingImages.length >= 5}
-                className="p-3 text-zinc-400 hover:text-[#fbbf10] hover:bg-[#fef9c3] rounded-xl transition-colors disabled:opacity-30"
-                title="Adjuntar imagen (máx. 5)"
-              >
-                <ImagePlus size={18} />
-              </button>
+              {!isLanding && (
+                <>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    onChange={handleImageSelect}
+                    className="hidden"
+                  />
+                  <button
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={isLoading || pendingImages.length >= 5}
+                    className="p-3 text-zinc-400 hover:text-[#fbbf10] hover:bg-[#fef9c3] rounded-xl transition-colors disabled:opacity-30"
+                    title="Adjuntar imagen (máx. 5)"
+                  >
+                    <ImagePlus size={18} />
+                  </button>
+                </>
+              )}
               <input
                 type="text"
                 placeholder={pendingImages.length > 0 ? "Describe qué ver en la imagen..." : "Escribe un mensaje..."}
@@ -397,9 +394,9 @@ export const Chatbot = () => {
               </button>
             </div>
 
-            <p className="mt-3 text-[10px] text-center text-zinc-300">
+            {!isLanding && <p className="mt-3 text-[10px] text-center text-zinc-300">
               Impulsado por <span className="text-[#fbbf10] font-bold">ECultivo AI</span> · Analiza imágenes de plantas 🌿
-            </p>
+            </p>}
           </div>
         </div>
       )}
@@ -411,27 +408,13 @@ export const Chatbot = () => {
           role="button"
           tabIndex={0}
           onKeyDown={(e) => e.key === 'Enter' && setViewState('open')}
-          className={`w-[calc(100vw-2rem)] sm:w-[300px] bg-white/95 backdrop-blur-sm border border-zinc-100 shadow-[0_4px_20px_rgba(0,0,0,0.06)] rounded-xl p-3 flex items-center justify-between hover:bg-zinc-50 transition-all duration-300 animate-in slide-in-from-bottom-2 pointer-events-auto group cursor-pointer ${
+          className={`relative w-14 h-14 rounded-full bg-[#fbbf10] shadow-[0_8px_25px_rgba(251,191,16,0.3)] flex items-center justify-center hover:bg-amber-500 hover:scale-105 transition-all duration-300 animate-bounce pointer-events-auto group cursor-pointer ${
             isScrolling ? 'opacity-30' : 'opacity-100'
           }`}
+          aria-label="Abrir chat"
         >
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-zinc-50 rounded-full flex items-center justify-center border border-zinc-100 p-1">
-              <img src="/abeja.svg" alt="Bee" className="w-6 h-6 object-contain" />
-            </div>
-            <span className="text-sm font-bold text-zinc-700">BeeHelper — ¿Necesitas ayuda?</span>
-          </div>
-          <div className="flex gap-1">
-            <div className="p-1 text-zinc-400 group-hover:text-[#fbbf10] transition-colors">
-              <MessageSquare size={16} fill="currentColor" />
-            </div>
-            <button
-              onClick={(e) => { e.stopPropagation(); setViewState('closed'); }}
-              className="p-1 text-zinc-300 hover:text-red-400 rounded transition-colors"
-            >
-              <X size={16} />
-            </button>
-          </div>
+          <img src="/abeja.svg" alt="Bee" className="w-8 h-8 object-contain group-hover:rotate-12 transition-transform" />
+          <div className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 rounded-full" aria-label="Nueva notificación" />
         </div>
       )}
 
@@ -439,7 +422,7 @@ export const Chatbot = () => {
       {viewState === 'closed' && (
         <button
           onClick={() => setViewState('open')}
-          className={`w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#fbbf10] text-white shadow-[0_8px_25px_rgba(251,191,16,0.3)] flex items-center justify-center transition-all duration-300 transform hover:scale-105 active:scale-95 animate-in fade-in zoom-in pointer-events-auto relative group ${
+          className={`w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#fbbf10] text-white shadow-[0_8px_25px_rgba(251,191,16,0.3)] flex items-center justify-center transition-all duration-300 transform hover:scale-105 active:scale-95 animate-bounce pointer-events-auto relative group ${
             isScrolling ? 'opacity-25 md:opacity-40' : 'opacity-100'
           }`}
         >

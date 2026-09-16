@@ -39,7 +39,7 @@ export function ChatbotLauncher() {
         {!isOpen && (
           <button
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-amber-400 text-white shadow-lg shadow-amber-400/30 flex items-center justify-center hover:bg-amber-500 hover:scale-105 active:scale-95 transition-all duration-200"
+            className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-amber-400 text-white shadow-lg shadow-amber-400/30 flex items-center justify-center hover:bg-amber-500 hover:scale-105 active:scale-95 transition-all duration-200 animate-bounce"
             aria-label="Abrir chat"
           >
             <img src="/abeja.svg" alt="Bee" className="w-7 h-7 object-contain" />

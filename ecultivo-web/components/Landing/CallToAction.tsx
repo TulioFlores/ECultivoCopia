@@ -1,6 +1,7 @@
 "use client";
 
 import { Leaf, Building2, ArrowRight, Mail } from "lucide-react";
+import Link from "next/link";
 
 export default function CallToAction() {
     return (
@@ -42,12 +43,12 @@ export default function CallToAction() {
                         </div>
 
                         <div className="relative z-10">
-                            <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-gray-900 hover:bg-gray-100 font-bold py-4 px-8 rounded-full transition-colors duration-200">
+                            <Link href="/comprar" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-gray-900 hover:bg-gray-100 font-bold py-4 px-8 rounded-full transition-colors duration-200">
                                 Adquirir Sistema
                                 <ArrowRight className="w-5 h-5" />
-                            </button>
+                            </Link>
                             <p className="text-sm text-gray-500 mt-4 font-medium">
-                                Envío gratuito a todo México.
+                                Próximamente disponible en México.
                             </p>
                         </div>
                     </div>

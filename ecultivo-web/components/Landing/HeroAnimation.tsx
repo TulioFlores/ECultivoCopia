@@ -14,11 +14,11 @@ export const HeroAnimation = () => {
     <div
       id="hero"
       ref={containerRef}
-      className="relative w-full flex flex-col md:block h-[600px] md:h-screen overflow-hidden"
+      className="relative w-full flex flex-col md:block min-h-dvh md:min-h-0 md:h-screen overflow-hidden"
       style={{ background: "#03251a" }}
     >
-      {/* MOBILE: Video solo top55% */}
-      <div className="relative w-full h-[55%] md:h-auto md:absolute md:inset-0">
+      {/* En móvil el video ocupa el 55% del viewport; el texto puede crecer si lo necesita. */}
+      <div className="relative w-full h-[55dvh] shrink-0 md:h-auto md:absolute md:inset-0">
         <video
           autoPlay
           loop

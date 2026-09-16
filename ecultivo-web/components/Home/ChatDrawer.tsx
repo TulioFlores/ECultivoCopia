@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Send, X, Loader2, ImagePlus, Trash2, MessageSquare } from 'lucide-react';
+import { Send, Minus, Loader2, ImagePlus, Trash2, MessageSquare } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { csrfFetch } from '@/lib/csrf';
 
@@ -211,7 +211,7 @@ export const ChatDrawer = ({ isOpen, onClose }: ChatDrawerProps) => {
             onClick={handleClose}
             className="p-2 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-600 rounded-lg transition-colors"
           >
-            <X size={20} />
+            <Minus size={20} />
           </button>
         </div>
 

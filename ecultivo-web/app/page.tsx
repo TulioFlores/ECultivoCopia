@@ -10,7 +10,7 @@ export default function Home() {
     return (
         <>
             <LandingNavbar />
-            <main className="min-h-screen bg-bg-main ">
+            <main className="bg-bg-main">
                 <HeroAnimation />
             </main>
             <HowItWorks />

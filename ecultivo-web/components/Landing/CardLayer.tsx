@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from 'react';
+import Link from 'next/link';
 import { stepsData } from '@/utils/data';
 
 interface CardsLayerProps {
@@ -17,7 +18,7 @@ export const CardsLayer = ({ currentStep }: CardsLayerProps) => {
       {ctaStep && (
         <div
           ref={containerRef}
-          className="md:hidden w-full h-[45%] flex flex-col items-center justify-center px-7 py-6 text-center"
+          className="md:hidden w-full min-h-[45dvh] flex-1 flex flex-col items-center justify-center px-7 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center"
           style={{ background: "#03251a" }}
         >
           <p className="text-[10px] font-sans font-bold tracking-[0.28em] text-[#e8b800] uppercase mb-2">
@@ -29,9 +30,9 @@ export const CardsLayer = ({ currentStep }: CardsLayerProps) => {
           <p className="text-[#c8d8c2] text-sm font-sans font-normal mb-5 max-w-sm leading-relaxed">
             {ctaStep.desc}
           </p>
-          <button className="w-full bg-[#e8b800] hover:bg-[#f4cf3f] text-[#1a3a2a] font-sans font-bold py-3.5 px-8 rounded-full transition-all duration-300 tracking-wider text-xs uppercase shadow-lg">
+          <Link href="/comprar" className="w-full bg-[#e8b800] hover:bg-[#f4cf3f] text-[#1a3a2a] font-sans font-bold py-3.5 px-8 rounded-full transition-all duration-300 tracking-wider text-xs uppercase shadow-lg">
             Adquirir Sistema
-          </button>
+          </Link>
         </div>
       )}
 
@@ -48,9 +49,9 @@ export const CardsLayer = ({ currentStep }: CardsLayerProps) => {
             <p className="text-[#e8f0e5] text-2xl font-sans font-normal mb-10 max-w-2xl drop-shadow-md leading-relaxed">
               {ctaStep.desc}
             </p>
-            <button className="bg-[#e8b800] border border-[#e8b800] hover:bg-[#f4cf3f] text-[#1a3a2a] font-sans font-bold py-4 px-10 rounded-full transition-all duration-300 tracking-wider text-sm uppercase shadow-lg">
+            <Link href="/comprar" className="bg-[#e8b800] border border-[#e8b800] hover:bg-[#f4cf3f] text-[#1a3a2a] font-sans font-bold py-4 px-10 rounded-full transition-all duration-300 tracking-wider text-sm uppercase shadow-lg">
               Adquirir Sistema
-            </button>
+            </Link>
           </div>
         )}
       </div>
