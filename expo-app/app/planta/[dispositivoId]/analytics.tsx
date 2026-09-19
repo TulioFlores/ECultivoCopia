@@ -11,6 +11,7 @@ import * as api from "@/lib/api";
 import { connectSocket } from "@/lib/socket";
 import type { SensoresGraficas, TimeRangeOption, MedicionSocket } from "@/lib/types";
 import { SENSORES, SENSOR_CODES } from "@/lib/sensores";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const RANGOS: { key: TimeRangeOption; label: string }[] = [
   { key: "realtime", label: "Real Time ⚡" },
@@ -80,6 +81,7 @@ export default function AnalyticsScreen() {
   }, [rango, dispositivoId]);
 
   return (
+    <SafeAreaView className="flex-1 bg-bg-main" edges={["top"]}>
     <Screen padded={false}>
       <View className="px-5 py-3 bg-white border-b border-outline-subtle">
         <Pressable onPress={() => router.back()} className="flex-row items-center">
@@ -91,7 +93,7 @@ export default function AnalyticsScreen() {
 
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }}>
         {/* Selector de rango */}
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-4">
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-4" contentContainerStyle={{ paddingRight: 12 }}>
           <View className="flex-row gap-2">
             {RANGOS.map((r) => (
               <Pressable
@@ -136,5 +138,6 @@ export default function AnalyticsScreen() {
       </ScrollView>
       <ChatbotLauncher />
     </Screen>
+    </SafeAreaView>
   );
 }

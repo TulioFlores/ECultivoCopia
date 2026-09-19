@@ -15,21 +15,21 @@ const forecastSchema = z.object({
   Object.values(v.daily).every(a => a.length === v.daily.time.length), 'Pronóstico incompleto');
 
 export type Forecast = z.infer<typeof forecastSchema>;
-export type WeatherResult = { pronostico: Forecast; actualizado_en: string; desactualizado: boolean };
-const TTL = 30 * 60_000;
+export type WeatherResult = { pronostico: Forecast; actualizado_en: string; dato_actualizado_en: string; desactualizado: boolean };
+const TTL = 5 * 60_000;
 const MAX_STALE = 6 * 60 * 60_000;
 
 // Caché acotada por coordenadas; coalescencia de solicitudes concurrentes y espera tras fallos.
 export function createWeatherService(fetcher: typeof fetch = fetch, now = Date.now) {
   const cache = new Map<string, { at: number; retryAt: number; result?: WeatherResult }>();
   const pending = new Map<string, Promise<WeatherResult>>();
-  return async (location: { latitud: number; longitud: number; zona_horaria: string }): Promise<WeatherResult> => {
+  return async (location: { latitud: number; longitud: number; zona_horaria: string }, forceRefresh = false): Promise<WeatherResult> => {
     const key = `${location.latitud},${location.longitud},${location.zona_horaria}`;
     const entry = cache.get(key);
-    if (entry?.result && now() - entry.at < TTL) return entry.result;
+    if (!forceRefresh && entry?.result && now() - entry.at < TTL) return entry.result;
     const stale = () => entry?.result && now() - entry.at < MAX_STALE
       ? { ...entry.result, desactualizado: true } : null;
-    if (entry && now() < entry.retryAt) {
+    if (!forceRefresh && entry && now() < entry.retryAt) {
       const previous = stale();
       if (previous) return previous;
       throw new Error('Proveedor meteorológico temporalmente no disponible');
@@ -50,7 +50,12 @@ export function createWeatherService(fetcher: typeof fetch = fetch, now = Date.n
         const response = await fetcher(url, { signal: AbortSignal.timeout(7000) });
         if (!response.ok) throw new Error('Proveedor meteorológico no disponible');
         const pronostico = forecastSchema.parse(await response.json());
-        const result = { pronostico, actualizado_en: new Date(now()).toISOString(), desactualizado: false };
+        const result = {
+          pronostico,
+          actualizado_en: new Date(now()).toISOString(),
+          dato_actualizado_en: new Date(pronostico.current.time * 1000).toISOString(),
+          desactualizado: false,
+        };
         if (cache.size >= 500) cache.delete(cache.keys().next().value!);
         cache.set(key, { at: now(), retryAt: 0, result });
         return result;
@@ -75,7 +80,8 @@ export function resumirClima(weather: WeatherResult, now = Date.now()) {
     temperatura: p.hourly.temperature_2m[i], probabilidad_lluvia: p.hourly.precipitation_probability[i],
     precipitacion: p.hourly.precipitation[i] }))
     .filter(h => Date.parse(h.tiempo) >= Math.floor(now / 3600000) * 3600000).slice(0, 24);
-  return { actualizado_en: weather.actualizado_en, desactualizado: weather.desactualizado,
+  return { actualizado_en: weather.actualizado_en, dato_actualizado_en: weather.dato_actualizado_en,
+    desactualizado: weather.desactualizado,
     zona_horaria: p.timezone, fuente: 'Open-Meteo',
     actual: { tiempo: new Date(p.current.time * 1000).toISOString(), temperatura: p.current.temperature_2m,
       humedad: p.current.relative_humidity_2m, viento: p.current.wind_speed_10m, precipitacion: p.current.precipitation },
@@ -94,7 +100,7 @@ export function avisosClima(clima: ReturnType<typeof resumirClima>, cultivo: {
   const temperaturas = clima.horas.flatMap(h => h.temperatura === null ? [] : [h.temperatura]);
   if (temperaturas.length < 24) avisos.push('El pronóstico horario está incompleto; no permite descartar episodios de frío o calor.');
   if (cultivo.temperatura_aire_optima != null && temperaturas.some(t => Math.abs(t - cultivo.temperatura_aire_optima!) >= 5)) {
-    avisos.push(`Para ${cultivo.especie ?? 'esta especie'}, la referencia de temperatura del aire guardada es ${cultivo.temperatura_aire_optima} °C. El pronóstico de 24 horas va de ${Math.min(...temperaturas)} a ${Math.max(...temperaturas)} °C y se aparta al menos 5 °C de esa referencia. Esta comparación no determina daño ni modifica el riego.`);
+    avisos.push(`Para ${cultivo.especie ?? 'esta especie'}, la referencia de temperatura del aire guardada es ${cultivo.temperatura_aire_optima} °C. El pronóstico de 24 horas va de ${Math.min(...temperaturas)} a ${Math.max(...temperaturas)} °C; el programador puede usar esta diferencia para ajustar la estrategia de riego.`);
   }
   if (temperaturas.some(t => t <= 0)) avisos.push('Posible helada exterior en las próximas 24 horas. Revisa la protección del cultivo.');
   if (temperaturas.some(t => t >= 35)) avisos.push('Calor exterior de 35 °C o más previsto. Vigila la humedad del suelo y la respuesta de la planta.');
@@ -103,9 +109,11 @@ export function avisosClima(clima: ReturnType<typeof resumirClima>, cultivo: {
     const edad = cultivo.tiempo ? now - new Date(cultivo.tiempo).getTime() : Infinity;
     const sensorReciente = edad >= 0 && edad < 3600000 && cultivo.hum_tierra != null;
     avisos.push(sensorReciente
-      ? `Lluvia probable en las próximas 6 horas; humedad del suelo medida: ${cultivo.hum_tierra}%. Comprueba la lluvia real y las necesidades de la especie antes de ajustar el riego.`
-      : 'Lluvia probable en las próximas 6 horas. Falta una lectura reciente de humedad del suelo para valorar el riego.');
+      ? `Lluvia probable en las próximas 6 horas; humedad del suelo medida: ${cultivo.hum_tierra}%. El sistema puede reducir o posponer el riego si la regla de la especie y la lectura del sensor lo confirman.`
+      : 'Lluvia probable en las próximas 6 horas. Falta una lectura reciente de humedad del suelo para calcular un ajuste de riego confiable.');
+  } else if (cultivo.recibe_lluvia && clima.actual.precipitacion != null && clima.actual.precipitacion > 0) {
+    avisos.push(`Está lloviendo ahora (${clima.actual.precipitacion} mm). El sistema puede considerar esta precipitación junto con la humedad del suelo antes de iniciar riego.`);
   }
-  if (!avisos.length) avisos.push('Sin avisos meteorológicos generales para las próximas 24 horas. Las necesidades dependen de la especie y sus sensores.');
+  if (!avisos.length) avisos.push('No se prevé lluvia relevante en las próximas 6 horas; el riego puede evaluarse con la humedad del suelo y la demanda de la especie.');
   return avisos;
 }

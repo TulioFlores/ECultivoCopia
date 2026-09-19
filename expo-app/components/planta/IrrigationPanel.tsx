@@ -18,6 +18,7 @@ const BOMBAS = [
 export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps) {
   const [loadingAccion, setLoadingAccion] = useState<string | null>(null);
   const [mililitros, setMililitros] = useState("");
+  const [dosisNutrientes, setDosisNutrientes] = useState<Record<string, string>>({});
   const [dosificando, setDosificando] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
@@ -36,8 +37,8 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
 
   const dosificar = async () => {
     const ml = Number(mililitros);
-    if (!ml || ml < 1 || ml > 500) {
-      setMessage({ type: "error", text: "Ingresa un valor entre 1 y 500 ml" });
+    if (!ml || ml < 1 || ml > 1000) {
+      setMessage({ type: "error", text: "Ingresa un valor entre 1 y 1000 ml" });
       return;
     }
     setMessage(null);
@@ -50,6 +51,20 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
     } finally {
       setDosificando(false);
     }
+  };
+
+  const dosificarNutriente = async (bomba: string) => {
+    const ml = Number(dosisNutrientes[bomba]);
+    if (!ml || ml < 1 || ml > 1000) {
+      setMessage({ type: "error", text: "Ingresa una dosis entre 1 y 1000 ml" });
+      return;
+    }
+    setMessage(null); setDosificando(true);
+    try {
+      const res = await api.controlarDispositivo(dispositivoId, "DOSIFICAR_FERTILIZANTE", ml, bomba);
+      setMessage({ type: "success", text: res.mensaje ?? `Dosificando ${ml} ml en ${bomba}` });
+    } catch (e) { setMessage({ type: "error", text: e instanceof Error ? e.message : "No se pudo dosificar" }); }
+    finally { setDosificando(false); }
   };
 
   return (
@@ -87,11 +102,12 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
       <View className="gap-2.5">
         {BOMBAS.map((b) => (
           <View key={b.key} className="flex-row items-center justify-between">
-            <Text className="text-content-main text-sm font-medium">{b.label}</Text>
+            <View className="flex-1 mr-2"><Text className="text-content-main text-sm font-medium">{b.label}</Text><TextInput value={dosisNutrientes[b.key] ?? ""} onChangeText={t => setDosisNutrientes(prev => ({ ...prev, [b.key]: t.replace(/[^0-9]/g, "").slice(0, 4) }))} placeholder="ml" placeholderTextColor="#9CA3AF" keyboardType="number-pad" className="mt-1 bg-white border border-outline-strong rounded-lg px-2 py-1.5 text-xs text-content-main" /></View>
             <View className="flex-row gap-2">
               <ToggleButton label="ON" active loading={loadingAccion === `${b.key}_ON`} onPress={() => send(`${b.key}_ON`)} small />
               <ToggleButton label="OFF" active={false} loading={loadingAccion === `${b.key}_OFF`} onPress={() => send(`${b.key}_OFF`)} small />
             </View>
+            <Pressable onPress={() => dosificarNutriente(b.key)} disabled={dosificando} className="ml-2 bg-brand-main rounded-lg px-2 py-2 active:opacity-80 disabled:opacity-50"><Text className="text-white text-[10px] font-semibold">Dosificar</Text></Pressable>
           </View>
         ))}
       </View>
@@ -100,12 +116,12 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
       <View className="mt-5 bg-bg-main rounded-2xl p-4">
         <Text className="text-sm font-semibold text-content-main mb-2">Dosificar riego</Text>
         <Text className="text-xs text-content-muted mb-3">
-          Cantidad en mililitros que inyectará la bomba de riego (1 a 500 ml).
+          Cantidad en mililitros que inyectará la bomba de riego (1 a 1000 ml).
         </Text>
         <View className="flex-row gap-2">
           <TextInput
             value={mililitros}
-            onChangeText={(t) => setMililitros(t.replace(/[^0-9]/g, "").slice(0, 3))}
+            onChangeText={(t) => setMililitros(t.replace(/[^0-9]/g, "").slice(0, 4))}
             placeholder="ml"
             placeholderTextColor="#9CA3AF"
             keyboardType="number-pad"

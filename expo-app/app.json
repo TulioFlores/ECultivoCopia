@@ -8,6 +8,7 @@
     "scheme": "ecultivo",
     "userInterfaceStyle": "light",
     "ios": {
+      "icon": "./assets/images/icon.png",
       "supportsTablet": true,
       "bundleIdentifier": "com.ecultivo.app",
       "infoPlist": {
@@ -16,6 +17,7 @@
     },
     "android": {
       "package": "com.ecultivo.app",
+      "icon": "./assets/images/icon.png",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

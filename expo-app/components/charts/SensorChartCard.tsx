@@ -26,7 +26,7 @@ export default function SensorChartCard({ sensor, data, loading }: SensorChartCa
   const maxValue = sensor.maxVal ?? Math.max(...values, 10) * 1.2;
 
   return (
-    <View className="bg-white rounded-3xl border border-outline-subtle p-4">
+    <View className="bg-white rounded-3xl border border-outline-subtle p-4 overflow-hidden">
       <View className="flex-row items-center justify-between mb-3">
         <View className="flex-row items-center gap-2.5">
           <View className="w-9 h-9 rounded-full items-center justify-center" style={{ backgroundColor: sensor.bg }}>
@@ -52,7 +52,7 @@ export default function SensorChartCard({ sensor, data, loading }: SensorChartCa
       {loading ? (
         <Text className="text-content-muted text-center py-12 text-xs">Cargando datos...</Text>
       ) : data.length === 0 ? (
-        <Text className="text-content-muted text-center py-12 text-xs">Sin datos en este rango</Text>
+        <View className="h-28 items-center justify-center rounded-2xl bg-bg-main/60"><Text className="text-content-muted text-center text-xs">Sin datos en este rango</Text></View>
       ) : bar ? (
         <BarChart
           data={chartData}

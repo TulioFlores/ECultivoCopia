@@ -14,6 +14,7 @@ import ChatbotLauncher from "@/components/chatbot/ChatbotLauncher";
 import * as api from "@/lib/api";
 import type { PlantData } from "@/lib/types";
 import ClimaCard from '@/components/clima/ClimaCard';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function PlantaDetailScreen() {
   const { dispositivoId } = useLocalSearchParams<{ dispositivoId: string }>();
@@ -33,6 +34,7 @@ export default function PlantaDetailScreen() {
   }, [dispositivoId]);
 
   return (
+    <SafeAreaView className="flex-1 bg-bg-main" edges={["top"]}>
     <Screen padded={false}>
       <View className="px-5 py-3 bg-white border-b border-outline-subtle">
         <Pressable onPress={() => router.back()} className="flex-row items-center">
@@ -86,5 +88,6 @@ export default function PlantaDetailScreen() {
       <ChangeWifiModal visible={changeWifi} onClose={() => setChangeWifi(false)} />
       <ChatbotLauncher />
     </Screen>
+    </SafeAreaView>
   );
 }

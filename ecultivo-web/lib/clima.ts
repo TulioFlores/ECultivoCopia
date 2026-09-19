@@ -5,7 +5,7 @@ export type ConfiguracionClima = { ubicacion_id: string | null; tipo_espacio: 'e
 export const configuracionInicial: ConfiguracionClima = { ubicacion_id: null, tipo_espacio: 'exterior', recibe_lluvia: false };
 export type ClimaCultivo = {
   configuracion: ConfiguracionClima; ubicacion: Ubicacion | null; error_clima?: string; avisos: string[];
-  clima: null | { actualizado_en: string; desactualizado: boolean; zona_horaria: string; fuente: string;
+  clima: null | { actualizado_en: string; dato_actualizado_en: string; desactualizado: boolean; zona_horaria: string; fuente: string;
     actual: { tiempo: string; temperatura: number | null; humedad: number | null; viento: number | null; precipitacion: number | null };
     horas: { tiempo: string; temperatura: number | null; precipitacion: number | null; probabilidad_lluvia: number | null }[];
     dias: { tiempo: string; minima: number | null; maxima: number | null; precipitacion: number | null; probabilidad_lluvia: number | null }[];

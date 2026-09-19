@@ -11,9 +11,9 @@ export default function ClimaCard({ dispositivoId }: { dispositivoId: string }) 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [expanded, setExpanded] = useState(false);
-  const load = useCallback(async () => {
+  const load = useCallback(async (forceRefresh = false) => {
     setBusy(true); setError('');
-    try { setData(await climaRequest<ClimaCultivo>(`/dispositivos/${dispositivoId}/clima`)); }
+    try { setData(await climaRequest<ClimaCultivo>(`/dispositivos/${dispositivoId}/clima${forceRefresh ? '?refresh=true' : ''}`)); }
     catch (e) { setError(e instanceof Error ? e.message : 'No se pudo cargar');
       setData(prev => prev ? { ...prev, clima: prev.clima ? { ...prev.clima, desactualizado: true } : null,
         avisos: ['No se pudo actualizar el pronóstico. Los datos mostrados son de una consulta anterior.'] } : null);
@@ -40,16 +40,16 @@ export default function ClimaCard({ dispositivoId }: { dispositivoId: string }) 
       <Text className="text-xs text-content-muted">Clima exterior estimado · {clima.zona_horaria}</Text>
       <Text className="text-3xl font-bold text-content-main">{valorClima(clima.actual.temperatura, ' °C')}</Text>
       <Text className="text-sm text-content-main">Humedad ambiental: {valorClima(clima.actual.humedad, '%')} · Viento: {valorClima(clima.actual.viento, ' km/h')}</Text>
-      <Text className="text-xs text-content-muted">Consultado: {fechaClima(clima.actualizado_en, clima.zona_horaria)} {fechaClima(clima.actualizado_en, clima.zona_horaria, true)}{clima.desactualizado ? ' · Desactualizado' : ''}</Text>
+      <View><Text className="text-xs text-content-muted">Dato meteorológico: {fechaClima(clima.dato_actualizado_en, clima.zona_horaria)} {fechaClima(clima.dato_actualizado_en, clima.zona_horaria, true)}</Text><Text className="text-xs text-content-muted">Consultado por ECultivo: {fechaClima(clima.actualizado_en, clima.zona_horaria)} {fechaClima(clima.actualizado_en, clima.zona_horaria, true)}{clima.desactualizado ? ' · Desactualizado' : ''}</Text></View>
       {data.avisos.map(a => <Text key={a} className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{a}</Text>)}
       <Button title={expanded ? 'Ocultar pronóstico' : 'Ver 24 horas y 7 días'} variant="outline" onPress={() => setExpanded(!expanded)} />
       {expanded && <><Text className="font-semibold text-content-main">Próximas 24 horas</Text>
         <ScrollView horizontal><View className="flex-row gap-3">{clima.horas.map(h => <View key={h.tiempo} className="min-w-24 rounded-lg border border-outline-subtle p-2"><Text className="text-content-main">{fechaClima(h.tiempo, clima.zona_horaria, true)}</Text><Text className="font-bold text-content-main">{valorClima(h.temperatura, ' °C')}</Text><Text className="text-content-muted text-xs">{valorClima(h.probabilidad_lluvia, '% lluvia')}</Text><Text className="text-content-muted text-xs">{valorClima(h.precipitacion, ' mm')}</Text></View>)}</View></ScrollView>
         <Text className="font-semibold text-content-main">Pronóstico de 7 días</Text>
         {clima.dias.map(d => <View key={d.tiempo} className="border-b border-outline-subtle pb-2"><Text className="font-semibold text-content-main">{fechaClima(d.tiempo, clima.zona_horaria)}</Text><Text className="text-content-muted text-xs">{valorClima(d.minima, ' °C')} / {valorClima(d.maxima, ' °C')} · {valorClima(d.probabilidad_lluvia, '% lluvia')} · {valorClima(d.precipitacion, ' mm')}</Text></View>)}</>}
-      <Text className="text-xs text-content-muted">Avisos generales orientativos. No modifican el riego automático.</Text>
+      <Text className="text-xs text-content-muted">Estos avisos alimentan las reglas de riego junto con la humedad del suelo y la especie.</Text>
     </>}
     <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://open-meteo.com/')}><Text className="text-brand-strong underline text-xs">Datos meteorológicos: Open-Meteo</Text></Pressable>
-    <Button title="Actualizar" variant="outline" disabled={busy} onPress={load} />
+    <Button title="Actualizar" variant="outline" disabled={busy} onPress={() => load(true)} />
   </View>;
 }

@@ -63,7 +63,7 @@ export async function guardarUbicacionCultivo(req: Request, res: Response) {
   } catch (error) { return fail(res, error); }
 }
 
-export async function climaDelCultivo(id: string, usuario: string) {
+export async function climaDelCultivo(id: string, usuario: string, forceRefresh = false) {
   const result = await db.query(`SELECT d.id, d.tipo_espacio, d.recibe_lluvia,
     u.id AS ubicacion_id, u.nombre, u.latitud, u.longitud, u.zona_horaria, pm.hum_tierra, pm.tiempo,
     e.nombre_cientifico AS especie,
@@ -79,7 +79,7 @@ export async function climaDelCultivo(id: string, usuario: string) {
   if (!cultivo.ubicacion_id) return { configuracion, ubicacion: null, clima: null, avisos: [] };
   const ubicacion = { id: cultivo.ubicacion_id, nombre: cultivo.nombre, latitud: cultivo.latitud, longitud: cultivo.longitud, zona_horaria: cultivo.zona_horaria };
   try {
-    const clima = resumirClima(await obtenerPronostico(ubicacion));
+    const clima = resumirClima(await obtenerPronostico(ubicacion, forceRefresh));
     return { configuracion, ubicacion, clima, avisos: avisosClima(clima, cultivo) };
   } catch {
     return { configuracion, ubicacion, clima: null, avisos: [], error_clima: 'El proveedor meteorológico no está disponible. Puedes reintentar o cambiar la ubicación.' };
@@ -88,7 +88,8 @@ export async function climaDelCultivo(id: string, usuario: string) {
 
 export async function obtenerClimaCultivo(req: Request, res: Response) {
   try {
-    const datos = await climaDelCultivo(req.params.id as string, (req as any).user.id);
+    const forceRefresh = req.query.refresh === 'true';
+    const datos = await climaDelCultivo(req.params.id as string, (req as any).user.id, forceRefresh);
     if (!datos) return res.status(404).json({ success: false, mensaje: 'Planta no encontrada.' });
     return res.json({ success: true, datos });
   } catch (error) { return fail(res, error); }

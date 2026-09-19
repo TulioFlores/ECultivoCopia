@@ -43,19 +43,25 @@ export const PlantaContent = ({ dispositivoId }: PlantaContentProps) => {
         </button>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3 items-start">
-        <div className="lg:col-span-1 flex flex-col gap-6 min-w-0">
+      <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2 lg:gap-6 [&>div>div]:rounded-2xl [&>div>section]:rounded-2xl">
+        <div className="flex min-w-0 [&>div]:flex-1 lg:[&>div>.group]:flex-1 lg:[&>div>.group]:min-h-64">
           <PlantDetailCard
             dispositivoId={dispositivoId}
           />
-          <IrrigationPanel dispositivoId={dispositivoId} />
-          <ClimaCard key={dispositivoId} dispositivoId={dispositivoId} />
         </div>
 
-        <div className="lg:col-span-2 min-w-0">
+        <div className="flex min-w-0 [&>div]:flex-1">
           <SensorReadingsGrid
             dispositivoId={dispositivoId}
           />
+        </div>
+
+        <div className="flex min-w-0 [&>div]:flex-1">
+          <IrrigationPanel dispositivoId={dispositivoId} />
+        </div>
+
+        <div className="flex min-w-0 [&>section]:flex-1">
+          <ClimaCard key={dispositivoId} dispositivoId={dispositivoId} />
         </div>
       </div>
 

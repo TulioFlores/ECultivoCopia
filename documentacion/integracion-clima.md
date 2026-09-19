@@ -35,15 +35,15 @@ La tarjeta muestra temperatura del aire, humedad ambiental, viento, 24 horas y 7
 
 - Exterior: aviso general por temperatura prevista <= 0 °C o >= 35 °C en 24 horas.
 - Especie: si existe un valor de `TEMP_AIRE` en `especie_parametros`, se compara con el pronóstico. Una desviación de 5 °C muestra la referencia y el rango previsto. Es una comparación orientativa, no un umbral agronómico de daño; no se inventan valores cuando faltan ni se usa `TEMP_TIERRA` como temperatura del aire.
-- Lluvia: requiere exterior, lluvia directa y una hora con probabilidad >= 70% y precipitación >= 1 mm en las próximas 6 horas. Se incluye la humedad medida solo si tiene menos de una hora; no se determina un riego con un umbral universal.
+- Lluvia: requiere exterior, lluvia directa y una hora con probabilidad >= 70% y precipitación >= 1 mm en las próximas 6 horas. Se combina con humedad del suelo reciente y especie para alimentar las reglas de riego. La lluvia actual también se reporta cuando el proveedor entrega precipitación mayor que cero.
 - Interior/invernadero: se indica que el pronóstico exterior puede diferir del ambiente de la planta.
 - Los avisos aparecen al consultar la tarjeta y en el contexto de EBee. No son notificaciones push ni alertas oficiales y no se guardan en `alertas`.
 - EBee recibe el clima de la planta abierta, si el cliente envía su ruta, o de hasta tres plantas en una consulta general. Un fallo del clima no bloquea el chat. No se reentrena ni modifica el modelo ML.
-- No se accionan bombas ni se pausa el riego con el pronóstico. Umbrales específicos por especie, histórico meteorológico, notificaciones en segundo plano y automatización de riego son ampliaciones posteriores.
+- La automatización debe validar lluvia, humedad del suelo, especie, frescura de datos y límites de dosis antes de accionar bombas. El controlador debe confirmar cada acción. Umbrales específicos por especie, histórico meteorológico y notificaciones en segundo plano quedan como ampliaciones.
 
 ## Caché y errores
 
-Caché en memoria por coordenadas/zona horaria durante 30 minutos, compartida por plantas y con un máximo de 500 entradas. Las peticiones simultáneas a la misma ubicación se agrupan. Timeout del proveedor de 7 segundos; tras un fallo se espera 1 minuto antes de reintentar. Se permite mostrar el último resultado con aviso de desactualización por hasta 6 horas. No se generan avisos de riego con ese resultado antiguo. La caché se pierde al reiniciar y es independiente por proceso.
+Caché en memoria por coordenadas/zona horaria durante 5 minutos, compartida por plantas y con un máximo de 500 entradas. Las peticiones simultáneas a la misma ubicación se agrupan. El botón **Actualizar** envía `refresh=true` y omite la caché para consultar Open-Meteo inmediatamente; las cargas normales y automáticas conservan la caché. Timeout del proveedor de 7 segundos; tras un fallo se espera 1 minuto antes de reintentar. Se permite mostrar el último resultado con aviso de desactualización por hasta 6 horas. No se generan avisos de riego con ese resultado antiguo. La caché se pierde al reiniciar y es independiente por proceso.
 
 Antes de la migración, la función devuelve un mensaje de activación pendiente y los registros sin ubicación conservan la ruta anterior. Con proveedor caído se puede seguir editando la ubicación. Todos los endpoints requieren autenticación, los accesos a plantas y ubicaciones verifican propietario y las mutaciones usan la protección CSRF existente.
 

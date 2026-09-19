@@ -149,7 +149,7 @@ const publicarMqtt = (topic: string, mensaje: string) =>
 
 const PUMP_ML_PER_SECOND = Number(process.env.RIEGO_BOMBA_ML_POR_SEGUNDO || 1);
 const MIN_DOSIS_ML = 1;
-const MAX_DOSIS_ML = 500;
+const MAX_DOSIS_ML = 1000;
 const MAX_DOSIS_DURATION_MS = 120_000;
 
 export const configurarIntervaloDispositivo = async (req: Request, res: Response) => {
@@ -210,13 +210,17 @@ export const configurarIntervaloDispositivo = async (req: Request, res: Response
 
 export const controlarDispositivoBridge = async (req: Request, res: Response) => {
   const { id } = req.params;
-  const { accion, mililitros } = req.body; 
+  const { accion, mililitros, bomba } = req.body; 
 
   if (!id || !accion) {
     return res.status(400).json({ success: false, mensaje: 'Faltan parámetros: id o accion' });
   }
 
-  if (accion === 'DOSIFICAR_RIEGO') {
+  if (accion === 'DOSIFICAR_RIEGO' || accion === 'DOSIFICAR_FERTILIZANTE') {
+    const bombaSeleccionada = accion === 'DOSIFICAR_RIEGO' ? 'RIEGO' : String(bomba || '').toUpperCase();
+    if (accion === 'DOSIFICAR_FERTILIZANTE' && !['B1', 'B2', 'B3', 'B4'].includes(bombaSeleccionada)) {
+      return res.status(400).json({ success: false, mensaje: 'Bomba de nutrientes inválida' });
+    }
     const dosisMl = Number(mililitros);
 
     if (!Number.isFinite(dosisMl) || dosisMl < MIN_DOSIS_ML || dosisMl > MAX_DOSIS_ML) {
@@ -240,8 +244,7 @@ export const controlarDispositivoBridge = async (req: Request, res: Response) =>
 
     req.body.payloadMqtt = JSON.stringify({
       accion,
-      bomba: 'RIEGO',
-      mililitros: dosisMl,
+      ...(accion === 'DOSIFICAR_RIEGO' ? { bomba: bombaSeleccionada, mililitros: dosisMl } : { canal: bombaSeleccionada, dosis_ml: dosisMl }),
       duracion_ms: duracionMs,
       ml_por_segundo: PUMP_ML_PER_SECOND
     });
@@ -271,8 +274,8 @@ export const controlarDispositivoBridge = async (req: Request, res: Response) =>
       console.log(`📤 Comando [${mensajeMqtt}] enviado a [${mac_address}] vía MQTT (ID: ${id})`);
       return res.status(200).json({
         success: true,
-        mensaje: accion === 'DOSIFICAR_RIEGO'
-          ? `Dosis de ${Number(mililitros)} ml enviada exitosamente`
+        mensaje: accion === 'DOSIFICAR_RIEGO' || accion === 'DOSIFICAR_FERTILIZANTE'
+          ? `Dosis de ${Number(mililitros)} ml enviada a ${bomba === undefined ? 'riego' : bomba} exitosamente`
           : "Orden enviada exitosamente"
       });
     });

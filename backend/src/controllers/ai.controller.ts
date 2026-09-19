@@ -69,7 +69,7 @@ export const chatWithAI = async (req: Request, res: Response): Promise<void> => 
         const selectedId = typeof context?.pathname === 'string' ? context.pathname.match(/\/planta\/([0-9a-f-]{36})(?:\/|$)/i)?.[1] : undefined;
         const plants = selectedId ? result.rows.filter(p => p.id === selectedId) : result.rows.slice(0, 3);
         const weather = await Promise.allSettled(plants.map(async p => ({ alias: p.alias, datos: await climaDelCultivo(p.id, user.id) })));
-        plantContext += '\n[CONTEXTO METEOROLÓGICO EXTERIOR: pronóstico estimado, no medición del suelo. Solo las plantas enumeradas tienen contexto meteorológico. No se han ejecutado acciones de riego a partir del clima.]\n';
+        plantContext += '\n[CONTEXTO METEOROLÓGICO: el pronóstico exterior se combina con humedad del suelo y especie para proponer ajustes de riego. Solo las plantas enumeradas tienen contexto meteorológico. No afirmes que una bomba se accionó sin confirmación del controlador.]\n';
         for (const item of weather) {
           if (item.status === 'fulfilled' && item.value.datos?.clima) {
             const { alias, datos } = item.value;
@@ -92,7 +92,7 @@ export const chatWithAI = async (req: Request, res: Response): Promise<void> => 
 
     const modeRules = plantContext 
       ? `1. MODO USUARIO LOGUEADO: ¡El usuario ya tiene el Kit Pro activo! Tu tarea es ser su Agrónomo 24/7. Analiza sus datos y da el diagnóstico.
-2. AUTOMATIZACIÓN: Puedes explicar los controles disponibles, pero no afirmes que se ejecutó, pausó o ajustó riego o fertilización sin una confirmación real del sistema. La integración meteorológica solo muestra avisos; no acciona bombas. No recomiendes posponer el riego solo por lluvia prevista, ni trates la temperatura exterior como temperatura del suelo. Para interior e invernadero, no asumas que la lluvia alcanza el cultivo. Si los datos faltan o están desactualizados, indícalo y evita afirmar un estado actual.
+2. AUTOMATIZACIÓN: Puedes proponer ajustes de riego combinando lluvia, probabilidad de precipitación, humedad del suelo y especie. No afirmes que una bomba se ejecutó, pausó o ajustó sin confirmación real del controlador. No trates la temperatura exterior como temperatura del suelo. Para interior e invernadero, no asumas que la lluvia alcanza el cultivo. Si los datos faltan o están desactualizados, indícalo y evita afirmar un estado actual.
 3. PROHIBIDO VENDER: NUNCA intentes venderle el Kit Pro o pedirle que lo compre, porque ya lo tiene.`
       : `1. MODO VENTAS LANDING: El usuario aún no compra nada. Eres un cerrador experto. Resuelve su duda en 1 a 3 oraciones máximo y empújalo a la acción.
 2. DIRECCIÓN AL CTA: Siempre termina tu mensaje invitando a la compra o registro. Ej: "...Nuestro Kit Pro hace esto por ti. ¿Listo para automatizar tus cultivos? ¡Adquiere tu kit arriba!"`;

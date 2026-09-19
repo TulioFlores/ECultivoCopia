@@ -237,13 +237,14 @@ export async function eliminarDispositivo(
 export async function controlarDispositivo(
   id: string,
   accion: string,
-  mililitros?: number
+  mililitros?: number,
+  bomba?: string
 ): Promise<{ success: boolean; mensaje: string }> {
   const headers = await authHeaders("POST");
   return request(`/dispositivos/${id}/control`, {
     method: "POST",
     headers,
-    body: JSON.stringify({ accion, mililitros }),
+    body: JSON.stringify({ accion, mililitros, bomba }),
   });
 }
 
