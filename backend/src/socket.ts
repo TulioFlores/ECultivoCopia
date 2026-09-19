@@ -4,7 +4,7 @@ import { Server as HttpServer } from 'http';
 let io: SocketServer;
 
 const getAllowedOrigins = () => {
-    const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:3001').replace(/\/$/, '');
+    const frontendUrl = (process.env.FRONTEND_URL || (process.env.NODE_ENV === 'production' ? 'https://ecultivo.xyz' : 'http://localhost:3001')).replace(/\/$/, '');
     const origins = new Set([frontendUrl]);
 
     try {
