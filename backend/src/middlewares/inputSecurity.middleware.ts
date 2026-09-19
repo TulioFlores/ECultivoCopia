@@ -4,6 +4,7 @@ const BLOCKED_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
 const MAX_STRING_LENGTH = 5000;
 const MAX_DEPTH = 8;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const BASE64_PATTERN = /^[A-Za-z0-9+/]+={0,2}$/;
 
 const executablePatterns = [
   /<\s*script\b/i,
@@ -41,7 +42,8 @@ const hasBlockedPattern = (value: string, patterns: RegExp[]) =>
 const validateValue = (
   value: unknown,
   options: { checkSqlPatterns: boolean },
-  depth = 0
+  depth = 0,
+  parentKey = ''
 ): ValidationResult => {
   if (depth > MAX_DEPTH) {
     return { valid: false, reason: 'La estructura enviada es demasiado profunda' };
@@ -49,7 +51,11 @@ const validateValue = (
 
   if (typeof value === 'string') {
     if (value.length > MAX_STRING_LENGTH) {
-      return { valid: false, reason: 'Uno de los campos excede la longitud permitida' };
+      // Permitir datos de imagen en base64 (charset seguro, sin HTML/SQL)
+      const isImageData = parentKey === 'data' && BASE64_PATTERN.test(value);
+      if (!isImageData) {
+        return { valid: false, reason: 'Uno de los campos excede la longitud permitida' };
+      }
     }
 
     if (hasBlockedPattern(value, executablePatterns)) {
@@ -65,7 +71,7 @@ const validateValue = (
 
   if (Array.isArray(value)) {
     for (const item of value) {
-      const result = validateValue(item, options, depth + 1);
+      const result = validateValue(item, options, depth + 1, parentKey);
       if (!result.valid) return result;
     }
     return { valid: true };
@@ -77,7 +83,7 @@ const validateValue = (
         return { valid: false, reason: 'La solicitud contiene una clave no permitida' };
       }
 
-      const result = validateValue(item, options, depth + 1);
+      const result = validateValue(item, options, depth + 1, key);
       if (!result.valid) return result;
     }
   }

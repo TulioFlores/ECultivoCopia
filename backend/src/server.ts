@@ -20,6 +20,7 @@ import aiRoutes from './routes/ai.routes.js';
 import medicionesRoutes from './routes/mediciones.routes.js';
 import alertaRoutes from './routes/alerta.routes.js';
 import modelRoutes from './routes/model.routes.js';
+import { ubicacionesRouter } from './controllers/clima.controller.js';
 import './config/mqtt.js'; // Activa el listener MQTT
 
 import { createServer } from 'http';
@@ -148,6 +149,7 @@ app.use('/api/ai', aiRoutes);
 app.use('/api/mediciones', medicionesRoutes);
 app.use('/api/notificaciones', alertaRoutes);
 app.use('/api/model', modelRoutes);
+app.use('/api/ubicaciones', ubicacionesRouter);
 
 // --- Rutas de Prueba y Diagnóstico ---
 app.get('/', (req: Request, res: Response) => {

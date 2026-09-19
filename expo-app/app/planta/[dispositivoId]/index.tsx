@@ -13,6 +13,7 @@ import Screen from "@/components/ui/Screen";
 import ChatbotLauncher from "@/components/chatbot/ChatbotLauncher";
 import * as api from "@/lib/api";
 import type { PlantData } from "@/lib/types";
+import ClimaCard from '@/components/clima/ClimaCard';
 
 export default function PlantaDetailScreen() {
   const { dispositivoId } = useLocalSearchParams<{ dispositivoId: string }>();
@@ -62,6 +63,7 @@ export default function PlantaDetailScreen() {
             <PlantCard plant={plant} showActions={false} />
 
             <SensorsGrid dispositivoId={dispositivoId as string} />
+            <ClimaCard key={dispositivoId} dispositivoId={dispositivoId as string} />
 
             <IrrigationPanel dispositivoId={dispositivoId as string} />
 

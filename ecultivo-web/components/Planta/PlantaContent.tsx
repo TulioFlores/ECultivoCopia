@@ -6,6 +6,7 @@ import { PlantDetailCard } from "./PlantaDetailCard";
 import { SensorReadingsGrid } from "./SensorsDataGrid";
 import ChangeWifiModal from "./ChangeWifiModal";
 import { IrrigationPanel } from "./IrrigationPanel";
+import ClimaCard from '../Clima/ClimaCard';
 
 interface PlantaContentProps {
   dispositivoId: string;
@@ -48,6 +49,7 @@ export const PlantaContent = ({ dispositivoId }: PlantaContentProps) => {
             dispositivoId={dispositivoId}
           />
           <IrrigationPanel dispositivoId={dispositivoId} />
+          <ClimaCard key={dispositivoId} dispositivoId={dispositivoId} />
         </div>
 
         <div className="lg:col-span-2 min-w-0">

@@ -7,6 +7,7 @@ import mqttClient from '../config/mqtt.js';
 import cloudinary from '../config/cloudinary.js';
 import fs from 'fs/promises';
 import bcrypt from 'bcrypt';
+import { parseConfiguracionClima } from '../services/clima.validation.js';
 
 export const obtenerDetallesDispositivo = async (req: Request, res: Response) => {
   try {
@@ -286,6 +287,20 @@ export const registrarDispositivo = async (req: Request, res: Response) => {
   try {
     const { alias, especie_nombre, nombre_cientifico, mac_address } = req.body;
     const usuario_id = (req as any).user.id;
+    let configuracion_clima;
+    try {
+      configuracion_clima = parseConfiguracionClima(req.body.configuracion_clima);
+    } catch {
+      if (req.file) await fs.unlink(req.file.path).catch(() => {});
+      return res.status(400).json({ success: false, mensaje: 'Revisa la ubicación y la exposición del cultivo.' });
+    }
+    if (configuracion_clima?.ubicacion_id) {
+      const location = await db.query('SELECT id FROM ubicaciones WHERE id = $1 AND usuario_id = $2', [configuracion_clima.ubicacion_id, usuario_id]);
+      if (!location.rowCount) {
+        if (req.file) await fs.unlink(req.file.path).catch(() => {});
+        return res.status(400).json({ success: false, mensaje: 'La ubicación no está disponible para tu cuenta.' });
+      }
+    }
     let image_url: string | undefined = undefined;
 
     if (!alias || !especie_nombre) {
@@ -343,7 +358,8 @@ export const registrarDispositivo = async (req: Request, res: Response) => {
       alias,
       usuario_id,
       especie_id: especie.id,
-      image_url
+      image_url,
+      configuracion_clima
     });
 
     return res.status(201).json({
@@ -354,6 +370,7 @@ export const registrarDispositivo = async (req: Request, res: Response) => {
 
   } catch (error: any) {
     console.error('Error en registrarDispositivo:', error);
+    if (req.file) await fs.unlink(req.file.path).catch(() => {});
 
     // Manejar error de MAC duplicada (Unique Constraint en PostgreSQL)
     if (error.code === '23505') {

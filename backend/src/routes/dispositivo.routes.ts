@@ -15,9 +15,12 @@ import {
 import { authMiddleware } from '../middlewares/auth.middleware.js';
 import { validateRequestInput, validateUuidParam } from '../middlewares/inputSecurity.middleware.js';
 import multer from 'multer';
+import { obtenerClimaCultivo, guardarUbicacionCultivo, climaLimiter } from '../controllers/clima.controller.js';
 
 const upload = multer({ dest: 'uploads/' });
 const router = Router();
+router.get('/:id/clima', authMiddleware, validateUuidParam('id'), climaLimiter, obtenerClimaCultivo);
+router.put('/:id/ubicacion', authMiddleware, validateUuidParam('id'), climaLimiter, guardarUbicacionCultivo);
 
 // Endpoint: GET /api/dispositivos (Listar plantas del usuario logueado)
 router.get('/', authMiddleware, listarDispositivos);

@@ -8,6 +8,7 @@ import Step3BluetoothPairing from './Step3BluetoothPairing';
 import Step2WiFiConnection from './Step2WiFiConnection'; // Usaremos este como base para Step 4
 import Step3SuccessConfirmation from './Step3SuccessConfirmation';
 import { csrfFetch } from '@/lib/csrf';
+import { configuracionInicial } from '@/lib/clima';
 
 export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: boolean; onClose: () => void; onSuccess?: () => void }) {
   const [currentStep, setCurrentStep] = useState(1);
@@ -15,6 +16,7 @@ export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: 
   const [bleDevice, setBleDevice] = useState<BluetoothDevice | null>(null);
   const [formData, setFormData] = useState({
     plantName: '',
+    configuracionClima: configuracionInicial,
     plantSpecies: '',
     scientificName: '',
     photo: null as File | null,
@@ -37,6 +39,7 @@ export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: 
     setCurrentStep(1);
     setFormData({
       plantName: '',
+      configuracionClima: configuracionInicial,
       plantSpecies: '',
       scientificName: '',
       photo: null,
@@ -133,6 +136,7 @@ export default function AddPlantModal({ isOpen, onClose, onSuccess }: { isOpen: 
       data.append('alias', formData.plantName);
       data.append('especie_nombre', formData.plantSpecies);
       data.append('nombre_cientifico', formData.scientificName);
+      if (formData.configuracionClima.ubicacion_id) data.append('configuracion_clima', JSON.stringify(formData.configuracionClima));
       
       // Usar la MAC real obtenida del dispositivo vía Bluetooth
       const finalMac = formData.macAddress;

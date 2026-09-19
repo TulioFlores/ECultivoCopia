@@ -23,6 +23,8 @@ import {
 } from "@/lib/ble";
 import type { BleDeviceInfo, WifiScanResult } from "@/lib/ble";
 import type { Especie } from "@/lib/types";
+import UbicacionCultivo from '@/components/clima/UbicacionCultivo';
+import { configuracionInicial } from '@/lib/clima';
 
 const PASOS = ["Información", "Bluetooth", "Vincular", "Red Wi-Fi", "Listo"];
 
@@ -32,6 +34,7 @@ export default function AgregarPlantaScreen() {
 
   // Paso 1: info
   const [alias, setAlias] = useState("");
+  const [configuracionClima, setConfiguracionClima] = useState(configuracionInicial);
   const [especieQuery, setEspecieQuery] = useState("");
   const [especies, setEspecies] = useState<Especie[]>([]);
   const [especieSel, setEspecieSel] = useState<Especie | null>(null);
@@ -158,6 +161,7 @@ export default function AgregarPlantaScreen() {
       form.append("especie_nombre", especieSel!.nombre_comun ?? especieSel!.nombre_cientifico);
       form.append("nombre_cientifico", especieSel!.nombre_cientifico);
       form.append("mac_address", wifi.mac);
+      if (configuracionClima.ubicacion_id) form.append('configuracion_clima', JSON.stringify(configuracionClima));
       if (photo) {
         form.append("photo", {
           uri: photo.uri,
@@ -277,6 +281,7 @@ export default function AgregarPlantaScreen() {
               </Pressable>
             </View>
 
+            <UbicacionCultivo value={configuracionClima} onChange={setConfiguracionClima} />
             <Button title="Continuar" onPress={next} />
           </View>
         ) : null}

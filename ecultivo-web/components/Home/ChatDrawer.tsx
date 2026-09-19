@@ -32,14 +32,38 @@ const renderSafeFormattedText = (content: string) => {
   });
 };
 
-const fileToBase64 = (file: File): Promise<{ data: string; type: string; preview: string }> =>
+const compressImage = (
+  file: File,
+  maxDim = 1024,
+  quality = 0.8
+): Promise<{ data: string; type: string; preview: string }> =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
-      const result = reader.result as string;
-      resolve({ data: result.split(',')[1], type: file.type, preview: result });
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Canvas no soportado'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const preview = canvas.toDataURL('image/jpeg', quality);
+        resolve({ data: preview.split(',')[1], type: 'image/jpeg', preview });
+      };
+      img.onerror = () => reject(new Error('No se pudo procesar la imagen'));
+      img.src = reader.result as string;
     };
-    reader.onerror = reject;
+    reader.onerror = () => reject(new Error('No se pudo leer el archivo'));
     reader.readAsDataURL(file);
   });
 
@@ -112,9 +136,9 @@ export const ChatDrawer = ({ isOpen, onClose }: ChatDrawerProps) => {
   const handleImageSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files) return;
-    const remaining = 5 - pendingImages.length;
+    const remaining = 3 - pendingImages.length;
     const toProcess = Array.from(files).slice(0, remaining);
-    const processed = await Promise.all(toProcess.map(fileToBase64));
+    const processed = await Promise.all(toProcess.map((f) => compressImage(f)));
     setPendingImages(prev => [...prev, ...processed.map((p, i) => ({ ...p, name: toProcess[i].name }))]);
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
@@ -320,7 +344,7 @@ export const ChatDrawer = ({ isOpen, onClose }: ChatDrawerProps) => {
             />
             <button
               onClick={() => fileInputRef.current?.click()}
-              disabled={isLoading || pendingImages.length >= 5}
+              disabled={isLoading || pendingImages.length >= 3}
               className="p-2.5 text-zinc-400 hover:text-amber-600 hover:bg-amber-50 rounded-xl transition-colors disabled:opacity-30 flex-shrink-0"
               title="Adjuntar imagen"
             >

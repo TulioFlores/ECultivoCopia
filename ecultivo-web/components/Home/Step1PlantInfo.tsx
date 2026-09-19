@@ -2,6 +2,8 @@
 
 import { Camera, BookOpen, Loader2, ChevronDown } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
+import UbicacionCultivo from '../Clima/UbicacionCultivo';
+import type { ConfiguracionClima } from '@/lib/clima';
 
 interface Step1Props {
   formData: {
@@ -9,6 +11,7 @@ interface Step1Props {
     plantSpecies: string;
     scientificName: string;
     photo: File | null;
+    configuracionClima: ConfiguracionClima;
   };
   setFormData: (data: any) => void;
   onNext: () => void;
@@ -252,6 +255,7 @@ export default function Step1PlantInfo({ formData, setFormData, onNext }: Step1P
       </div>
 
       {/* Button */}
+      <UbicacionCultivo value={formData.configuracionClima} onChange={value => setFormData((prev: Step1Props['formData']) => ({ ...prev, configuracionClima: value }))} />
       <button
         onClick={onNext}
         disabled={!isValid}

@@ -1,7 +1,8 @@
 import { Request, Response } from 'express';
 import db from '../config/db.js';
+import { climaDelCultivo } from './clima.controller.js';
 
-const MAX_IMAGES = 5;
+const MAX_IMAGES = 3;
 const MAX_IMAGE_SIZE_MB = 4;
 const MAX_IMAGE_SIZE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;
 
@@ -50,7 +51,7 @@ export const chatWithAI = async (req: Request, res: Response): Promise<void> => 
     if (user?.id) {
       const query = `
         SELECT DISTINCT ON (d.id)
-          d.alias,
+          d.id, d.alias,
           pm.hum_tierra, pm.temp_tierra, pm.luz, pm.ph, pm.nitrogeno, pm.fosforo, pm.potasio, pm.tiempo
         FROM dispositivos d
         LEFT JOIN perfiles_medicion pm ON d.id = pm.dispositivo_id
@@ -64,6 +65,20 @@ export const chatWithAI = async (req: Request, res: Response): Promise<void> => 
         result.rows.forEach(p => {
           plantContext += `- Planta "${p.alias}": Humedad ${p.hum_tierra}%, Temp ${p.temp_tierra}°C, pH ${p.ph}, NPK(${p.nitrogeno},${p.fosforo},${p.potasio}), Luz ${p.luz}. (Dato de: ${p.tiempo})\n`;
         });
+        // Clima opcional: una falla del proveedor o la migración pendiente no bloquea EBee.
+        const selectedId = typeof context?.pathname === 'string' ? context.pathname.match(/\/planta\/([0-9a-f-]{36})(?:\/|$)/i)?.[1] : undefined;
+        const plants = selectedId ? result.rows.filter(p => p.id === selectedId) : result.rows.slice(0, 3);
+        const weather = await Promise.allSettled(plants.map(async p => ({ alias: p.alias, datos: await climaDelCultivo(p.id, user.id) })));
+        plantContext += '\n[CONTEXTO METEOROLÓGICO EXTERIOR: pronóstico estimado, no medición del suelo. Solo las plantas enumeradas tienen contexto meteorológico. No se han ejecutado acciones de riego a partir del clima.]\n';
+        for (const item of weather) {
+          if (item.status === 'fulfilled' && item.value.datos?.clima) {
+            const { alias, datos } = item.value;
+            plantContext += JSON.stringify({ planta: alias, espacio: datos.configuracion.tipo_espacio,
+              recibe_lluvia: datos.configuracion.recibe_lluvia, actualizado_en: datos.clima!.actualizado_en,
+              desactualizado: datos.clima!.desactualizado, actual: datos.clima!.actual,
+              proximas_6_horas: datos.clima!.horas.slice(0, 6), avisos: datos.avisos }) + '\n';
+          }
+        }
       }
     }
 
@@ -77,7 +92,7 @@ export const chatWithAI = async (req: Request, res: Response): Promise<void> => 
 
     const modeRules = plantContext 
       ? `1. MODO USUARIO LOGUEADO: ¡El usuario ya tiene el Kit Pro activo! Tu tarea es ser su Agrónomo 24/7. Analiza sus datos y da el diagnóstico.
-2. AUTOMATIZACIÓN (IMPORTANTE): ECultivo riega y fertiliza de forma 100% AUTOMÁTICA con sus 5 bombas. NUNCA le pidas al usuario que riegue o fertilice manualmente; recuérdale que ECultivo ya se está encargando de eso por él.
+2. AUTOMATIZACIÓN: Puedes explicar los controles disponibles, pero no afirmes que se ejecutó, pausó o ajustó riego o fertilización sin una confirmación real del sistema. La integración meteorológica solo muestra avisos; no acciona bombas. No recomiendes posponer el riego solo por lluvia prevista, ni trates la temperatura exterior como temperatura del suelo. Para interior e invernadero, no asumas que la lluvia alcanza el cultivo. Si los datos faltan o están desactualizados, indícalo y evita afirmar un estado actual.
 3. PROHIBIDO VENDER: NUNCA intentes venderle el Kit Pro o pedirle que lo compre, porque ya lo tiene.`
       : `1. MODO VENTAS LANDING: El usuario aún no compra nada. Eres un cerrador experto. Resuelve su duda en 1 a 3 oraciones máximo y empújalo a la acción.
 2. DIRECCIÓN AL CTA: Siempre termina tu mensaje invitando a la compra o registro. Ej: "...Nuestro Kit Pro hace esto por ti. ¿Listo para automatizar tus cultivos? ¡Adquiere tu kit arriba!"`;
@@ -144,7 +159,7 @@ ${imageRules}
       { role: "user", content: userContent.length === 1 && userContent[0].type === "text" ? userContent[0].text : userContent }
     ];
 
-    console.log('Groq Request:', { model: "qwen/qwen3.6-27b", messageCount: messages.length, hasImages });
+    console.log('Groq Request:', { model: "qwen/qwen3.8-27b", messageCount: messages.length, hasImages });
 
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
@@ -154,7 +169,7 @@ ${imageRules}
       },
       body: JSON.stringify({
         messages: messages,
-        model: "qwen/qwen3.6-27b",
+        model: "qwen/qwen3.8-27b",
         temperature: 0.7,
         max_tokens: 2048
       })

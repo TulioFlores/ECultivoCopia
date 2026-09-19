@@ -1,4 +1,5 @@
 import db from '../config/db.js';
+import type { ConfiguracionClima } from '../services/clima.validation.js';
 
 export class DispositivoModel {
 
@@ -124,11 +125,13 @@ export class DispositivoModel {
     alias: string; 
     usuario_id: string | number; 
     especie_id?: string | number; 
-    image_url?: string 
+    image_url?: string;
+    configuracion_clima?: ConfiguracionClima;
   }) {
+    const clima = datos.configuracion_clima;
     const query = `
-      INSERT INTO dispositivos (mac_address, alias, usuario_id, especie_id, image_url)
-      VALUES ($1, $2, $3, $4, $5)
+      INSERT INTO dispositivos (mac_address, alias, usuario_id, especie_id, image_url${clima ? ', ubicacion_id, tipo_espacio, recibe_lluvia' : ''})
+      VALUES ($1, $2, $3, $4, $5${clima ? ', $6, $7, $8' : ''})
       RETURNING *;
     `;
     const valores = [
@@ -136,7 +139,8 @@ export class DispositivoModel {
       datos.alias,
       datos.usuario_id,
       datos.especie_id || null,
-      datos.image_url || null
+      datos.image_url || null,
+      ...(clima ? [clima.ubicacion_id, clima.tipo_espacio, clima.recibe_lluvia] : [])
     ];
     const resultado = await db.query(query, valores);
     return resultado.rows[0];

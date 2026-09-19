@@ -22,7 +22,7 @@ async function fetchCsrf(): Promise<string> {
   return csrfToken ?? "";
 }
 
-async function authHeaders(method: string): Promise<Record<string, string>> {
+export async function authHeaders(method: string): Promise<Record<string, string>> {
   const h: Record<string, string> = {};
   const token = await getStoredToken();
   if (token) {
