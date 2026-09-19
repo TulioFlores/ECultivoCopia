@@ -5,6 +5,8 @@ mobile-app/node_modules/
 
 # 2. Archivos de Entorno (Aquí van las claves reales, NUNCA se suben)
 .env
+.env.*
+!.env.example
 
 # 3. Datos de Docker (No subas tu base de datos local ni logs)
 mosquitto/data/
