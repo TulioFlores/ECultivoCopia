@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Droplets, Beaker, Power, PowerOff, Loader2, Send, type LucideIcon } from 'lucide-react';
+import { Droplets, Beaker, Power, Loader2, Send, type LucideIcon } from 'lucide-react';
+import { usePumpState } from '@/lib/usePumpState';
 import { csrfFetch } from '@/lib/csrf';
 
 interface IrrigationPanelProps {
@@ -10,6 +11,7 @@ interface IrrigationPanelProps {
 
 type ControlResponse = {
   mensaje?: string;
+  duracion_ms?: number;
 };
 
 type PumpControlProps = {
@@ -32,6 +34,7 @@ const readControlResponse = async (response: Response): Promise<ControlResponse 
 };
 
 export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
+  const { states, record } = usePumpState(dispositivoId);
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
   const [dosisMl, setDosisMl] = useState(25);
   const [dosisNutrientes, setDosisNutrientes] = useState<Record<string, number>>({ B1: 25, B2: 25, B3: 25, B4: 25 });
@@ -52,6 +55,7 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
       if (!response.ok) {
         throw new Error(data?.mensaje || 'Error al enviar comando');
       }
+      record(accion, bomba, data?.duracion_ms);
 
     } catch (error) {
       console.error("Error controlando bomba:", error);
@@ -85,24 +89,15 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
         {label}
       </div>
       {bomba ? <div className="flex gap-2 border-t border-outline-subtle pt-3"><input aria-label={`Mililitros ${label}`} type="number" min={1} max={1000} value={dosisNutrientes[bomba]} onChange={e => setDosisNutrientes(prev => ({ ...prev, [bomba]: Number(e.target.value) }))} className="h-9 min-w-0 flex-1 rounded-lg border border-outline-subtle bg-surface px-2 text-xs font-semibold" /><button onClick={() => dosificarNutriente(bomba)} disabled={!!loadingAction} className="rounded-lg bg-brand-main px-3 text-[11px] font-bold text-white disabled:opacity-50">{loadingAction === 'DOSIFICAR_FERTILIZANTE' ? <Loader2 size={13} className="animate-spin" /> : 'Dosificar ml'}</button></div> : null}
-      <div className="flex gap-2">
-        <button
-          onClick={() => enviarOrden(onAction)}
-          disabled={!!loadingAction}
-          className="flex-1 bg-success-main/10 hover:bg-success-main/20 text-success-main py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 disabled:opacity-50"
-        >
-          {loadingAction === onAction ? <Loader2 size={14} className="animate-spin" /> : <Power size={14} />}
-          ON
-        </button>
-        <button
-          onClick={() => enviarOrden(offAction)}
-          disabled={!!loadingAction}
-          className="flex-1 bg-error-main/10 hover:bg-error-main/20 text-error-main py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 disabled:opacity-50"
-        >
-          {loadingAction === offAction ? <Loader2 size={14} className="animate-spin" /> : <PowerOff size={14} />}
-          OFF
-        </button>
-      </div>
+      <button
+        onClick={() => enviarOrden(states[bomba || 'B_NORMAL'] === false ? onAction : offAction)}
+        disabled={!!loadingAction}
+        className="w-full bg-brand-main/10 text-brand-main py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2 disabled:opacity-50"
+      >
+        {loadingAction === onAction || loadingAction === offAction ? <Loader2 size={14} className="animate-spin" /> : <Power size={14} />}
+        {states[bomba || 'B_NORMAL'] === false ? 'Encender' : 'Apagar'}
+      </button>
+      <span className="text-xs text-content-muted">Estado estimado: {states[bomba || 'B_NORMAL'] === undefined ? 'desconocido' : states[bomba || 'B_NORMAL'] ? 'encendida' : 'apagada'}</span>
     </div>
   );
 
