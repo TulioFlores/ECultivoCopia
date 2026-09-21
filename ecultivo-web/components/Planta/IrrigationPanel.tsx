@@ -34,7 +34,7 @@ const readControlResponse = async (response: Response): Promise<ControlResponse 
 };
 
 export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
-  const { states, record } = usePumpState(dispositivoId);
+  const { states, dosing, available, record } = usePumpState(dispositivoId);
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
   const [dosisMl, setDosisMl] = useState(25);
   const [dosisNutrientes, setDosisNutrientes] = useState<Record<string, number>>({ B1: 25, B2: 25, B3: 25, B4: 25 });
@@ -88,10 +88,10 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
         <Icon size={16} className="text-brand-main" />
         {label}
       </div>
-      {bomba ? <div className="flex gap-2 border-t border-outline-subtle pt-3"><input aria-label={`Mililitros ${label}`} type="number" min={1} max={1000} value={dosisNutrientes[bomba]} onChange={e => setDosisNutrientes(prev => ({ ...prev, [bomba]: Number(e.target.value) }))} className="h-9 min-w-0 flex-1 rounded-lg border border-outline-subtle bg-surface px-2 text-xs font-semibold" /><button onClick={() => dosificarNutriente(bomba)} disabled={!!loadingAction} className="rounded-lg bg-brand-main px-3 text-[11px] font-bold text-white disabled:opacity-50">{loadingAction === 'DOSIFICAR_FERTILIZANTE' ? <Loader2 size={13} className="animate-spin" /> : 'Dosificar ml'}</button></div> : null}
+      {bomba ? <div className="flex gap-2 border-t border-outline-subtle pt-3"><input aria-label={`Mililitros ${label}`} type="number" min={1} max={1000} value={dosisNutrientes[bomba]} onChange={e => setDosisNutrientes(prev => ({ ...prev, [bomba]: Number(e.target.value) }))} className="h-9 min-w-0 flex-1 rounded-lg border border-outline-subtle bg-surface px-2 text-xs font-semibold" /><button onClick={() => dosificarNutriente(bomba)} disabled={!!loadingAction || !available || dosing[bomba] || states[bomba] === true} className="rounded-lg bg-brand-main px-3 text-[11px] font-bold text-white disabled:opacity-50">{loadingAction === 'DOSIFICAR_FERTILIZANTE' ? <Loader2 size={13} className="animate-spin" /> : 'Dosificar ml'}</button></div> : null}
       <button
         onClick={() => enviarOrden(states[bomba || 'B_NORMAL'] === false ? onAction : offAction)}
-        disabled={!!loadingAction}
+        disabled={!!loadingAction || (states[bomba || 'B_NORMAL'] === false && (!available || dosing[bomba || 'B_NORMAL']))}
         className={`w-full py-2 rounded-lg text-xs font-bold text-white flex items-center justify-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 ${states[bomba || 'B_NORMAL'] === false ? 'bg-green-700 hover:bg-green-800 focus-visible:outline-green-700' : 'bg-red-700 hover:bg-red-800 focus-visible:outline-red-700'}`}
       >
         {loadingAction === onAction || loadingAction === offAction ? <Loader2 size={14} className="animate-spin" /> : <Power size={14} />}
@@ -108,6 +108,7 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
         Panel de Control de Bombas
       </h3>
 
+      {!available && <p role="status" className="mb-3 text-sm text-content-muted">Verificando estado de bombas. Apagar sigue disponible.</p>}
       <div className="space-y-6">
         {/* Bomba Principal */}
         <div>
@@ -138,7 +139,7 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
               </label>
               <button
                 onClick={dosificarRiego}
-                disabled={!!loadingAction}
+                disabled={!!loadingAction || !available || dosing.B_NORMAL || states.B_NORMAL === true}
                 className="h-10 sm:w-36 bg-brand-main hover:bg-brand-main/90 text-white rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loadingAction === 'DOSIFICAR_RIEGO'

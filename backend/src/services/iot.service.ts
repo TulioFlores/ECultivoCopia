@@ -2,7 +2,7 @@ import db from '../config/db.js';
 import type { SensorData } from '../types/index.js';
 import { getIO } from '../socket.js';
 import axios from 'axios';
-import mqttClient from '../config/mqtt.js';
+import { controlBombas } from './controlBombas.instance.js';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
 import { AlertaModel } from '../models/Alerta.model.js';
 
@@ -132,17 +132,10 @@ async function procesarConIA(
             });
         }
 
-        // Actuadores MQTT
-        if (accion_sugerida === 'ACTIVAR_RIEGO') {
-            mqttClient.publish(`cultivo/bomba/${mac_oficial}`, '{"bomba": "ON"}', (err) => {
-                if (err) console.error('Error MQTT:', err);
-                else console.log(`Automático: BOMBA ON en ${mac_oficial}`);
-            });
-        } else if (accion_sugerida === 'DETENER_RIEGO') {
-            mqttClient.publish(`cultivo/bomba/${mac_oficial}`, '{"bomba": "OFF"}', (err) => {
-                if (err) console.error('Error MQTT:', err);
-                else console.log(`Automático: BOMBA OFF en ${mac_oficial}`);
-            });
+        if (confianza > 0.70 && ['ACTIVAR_RIEGO', 'DETENER_RIEGO'].includes(accion_sugerida)) {
+            try {
+                await controlBombas.ejecutar({ mac: mac_oficial, bomba: 'B_NORMAL', accion: accion_sugerida === 'ACTIVAR_RIEGO' ? 'ON' : 'OFF', origen: 'ia' });
+            } catch (error) { console.log('Orden IA no aplicada:', error instanceof Error ? error.message : error); }
         }
 
         io.to(dispositivo_id).emit('status-update', {

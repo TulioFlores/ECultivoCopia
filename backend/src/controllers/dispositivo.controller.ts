@@ -1,4 +1,4 @@
-import { Dosificador } from '../services/dosificacion.service.js';
+import { controlBombas } from '../services/controlBombas.instance.js';
 import { Request, Response } from 'express';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
 import { EspecieModel } from '../models/Especie.model.js';
@@ -101,44 +101,17 @@ export const listarDispositivos = async (req: Request, res: Response) => {
 
 export const activarBomba = async (req: Request, res: Response) => {
   const { estado, mac_address } = req.body;
-
-  if (!mac_address) {
-    return res.status(400).json({ success: false, mensaje: "Falta mac_address del dispositivo" });
-  }
-
-  const topic = `cultivo/bomba/${mac_address}`;
-  const mensaje = JSON.stringify({ bomba: estado });
-
-  mqttClient.publish(topic, mensaje, (err) => {
-    if (err) {
-      console.error('Error al enviar comando MQTT:', err);
-      return res.status(500).json({ success: false, mensaje: "Error al enviar el comando a la bomba" });
-    }
-    console.log(`💧 Comando de bomba enviado: ${mensaje} al tópico ${topic}`);
-    return res.status(200).json({ success: true, mensaje: `Comando ${estado} enviado a la bomba exitosamente` });
-  });
+  if (!['ON', 'OFF'].includes(estado) || typeof mac_address !== 'string') return res.status(400).json({ success: false, mensaje: 'Orden invalida' });
+  try {
+    const dispositivo = await db.query('SELECT id FROM dispositivos WHERE mac_address = $1 AND usuario_id = $2 AND estado_activo = TRUE', [mac_address, (req as any).user.id]);
+    if (!dispositivo.rows.length) return res.status(404).json({ success: false, mensaje: 'Dispositivo no encontrado' });
+    await controlBombas.ejecutar({ mac: mac_address, bomba: 'B_NORMAL', accion: estado, origen: 'manual' });
+    return res.json({ success: true, mensaje: 'Orden enviada' });
+  } catch (error) { return res.status(409).json({ success: false, mensaje: error instanceof Error ? error.message : 'No se pudo controlar' }); }
 };
 
-export const controlarLed = async (req: Request, res: Response) => {
-  const { estado, mac_address } = req.body;
-
-  if (!mac_address || !['ON', 'OFF'].includes(estado)) {
-    return res.status(400).json({ success: false, mensaje: 'Parámetros inválidos (mac_address o estado)' });
-  }
-
-  // Modificado temporalmente para que el botón de LED del frontend encienda la bomba (LED en ESP32)
-  const topic = `cultivo/bomba/${mac_address}`;
-  const mensaje = JSON.stringify({ bomba: estado });
-
-  mqttClient.publish(topic, mensaje, (err) => {
-    if (err) {
-      console.error('Error al publicar MQTT para LED(Bomba):', err);
-      return res.status(500).json({ success: false, mensaje: 'Error al publicar comando' });
-    }
-    console.log(`💡 Botón Perfil LED -> Bomba ${estado} → ${mac_address} en tópico ${topic}`);
-    return res.status(200).json({ success: true, mensaje: `Comando ${estado} enviado con éxito` });
-  });
-};
+// Compatibilidad: este endpoint historicamente controlaba la bomba de riego.
+export const controlarLed = activarBomba;
 
 const publicarMqtt = (topic: string, mensaje: string) =>
   new Promise<void>((resolve, reject) => {
@@ -147,13 +120,6 @@ const publicarMqtt = (topic: string, mensaje: string) =>
       else resolve();
     });
   });
-
-const dosificador = new Dosificador((topic, accion) => new Promise<void>((resolve, reject) => {
-  if (!mqttClient.connected) return reject(new Error('MQTT desconectado'));
-  mqttClient.publish(topic, accion, { qos: 1, retain: false }, error => {
-    if (error) reject(error); else resolve();
-  });
-}));
 
 // Medicion inicial: 200 ml en 26 segundos. Calibracion independiente por bomba.
 const getPumpFlow = (bomba: string) => Number(
@@ -261,8 +227,8 @@ export const controlarDispositivoBridge = async (req: Request, res: Response) =>
 
   try {
     // 1. Buscamos el dispositivo por su ID único y verificamos que esté ACTIVO
-    const query = 'SELECT mac_address FROM dispositivos WHERE id = $1 AND estado_activo = TRUE';
-    const result = await db.query(query, [id]);
+    const query = 'SELECT mac_address FROM dispositivos WHERE id = $1 AND usuario_id = $2 AND estado_activo = TRUE';
+    const result = await db.query(query, [id, (req as any).user.id]);
 
     if (result.rows.length === 0) {
       return res.status(404).json({ 
@@ -272,25 +238,14 @@ export const controlarDispositivoBridge = async (req: Request, res: Response) =>
     }
 
     const { mac_address } = result.rows[0];
-    const topic = `cultivo/actuadores/${mac_address}`;
     if (dosis) {
-      if (dosificador.ocupada(topic, dosis.bomba)) {
-        return res.status(409).json({ success: false, mensaje: 'La bomba ya tiene una dosis en curso' });
-      }
-      await dosificador.iniciar(topic, dosis.bomba, dosis.duracion);
-      return res.status(200).json({ success: true, duracion_ms: dosis.duracion,
-        mensaje: `Orden ON enviada. OFF programado en ${dosis.duracion / 1000} segundos.` });
+      await controlBombas.ejecutar({ mac: mac_address, bomba: dosis.bomba, accion: 'DOSIS', duracion: dosis.duracion, origen: 'manual' });
+      return res.json({ success: true, duracion_ms: dosis.duracion, mensaje: `OFF programado en ${dosis.duracion / 1000} segundos. Automatizacion pausada para esta bomba.` });
     }
-    const comando = /^(B_NORMAL|B[1-4])_(ON|OFF)$/.exec(String(accion));
-    if (comando && comando[2] === 'OFF') {
-      await dosificador.detener(topic, comando[1]);
-    } else {
-      if (comando && dosificador.ocupada(topic, comando[1])) {
-        return res.status(409).json({ success: false, mensaje: 'Espera a que termine la dosis o pulsa Apagar' });
-      }
-      await publicarMqtt(topic, accion);
-    }
-    return res.status(200).json({ success: true, mensaje: 'Orden enviada exitosamente' });
+    const comando = /^(B_NORMAL|B[1-4])_(ON|OFF|AUTO)$/.exec(String(accion));
+    if (!comando) return res.status(400).json({ success: false, mensaje: 'Comando no permitido' });
+    await controlBombas.ejecutar({ mac: mac_address, bomba: comando[1], accion: comando[2] as 'ON' | 'OFF' | 'AUTO', origen: 'manual' });
+    return res.json({ success: true, mensaje: comando[2] === 'AUTO' ? 'Automatizacion reanudada' : 'Orden enviada. Automatizacion pausada para esta bomba.' });
   } catch (error) {
     console.error('Error en controlarDispositivoBridge:', error);
     return res.status(500).json({ success: false, mensaje: 'Error interno al procesar el comando' });
@@ -529,4 +484,13 @@ export const obtenerHistorialPredicciones = async (req: Request, res: Response) 
     console.error('Error en obtenerHistorialPredicciones:', error);
     return res.status(500).json({ success: false, mensaje: 'Error al obtener historial de predicciones' });
   }
+};
+
+export const obtenerEstadoBombas = async (req: Request, res: Response) => {
+  try {
+    const result = await db.query('SELECT mac_address FROM dispositivos WHERE id = $1 AND usuario_id = $2 AND estado_activo = TRUE', [req.params.id, (req as any).user.id]);
+    if (!result.rows.length) return res.status(404).json({ success: false, mensaje: 'Dispositivo no encontrado' });
+    res.setHeader('Cache-Control', 'no-store');
+    return res.json({ success: true, datos: controlBombas.estado(result.rows[0].mac_address) });
+  } catch { return res.status(500).json({ success: false, mensaje: 'No se pudo consultar el estado' }); }
 };

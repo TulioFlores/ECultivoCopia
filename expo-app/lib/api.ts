@@ -414,3 +414,8 @@ export async function chatAI(
     body: JSON.stringify({ message, context: { pathname }, history, images }),
   });
 }
+
+export async function obtenerEstadoBombas(id: string): Promise<Record<string, { encendida: boolean | null; dosificando: boolean }>> {
+  const response = await request<{ datos: Record<string, { encendida: boolean | null; dosificando: boolean }> }>(`/dispositivos/${id}/control`, { headers: await authHeaders('GET') });
+  return response.datos;
+}

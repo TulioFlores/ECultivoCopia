@@ -1,3 +1,4 @@
+import { obtenerEstadoBombas } from '../controllers/dispositivo.controller.js';
 import { Router } from 'express';
 import { 
   obtenerDetallesDispositivo, 
@@ -35,9 +36,10 @@ router.get('/:id/parametros-optimos', authMiddleware, validateUuidParam('id'), o
 router.get('/:id/predicciones', authMiddleware, validateUuidParam('id'), obtenerHistorialPredicciones);
 
 // Endpoints de Control Remoto
-router.post('/bomba', activarBomba);
-router.post('/led', controlarLed);
+router.post('/bomba', authMiddleware, activarBomba);
+router.post('/led', authMiddleware, controlarLed);
 router.post('/intervalo', authMiddleware, configurarIntervaloDispositivo);
+router.get('/:id/control', authMiddleware, validateUuidParam('id'), obtenerEstadoBombas);
 router.post('/:id/control', authMiddleware, validateUuidParam('id'), controlarDispositivoBridge);
 
 // Endpoint: POST /api/dispositivos (Registro con imagen)

@@ -1,3 +1,4 @@
+import { recibirSolicitudIA } from '../services/solicitudesBombas.js';
 import mqtt from 'mqtt';
 import './env.js';
 import { procesarMediciones } from '../services/iot.service.js';
@@ -8,6 +9,7 @@ const mqttClient = mqtt.connect(`mqtt://${MQTT_HOST}:1883`);
 
 mqttClient.on('connect', () => {
     console.log('📡 Backend conectado a MQTT');
+    mqttClient.subscribe('cultivo/solicitudes/ia', { qos: 1 });
     
     // Suscribirse a tópicos de sensores
     mqttClient.subscribe('cultivo/sensores', (err) => {
@@ -20,6 +22,11 @@ mqttClient.on('connect', () => {
 });
 
 mqttClient.on('message', async (topic, message) => {
+    if (topic === 'cultivo/solicitudes/ia') {
+        try { await recibirSolicitudIA(message.toString()); }
+        catch (error) { console.error('Solicitud IA no aplicada:', error instanceof Error ? error.message : error); }
+        return;
+    }
     if (topic === 'cultivo/sensores') {
         try {
             const rawPayload = message.toString();

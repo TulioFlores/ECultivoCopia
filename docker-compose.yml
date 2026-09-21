@@ -53,6 +53,7 @@ services:
       - MQTT_HOST=mosquitto
       - MQTT_PORT=1883
       - RETRAIN_MIN_NEW_ROWS=999999999
+      - ACTUATOR_REQUEST_SECRET=${ACTUATOR_REQUEST_SECRET:-}
     depends_on:
       - timescaledb
       - mosquitto
