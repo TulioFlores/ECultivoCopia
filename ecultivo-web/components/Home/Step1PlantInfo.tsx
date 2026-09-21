@@ -255,7 +255,7 @@ export default function Step1PlantInfo({ formData, setFormData, onNext }: Step1P
       </div>
 
       {/* Button */}
-      <UbicacionCultivo value={formData.configuracionClima} onChange={value => setFormData((prev: Step1Props['formData']) => ({ ...prev, configuracionClima: value }))} />
+      <UbicacionCultivo nombrePlanta={formData.plantName} value={formData.configuracionClima} onChange={value => setFormData((prev: Step1Props['formData']) => ({ ...prev, configuracionClima: value }))} />
       <button
         onClick={onNext}
         disabled={!isValid}

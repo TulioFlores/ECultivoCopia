@@ -14,6 +14,7 @@ interface PlantaContentProps {
 
 export const PlantaContent = ({ dispositivoId }: PlantaContentProps) => {
   const [isWifiModalOpen, setIsWifiModalOpen] = useState(false);
+  const [nombrePlanta, setNombrePlanta] = useState('');
   const [macAddress, setMacAddress] = useState<string | null>(null);
 
   useEffect(() => {
@@ -21,6 +22,7 @@ export const PlantaContent = ({ dispositivoId }: PlantaContentProps) => {
       try {
         const response = await fetch(`/api/dispositivos/${dispositivoId}`);
         const json = await response.json();
+        if (response.ok) setNombrePlanta(json.datos?.alias || json.datos?.nombre_comun || "");
         if (response.ok && json.datos?.mac_address) {
           setMacAddress(json.datos.mac_address);
         }
@@ -61,7 +63,7 @@ export const PlantaContent = ({ dispositivoId }: PlantaContentProps) => {
         </div>
 
         <div className="flex min-w-0 [&>section]:flex-1">
-          <ClimaCard key={dispositivoId} dispositivoId={dispositivoId} />
+          <ClimaCard nombrePlanta={nombrePlanta} key={dispositivoId} dispositivoId={dispositivoId} />
         </div>
       </div>
 

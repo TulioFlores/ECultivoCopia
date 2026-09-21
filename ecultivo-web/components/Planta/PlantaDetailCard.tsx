@@ -41,6 +41,14 @@ const statusMapping: Record<string, string> = {
   'sin_modelo': 'Sin Modelo'
 };
 
+const normalizar = (texto: string) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/_/g, ' ');
+// Compatibilidad con las predicciones históricas que no identifican el sensor.
+const SENSOR_POR_ESTADO: Record<string, string> = {
+  'Exceso Humedad': 'hum_tierra', 'Estrés Hídrico': 'hum_tierra',
+  'Poca Luz': 'luz', 'pH Anormal': 'ph', 'Gases Altos': 'gas',
+};
+type LecturaSensor = { nombre: string; unidad: string; valor: number | null };
+
 export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: PlantDetailCardProps) => {
 
   // Modo controlado: /api/dispositivos ya trajo alias, especie, imagen, estado y conexión,
@@ -50,12 +58,37 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
   const [plantData, setPlantData] = useState<any>(esControlado ? initialPlantData : null);
   const [currentStatus, setCurrentStatus] = useState<string>(
     esControlado
-      ? (statusMapping[initialPlantData?.ultima_prediccion ?? 'normal'] || 'Saludable')
+      ? (statusMapping[initialPlantData?.ultima_prediccion ?? 'normal'] || initialPlantData?.ultima_prediccion || 'Saludable')
       : 'Cargando...'
   );
-  const [confianza, setConfianza] = useState<number | null>(
-    esControlado ? (initialPlantData?.confianza ?? null) : null
-  );
+  const [sensores, setSensores] = useState<Record<string, LecturaSensor>>({});
+  useEffect(() => {
+    let activo = true;
+    setSensores({});
+    fetch(`/api/sensores/${dispositivoId}/ultimas`, { credentials: 'include' })
+      .then(async response => {
+        if (!response.ok) return;
+        const json = await response.json();
+        const valores: Record<string, LecturaSensor> = {};
+        for (const lectura of json.datos ?? []) {
+          if (!lectura.codigo) continue;
+          const key = String(lectura.codigo).toLowerCase();
+          valores[key] = { nombre: lectura.nombre, unidad: lectura.unidad_medida ?? '',
+            valor: lectura.valor == null || lectura.valor === '' || !Number.isFinite(Number(lectura.valor)) ? null : Number(lectura.valor) };
+
+        }
+        if (activo) setSensores(prev => ({ ...valores, ...prev }));
+      }).catch(() => {});
+    return () => { activo = false; };
+  }, [dispositivoId]);
+  const codigoExplicito = String(plantData?.sensor_alerta ?? '').toLowerCase();
+  const coincidencias = Object.keys(sensores).filter(key => {
+    const estado = ` ${normalizar(currentStatus)} `;
+    return estado.includes(` ${normalizar(key)} `) || estado.includes(` ${normalizar(sensores[key].nombre)} `);
+  });
+  // Una alerta ambigua no debe presentar arbitrariamente otro sensor como causa.
+  const codigoAlerta = codigoExplicito || SENSOR_POR_ESTADO[currentStatus] || (coincidencias.length === 1 ? coincidencias[0] : '');
+  const lecturaAlerta = codigoAlerta ? sensores[codigoAlerta] ?? { nombre: 'Sensor relacionado', unidad: '', valor: null } : null;
   const [horasParaEstres, setHorasParaEstres] = useState<number | null>(
     esControlado ? (initialPlantData?.horas_para_estres ?? null) : null
   );
@@ -140,8 +173,7 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
         
         setPlantData(json.datos);
         const initialPred = json.datos?.ultima_prediccion || 'normal';
-        setCurrentStatus(statusMapping[initialPred] || 'Saludable');
-        setConfianza(json.datos?.confianza ?? null);
+        setCurrentStatus(statusMapping[initialPred] || initialPred);
         setHorasParaEstres(json.datos?.horas_para_estres ?? null);
         setClusterId(json.datos?.cluster_id ?? null);
       } catch (error: any) {
@@ -160,8 +192,7 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
   useEffect(() => {
     if (esControlado && initialPlantData) {
       setPlantData(initialPlantData);
-      setCurrentStatus(statusMapping[initialPlantData.ultima_prediccion ?? 'normal'] || 'Saludable');
-      setConfianza(initialPlantData.confianza ?? null);
+      setCurrentStatus(statusMapping[initialPlantData.ultima_prediccion ?? 'normal'] || initialPlantData.ultima_prediccion || 'Saludable');
       setHorasParaEstres(initialPlantData.horas_para_estres ?? null);
       setClusterId(initialPlantData.cluster_id ?? null);
     }
@@ -176,6 +207,16 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
 
     const handleNewMeasurement = (data: any) => {
       if (data.dispositivo_id === dispositivoId) {
+        setSensores(prev => {
+          const next = { ...prev };
+          for (const key of Object.keys(prev)) {
+            if (Object.prototype.hasOwnProperty.call(data, key)) {
+              const valor = data[key];
+              next[key] = { ...prev[key], valor: valor == null || valor === '' || !Number.isFinite(Number(valor)) ? null : Number(valor) };
+            }
+          }
+          return next;
+        });
         setPlantData((prev: any) => ({
           ...prev,
           ultima_conexion: data.ultima_conexion || new Date().toISOString()
@@ -187,7 +228,7 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
     const handleStatusUpdate = (data: any) => {
       if (data.dispositivo_id === dispositivoId && data.prediccion) {
         setCurrentStatus(statusMapping[data.prediccion] || data.prediccion);
-        if (data.confianza != null) setConfianza(data.confianza);
+        setPlantData((prev: any) => ({ ...prev, sensor_alerta: data.sensor_alerta ?? null }));
         if (data.horas_para_estres != null) setHorasParaEstres(data.horas_para_estres);
         if (data.cluster_id != null) setClusterId(data.cluster_id);
       }
@@ -313,7 +354,7 @@ export const PlantDetailCard = ({ dispositivoId, plantData: initialPlantData }: 
         <div className="w-full mt-2">
           <StatusBanner
             status={currentStatus}
-            confianza={confianza}
+            lectura={lecturaAlerta}
             horasParaEstres={horasParaEstres}
             clusterId={clusterId}
           />

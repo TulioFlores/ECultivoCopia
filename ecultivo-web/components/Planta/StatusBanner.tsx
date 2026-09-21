@@ -3,7 +3,7 @@ import { CheckCircle, AlertTriangle, Clock, Brain } from 'lucide-react';
 
 interface StatusBannerProps {
   status: string;
-  confianza?: number | null;
+  lectura?: { nombre: string; valor: number | null; unidad: string } | null;
   horasParaEstres?: number | null;
   clusterId?: number | null;
 }
@@ -14,7 +14,7 @@ const clusterLabels: Record<number, { label: string; emoji: string }> = {
   2: { label: 'Entorno Estable', emoji: '🏡' },
 };
 
-export const StatusBanner = ({ status, confianza, horasParaEstres, clusterId }: StatusBannerProps) => {
+export const StatusBanner = ({ status, lectura, horasParaEstres, clusterId }: StatusBannerProps) => {
   const isHealthy = status === 'Saludable';
 
   const bgIconClass = isHealthy
@@ -25,7 +25,7 @@ export const StatusBanner = ({ status, confianza, horasParaEstres, clusterId }: 
     ? 'text-(--color-primary-green-600)'
     : 'text-(--color-red-600)';
 
-  const confianzaPct = confianza != null ? Math.round(confianza * 100) : null;
+
 
   return (
     <div className="flex flex-col gap-3">
@@ -44,21 +44,12 @@ export const StatusBanner = ({ status, confianza, horasParaEstres, clusterId }: 
           <p className={`text-sm font-semibold ${colorClass}`}>{status}</p>
         </div>
 
-        {/* Badge de confianza */}
-        {confianzaPct != null && (
-          <div className="flex items-center gap-2 shrink-0 ml-2">
-            <div className="w-16 h-1.5 bg-(--color-gray-200) rounded-full overflow-hidden">
-              <div
-                className={`h-full rounded-full transition-all duration-500 ${
-                  confianzaPct >= 70 ? 'bg-(--color-primary-green-500)' :
-                  confianzaPct >= 40 ? 'bg-yellow-400' : 'bg-red-400'
-                }`}
-                style={{ width: `${confianzaPct}%` }}
-              />
-            </div>
-            <span className="text-[10px] font-bold text-(--color-gray-500) tabular-nums">
-              {confianzaPct}%
-            </span>
+        {lectura && (
+          <div className="ml-3 min-w-0 rounded-xl bg-surface-hover px-3 py-2 text-right" title="Última lectura del sensor relacionado con la alerta">
+            <p className="text-[10px] text-content-muted">{lectura.nombre}</p>
+            <p className="text-sm font-bold tabular-nums text-content-main">
+              {lectura.valor == null ? 'Sin lectura' : `${lectura.valor.toLocaleString('es-MX', { maximumFractionDigits: 2 })} ${lectura.unidad}`}
+            </p>
           </div>
         )}
       </div>

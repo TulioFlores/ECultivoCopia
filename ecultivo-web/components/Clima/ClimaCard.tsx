@@ -4,7 +4,7 @@ import { climaRequest, configuracionInicial, fechaClima, valorClima, type ClimaC
 import UbicacionCultivo from './UbicacionCultivo';
 import { Thermometer, Droplets, Wind, MapPin, Pencil, RefreshCw, ChevronDown, Clock3, Leaf, CloudRain, CalendarDays } from 'lucide-react';
 
-export default function ClimaCard({ dispositivoId }: { dispositivoId: string }) {
+export default function ClimaCard({ dispositivoId, nombrePlanta = '' }: { dispositivoId: string; nombrePlanta?: string }) {
   const [data, setData] = useState<ClimaCultivo | null>(null);
   const [config, setConfig] = useState(configuracionInicial);
   const [editing, setEditing] = useState(false);
@@ -32,7 +32,7 @@ export default function ClimaCard({ dispositivoId }: { dispositivoId: string }) 
       <button type="button" className="inline-flex items-center gap-1.5 rounded-lg border border-outline-subtle px-2.5 py-2 text-xs font-semibold text-content-muted transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-brand-main disabled:opacity-50" disabled={busy} onClick={() => { setConfig(data?.configuracion ?? configuracionInicial); setEditing(!editing); }}><Pencil size={13} aria-hidden="true" />{editing ? 'Cerrar edición' : data?.ubicacion ? 'Editar ubicación' : 'Añadir ubicación'}</button></div>
     {busy && <p role="status" className="mb-3 flex items-center gap-2 text-sm text-content-muted"><RefreshCw size={14} className="animate-spin" aria-hidden="true" />Cargando…</p>}
     {error && <p role="alert" className="mb-3 rounded-xl bg-amber-50 p-3 text-amber-800 text-sm">{error}</p>}
-    {editing && <div className="space-y-3"><UbicacionCultivo value={config} onChange={setConfig} /><button type="button" disabled={busy} className="rounded-lg bg-green-700 px-4 py-2 text-white disabled:opacity-50" onClick={save}>Guardar cambios en la planta</button></div>}
+    {editing && <div className="space-y-3"><UbicacionCultivo nombrePlanta={nombrePlanta} value={config} onChange={setConfig} /><button type="button" disabled={busy} className="w-full rounded-xl bg-brand-main px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-main/90 focus-visible:outline-2 focus-visible:outline-brand-main disabled:opacity-50" onClick={save}>Guardar cambios en la planta</button></div>}
     {data && !data.ubicacion && <div className="my-3 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-outline-subtle bg-bg-main px-5 py-9 text-center"><MapPin size={28} className="text-brand-main" aria-hidden="true" /><p className="max-w-64 text-sm text-content-muted">Añade una ubicación para consultar el pronóstico.</p></div>}
     {data?.ubicacion && <div className="mb-4 mt-1 flex items-start gap-2 text-sm text-content-muted"><MapPin size={15} className="mt-0.5 shrink-0 text-brand-main" aria-hidden="true" /><p className="break-words">{data.ubicacion.nombre} · {data.configuracion.tipo_espacio}{data.configuracion.recibe_lluvia ? ' · Recibe lluvia' : ' · Sin lluvia directa'}</p></div>}
     {data?.error_clima && <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">{data.error_clima}</p>}

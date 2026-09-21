@@ -27,19 +27,19 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
 
     // Transformamos el formato "Wide" a un Array de objetos que el front pueda mapear
     const datosMapeados = [
-      { nombre: 'Temperatura del Aire', valor: perfil.temp_aire, unidad_medida: '°C' },
-      { nombre: 'Humedad del Aire', valor: perfil.hum_aire, unidad_medida: '%' },
-      { nombre: 'Humedad de la Tierra', valor: perfil.hum_tierra, unidad_medida: '%' },
-      { nombre: 'Temperatura de la Tierra', valor: perfil.temp_tierra, unidad_medida: '°C' },
-      { nombre: 'Intensidad Lumínica', valor: perfil.luz, unidad_medida: 'lux' },
-      { nombre: 'Detección de Lluvia', valor: perfil.lluvia, unidad_medida: '%' },
-      { nombre: 'Sensor de Gas (Calidad del Aire)', valor: perfil.gas, unidad_medida: 'ppm' },
-      { nombre: 'Nivel de pH', valor: perfil.ph, unidad_medida: 'pH' },
-      { nombre: 'Nitrógeno (N)', valor: perfil.nitrogeno, unidad_medida: 'mg/kg' },
-      { nombre: 'Fósforo (P)', valor: perfil.fosforo, unidad_medida: 'mg/kg' },
-      { nombre: 'Potasio (K)', valor: perfil.potasio, unidad_medida: 'mg/kg' },
-      { nombre: 'Conductividad Eléctrica', valor: perfil.conductividad, unidad_medida: 'us/cm' },
-      { nombre: 'Salinidad', valor: perfil.salinidad, unidad_medida: 'ppm' }
+      { codigo: 'TEMP_AIRE', nombre: 'Temperatura del Aire', valor: perfil.temp_aire, unidad_medida: '°C' },
+      { codigo: 'HUM_AIRE', nombre: 'Humedad del Aire', valor: perfil.hum_aire, unidad_medida: '%' },
+      { codigo: 'HUM_TIERRA', nombre: 'Humedad de la Tierra', valor: perfil.hum_tierra, unidad_medida: '%' },
+      { codigo: 'TEMP_TIERRA', nombre: 'Temperatura de la Tierra', valor: perfil.temp_tierra, unidad_medida: '°C' },
+      { codigo: 'LUZ', nombre: 'Intensidad Lumínica', valor: perfil.luz, unidad_medida: 'lux' },
+      { codigo: 'LLUVIA', nombre: 'Detección de Lluvia', valor: perfil.lluvia, unidad_medida: '%' },
+      { codigo: 'GAS', nombre: 'Sensor de Gas (Calidad del Aire)', valor: perfil.gas, unidad_medida: 'ppm' },
+      { codigo: 'PH', nombre: 'Nivel de pH', valor: perfil.ph, unidad_medida: 'pH' },
+      { codigo: 'NITROGENO', nombre: 'Nitrógeno (N)', valor: perfil.nitrogeno, unidad_medida: 'mg/kg' },
+      { codigo: 'FOSFORO', nombre: 'Fósforo (P)', valor: perfil.fosforo, unidad_medida: 'mg/kg' },
+      { codigo: 'POTASIO', nombre: 'Potasio (K)', valor: perfil.potasio, unidad_medida: 'mg/kg' },
+      { codigo: 'CONDUCTIVIDAD', nombre: 'Conductividad Eléctrica', valor: perfil.conductividad, unidad_medida: 'us/cm' },
+      { codigo: 'SALINIDAD', nombre: 'Salinidad', valor: perfil.salinidad, unidad_medida: 'ppm' }
     ].filter(s => s.valor !== null && s.valor !== undefined);
 
     return res.status(200).json({
