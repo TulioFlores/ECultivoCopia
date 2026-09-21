@@ -10,7 +10,17 @@ import { verifyTotpCode } from '../utils/totp.js';
 
 const getFrontendUrl = () => {
   const configuredUrl = process.env.FRONTEND_URL?.trim();
-  if (configuredUrl) return configuredUrl.replace(/\/$/, '');
+  if (configuredUrl) {
+    try {
+      const hostname = new URL(configuredUrl).hostname;
+      const isLocalhost = hostname === 'localhost' || hostname === '127.0.0.1';
+      if (!(process.env.NODE_ENV === 'production' && isLocalhost)) {
+        return configuredUrl.replace(/\/$/, '');
+      }
+    } catch {
+      if (process.env.NODE_ENV !== 'production') return configuredUrl.replace(/\/$/, '');
+    }
+  }
   return process.env.NODE_ENV === 'production' ? 'https://ecultivo.xyz' : 'http://localhost:3001';
 };
 const OAUTH_MFA_COOKIE_NAME = 'oauthMfaToken';

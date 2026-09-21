@@ -32,7 +32,10 @@ const app = express();
 const httpServer = createServer(app);
 
 const getAllowedOrigins = () => {
-    const frontendUrl = (process.env.FRONTEND_URL || (process.env.NODE_ENV === 'production' ? 'https://ecultivo.xyz' : 'http://localhost:3001')).replace(/\/$/, '');
+    const configuredFrontendUrl = process.env.FRONTEND_URL?.trim();
+    const frontendUrl = (process.env.NODE_ENV === 'production' && configuredFrontendUrl && /^(https?:\/\/)(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredFrontendUrl)
+      ? 'https://ecultivo.xyz'
+      : configuredFrontendUrl || (process.env.NODE_ENV === 'production' ? 'https://ecultivo.xyz' : 'http://localhost:3001')).replace(/\/$/, '');
     const origins = new Set([frontendUrl]);
 
     try {

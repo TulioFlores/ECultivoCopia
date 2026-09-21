@@ -9,8 +9,11 @@ type GoogleAuthButtonProps = {
 export function GoogleAuthButton({ label }: GoogleAuthButtonProps) {
   const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '');
   const isLocalApi = configuredApiUrl && /^(https?:\/\/)(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredApiUrl);
+  const isProductionBuild = process.env.NODE_ENV === 'production';
   const isProductionHost = typeof window !== 'undefined' && !/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
-  const apiUrl = isProductionHost && isLocalApi ? 'https://api.ecultivo.xyz' : configuredApiUrl;
+  const apiUrl = (isProductionBuild || isProductionHost) && (!configuredApiUrl || isLocalApi)
+    ? 'https://api.ecultivo.xyz'
+    : configuredApiUrl;
   const googleAuthUrl = apiUrl ? `${apiUrl}/api/auth/google` : '/api/auth/google';
 
   return (
