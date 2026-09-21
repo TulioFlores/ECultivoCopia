@@ -1,3 +1,4 @@
+#include <esp_timer.h>
 #include <WiFi.h>
 #include <NimBLEDevice.h>
 #define MQTT_MAX_PACKET_SIZE 768
@@ -283,6 +284,30 @@ bool leerSensorSuelo() {
 // -----------------------------------------------------------------------------
 // CONTROL DE ACTUADORES
 // -----------------------------------------------------------------------------
+// El apagado no depende del loop (MQTT, WiFi o Modbus pueden bloquearlo).
+esp_timer_handle_t temporizadorRiego = nullptr;
+bool riegoManualDosificado = false;
+void apagarRiegoPorTiempo(void *) { digitalWrite(BOMBA_NORMAL, LOW); }
+
+bool prepararTemporizador(esp_timer_handle_t &timer, esp_timer_cb_t callback,
+                         void *argumento, unsigned long duracionMs) {
+  if (!timer) {
+    esp_timer_create_args_t args = {};
+    args.callback = callback;
+    args.arg = argumento;
+    args.dispatch_method = ESP_TIMER_TASK;
+    args.name = "dosificacion";
+    if (esp_timer_create(&args, &timer) != ESP_OK) return false;
+  }
+  esp_timer_stop(timer);
+  return esp_timer_start_once(timer, (uint64_t)duracionMs * 1000ULL) == ESP_OK;
+}
+
+esp_timer_handle_t temporizadoresFertilizante[4] = {};
+void apagarFertilizantePorTiempo(void *pin) {
+  digitalWrite((uint8_t)(uintptr_t)pin, LOW);
+}
+
 void controlarBombaNormal(bool encendida) {
   pinMode(BOMBA_NORMAL, OUTPUT);
   // Relay suelto con transistor NPN: HIGH energiza la bobina.
@@ -295,6 +320,7 @@ void controlarBombaPeristaltica(uint8_t pin, bool encendida) {
 }
 
 void detenerDosificacionRiego() {
+  if (temporizadorRiego) esp_timer_stop(temporizadorRiego);
   dosificandoRiego = false;
   finDosificacionRiego = 0;
   controlarBombaNormal(false);
@@ -307,6 +333,16 @@ void iniciarDosificacionRiego(unsigned long duracionMs) {
     return;
   }
 
+  if (dosificandoRiego) {
+    Serial.println("Dosificacion rechazada: riego ocupado");
+    return;
+  }
+  riegoManualDosificado = true;
+  if (!prepararTemporizador(temporizadorRiego, apagarRiegoPorTiempo, nullptr, duracionMs)) {
+    detenerDosificacionRiego();
+    Serial.println("Error de temporizador: bomba apagada");
+    return;
+  }
   dosificandoRiego = true;
   finDosificacionRiego = millis() + duracionMs;
   controlarBombaNormal(true);
@@ -315,6 +351,11 @@ void iniciarDosificacionRiego(unsigned long duracionMs) {
 
 void detenerDosificacionFertilizante() {
   if (pinFertilizanteActivo != 0) {
+    const uint8_t pines[] = {BOMBA_P1, BOMBA_P2, BOMBA_P3, BOMBA_P4};
+    for (int i = 0; i < 4; i++) {
+      if (pines[i] == pinFertilizanteActivo && temporizadoresFertilizante[i])
+        esp_timer_stop(temporizadoresFertilizante[i]);
+    }
     controlarBombaPeristaltica(pinFertilizanteActivo, false);
   }
   dosificandoFertilizante = false;
@@ -329,8 +370,17 @@ void iniciarDosificacionFertilizante(uint8_t canal, unsigned long duracionMs) {
   }
 
   const uint8_t pines[] = {BOMBA_P1, BOMBA_P2, BOMBA_P3, BOMBA_P4};
+  if (dosificandoFertilizante) {
+    Serial.println("Dosificacion rechazada: fertilizante ocupado");
+    return;
+  }
   detenerDosificacionFertilizante();
   pinFertilizanteActivo = pines[canal - 1];
+  if (!prepararTemporizador(temporizadoresFertilizante[canal - 1],
+      apagarFertilizantePorTiempo, (void *)(uintptr_t)pinFertilizanteActivo, duracionMs)) {
+    detenerDosificacionFertilizante();
+    return;
+  }
   controlarBombaPeristaltica(pinFertilizanteActivo, true);
   finDosificacionFertilizante = millis() + duracionMs;
   dosificandoFertilizante = true;
@@ -340,25 +390,40 @@ void iniciarDosificacionFertilizante(uint8_t canal, unsigned long duracionMs) {
 
 void procesarComandoActuador(const String &mensaje) {
   if (mensaje == "B_NORMAL_ON") {
+    if (dosificandoRiego) return;
+    if (temporizadorRiego) esp_timer_stop(temporizadorRiego);
+    riegoManualDosificado = false;
     dosificandoRiego = false;
     controlarBombaNormal(true);
   } else if (mensaje == "B_NORMAL_OFF") {
     detenerDosificacionRiego();
   } else if (mensaje == "B1_ON") {
+    if (dosificandoFertilizante && pinFertilizanteActivo == BOMBA_P1) return;
+    if (temporizadoresFertilizante[0]) esp_timer_stop(temporizadoresFertilizante[0]);
     controlarBombaPeristaltica(BOMBA_P1, true);
   } else if (mensaje == "B1_OFF") {
+    if (pinFertilizanteActivo == BOMBA_P1) detenerDosificacionFertilizante();
     controlarBombaPeristaltica(BOMBA_P1, false);
   } else if (mensaje == "B2_ON") {
+    if (dosificandoFertilizante && pinFertilizanteActivo == BOMBA_P2) return;
+    if (temporizadoresFertilizante[1]) esp_timer_stop(temporizadoresFertilizante[1]);
     controlarBombaPeristaltica(BOMBA_P2, true);
   } else if (mensaje == "B2_OFF") {
+    if (pinFertilizanteActivo == BOMBA_P2) detenerDosificacionFertilizante();
     controlarBombaPeristaltica(BOMBA_P2, false);
   } else if (mensaje == "B3_ON") {
+    if (dosificandoFertilizante && pinFertilizanteActivo == BOMBA_P3) return;
+    if (temporizadoresFertilizante[2]) esp_timer_stop(temporizadoresFertilizante[2]);
     controlarBombaPeristaltica(BOMBA_P3, true);
   } else if (mensaje == "B3_OFF") {
+    if (pinFertilizanteActivo == BOMBA_P3) detenerDosificacionFertilizante();
     controlarBombaPeristaltica(BOMBA_P3, false);
   } else if (mensaje == "B4_ON") {
+    if (dosificandoFertilizante && pinFertilizanteActivo == BOMBA_P4) return;
+    if (temporizadoresFertilizante[3]) esp_timer_stop(temporizadoresFertilizante[3]);
     controlarBombaPeristaltica(BOMBA_P4, true);
   } else if (mensaje == "B4_OFF") {
+    if (pinFertilizanteActivo == BOMBA_P4) detenerDosificacionFertilizante();
     controlarBombaPeristaltica(BOMBA_P4, false);
   }
 }
@@ -458,10 +523,10 @@ void mqttCallback(char *topic, byte *payload, unsigned int length) {
   if (topicoStr == topicBomba) {
     // El backend publica {"bomba":"ON"} o {"bomba":"OFF"}.
     if (mensaje.indexOf("\"bomba\":\"ON\"") >= 0 || mensaje == "ON") {
-      controlarBombaNormal(true);
+      if (!riegoManualDosificado && !dosificandoRiego) controlarBombaNormal(true);
     } else if (mensaje.indexOf("\"bomba\":\"OFF\"") >= 0 ||
                mensaje == "OFF") {
-      controlarBombaNormal(false);
+      detenerDosificacionRiego();
     } else {
       procesarComandoActuador(mensaje);
     }

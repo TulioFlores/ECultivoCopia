@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { View, Text, TextInput, Pressable } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import Alert from "@/components/ui/Alert";
+import { usePumpState } from "@/lib/usePumpState";
 import * as api from "@/lib/api";
 
 interface IrrigationPanelProps {
@@ -16,6 +17,7 @@ const BOMBAS = [
 ];
 
 export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps) {
+  const { states, record } = usePumpState(dispositivoId);
   const [loadingAccion, setLoadingAccion] = useState<string | null>(null);
   const [mililitros, setMililitros] = useState("");
   const [dosisNutrientes, setDosisNutrientes] = useState<Record<string, string>>({});
@@ -27,6 +29,7 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
     setLoadingAccion(accion);
     try {
       const res = await api.controlarDispositivo(dispositivoId, accion);
+      record(accion);
       setMessage({ type: "success", text: res.mensaje ?? "Comando enviado" });
     } catch (e) {
       setMessage({ type: "error", text: e instanceof Error ? e.message : "No se pudo enviar el comando" });
@@ -45,6 +48,7 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
     setDosificando(true);
     try {
       const res = await api.controlarDispositivo(dispositivoId, "DOSIFICAR_RIEGO", ml);
+      record("DOSIFICAR_RIEGO", undefined, res.duracion_ms);
       setMessage({ type: "success", text: res.mensaje ?? `Dosificando ${ml} ml` });
     } catch (e) {
       setMessage({ type: "error", text: e instanceof Error ? e.message : "No se pudo dosificar" });
@@ -62,6 +66,7 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
     setMessage(null); setDosificando(true);
     try {
       const res = await api.controlarDispositivo(dispositivoId, "DOSIFICAR_FERTILIZANTE", ml, bomba);
+      record("DOSIFICAR_FERTILIZANTE", bomba, res.duracion_ms);
       setMessage({ type: "success", text: res.mensaje ?? `Dosificando ${ml} ml en ${bomba}` });
     } catch (e) { setMessage({ type: "error", text: e instanceof Error ? e.message : "No se pudo dosificar" }); }
     finally { setDosificando(false); }
@@ -83,18 +88,10 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
       {/* Bomba principal de riego */}
       <Text className="text-sm font-semibold text-content-main mb-2">Bomba de riego</Text>
       <View className="flex-row gap-2 mb-4">
-        <ToggleButton
-          label="ON"
-          active
-          loading={loadingAccion === "B_NORMAL_ON"}
-          onPress={() => send("B_NORMAL_ON")}
-        />
-        <ToggleButton
-          label="OFF"
-          active={false}
-          loading={loadingAccion === "B_NORMAL_OFF"}
-          onPress={() => send("B_NORMAL_OFF")}
-        />
+        <ToggleButton label={states.B_NORMAL === false ? "Encender" : "Apagar"}
+          active={!!states.B_NORMAL} loading={!!loadingAccion || dosificando}
+          onPress={() => send(states.B_NORMAL === false ? "B_NORMAL_ON" : "B_NORMAL_OFF")} />
+        <Text>Estado estimado: {states.B_NORMAL === undefined ? "desconocido" : states.B_NORMAL ? "encendida" : "apagada"}</Text>
       </View>
 
       {/* Bombas peristálticas */}
@@ -102,12 +99,11 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
       <View className="gap-2.5">
         {BOMBAS.map((b) => (
           <View key={b.key} className="flex-row items-center justify-between">
-            <View className="flex-1 mr-2"><Text className="text-content-main text-sm font-medium">{b.label}</Text><TextInput value={dosisNutrientes[b.key] ?? ""} onChangeText={t => setDosisNutrientes(prev => ({ ...prev, [b.key]: t.replace(/[^0-9]/g, "").slice(0, 4) }))} placeholder="ml" placeholderTextColor="#9CA3AF" keyboardType="number-pad" className="mt-1 bg-white border border-outline-strong rounded-lg px-2 py-1.5 text-xs text-content-main" /></View>
+            <View className="flex-1 mr-2"><Text className="text-content-main text-sm font-medium">{b.label}</Text><Text className="text-xs text-content-muted">Estado estimado: {states[b.key] === undefined ? "desconocido" : states[b.key] ? "encendida" : "apagada"}</Text><TextInput value={dosisNutrientes[b.key] ?? ""} onChangeText={t => setDosisNutrientes(prev => ({ ...prev, [b.key]: t.replace(/[^0-9]/g, "").slice(0, 4) }))} placeholder="ml" placeholderTextColor="#9CA3AF" keyboardType="number-pad" className="mt-1 bg-white border border-outline-strong rounded-lg px-2 py-1.5 text-xs text-content-main" /></View>
             <View className="flex-row gap-2">
-              <ToggleButton label="ON" active loading={loadingAccion === `${b.key}_ON`} onPress={() => send(`${b.key}_ON`)} small />
-              <ToggleButton label="OFF" active={false} loading={loadingAccion === `${b.key}_OFF`} onPress={() => send(`${b.key}_OFF`)} small />
+              <ToggleButton label={states[b.key] === false ? "Encender" : "Apagar"} active={!!states[b.key]} loading={!!loadingAccion || dosificando} onPress={() => send(`${b.key}_${states[b.key] === false ? 'ON' : 'OFF'}`)} small />
             </View>
-            <Pressable onPress={() => dosificarNutriente(b.key)} disabled={dosificando} className="ml-2 bg-brand-main rounded-lg px-2 py-2 active:opacity-80 disabled:opacity-50"><Text className="text-white text-[10px] font-semibold">Dosificar</Text></Pressable>
+            <Pressable onPress={() => dosificarNutriente(b.key)} disabled={dosificando || !!loadingAccion} className="ml-2 bg-brand-main rounded-lg px-2 py-2 active:opacity-80 disabled:opacity-50"><Text className="text-white text-[10px] font-semibold">Dosificar</Text></Pressable>
           </View>
         ))}
       </View>
@@ -129,7 +125,7 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
           />
           <Pressable
             onPress={dosificar}
-            disabled={dosificando}
+            disabled={dosificando || !!loadingAccion}
             className="bg-brand-main rounded-lg px-5 py-3 items-center justify-center active:opacity-80 disabled:opacity-50"
           >
             <Text className="text-white font-semibold">

@@ -239,7 +239,7 @@ export async function controlarDispositivo(
   accion: string,
   mililitros?: number,
   bomba?: string
-): Promise<{ success: boolean; mensaje: string }> {
+): Promise<{ success: boolean; mensaje: string; duracion_ms?: number }> {
   const headers = await authHeaders("POST");
   return request(`/dispositivos/${id}/control`, {
     method: "POST",

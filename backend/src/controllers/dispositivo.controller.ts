@@ -1,3 +1,4 @@
+import { Dosificador } from '../services/dosificacion.service.js';
 import { Request, Response } from 'express';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
 import { EspecieModel } from '../models/Especie.model.js';
@@ -147,7 +148,17 @@ const publicarMqtt = (topic: string, mensaje: string) =>
     });
   });
 
-const PUMP_ML_PER_SECOND = Number(process.env.RIEGO_BOMBA_ML_POR_SEGUNDO || 1);
+const dosificador = new Dosificador((topic, accion) => new Promise<void>((resolve, reject) => {
+  if (!mqttClient.connected) return reject(new Error('MQTT desconectado'));
+  mqttClient.publish(topic, accion, { qos: 1, retain: false }, error => {
+    if (error) reject(error); else resolve();
+  });
+}));
+
+// Medicion inicial: 200 ml en 26 segundos. Calibracion independiente por bomba.
+const getPumpFlow = (bomba: string) => Number(
+  process.env[`DOSIFICACION_${bomba}_ML_POR_SEGUNDO`] ?? (200 / 26)
+);
 const MIN_DOSIS_ML = 1;
 const MAX_DOSIS_ML = 1000;
 const MAX_DOSIS_DURATION_MS = 120_000;
@@ -210,7 +221,8 @@ export const configurarIntervaloDispositivo = async (req: Request, res: Response
 
 export const controlarDispositivoBridge = async (req: Request, res: Response) => {
   const { id } = req.params;
-  const { accion, mililitros, bomba } = req.body; 
+  const { accion, mililitros, bomba } = req.body;
+  let dosis: { bomba: string; duracion: number } | undefined;
 
   if (!id || !accion) {
     return res.status(400).json({ success: false, mensaje: 'Faltan parámetros: id o accion' });
@@ -230,6 +242,7 @@ export const controlarDispositivoBridge = async (req: Request, res: Response) =>
       });
     }
 
+    const PUMP_ML_PER_SECOND = getPumpFlow(bombaSeleccionada);
     if (!Number.isFinite(PUMP_ML_PER_SECOND) || PUMP_ML_PER_SECOND <= 0) {
       return res.status(500).json({
         success: false,
@@ -237,17 +250,13 @@ export const controlarDispositivoBridge = async (req: Request, res: Response) =>
       });
     }
 
-    const duracionMs = Math.min(
-      Math.round((dosisMl / PUMP_ML_PER_SECOND) * 1000),
-      MAX_DOSIS_DURATION_MS
-    );
+    const duracionMs = Math.round((dosisMl / PUMP_ML_PER_SECOND) * 1000);
+    if (duracionMs < 1 || duracionMs > MAX_DOSIS_DURATION_MS) {
+      return res.status(400).json({ success: false,
+        mensaje: 'La dosis excede la duracion permitida de 120 segundos para este caudal. Divide la cantidad en dosis menores.' });
+    }
 
-    req.body.payloadMqtt = JSON.stringify({
-      accion,
-      ...(accion === 'DOSIFICAR_RIEGO' ? { bomba: bombaSeleccionada, mililitros: dosisMl } : { canal: bombaSeleccionada, dosis_ml: dosisMl }),
-      duracion_ms: duracionMs,
-      ml_por_segundo: PUMP_ML_PER_SECOND
-    });
+    dosis = { bomba: bombaSeleccionada === 'RIEGO' ? 'B_NORMAL' : bombaSeleccionada, duracion: duracionMs };
   }
 
   try {
@@ -264,21 +273,24 @@ export const controlarDispositivoBridge = async (req: Request, res: Response) =>
 
     const { mac_address } = result.rows[0];
     const topic = `cultivo/actuadores/${mac_address}`;
-    const mensajeMqtt = req.body.payloadMqtt || accion;
-    
-    mqttClient.publish(topic, mensajeMqtt, (err) => {
-      if (err) {
-        console.error('Error al publicar MQTT:', err);
-        return res.status(500).json({ success: false, mensaje: 'Error al enviar comando al dispositivo' });
+    if (dosis) {
+      if (dosificador.ocupada(topic, dosis.bomba)) {
+        return res.status(409).json({ success: false, mensaje: 'La bomba ya tiene una dosis en curso' });
       }
-      console.log(`📤 Comando [${mensajeMqtt}] enviado a [${mac_address}] vía MQTT (ID: ${id})`);
-      return res.status(200).json({
-        success: true,
-        mensaje: accion === 'DOSIFICAR_RIEGO' || accion === 'DOSIFICAR_FERTILIZANTE'
-          ? `Dosis de ${Number(mililitros)} ml enviada a ${bomba === undefined ? 'riego' : bomba} exitosamente`
-          : "Orden enviada exitosamente"
-      });
-    });
+      await dosificador.iniciar(topic, dosis.bomba, dosis.duracion);
+      return res.status(200).json({ success: true, duracion_ms: dosis.duracion,
+        mensaje: `Orden ON enviada. OFF programado en ${dosis.duracion / 1000} segundos.` });
+    }
+    const comando = /^(B_NORMAL|B[1-4])_(ON|OFF)$/.exec(String(accion));
+    if (comando && comando[2] === 'OFF') {
+      await dosificador.detener(topic, comando[1]);
+    } else {
+      if (comando && dosificador.ocupada(topic, comando[1])) {
+        return res.status(409).json({ success: false, mensaje: 'Espera a que termine la dosis o pulsa Apagar' });
+      }
+      await publicarMqtt(topic, accion);
+    }
+    return res.status(200).json({ success: true, mensaje: 'Orden enviada exitosamente' });
   } catch (error) {
     console.error('Error en controlarDispositivoBridge:', error);
     return res.status(500).json({ success: false, mensaje: 'Error interno al procesar el comando' });

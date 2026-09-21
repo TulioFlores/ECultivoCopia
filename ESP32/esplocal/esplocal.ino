@@ -1,3 +1,4 @@
+#include <esp_timer.h>
 #include "mbedtls/md.h"
 #include <ESPmDNS.h>
 #include <NimBLEDevice.h>
@@ -194,6 +195,25 @@ long extraerNumeroJson(const String &mensaje, const String &llave) {
   return mensaje.substring(inicio, fin).toInt();
 }
 
+// El apagado no depende del loop (MQTT, WiFi o Modbus pueden bloquearlo).
+esp_timer_handle_t temporizadorRiego = nullptr;
+bool riegoManualDosificado = false;
+void apagarRiegoPorTiempo(void *) { digitalWrite(BOMBA_NORMAL, LOW); }
+
+bool prepararTemporizador(esp_timer_handle_t &timer, esp_timer_cb_t callback,
+                         void *argumento, unsigned long duracionMs) {
+  if (!timer) {
+    esp_timer_create_args_t args = {};
+    args.callback = callback;
+    args.arg = argumento;
+    args.dispatch_method = ESP_TIMER_TASK;
+    args.name = "dosificacion";
+    if (esp_timer_create(&args, &timer) != ESP_OK) return false;
+  }
+  esp_timer_stop(timer);
+  return esp_timer_start_once(timer, (uint64_t)duracionMs * 1000ULL) == ESP_OK;
+}
+
 void controlarBombaNormal(bool encendida) {
   pinMode(BOMBA_NORMAL, OUTPUT);
   digitalWrite(BOMBA_NORMAL, encendida ? HIGH : LOW);
@@ -201,6 +221,7 @@ void controlarBombaNormal(bool encendida) {
 }
 
 void detenerDosificacionRiego() {
+  if (temporizadorRiego) esp_timer_stop(temporizadorRiego);
   dosificandoRiego = false;
   finDosificacionRiego = 0;
   controlarBombaNormal(false);
@@ -213,6 +234,16 @@ void iniciarDosificacionRiego(unsigned long duracionMs) {
     return;
   }
 
+  if (dosificandoRiego) {
+    Serial.println("Dosificacion rechazada: riego ocupado");
+    return;
+  }
+  riegoManualDosificado = true;
+  if (!prepararTemporizador(temporizadorRiego, apagarRiegoPorTiempo, nullptr, duracionMs)) {
+    detenerDosificacionRiego();
+    Serial.println("Error de temporizador: bomba apagada");
+    return;
+  }
   dosificandoRiego = true;
   finDosificacionRiego = millis() + duracionMs;
   controlarBombaNormal(true);
@@ -221,6 +252,9 @@ void iniciarDosificacionRiego(unsigned long duracionMs) {
 
 void procesarComandoActuador(const String &mensaje) {
   if (mensaje == "B_NORMAL_ON") {
+    if (dosificandoRiego) return;
+    if (temporizadorRiego) esp_timer_stop(temporizadorRiego);
+    riegoManualDosificado = false;
     dosificandoRiego = false;
     controlarBombaNormal(true);
   } else if (mensaje == "B_NORMAL_OFF") {
@@ -315,8 +349,7 @@ void setup() {
         return;
       }
       if (mensaje.indexOf("\"ON\"") >= 0 || mensaje == "ON") {
-        dosificandoRiego = false;
-        controlarBombaNormal(true);
+        if (!riegoManualDosificado && !dosificandoRiego) controlarBombaNormal(true);
       }
       if (mensaje.indexOf("\"OFF\"") >= 0 || mensaje == "OFF")
         detenerDosificacionRiego();
