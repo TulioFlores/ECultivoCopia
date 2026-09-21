@@ -89,7 +89,7 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
       <Text className="text-sm font-semibold text-content-main mb-2">Bomba de riego</Text>
       <View className="flex-row gap-2 mb-4">
         <ToggleButton label={states.B_NORMAL === false ? "Encender" : "Apagar"}
-          active={!!states.B_NORMAL} loading={!!loadingAccion || dosificando}
+          active={states.B_NORMAL !== false} loading={!!loadingAccion || dosificando}
           onPress={() => send(states.B_NORMAL === false ? "B_NORMAL_ON" : "B_NORMAL_OFF")} />
         <Text>Estado estimado: {states.B_NORMAL === undefined ? "desconocido" : states.B_NORMAL ? "encendida" : "apagada"}</Text>
       </View>
@@ -101,7 +101,7 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
           <View key={b.key} className="flex-row items-center justify-between">
             <View className="flex-1 mr-2"><Text className="text-content-main text-sm font-medium">{b.label}</Text><Text className="text-xs text-content-muted">Estado estimado: {states[b.key] === undefined ? "desconocido" : states[b.key] ? "encendida" : "apagada"}</Text><TextInput value={dosisNutrientes[b.key] ?? ""} onChangeText={t => setDosisNutrientes(prev => ({ ...prev, [b.key]: t.replace(/[^0-9]/g, "").slice(0, 4) }))} placeholder="ml" placeholderTextColor="#9CA3AF" keyboardType="number-pad" className="mt-1 bg-white border border-outline-strong rounded-lg px-2 py-1.5 text-xs text-content-main" /></View>
             <View className="flex-row gap-2">
-              <ToggleButton label={states[b.key] === false ? "Encender" : "Apagar"} active={!!states[b.key]} loading={!!loadingAccion || dosificando} onPress={() => send(`${b.key}_${states[b.key] === false ? 'ON' : 'OFF'}`)} small />
+              <ToggleButton label={states[b.key] === false ? "Encender" : "Apagar"} active={states[b.key] !== false} loading={!!loadingAccion || dosificando} onPress={() => send(`${b.key}_${states[b.key] === false ? 'ON' : 'OFF'}`)} small />
             </View>
             <Pressable onPress={() => dosificarNutriente(b.key)} disabled={dosificando || !!loadingAccion} className="ml-2 bg-brand-main rounded-lg px-2 py-2 active:opacity-80 disabled:opacity-50"><Text className="text-white text-[10px] font-semibold">Dosificar</Text></Pressable>
           </View>
@@ -156,10 +156,10 @@ function ToggleButton({
       onPress={onPress}
       disabled={loading}
       className={`rounded-lg px-4 py-2 active:opacity-80 disabled:opacity-50 ${small ? "px-3 py-1.5" : ""} ${
-        active ? "bg-success-subtle" : "bg-error-subtle"
+        active ? "bg-red-700" : "bg-green-700"
       }`}
     >
-      <Text className={`font-bold ${small ? "text-xs" : "text-sm"} ${active ? "text-success-main" : "text-error-main"}`}>
+      <Text className={`font-bold text-white ${small ? "text-xs" : "text-sm"}`}>
         {loading ? "..." : label}
       </Text>
     </Pressable>

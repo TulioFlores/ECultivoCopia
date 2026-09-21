@@ -92,7 +92,7 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
       <button
         onClick={() => enviarOrden(states[bomba || 'B_NORMAL'] === false ? onAction : offAction)}
         disabled={!!loadingAction}
-        className="w-full bg-brand-main/10 text-brand-main py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2 disabled:opacity-50"
+        className={`w-full py-2 rounded-lg text-xs font-bold text-white flex items-center justify-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 ${states[bomba || 'B_NORMAL'] === false ? 'bg-green-700 hover:bg-green-800 focus-visible:outline-green-700' : 'bg-red-700 hover:bg-red-800 focus-visible:outline-red-700'}`}
       >
         {loadingAction === onAction || loadingAction === offAction ? <Loader2 size={14} className="animate-spin" /> : <Power size={14} />}
         {states[bomba || 'B_NORMAL'] === false ? 'Encender' : 'Apagar'}
