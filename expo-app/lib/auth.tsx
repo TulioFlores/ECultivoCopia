@@ -7,6 +7,7 @@ import React, {
   useCallback,
 } from "react";
 import * as api from "./api";
+import { unregisterPush } from './push';
 import {
   getStoredToken,
   setStoredToken,
@@ -93,6 +94,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    await unregisterPush();
     try {
       await api.logout();
     } catch {

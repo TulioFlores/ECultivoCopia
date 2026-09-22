@@ -1,4 +1,5 @@
 import db from '../config/db.js';
+import { sendAlertPush } from '../services/push.service.js';
 
 export type FiltroAlertas = 'todas' | 'criticos' | 'advertencias' | 'informacion' | 'no-leidas';
 
@@ -152,6 +153,7 @@ export class AlertaModel {
       datos.tiempo_lectura_ref || new Date()
     ];
     const resultado = await db.query(query, valores);
+    void sendAlertPush(resultado.rows[0]);
     return resultado.rows[0];
   }
 }

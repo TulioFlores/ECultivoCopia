@@ -8,6 +8,7 @@ import {
   Image,
 } from "react-native";
 import { useRouter } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import Screen from "@/components/ui/Screen";
@@ -185,6 +186,7 @@ export default function AgregarPlantaScreen() {
   };
 
   return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#FFFFFF' }} edges={["top", "bottom", "left", "right"]}>
     <Screen padded={false}>
       <View className="flex-row items-center justify-between px-5 py-3 bg-white border-b border-outline-subtle">
         <Pressable onPress={() => (paso === 0 ? router.back() : setPaso(0))} className="flex-row items-center">
@@ -419,5 +421,6 @@ export default function AgregarPlantaScreen() {
         ) : null}
       </ScrollView>
     </Screen>
+    </SafeAreaView>
   );
 }

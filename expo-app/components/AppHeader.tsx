@@ -1,5 +1,5 @@
 import React from "react";
-import { Platform, Pressable, StatusBar, Text, View } from "react-native";
+import { Alert, Platform, Pressable, StatusBar, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import Logo from "@/components/brand/Logo";
@@ -12,8 +12,12 @@ export default function AppHeader() {
   const { unreadCount } = useNotifications();
 
   const onLogout = async () => {
+    try {
     await signOut();
     router.replace("/login");
+    } catch {
+      Alert.alert('No se pudo cerrar sesión', 'Comprueba tu conexión para desvincular las notificaciones de este teléfono e intenta de nuevo.');
+    }
   };
 
   return (

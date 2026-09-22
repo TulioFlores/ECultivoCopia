@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState, useTransition } from "react";
+import React, { useEffect, useState } from "react";
 import { ScrollView, Text, View, Pressable } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
@@ -27,36 +27,42 @@ export default function AnalyticsScreen() {
   const [sensores, setSensores] = useState<SensoresGraficas>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [, startTransition] = useTransition();
-
-  const load = useCallback(
-    async (r: TimeRangeOption) => {
+  useEffect(() => {
+    let active = true;
+    const load = async () => {
       if (!dispositivoId) return;
       setLoading(true);
       setError(null);
       try {
-        const res = await api.graficasSensores(dispositivoId, r);
-        setSensores(res.sensores ?? {});
+        const res = await api.graficasSensores(dispositivoId, rango);
+        if (!active) return;
+        const normalized: SensoresGraficas = {};
+        for (const code of SENSOR_CODES) {
+          normalized[code] = (res.sensores?.[code.toLowerCase()] ?? res.sensores?.[code] ?? [])
+            .filter((point) => point.value != null && String(point.value).trim() !== "" && Number.isFinite(Number(point.value)))
+            .map((point) => ({ ...point, value: Number(point.value) }));
+          if (rango === "realtime") normalized[code] = normalized[code].slice(-20);
+        }
+        setSensores(normalized);
       } catch (e) {
-        setError(e instanceof Error ? e.message : "No se pudieron cargar las gráficas");
+        if (active) setError(e instanceof Error ? e.message : "No se pudieron cargar las gráficas");
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
-    },
-    [dispositivoId]
-  );
-
-  // Cargar al cambiar rango
-  useEffect(() => {
-    startTransition(() => { load(rango); });
-  }, [rango, load, startTransition]);
+    };
+    void load();
+    return () => { active = false; };
+  }, [rango, dispositivoId]);
 
   // Real time: suscripción a new-measurement (máx 20 puntos)
   React.useEffect(() => {
-    if (rango !== "realtime" || !dispositivoId) return;
+    if (rango !== "realtime" || !dispositivoId || loading || error) return;
     const socket = connectSocket();
-    socket.emit("join-device", dispositivoId);
+    const joinDevice = () => socket.emit("join-device", dispositivoId);
+    socket.on("connect", joinDevice);
+    if (socket.connected) joinDevice();
     const onMeasurement = (data: MedicionSocket) => {
+      if (data.dispositivo_id !== dispositivoId) return;
       setSensores((prev) => {
         const next: SensoresGraficas = { ...prev };
         const now = new Date();
@@ -64,7 +70,7 @@ export default function AnalyticsScreen() {
         for (const key of SENSOR_CODES) {
           const codeKey = key.toLowerCase();
           const v = (data as unknown as Record<string, number | undefined>)[codeKey];
-          if (typeof v === "number") {
+          if (typeof v === "number" && Number.isFinite(v)) {
             const arr = [...(next[key] ?? [])];
             arr.push({ value: v, label });
             while (arr.length > 20) arr.shift();
@@ -77,8 +83,9 @@ export default function AnalyticsScreen() {
     socket.on("new-measurement", onMeasurement);
     return () => {
       socket.off("new-measurement", onMeasurement);
+      socket.off("connect", joinDevice);
     };
-  }, [rango, dispositivoId]);
+  }, [rango, dispositivoId, loading, error]);
 
   return (
     <SafeAreaView className="flex-1 bg-bg-main" edges={["top"]}>

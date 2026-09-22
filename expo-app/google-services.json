@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "17871126128",
+    "project_id": "ecultivo",
+    "storage_bucket": "ecultivo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:17871126128:android:5866e3a058eebffa937eb5",
+        "android_client_info": {
+          "package_name": "com.ecultivo.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbUQPvmeOl6S6RSIx7xLkM7SHQ39tghCE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

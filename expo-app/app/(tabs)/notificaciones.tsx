@@ -6,7 +6,6 @@ import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
 import { useNotifications } from "@/lib/notifications";
 import { useAuth } from "@/lib/auth";
-import { connectSocket } from "@/lib/socket";
 import type { BackendNotification, Notificacion, NotificacionSocket } from "@/lib/types";
 import { mapNotificacion } from "@/lib/utils";
 import * as api from "@/lib/api";
@@ -37,7 +36,7 @@ export default function NotificationsScreen() {
     async (pagina = page, f = filtro) => {
       try {
         const res = await api.listarNotificaciones(pagina, 10, 7, f);
-        setItems(res.datos.map(mapNotificacion));
+        setItems(Array.from(new Map(res.datos.map((n) => [n.id, mapNotificacion(n)])).values()));
         setTotalPages(res.pagination.totalPages);
         setTotal(res.pagination.total);
         setUnreadCount(res.unreadCount ?? 0);
@@ -61,11 +60,9 @@ export default function NotificationsScreen() {
 
   // Notificaciones en tiempo real
   useEffect(() => {
-    const socket = connectSocket();
-    socket.on("notification", onSocketNotification);
+    // El proveedor ya escucha el socket y distribuye cada evento a la pantalla.
     const off = registerNotificationHandler(onSocketNotification);
     return () => {
-      socket.off("notification", onSocketNotification);
       off();
     };
 
@@ -79,7 +76,9 @@ export default function NotificationsScreen() {
         fecha_hora: n.timestamp ?? new Date().toISOString(),
         leido: false,
       };
-      setItems((prev) => [mapNotificacion(fake), ...prev]);
+      setItems((prev) => prev.some((item) => item.id === fake.id)
+        ? prev
+        : [mapNotificacion(fake), ...prev]);
       setTotal((t) => t + 1);
     }
   }, [registerNotificationHandler]);
@@ -112,10 +111,12 @@ export default function NotificationsScreen() {
     <View className="flex-1 bg-bg-main">
       <AppHeader />
       <ScrollView className="flex-1" contentContainerStyle={{ padding: 16, paddingBottom: 60 }}>
-        <View className="flex-row items-center justify-between mb-4">
+        <View className="items-start gap-2 mb-4">
           <Text className="text-2xl font-bold text-content-main">Notificaciones</Text>
           {unread > 0 ? (
-            <Button title="Marcar todo como leído" variant="ghost" onPress={handleMarkAll} className="w-auto px-2 py-1" />
+            <Pressable accessibilityRole="button" onPress={handleMarkAll} className="self-start max-w-full rounded-xl bg-brand-subtle px-3 py-3">
+              <Text className="text-brand-main font-semibold text-sm shrink">Marcar todo como leído</Text>
+            </Pressable>
           ) : null}
         </View>
 

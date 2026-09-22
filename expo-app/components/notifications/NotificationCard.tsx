@@ -48,7 +48,7 @@ export default function NotificationCard({ notification, onMarkRead }: Notificat
         <View className="w-9 h-9 rounded-full items-center justify-center" style={{ backgroundColor: `${tipo.color}1a` }}>
           <Feather name={tipo.icon} size={17} color={tipo.color} />
         </View>
-        <View className="flex-1">
+        <View className="flex-1 min-w-0">
           <View className="flex-row items-center gap-2 mb-1">
             <View className={`rounded-full px-2 py-0.5 ${sev.bg}`}>
               <Text className={`text-[10px] font-bold uppercase ${sev.text}`}>{sev.label}</Text>
@@ -61,7 +61,7 @@ export default function NotificationCard({ notification, onMarkRead }: Notificat
           <Text className="text-content-muted text-sm leading-5 mt-0.5">{notification.mensaje}</Text>
 
           {!notification.leido && onMarkRead ? (
-            <Pressable onPress={() => onMarkRead(notification.id)} className="mt-2 self-start">
+            <Pressable accessibilityRole="button" onPress={() => onMarkRead(notification.id)} className="mt-2 self-start max-w-full py-2">
               <Text className="text-brand-main font-semibold text-xs">Marcar como leído</Text>
             </Pressable>
           ) : null}

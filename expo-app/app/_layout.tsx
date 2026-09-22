@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from "@/lib/auth";
 import { NotificationsProvider } from "@/lib/notifications";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import "../global.css";
+import PushNotifications from '@/components/PushNotifications';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -21,6 +22,7 @@ function RootNavigator() {
   return (
     <>
       <StatusBar style="dark" />
+      <PushNotifications />
       <Stack
         screenOptions={{
           headerShown: false,

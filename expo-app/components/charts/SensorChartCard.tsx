@@ -23,7 +23,7 @@ export default function SensorChartCard({ sensor, data, loading }: SensorChartCa
     labelTextStyle: { color: "#9CA3AF", fontSize: 9 },
   }));
 
-  const maxValue = sensor.maxVal ?? Math.max(...values, 10) * 1.2;
+  const maxValue = Math.max(sensor.maxVal ?? 10, ...values.map((value) => value * 1.2));
 
   return (
     <View className="bg-white rounded-3xl border border-outline-subtle p-4 overflow-hidden">
@@ -34,11 +34,11 @@ export default function SensorChartCard({ sensor, data, loading }: SensorChartCa
           </View>
           <View>
             <Text className="text-sm font-bold text-content-main">{sensor.nombre}</Text>
-            <Text className="text-[11px] text-content-muted">Óptimo</Text>
+            <Text className="text-[11px] text-content-muted">Historial de lecturas</Text>
           </View>
         </View>
         <View className="rounded-full bg-success-subtle px-2.5 py-0.5">
-          <Text className="text-success-main text-[10px] font-bold uppercase">Ok</Text>
+          <Text className="text-success-main text-[10px] font-bold uppercase">{data.length ? "Con datos" : "Sin datos"}</Text>
         </View>
       </View>
 
@@ -65,7 +65,7 @@ export default function SensorChartCard({ sensor, data, loading }: SensorChartCa
           initialSpacing={6}
           yAxisThickness={0}
           xAxisThickness={0}
-          color={color}
+          frontColor={color}
           yAxisTextStyle={{ color: "#9CA3AF", fontSize: 9 }}
         />
       ) : (
@@ -74,7 +74,8 @@ export default function SensorChartCard({ sensor, data, loading }: SensorChartCa
           height={120}
           thickness={3}
           color={color}
-          hideDataPoints
+          hideDataPoints={data.length > 1}
+          dataPointsColor={color}
           areaChart
           maxValue={maxValue}
           noOfSections={4}

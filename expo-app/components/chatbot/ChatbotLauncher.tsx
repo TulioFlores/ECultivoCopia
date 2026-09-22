@@ -10,6 +10,8 @@ import {
   ActivityIndicator,
   Image,
   StatusBar,
+  Alert,
+  Linking,
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import * as ImageManipulator from "expo-image-manipulator";
@@ -76,11 +78,13 @@ export default function ChatbotLauncher({ defaultOpen }: ChatbotLauncherProps) {
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const [pendingImages, setPendingImages] = useState<ImagenChat[]>([]);
+  const [preparingImage, setPreparingImage] = useState(false);
+  const imagePickerBusy = useRef(false);
   const scrollRef = useRef<ScrollView>(null);
 
   const send = async () => {
     const text = input.trim();
-    if ((!text && pendingImages.length === 0) || typing) return;
+    if ((!text && pendingImages.length === 0) || typing || imagePickerBusy.current) return;
     setInput("");
     const images = pendingImages;
     setPendingImages([]);
@@ -102,11 +106,29 @@ export default function ChatbotLauncher({ defaultOpen }: ChatbotLauncherProps) {
     }
   };
 
-  const addImage = async () => {
-    if (pendingImages.length >= 5) return;
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) return;
-    const result = await ImagePicker.launchImageLibraryAsync({
+  const addImage = async (source: "camera" | "library") => {
+    if (pendingImages.length >= 5 || typing || imagePickerBusy.current) return;
+    imagePickerBusy.current = true;
+    setPreparingImage(true);
+    try {
+    const permission = source === "camera"
+      ? await ImagePicker.requestCameraPermissionsAsync()
+      : await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permission.granted) {
+      Alert.alert(
+        source === "camera" ? "Permiso de cámara" : "Permiso de fotos",
+        "Permite el acceso para adjuntar una foto de tu planta al chat.",
+        permission.canAskAgain
+          ? [{ text: "Entendido" }]
+          : [{ text: "Cancelar", style: "cancel" }, { text: "Abrir ajustes", onPress: () => { void Linking.openSettings(); } }]
+      );
+      return;
+    }
+    const result = source === "camera" ? await ImagePicker.launchCameraAsync({
+      mediaTypes: "images",
+      cameraType: ImagePicker.CameraType.back,
+      quality: 0.7,
+    }) : await ImagePicker.launchImageLibraryAsync({
       mediaTypes: "images",
       allowsMultipleSelection: true,
       selectionLimit: 5 - pendingImages.length,
@@ -128,7 +150,13 @@ export default function ChatbotLauncher({ defaultOpen }: ChatbotLauncherProps) {
         data: optimized.base64 ?? "",
       };
     }));
-    setPendingImages((current) => [...current, ...selected]);
+    setPendingImages((current) => [...current, ...selected].slice(0, 5));
+    } catch {
+      Alert.alert("No se pudo adjuntar la foto", "Intenta de nuevo o selecciona una imagen de tu galería.");
+    } finally {
+      imagePickerBusy.current = false;
+      setPreparingImage(false);
+    }
   };
 
   useEffect(() => {
@@ -221,7 +249,10 @@ export default function ChatbotLauncher({ defaultOpen }: ChatbotLauncherProps) {
           </ScrollView>
         ) : null}
         <View className="flex-row items-center gap-2 border-t border-outline-subtle px-4 py-3">
-          <Pressable onPress={addImage} disabled={typing || pendingImages.length >= 5} className="w-10 h-10 rounded-full bg-bee-light items-center justify-center disabled:opacity-40">
+          <Pressable accessibilityRole="button" accessibilityLabel="Tomar foto" onPress={() => addImage("camera")} disabled={typing || preparingImage || pendingImages.length >= 5} className="w-10 h-10 rounded-full bg-bee-light items-center justify-center disabled:opacity-40">
+            <Feather name="camera" size={18} color="#854D0E" />
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Adjuntar imagen de galería" onPress={() => addImage("library")} disabled={typing || preparingImage || pendingImages.length >= 5} className="w-10 h-10 rounded-full bg-bee-light items-center justify-center disabled:opacity-40">
             <Feather name="image" size={18} color="#854D0E" />
           </Pressable>
           <TextInput
@@ -235,10 +266,10 @@ export default function ChatbotLauncher({ defaultOpen }: ChatbotLauncherProps) {
           />
           <Pressable
             onPress={send}
-            disabled={typing || (!input.trim() && pendingImages.length === 0)}
+            disabled={typing || preparingImage || (!input.trim() && pendingImages.length === 0)}
             className="w-10 h-10 rounded-full bg-[#FBBF10] items-center justify-center active:opacity-80 disabled:opacity-40"
           >
-            {typing ? (
+            {typing || preparingImage ? (
               <ActivityIndicator size="small" color="#854D0E" />
             ) : (
               <Feather name="send" size={16} color="#854D0E" />

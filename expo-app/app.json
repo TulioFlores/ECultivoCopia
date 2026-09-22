@@ -17,6 +17,7 @@
     },
     "android": {
       "package": "com.ecultivo.app",
+      "googleServicesFile": "./google-services.json",
       "icon": "./assets/images/icon.png",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -29,7 +30,9 @@
         "android.permission.BLUETOOTH_SCAN",
         "android.permission.BLUETOOTH_CONNECT",
         "android.permission.ACCESS_FINE_LOCATION",
-        "android.permission.INTERNET"
+        "android.permission.INTERNET",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN"
       ]
     },
     "web": {
@@ -53,6 +56,21 @@
       ],
       "expo-secure-store",
       [
+        "expo-notifications",
+        {
+          "defaultChannel": "cultivo",
+          "color": "#228B22"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "ECultivo usa la cámara para tomar fotos de tus plantas y adjuntarlas al chatbot.",
+          "photosPermission": "ECultivo accede a tus fotos para adjuntar imágenes de tus plantas al chatbot.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "react-native-ble-plx",
         {
           "bluetoothAlwaysPermission": "ECultivo usa Bluetooth para vincular y configurar tus dispositivos de monitoreo."
@@ -66,6 +84,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "cb39b823-dac0-42cd-8a5e-d4494c9d5f15"
+      }
+    },
+    "owner": "tulioaka"
   }
 }
