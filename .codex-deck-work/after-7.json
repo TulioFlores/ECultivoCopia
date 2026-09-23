@@ -1,0 +1,1394 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/5hxxtc",
+    "id": "5hxxtc",
+    "slide": 7,
+    "backgroundColor": "#F0F5F0",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 960,
+      "height": 540
+    }
+  },
+  "theme": {
+    "colorSchemeName": "Office",
+    "colors": {
+      "accent1": "#4472C4",
+      "accent2": "#ED7D31",
+      "accent3": "#A5A5A5",
+      "accent4": "#FFC000",
+      "accent5": "#5B9BD5",
+      "accent6": "#70AD47",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#44546A",
+      "lt2": "#E7E6E6",
+      "hlink": "#0563C1",
+      "folHlink": "#954F72"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Georgia"
+    ]
+  },
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yt0fyp8n",
+      "id": "1",
+      "bbox": [
+        0,
+        0,
+        960,
+        106
+      ],
+      "geometry": "rect",
+      "fillColor": "#1B3A2B",
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lwbet47y",
+      "id": "2",
+      "bbox": [
+        48,
+        26,
+        870,
+        60
+      ],
+      "geometry": "rect",
+      "text": "06  Precios por versión",
+      "textPreview": "06  Precios por versión",
+      "resolvedFontSize": 36,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 36,
+        "typeface": "Georgia",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "06  Precios por versión"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "06  Precios por versión",
+          "resolvedTextStyle": {
+            "fontSize": 36,
+            "typeface": "Georgia",
+            "color": "#FFFFFF",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "06  Precios por versión",
+              "fontSize": 36,
+              "typeface": "Georgia",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0vix0zqd",
+      "id": "3",
+      "bbox": [
+        48,
+        122,
+        860,
+        30
+      ],
+      "geometry": "rect",
+      "text": "Estimaciones en MXN por sistema",
+      "textPreview": "Estimaciones en MXN por sistema",
+      "resolvedFontSize": 20,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 20,
+        "typeface": "Calibri",
+        "color": "#526652",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Estimaciones en MXN por sistema"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Estimaciones en MXN por sistema",
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Estimaciones en MXN por sistema",
+              "fontSize": 20,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "table",
+      "scope": "slide",
+      "aid": "tb/a9ori5ov",
+      "id": "4",
+      "bbox": [
+        48,
+        160,
+        864,
+        285
+      ],
+      "text": "Concepto | Interior + 3D | Exterior + 3D | MultiZona 4\nZonas | 1 | 1 | 4\nHardware | $3,291.78 | $5,700.62 | $12,696.27\nCosto completo¹ | $5,363.28 | $7,844.39 | $18,009.91\nVenta sin IVA | $7,560.31 | $11,057.78 | $25,387.52\nPrecio con IVA | $8,769.96 | $12,827.02 | $29,449.53\nGanancia antes de ISR² | $1,890.08 | $2,764.44 | $6,346.88",
+      "textPreview": "Concepto | Interior + 3D | Exterior + 3D | MultiZona 4 | Zonas | 1 | 1 | 4 | Hardware | $3,291.78 | $5,700.62 | $12,696.27 | Costo comple...",
+      "rows": 7,
+      "cols": 4,
+      "cells": [
+        {
+          "index": 1,
+          "row": 1,
+          "column": 1,
+          "bbox": [
+            48,
+            160,
+            252,
+            40.71
+          ],
+          "text": "Concepto",
+          "textPreview": "Concepto",
+          "fillColor": "#1B3A2B",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Concepto",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#FFFFFF",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Concepto",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#FFFFFF",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "row": 1,
+          "column": 2,
+          "bbox": [
+            300,
+            160,
+            204,
+            40.71
+          ],
+          "text": "Interior + 3D",
+          "textPreview": "Interior + 3D",
+          "fillColor": "#1B3A2B",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Interior + 3D",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#FFFFFF",
+                "bold": true,
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Interior + 3D",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#FFFFFF",
+                  "bold": true,
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "row": 1,
+          "column": 3,
+          "bbox": [
+            504,
+            160,
+            204,
+            40.71
+          ],
+          "text": "Exterior + 3D",
+          "textPreview": "Exterior + 3D",
+          "fillColor": "#1B3A2B",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Exterior + 3D",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#FFFFFF",
+                "bold": true,
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Exterior + 3D",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#FFFFFF",
+                  "bold": true,
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 4,
+          "bbox": [
+            708,
+            160,
+            204,
+            40.71
+          ],
+          "text": "MultiZona 4",
+          "textPreview": "MultiZona 4",
+          "fillColor": "#1B3A2B",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "MultiZona 4",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#FFFFFF",
+                "bold": true,
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "MultiZona 4",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#FFFFFF",
+                  "bold": true,
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "row": 2,
+          "column": 1,
+          "bbox": [
+            48,
+            200.71,
+            252,
+            40.71
+          ],
+          "text": "Zonas",
+          "textPreview": "Zonas",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Zonas",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Zonas",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "row": 2,
+          "column": 2,
+          "bbox": [
+            300,
+            200.71,
+            204,
+            40.71
+          ],
+          "text": "1",
+          "textPreview": "1",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "1",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "1",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "row": 2,
+          "column": 3,
+          "bbox": [
+            504,
+            200.71,
+            204,
+            40.71
+          ],
+          "text": "1",
+          "textPreview": "1",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "1",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "1",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 4,
+          "bbox": [
+            708,
+            200.71,
+            204,
+            40.71
+          ],
+          "text": "4",
+          "textPreview": "4",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "4",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "4",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "row": 3,
+          "column": 1,
+          "bbox": [
+            48,
+            241.43,
+            252,
+            40.71
+          ],
+          "text": "Hardware",
+          "textPreview": "Hardware",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Hardware",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Hardware",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "row": 3,
+          "column": 2,
+          "bbox": [
+            300,
+            241.43,
+            204,
+            40.71
+          ],
+          "text": "$3,291.78",
+          "textPreview": "$3,291.78",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$3,291.78",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$3,291.78",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "row": 3,
+          "column": 3,
+          "bbox": [
+            504,
+            241.43,
+            204,
+            40.71
+          ],
+          "text": "$5,700.62",
+          "textPreview": "$5,700.62",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$5,700.62",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$5,700.62",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 4,
+          "bbox": [
+            708,
+            241.43,
+            204,
+            40.71
+          ],
+          "text": "$12,696.27",
+          "textPreview": "$12,696.27",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$12,696.27",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$12,696.27",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "row": 4,
+          "column": 1,
+          "bbox": [
+            48,
+            282.14,
+            252,
+            40.71
+          ],
+          "text": "Costo completo¹",
+          "textPreview": "Costo completo¹",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Costo completo¹",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Costo completo¹",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "row": 4,
+          "column": 2,
+          "bbox": [
+            300,
+            282.14,
+            204,
+            40.71
+          ],
+          "text": "$5,363.28",
+          "textPreview": "$5,363.28",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$5,363.28",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$5,363.28",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "row": 4,
+          "column": 3,
+          "bbox": [
+            504,
+            282.14,
+            204,
+            40.71
+          ],
+          "text": "$7,844.39",
+          "textPreview": "$7,844.39",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$7,844.39",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$7,844.39",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "row": 4,
+          "column": 4,
+          "bbox": [
+            708,
+            282.14,
+            204,
+            40.71
+          ],
+          "text": "$18,009.91",
+          "textPreview": "$18,009.91",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$18,009.91",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$18,009.91",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "row": 5,
+          "column": 1,
+          "bbox": [
+            48,
+            322.86,
+            252,
+            40.71
+          ],
+          "text": "Venta sin IVA",
+          "textPreview": "Venta sin IVA",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Venta sin IVA",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Venta sin IVA",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "row": 5,
+          "column": 2,
+          "bbox": [
+            300,
+            322.86,
+            204,
+            40.71
+          ],
+          "text": "$7,560.31",
+          "textPreview": "$7,560.31",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$7,560.31",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$7,560.31",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "row": 5,
+          "column": 3,
+          "bbox": [
+            504,
+            322.86,
+            204,
+            40.71
+          ],
+          "text": "$11,057.78",
+          "textPreview": "$11,057.78",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$11,057.78",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$11,057.78",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "row": 5,
+          "column": 4,
+          "bbox": [
+            708,
+            322.86,
+            204,
+            40.71
+          ],
+          "text": "$25,387.52",
+          "textPreview": "$25,387.52",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$25,387.52",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$25,387.52",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "row": 6,
+          "column": 1,
+          "bbox": [
+            48,
+            363.57,
+            252,
+            40.71
+          ],
+          "text": "Precio con IVA",
+          "textPreview": "Precio con IVA",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Precio con IVA",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Precio con IVA",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "row": 6,
+          "column": 2,
+          "bbox": [
+            300,
+            363.57,
+            204,
+            40.71
+          ],
+          "text": "$8,769.96",
+          "textPreview": "$8,769.96",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$8,769.96",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$8,769.96",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "row": 6,
+          "column": 3,
+          "bbox": [
+            504,
+            363.57,
+            204,
+            40.71
+          ],
+          "text": "$12,827.02",
+          "textPreview": "$12,827.02",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$12,827.02",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$12,827.02",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "row": 6,
+          "column": 4,
+          "bbox": [
+            708,
+            363.57,
+            204,
+            40.71
+          ],
+          "text": "$29,449.53",
+          "textPreview": "$29,449.53",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$29,449.53",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$29,449.53",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "row": 7,
+          "column": 1,
+          "bbox": [
+            48,
+            404.29,
+            252,
+            40.71
+          ],
+          "text": "Ganancia antes de ISR²",
+          "textPreview": "Ganancia antes de ISR²",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Ganancia antes de ISR²",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Ganancia antes de ISR²",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 26,
+          "row": 7,
+          "column": 2,
+          "bbox": [
+            300,
+            404.29,
+            204,
+            40.71
+          ],
+          "text": "$1,890.08",
+          "textPreview": "$1,890.08",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$1,890.08",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$1,890.08",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 27,
+          "row": 7,
+          "column": 3,
+          "bbox": [
+            504,
+            404.29,
+            204,
+            40.71
+          ],
+          "text": "$2,764.44",
+          "textPreview": "$2,764.44",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$2,764.44",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$2,764.44",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 28,
+          "row": 7,
+          "column": 4,
+          "bbox": [
+            708,
+            404.29,
+            204,
+            40.71
+          ],
+          "text": "$6,346.88",
+          "textPreview": "$6,346.88",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$6,346.88",
+              "resolvedTextStyle": {
+                "fontSize": 19,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$6,346.88",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mxkf298j",
+      "id": "5",
+      "bbox": [
+        48,
+        458,
+        864,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Margen: 25 % de la venta sin IVA. Comisión: 3.5 % del precio con IVA.",
+      "textPreview": "Margen: 25 % de la venta sin IVA. Comisión: 3.5 % del precio con IVA.",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18,
+        "typeface": "Calibri",
+        "color": "#1B3A2B",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Margen: 25 % de la venta sin IVA. Comisión: 3.5 % del precio con IVA."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Margen: 25 % de la venta sin IVA. Comisión: 3.5 % del precio con IVA.",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "typeface": "Calibri",
+            "color": "#1B3A2B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Margen: 25 % de la venta sin IVA. Comisión: 3.5 % del precio con IVA.",
+              "fontSize": 18,
+              "typeface": "Calibri",
+              "color": "#1B3A2B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/90byx47a",
+      "id": "6",
+      "bbox": [
+        48,
+        490,
+        864,
+        44
+      ],
+      "geometry": "rect",
+      "text": "¹ Incluye costos operativos asignados. ² Después de comisión y costo completo.\nRemuneración del equipo: $0 pendiente de definir. Instalación de Interior y Exterior: $0.",
+      "textPreview": "¹ Incluye costos operativos asignados. ² Después de comisión y costo completo. | Remuneración del equipo: $0 pendiente de definir. Instal...",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 14,
+        "typeface": "Calibri",
+        "color": "#526652",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "¹ Incluye costos operativos asignados. ² Después de comisión y costo completo."
+          },
+          {
+            "index": 2,
+            "text": "Remuneración del equipo: $0 pendiente de definir. Instalación de Interior y Exterior: $0."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "¹ Incluye costos operativos asignados. ² Después de comisión y costo completo.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "¹ Incluye costos operativos asignados. ² Después de comisión y costo completo.",
+              "fontSize": 14,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Remuneración del equipo: $0 pendiente de definir. Instalación de Interior y Exterior: $0.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Remuneración del equipo: $0 pendiente de definir. Instalación de Interior y Exterior: $0.",
+              "fontSize": 14,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

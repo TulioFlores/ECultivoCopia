@@ -1,0 +1,1105 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/x8f69ofe",
+    "id": "x8f69ofe",
+    "slide": 6,
+    "layoutId": "/ppt/slideLayouts/slideLayout1.xml",
+    "layoutName": "DEFAULT",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "backgroundColor": "#F0F5F0",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 960,
+      "height": 540
+    }
+  },
+  "theme": {
+    "colorSchemeName": "Office",
+    "colors": {
+      "accent1": "#4472C4",
+      "accent2": "#ED7D31",
+      "accent3": "#A5A5A5",
+      "accent4": "#FFC000",
+      "accent5": "#5B9BD5",
+      "accent6": "#70AD47",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#44546A",
+      "lt2": "#E7E6E6",
+      "hlink": "#0563C1",
+      "folHlink": "#954F72"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Georgia"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout1.xml",
+      "name": "DEFAULT",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yhg7epsj",
+      "id": "2",
+      "name": "Shape 0",
+      "bbox": [
+        0,
+        0,
+        960,
+        105.6
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#1A3A2A",
+      "lineColor": "#1A3A2A",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zi98nu94",
+      "id": "3",
+      "name": "Text 1",
+      "bbox": [
+        48,
+        0,
+        864,
+        105.6
+      ],
+      "geometry": "rect",
+      "text": "05  Modelo de ingresos",
+      "textPreview": "05  Modelo de ingresos",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "05  Modelo de ingresos"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "05  Modelo de ingresos",
+          "resolvedTextStyle": {
+            "fontSize": 39,
+            "typeface": "Georgia",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "05  Modelo de ingresos",
+              "fontSize": 39,
+              "typeface": "Georgia",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/87ipkzal",
+      "id": "4",
+      "name": "Text 2",
+      "bbox": [
+        48,
+        113.28,
+        864,
+        36.48
+      ],
+      "geometry": "rect",
+      "text": "Venta de sistemas y suscripción opcional EBee IA",
+      "textPreview": "Venta de sistemas y suscripción opcional EBee IA",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Venta de sistemas y suscripción opcional EBee IA"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Venta de sistemas y suscripción opcional EBee IA",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Georgia",
+            "color": "#1A3A2A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Venta de sistemas y suscripción opcional EBee IA",
+              "fontSize": 23,
+              "typeface": "Georgia",
+              "color": "#1A3A2A",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/98rqt4r6",
+      "id": "5",
+      "name": "Shape 3",
+      "bbox": [
+        48,
+        163.2,
+        422.4,
+        316.8
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#FFFFFF",
+      "lineColor": "#E0E0E0",
+      "lineWidth": 0.67
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ml07i9sv",
+      "id": "6",
+      "name": "Shape 4",
+      "bbox": [
+        48,
+        163.2,
+        5.76,
+        316.8
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#E8B800",
+      "lineColor": "#E8B800",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7m98ru9g",
+      "id": "7",
+      "name": "Text 5",
+      "bbox": [
+        67.2,
+        174.72,
+        384,
+        26.88
+      ],
+      "geometry": "rect",
+      "text": "INTERIOR · PRECIO DESDE",
+      "textPreview": "INTERIOR · PRECIO DESDE",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "INTERIOR · PRECIO DESDE"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "INTERIOR · PRECIO DESDE",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Calibri",
+            "color": "#556655",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "INTERIOR · PRECIO DESDE",
+              "fontSize": 12,
+              "typeface": "Calibri",
+              "color": "#556655",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/oryp8fah",
+      "id": "8",
+      "name": "Text 6",
+      "bbox": [
+        67.2,
+        211.2,
+        364.8,
+        76.8
+      ],
+      "geometry": "rect",
+      "text": "$8,769.96",
+      "textPreview": "$8,769.96",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "$8,769.96"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "$8,769.96",
+          "resolvedTextStyle": {
+            "fontSize": 57,
+            "typeface": "Georgia",
+            "color": "#1A3A2A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "$8,769.96",
+              "fontSize": 57,
+              "typeface": "Georgia",
+              "color": "#1A3A2A",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pc76hkr2",
+      "id": "9",
+      "name": "Text 7",
+      "bbox": [
+        67.2,
+        293.76,
+        364.8,
+        28.8
+      ],
+      "geometry": "rect",
+      "text": "MXN con IVA · pago único",
+      "textPreview": "MXN con IVA · pago único",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MXN con IVA · pago único"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MXN con IVA · pago único",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Calibri",
+            "color": "#2A8A7A",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "MXN con IVA · pago único",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#2A8A7A"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/w32twb6l",
+      "id": "11",
+      "name": "Shape 9",
+      "bbox": [
+        489.6,
+        163.2,
+        422.4,
+        316.8
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#FFFFFF",
+      "lineColor": "#E0E0E0",
+      "lineWidth": 0.67
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/v2tcn650",
+      "id": "12",
+      "name": "Shape 10",
+      "bbox": [
+        489.6,
+        163.2,
+        5.76,
+        316.8
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#2A8A7A",
+      "lineColor": "#2A8A7A",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/u1kbu1ov",
+      "id": "13",
+      "name": "Text 11",
+      "bbox": [
+        508.8,
+        174.72,
+        384,
+        26.88
+      ],
+      "geometry": "rect",
+      "text": "SUSCRIPCIÓN PREMIUM",
+      "textPreview": "SUSCRIPCIÓN PREMIUM",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "SUSCRIPCIÓN PREMIUM"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "SUSCRIPCIÓN PREMIUM",
+          "runs": [
+            {
+              "index": 1,
+              "text": "SUSCRIPCIÓN PREMIUM",
+              "fontSize": 12,
+              "typeface": "Calibri",
+              "color": "#556655",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5svutgni",
+      "id": "14",
+      "name": "Text 12",
+      "bbox": [
+        508.8,
+        211.2,
+        364.8,
+        76.8
+      ],
+      "geometry": "rect",
+      "text": "$299.00",
+      "textPreview": "$299.00",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "$299.00"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "$299.00",
+          "runs": [
+            {
+              "index": 1,
+              "text": "$299.00",
+              "fontSize": 58.67,
+              "typeface": "Georgia",
+              "color": "#1A3A2A",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/47mt0b6x",
+      "id": "15",
+      "name": "Text 13",
+      "bbox": [
+        508.8,
+        293.76,
+        364.8,
+        28.8
+      ],
+      "geometry": "rect",
+      "text": "MXN con IVA / cliente / mes",
+      "textPreview": "MXN con IVA / cliente / mes",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MXN con IVA / cliente / mes"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MXN con IVA / cliente / mes",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Calibri",
+            "color": "#2A8A7A",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "MXN con IVA / cliente / mes",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#2A8A7A"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/i54bylor",
+      "id": "17",
+      "name": "Text 15",
+      "bbox": [
+        48,
+        501.12,
+        873.6,
+        26.88
+      ],
+      "geometry": "rect",
+      "text": "Precios preliminares. La suscripción es un supuesto comercial, no ingreso contratado.",
+      "textPreview": "Precios preliminares. La suscripción es un supuesto comercial, no ingreso contratado.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Precios preliminares. La suscripción es un supuesto comercial, no ingreso contratado."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Precios preliminares. La suscripción es un supuesto comercial, no ingreso contratado.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Calibri",
+            "color": "#556655",
+            "italic": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Precios preliminares. La suscripción es un supuesto comercial, no ingreso contratado.",
+              "fontSize": 14,
+              "typeface": "Calibri",
+              "color": "#556655",
+              "italic": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/1cfql0ra",
+      "id": "22",
+      "name": "Gráfico 17",
+      "bbox": [
+        828.82,
+        2.78,
+        97.58,
+        89.48
+      ],
+      "contentType": "image/svg+xml",
+      "asset": {
+        "assetId": "/ppt/media/image5.svg",
+        "contentType": "image/svg+xml",
+        "byteLength": 6698
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/image5.svg",
+        "contentType": "image/svg+xml",
+        "byteLength": 6698
+      }
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/svmt4v6t",
+      "id": "19",
+      "name": "Text 8",
+      "bbox": [
+        67.2,
+        328.32,
+        369.6,
+        124.8
+      ],
+      "geometry": "rect",
+      "text": "Incluye equipo físico: sensores, panel solar y microcontrolador.\nAcceso gratis 24 meses a la versión base de la plataforma.\nMonitoreo y alertas preventivas con ML local.",
+      "textPreview": "Incluye equipo físico: sensores, panel solar y microcontrolador. | Acceso gratis 24 meses a la versión base de la plataforma. | Monitoreo...",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Incluye equipo físico: sensores, panel solar y"
+          },
+          {
+            "index": 2,
+            "text": "microcontrolador."
+          },
+          {
+            "index": 3,
+            "text": "Acceso gratis 24 meses a la versión base de la"
+          },
+          {
+            "index": 4,
+            "text": "plataforma."
+          },
+          {
+            "index": 5,
+            "text": "Monitoreo y alertas preventivas con ML local."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Incluye equipo físico: sensores, panel solar y microcontrolador.\nAcceso gratis 24 meses a la versión base de la plataforma.\nMonitoreo y alertas preventivas con ML local.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Incluye equipo físico: sensores, panel solar y microcontrolador.\nAcceso gratis 24 meses a la versión base de la plataforma.\nMonitoreo y alertas preventivas con ML local.",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dcnm98zm",
+      "id": "21",
+      "name": "Text 14",
+      "bbox": [
+        508.8,
+        328.32,
+        369.6,
+        124.8
+      ],
+      "geometry": "rect",
+      "text": "Chatbot IA con asesoría agrícola 24/7.\nAnálisis de datos históricos para decisiones inteligentes.\nCapacidad de analisis de fotos para detección de anomalias.",
+      "textPreview": "Chatbot IA con asesoría agrícola 24/7. | Análisis de datos históricos para decisiones inteligentes. | Capacidad de analisis de fotos para...",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Chatbot IA con asesoría agrícola 24/7."
+          },
+          {
+            "index": 2,
+            "text": "Análisis de datos históricos para decisiones"
+          },
+          {
+            "index": 3,
+            "text": "inteligentes."
+          },
+          {
+            "index": 4,
+            "text": "Capacidad de analisis de fotos para detección de"
+          },
+          {
+            "index": 5,
+            "text": "anomalias."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Chatbot IA con asesoría agrícola 24/7.\nAnálisis de datos históricos para decisiones inteligentes.\nCapacidad de analisis de fotos para detección de anomalias.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Chatbot IA con asesoría agrícola 24/7.\nAnálisis de datos históricos para decisiones inteligentes.\n",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            },
+            {
+              "index": 2,
+              "text": "Capacidad",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            },
+            {
+              "index": 3,
+              "text": " de ",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            },
+            {
+              "index": 4,
+              "text": "analisis",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            },
+            {
+              "index": 5,
+              "text": " de ",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            },
+            {
+              "index": 6,
+              "text": "fotos",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            },
+            {
+              "index": 7,
+              "text": " para ",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            },
+            {
+              "index": 8,
+              "text": "detección",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            },
+            {
+              "index": 9,
+              "text": " de ",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            },
+            {
+              "index": 10,
+              "text": "anomalias",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            },
+            {
+              "index": 11,
+              "text": ".",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#556655"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ]
+    }
+  ],
+  "composeRuns": []
+}

@@ -1,0 +1,7672 @@
+{
+  "Resumen": {
+    "A1": {
+      "formula": "ECultivo — tres versiones, precio y punto de equilibrio",
+      "value": "ECultivo — tres versiones, precio y punto de equilibrio"
+    },
+    "A2": {
+      "formula": "Interior + 3D, Exterior + 3D y MultiZona 4. Los precios incluyen hardware, servidor, API, garantía, IVA y margen; el módulo LoRa y cinco costos operativos fueron excluidos.",
+      "value": "Interior + 3D, Exterior + 3D y MultiZona 4. Los precios incluyen hardware, servidor, API, garantía, IVA y margen; el módulo LoRa y cinco costos operativos fueron excluidos."
+    },
+    "A4": {
+      "formula": "Comparación principal",
+      "value": "Comparación principal"
+    },
+    "A5": {
+      "formula": "Versión",
+      "value": "Versión"
+    },
+    "B5": {
+      "formula": "Uso",
+      "value": "Uso"
+    },
+    "C5": {
+      "formula": "Zonas",
+      "value": "Zonas"
+    },
+    "D5": {
+      "formula": "Hardware",
+      "value": "Hardware"
+    },
+    "E5": {
+      "formula": "Inv. por unidad",
+      "value": "Inv. por unidad"
+    },
+    "F5": {
+      "formula": "Costo considerado",
+      "value": "Costo considerado"
+    },
+    "G5": {
+      "formula": "Venta sin IVA",
+      "value": "Venta sin IVA"
+    },
+    "H5": {
+      "formula": "IVA",
+      "value": "IVA"
+    },
+    "I5": {
+      "formula": "Precio final",
+      "value": "Precio final"
+    },
+    "J5": {
+      "formula": "Ganancia",
+      "value": "Ganancia"
+    },
+    "K5": {
+      "formula": "Margen",
+      "value": "Margen"
+    },
+    "L5": {
+      "formula": "Eq. operativo/mes",
+      "value": "Eq. operativo/mes"
+    },
+    "M5": {
+      "formula": "Recup. inversión",
+      "value": "Recup. inversión"
+    },
+    "A6": {
+      "formula": "Interior + 3D",
+      "value": "Interior + 3D"
+    },
+    "B6": {
+      "formula": "Interior / protegido",
+      "value": "Interior / protegido"
+    },
+    "C6": {
+      "formula": 1,
+      "value": 1
+    },
+    "D6": {
+      "formula": "='Interior'!E26",
+      "value": 3291.7799999999997
+    },
+    "E6": {
+      "formula": "='Interior'!B32",
+      "value": 0
+    },
+    "F6": {
+      "formula": "='Interior'!B37",
+      "value": 4523.283399999999
+    },
+    "G6": {
+      "formula": "='Interior'!B49",
+      "value": 6376.21003665069
+    },
+    "H6": {
+      "formula": "='Interior'!B50",
+      "value": 1020.1936058641104
+    },
+    "I6": {
+      "formula": "='Interior'!B48",
+      "value": 7396.403642514801
+    },
+    "J6": {
+      "formula": "='Interior'!B52",
+      "value": 1594.0525091626732
+    },
+    "K6": {
+      "formula": "='Interior'!B53",
+      "value": 0.2500000000000001
+    },
+    "L6": {
+      "formula": "=ROUNDUP('Interior'!B64,0)",
+      "value": 2
+    },
+    "M6": {
+      "formula": 0,
+      "value": 0
+    },
+    "A7": {
+      "formula": "Exterior + 3D",
+      "value": "Exterior + 3D"
+    },
+    "B7": {
+      "formula": "Exterior",
+      "value": "Exterior"
+    },
+    "C7": {
+      "formula": 1,
+      "value": 1
+    },
+    "D7": {
+      "formula": "='Exterior'!E26",
+      "value": 5700.620000000001
+    },
+    "E7": {
+      "formula": "='Exterior'!B32",
+      "value": 0
+    },
+    "F7": {
+      "formula": "='Exterior'!B37",
+      "value": 7004.388600000001
+    },
+    "G7": {
+      "formula": "='Exterior'!B49",
+      "value": 9873.680011277138
+    },
+    "H7": {
+      "formula": "='Exterior'!B50",
+      "value": 1579.7888018043413
+    },
+    "I7": {
+      "formula": "='Exterior'!B48",
+      "value": 11453.46881308148
+    },
+    "J7": {
+      "formula": "='Exterior'!B52",
+      "value": 2468.4200028192854
+    },
+    "K7": {
+      "formula": "='Exterior'!B53",
+      "value": 0.2500000000000001
+    },
+    "L7": {
+      "formula": "=ROUNDUP('Exterior'!B64,0)",
+      "value": 2
+    },
+    "M7": {
+      "formula": 0,
+      "value": 0
+    },
+    "A8": {
+      "formula": "MultiZona 4",
+      "value": "MultiZona 4"
+    },
+    "B8": {
+      "formula": "Exterior / 4 zonas",
+      "value": "Exterior / 4 zonas"
+    },
+    "C8": {
+      "formula": 4,
+      "value": 4
+    },
+    "D8": {
+      "formula": "='MultiZona 4'!E34",
+      "value": 12696.27
+    },
+    "E8": {
+      "formula": "='MultiZona 4'!B40",
+      "value": 1400
+    },
+    "F8": {
+      "formula": "='MultiZona 4'!B45",
+      "value": 15609.9081
+    },
+    "G8": {
+      "formula": "='MultiZona 4'!B57",
+      "value": 22004.38130814773
+    },
+    "H8": {
+      "formula": "='MultiZona 4'!B58",
+      "value": 3520.701009303637
+    },
+    "I8": {
+      "formula": "='MultiZona 4'!B56",
+      "value": 25525.082317451368
+    },
+    "J8": {
+      "formula": "='MultiZona 4'!B60",
+      "value": 5501.095327036932
+    },
+    "K8": {
+      "formula": "='MultiZona 4'!B61",
+      "value": 0.24999999999999997
+    },
+    "L8": {
+      "formula": "=ROUNDUP('MultiZona 4'!B72,0)",
+      "value": 1
+    },
+    "M8": {
+      "formula": "='MultiZona 4'!B73",
+      "value": 21
+    },
+    "A11": {
+      "formula": "Lectura rápida",
+      "value": "Lectura rápida"
+    },
+    "A12": {
+      "formula": "Interior",
+      "value": "Interior"
+    },
+    "C12": {
+      "formula": "Menor costo; adecuada para ambiente protegido. No incluye inversión de molde/PCB.",
+      "value": "Menor costo; adecuada para ambiente protegido. No incluye inversión de molde/PCB."
+    },
+    "A13": {
+      "formula": "Exterior",
+      "value": "Exterior"
+    },
+    "C13": {
+      "formula": "Componentes más resistentes a intemperie; la carcasa 3D todavía requiere validación de sellado.",
+      "value": "Componentes más resistentes a intemperie; la carcasa 3D todavía requiere validación de sellado."
+    },
+    "A14": {
+      "formula": "MultiZona 4",
+      "value": "MultiZona 4"
+    },
+    "C14": {
+      "formula": "Mayor inversión, pero una central atiende cuatro zonas y reduce la duplicación de sensores/actuadores compartidos.",
+      "value": "Mayor inversión, pero una central atiende cuatro zonas y reduce la duplicación de sensores/actuadores compartidos."
+    },
+    "A15": {
+      "formula": "Punto de equilibrio",
+      "value": "Punto de equilibrio"
+    },
+    "C15": {
+      "formula": "=\"Equilibrio operativo mensual: \"&L6&\" Interior, \"&L7&\" Exterior y \"&L8&\" MultiZona. Recuperación de inversión MultiZona: \"&M8&\" sistemas (\"&TEXT('MultiZona 4'!B75,\"0.00\")&\" meses con 5 ventas/mes).\"",
+      "value": "Equilibrio operativo mensual: 2 Interior, 2 Exterior y 1 MultiZona. Recuperación de inversión MultiZona: 21 sistemas (4.06 meses con 5 ventas/mes)."
+    },
+    "A38": {
+      "formula": "Notas importantes",
+      "value": "Notas importantes"
+    },
+    "A39": {
+      "formula": "El margen se calcula sobre la venta sin IVA; la ganancia mostrada no incluye impuesto sobre la renta.",
+      "value": "El margen se calcula sobre la venta sin IVA; la ganancia mostrada no incluye impuesto sobre la renta."
+    },
+    "A40": {
+      "formula": "Quitar LoRa reduce $309.00 del hardware de cada sistema. MultiZona opera mediante RS485 cableado; las versiones de una zona conservan el módulo TTL-RS485.",
+      "value": "Quitar LoRa reduce $309.00 del hardware de cada sistema. MultiZona opera mediante RS485 cableado; las versiones de una zona conservan el módulo TTL-RS485."
+    },
+    "A41": {
+      "formula": "La remuneración del equipo está en $0 y debe definirse antes de fijar el precio definitivo. Puedes cambiarla en la hoja Supuestos.",
+      "value": "La remuneración del equipo está en $0 y debe definirse antes de fijar el precio definitivo. Puedes cambiarla en la hoja Supuestos."
+    },
+    "A42": {
+      "formula": "Las cifras son preliminares. Ensamble, pruebas, empaque, envío e instalación están excluidos; completen las celdas amarillas de inversión, ROI, capacidad y evidencias antes de presentar valores definitivos.",
+      "value": "Las cifras son preliminares. Ensamble, pruebas, empaque, envío e instalación están excluidos; completen las celdas amarillas de inversión, ROI, capacidad y evidencias antes de presentar valores definitivos."
+    }
+  },
+  "Interior": {
+    "A1": {
+      "formula": "ECultivo Interior — componentes iniciales + carcasa 3D",
+      "value": "ECultivo Interior — componentes iniciales + carcasa 3D"
+    },
+    "A2": {
+      "formula": "Versión para espacios interiores; carcasa impresa en 3D, sin PCB personalizada y sin módulo LoRa.",
+      "value": "Versión para espacios interiores; carcasa impresa en 3D, sin PCB personalizada y sin módulo LoRa."
+    },
+    "A3": {
+      "formula": "Ajuste aplicado: módulo LoRa SX1262 retirado (−$309.00 frente a la versión anterior).",
+      "value": "Ajuste aplicado: módulo LoRa SX1262 retirado (−$309.00 frente a la versión anterior)."
+    },
+    "A5": {
+      "formula": "1. Hardware por sistema",
+      "value": "1. Hardware por sistema"
+    },
+    "A6": {
+      "formula": "Categoría",
+      "value": "Categoría"
+    },
+    "B6": {
+      "formula": "Componente",
+      "value": "Componente"
+    },
+    "C6": {
+      "formula": "Cantidad",
+      "value": "Cantidad"
+    },
+    "D6": {
+      "formula": "Costo unitario",
+      "value": "Costo unitario"
+    },
+    "E6": {
+      "formula": "Subtotal",
+      "value": "Subtotal"
+    },
+    "F6": {
+      "formula": "Protección / ubicación",
+      "value": "Protección / ubicación"
+    },
+    "G6": {
+      "formula": "Fuente",
+      "value": "Fuente"
+    },
+    "H6": {
+      "formula": "Observación",
+      "value": "Observación"
+    },
+    "A7": {
+      "formula": "Comunicación",
+      "value": "Comunicación"
+    },
+    "B7": {
+      "formula": "Módulo MCU TTL a RS485",
+      "value": "Módulo MCU TTL a RS485"
+    },
+    "C7": {
+      "formula": 1,
+      "value": 1
+    },
+    "D7": {
+      "formula": 58.54,
+      "value": 58.54
+    },
+    "E7": {
+      "formula": "=C7*D7",
+      "value": 58.54
+    },
+    "F7": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G7": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H7": {
+      "formula": "Interfaz RS485; LoRa eliminado",
+      "value": "Interfaz RS485; LoRa eliminado"
+    },
+    "A8": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B8": {
+      "formula": "MOS PLC controlador de 4 canales",
+      "value": "MOS PLC controlador de 4 canales"
+    },
+    "C8": {
+      "formula": 1,
+      "value": 1
+    },
+    "D8": {
+      "formula": 82.82,
+      "value": 82.82
+    },
+    "E8": {
+      "formula": "=C8*D8",
+      "value": 82.82
+    },
+    "F8": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G8": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H8": {
+      "formula": "Control de cargas",
+      "value": "Control de cargas"
+    },
+    "A9": {
+      "formula": "Actuación",
+      "value": "Actuación"
+    },
+    "B9": {
+      "formula": "Bomba peristáltica JSB2025 Mini 130",
+      "value": "Bomba peristáltica JSB2025 Mini 130"
+    },
+    "C9": {
+      "formula": 4,
+      "value": 4
+    },
+    "D9": {
+      "formula": 94.46,
+      "value": 94.46
+    },
+    "E9": {
+      "formula": "=C9*D9",
+      "value": 377.84
+    },
+    "F9": {
+      "formula": "Sin IP propia",
+      "value": "Sin IP propia"
+    },
+    "G9": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H9": {
+      "formula": "Cuatro bombas",
+      "value": "Cuatro bombas"
+    },
+    "A10": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B10": {
+      "formula": "Sensor de suelo 8 en 1 RS485",
+      "value": "Sensor de suelo 8 en 1 RS485"
+    },
+    "C10": {
+      "formula": 1,
+      "value": 1
+    },
+    "D10": {
+      "formula": 843.83,
+      "value": 843.83
+    },
+    "E10": {
+      "formula": "=C10*D10",
+      "value": 843.83
+    },
+    "F10": {
+      "formula": "Protección no indicada",
+      "value": "Protección no indicada"
+    },
+    "G10": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H10": {
+      "formula": "Medición del suelo",
+      "value": "Medición del suelo"
+    },
+    "A11": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B11": {
+      "formula": "Sensor de luz",
+      "value": "Sensor de luz"
+    },
+    "C11": {
+      "formula": 1,
+      "value": 1
+    },
+    "D11": {
+      "formula": 57.99,
+      "value": 57.99
+    },
+    "E11": {
+      "formula": "=C11*D11",
+      "value": 57.99
+    },
+    "F11": {
+      "formula": "Sin IP indicada",
+      "value": "Sin IP indicada"
+    },
+    "G11": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H11": {
+      "formula": "Uso interior",
+      "value": "Uso interior"
+    },
+    "A12": {
+      "formula": "Energía",
+      "value": "Energía"
+    },
+    "B12": {
+      "formula": "Batería 90,000 mAh",
+      "value": "Batería 90,000 mAh"
+    },
+    "C12": {
+      "formula": 1,
+      "value": 1
+    },
+    "D12": {
+      "formula": 433,
+      "value": 433
+    },
+    "E12": {
+      "formula": "=C12*D12",
+      "value": 433
+    },
+    "F12": {
+      "formula": "Interna",
+      "value": "Interna"
+    },
+    "G12": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H12": {
+      "formula": "Almacenamiento de energía",
+      "value": "Almacenamiento de energía"
+    },
+    "A13": {
+      "formula": "Actuación",
+      "value": "Actuación"
+    },
+    "B13": {
+      "formula": "Mini bomba de agua",
+      "value": "Mini bomba de agua"
+    },
+    "C13": {
+      "formula": 1,
+      "value": 1
+    },
+    "D13": {
+      "formula": 49,
+      "value": 49
+    },
+    "E13": {
+      "formula": "=C13*D13",
+      "value": 49
+    },
+    "F13": {
+      "formula": "Sin IP indicada",
+      "value": "Sin IP indicada"
+    },
+    "G13": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H13": {
+      "formula": "Uso interior",
+      "value": "Uso interior"
+    },
+    "A14": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B14": {
+      "formula": "Sensor de temperatura y humedad",
+      "value": "Sensor de temperatura y humedad"
+    },
+    "C14": {
+      "formula": 1,
+      "value": 1
+    },
+    "D14": {
+      "formula": 55,
+      "value": 55
+    },
+    "E14": {
+      "formula": "=C14*D14",
+      "value": 55
+    },
+    "F14": {
+      "formula": "Sin IP indicada",
+      "value": "Sin IP indicada"
+    },
+    "G14": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H14": {
+      "formula": "Uso interior",
+      "value": "Uso interior"
+    },
+    "A15": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B15": {
+      "formula": "Sensor de gas MQ-2",
+      "value": "Sensor de gas MQ-2"
+    },
+    "C15": {
+      "formula": 1,
+      "value": 1
+    },
+    "D15": {
+      "formula": 69.99,
+      "value": 69.99
+    },
+    "E15": {
+      "formula": "=C15*D15",
+      "value": 69.99
+    },
+    "F15": {
+      "formula": "Sin IP propia",
+      "value": "Sin IP propia"
+    },
+    "G15": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H15": {
+      "formula": "Humo y gases combustibles",
+      "value": "Humo y gases combustibles"
+    },
+    "A16": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B16": {
+      "formula": "Sensor de lluvia",
+      "value": "Sensor de lluvia"
+    },
+    "C16": {
+      "formula": 1,
+      "value": 1
+    },
+    "D16": {
+      "formula": 79.86,
+      "value": 79.86
+    },
+    "E16": {
+      "formula": "=C16*D16",
+      "value": 79.86
+    },
+    "F16": {
+      "formula": "Sin IP indicada",
+      "value": "Sin IP indicada"
+    },
+    "G16": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H16": {
+      "formula": "Componente inicial",
+      "value": "Componente inicial"
+    },
+    "A17": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B17": {
+      "formula": "Sensor láser VL53L0X",
+      "value": "Sensor láser VL53L0X"
+    },
+    "C17": {
+      "formula": 5,
+      "value": 5
+    },
+    "D17": {
+      "formula": 39,
+      "value": 39
+    },
+    "E17": {
+      "formula": "=C17*D17",
+      "value": 195
+    },
+    "F17": {
+      "formula": "Protección no indicada",
+      "value": "Protección no indicada"
+    },
+    "G17": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H17": {
+      "formula": "Cinco sensores",
+      "value": "Cinco sensores"
+    },
+    "A18": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B18": {
+      "formula": "Módulo relevador 5 V",
+      "value": "Módulo relevador 5 V"
+    },
+    "C18": {
+      "formula": 1,
+      "value": 1
+    },
+    "D18": {
+      "formula": 74.13,
+      "value": 74.13
+    },
+    "E18": {
+      "formula": "=C18*D18",
+      "value": 74.13
+    },
+    "F18": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G18": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H18": {
+      "formula": "Conmutación",
+      "value": "Conmutación"
+    },
+    "A19": {
+      "formula": "Cableado",
+      "value": "Cableado"
+    },
+    "B19": {
+      "formula": "Cables Dupont",
+      "value": "Cables Dupont"
+    },
+    "C19": {
+      "formula": 1,
+      "value": 1
+    },
+    "D19": {
+      "formula": 51.72,
+      "value": 51.72
+    },
+    "E19": {
+      "formula": "=C19*D19",
+      "value": 51.72
+    },
+    "F19": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G19": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H19": {
+      "formula": "Cableado del prototipo",
+      "value": "Cableado del prototipo"
+    },
+    "A20": {
+      "formula": "Cableado",
+      "value": "Cableado"
+    },
+    "B20": {
+      "formula": "Cable USB-C",
+      "value": "Cable USB-C"
+    },
+    "C20": {
+      "formula": 1,
+      "value": 1
+    },
+    "D20": {
+      "formula": 86.6,
+      "value": 86.6
+    },
+    "E20": {
+      "formula": "=C20*D20",
+      "value": 86.6
+    },
+    "F20": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G20": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H20": {
+      "formula": "Alimentación/programación",
+      "value": "Alimentación/programación"
+    },
+    "A21": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B21": {
+      "formula": "ESP32 NodeMCU",
+      "value": "ESP32 NodeMCU"
+    },
+    "C21": {
+      "formula": 1,
+      "value": 1
+    },
+    "D21": {
+      "formula": 178.88,
+      "value": 178.88
+    },
+    "E21": {
+      "formula": "=C21*D21",
+      "value": 178.88
+    },
+    "F21": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G21": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H21": {
+      "formula": "Microcontrolador",
+      "value": "Microcontrolador"
+    },
+    "A22": {
+      "formula": "Energía",
+      "value": "Energía"
+    },
+    "B22": {
+      "formula": "Panel solar 8 W, 6 V",
+      "value": "Panel solar 8 W, 6 V"
+    },
+    "C22": {
+      "formula": 1,
+      "value": 1
+    },
+    "D22": {
+      "formula": 200,
+      "value": 200
+    },
+    "E22": {
+      "formula": "=C22*D22",
+      "value": 200
+    },
+    "F22": {
+      "formula": "IP65",
+      "value": "IP65"
+    },
+    "G22": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H22": {
+      "formula": "Puede omitirse si el lugar tiene alimentación",
+      "value": "Puede omitirse si el lugar tiene alimentación"
+    },
+    "A23": {
+      "formula": "Almacenamiento",
+      "value": "Almacenamiento"
+    },
+    "B23": {
+      "formula": "Módulo MicroSD",
+      "value": "Módulo MicroSD"
+    },
+    "C23": {
+      "formula": 1,
+      "value": 1
+    },
+    "D23": {
+      "formula": 18.58,
+      "value": 18.58
+    },
+    "E23": {
+      "formula": "=C23*D23",
+      "value": 18.58
+    },
+    "F23": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G23": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H23": {
+      "formula": "Interfaz de memoria",
+      "value": "Interfaz de memoria"
+    },
+    "A24": {
+      "formula": "Almacenamiento",
+      "value": "Almacenamiento"
+    },
+    "B24": {
+      "formula": "Tarjeta MicroSD 16 GB",
+      "value": "Tarjeta MicroSD 16 GB"
+    },
+    "C24": {
+      "formula": 1,
+      "value": 1
+    },
+    "D24": {
+      "formula": 129,
+      "value": 129
+    },
+    "E24": {
+      "formula": "=C24*D24",
+      "value": 129
+    },
+    "F24": {
+      "formula": "Interna",
+      "value": "Interna"
+    },
+    "G24": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H24": {
+      "formula": "Almacenamiento local",
+      "value": "Almacenamiento local"
+    },
+    "A25": {
+      "formula": "Estructura",
+      "value": "Estructura"
+    },
+    "B25": {
+      "formula": "Carcasa impresa en 3D",
+      "value": "Carcasa impresa en 3D"
+    },
+    "C25": {
+      "formula": "=1",
+      "value": 1
+    },
+    "D25": {
+      "formula": "='Supuestos'!B25",
+      "value": 250
+    },
+    "E25": {
+      "formula": "=C25*D25",
+      "value": 250
+    },
+    "F25": {
+      "formula": "Uso interior",
+      "value": "Uso interior"
+    },
+    "G25": {
+      "formula": "Supuesto editable",
+      "value": "Supuesto editable"
+    },
+    "H25": {
+      "formula": "No garantiza protección IP",
+      "value": "No garantiza protección IP"
+    },
+    "A26": {
+      "formula": "TOTAL DE HARDWARE",
+      "value": "TOTAL DE HARDWARE"
+    },
+    "E26": {
+      "formula": "=SUM(E7:E25)",
+      "value": 3291.7799999999997
+    },
+    "A29": {
+      "formula": "2. Costo considerado por sistema",
+      "value": "2. Costo considerado por sistema"
+    },
+    "A30": {
+      "formula": "Concepto",
+      "value": "Concepto"
+    },
+    "B30": {
+      "formula": "Monto",
+      "value": "Monto"
+    },
+    "C30": {
+      "formula": "Cálculo",
+      "value": "Cálculo"
+    },
+    "D30": {
+      "formula": "Explicación",
+      "value": "Explicación"
+    },
+    "A31": {
+      "formula": "Hardware del sistema",
+      "value": "Hardware del sistema"
+    },
+    "B31": {
+      "formula": "=E26",
+      "value": 3291.7799999999997
+    },
+    "C31": {
+      "formula": "Suma de componentes",
+      "value": "Suma de componentes"
+    },
+    "D31": {
+      "formula": "Componentes y carcasa; sin LoRa",
+      "value": "Componentes y carcasa; sin LoRa"
+    },
+    "A32": {
+      "formula": "Inversión inicial repartida",
+      "value": "Inversión inicial repartida"
+    },
+    "B32": {
+      "formula": "=('Supuestos'!B22+'Supuestos'!B23)/'Supuestos'!B8",
+      "value": 0
+    },
+    "C32": {
+      "formula": "(Molde + diseño PCB) ÷ lote",
+      "value": "(Molde + diseño PCB) ÷ lote"
+    },
+    "D32": {
+      "formula": "Se asigna una parte a cada equipo",
+      "value": "Se asigna una parte a cada equipo"
+    },
+    "A33": {
+      "formula": "Servidor y servicios por unidad",
+      "value": "Servidor y servicios por unidad"
+    },
+    "B33": {
+      "formula": "='Supuestos'!B9/'Supuestos'!B10",
+      "value": 700.75
+    },
+    "C33": {
+      "formula": "Mensual ÷ ventas",
+      "value": "Mensual ÷ ventas"
+    },
+    "D33": {
+      "formula": "Asignación mensual por equipo",
+      "value": "Asignación mensual por equipo"
+    },
+    "A34": {
+      "formula": "API del LLM",
+      "value": "API del LLM"
+    },
+    "B34": {
+      "formula": "='Supuestos'!B11",
+      "value": 432
+    },
+    "C34": {
+      "formula": "Por equipo",
+      "value": "Por equipo"
+    },
+    "D34": {
+      "formula": "Uso estimado del modelo",
+      "value": "Uso estimado del modelo"
+    },
+    "A35": {
+      "formula": "Remuneración del equipo",
+      "value": "Remuneración del equipo"
+    },
+    "B35": {
+      "formula": "='Supuestos'!B17",
+      "value": 0
+    },
+    "C35": {
+      "formula": "Por equipo",
+      "value": "Por equipo"
+    },
+    "D35": {
+      "formula": "Visible aunque hoy sea $0",
+      "value": "Visible aunque hoy sea $0"
+    },
+    "A36": {
+      "formula": "Reserva de garantía",
+      "value": "Reserva de garantía"
+    },
+    "B36": {
+      "formula": "=B31*'Supuestos'!B18",
+      "value": 98.75339999999998
+    },
+    "C36": {
+      "formula": "% del hardware",
+      "value": "% del hardware"
+    },
+    "D36": {
+      "formula": "Fondo para reparaciones",
+      "value": "Fondo para reparaciones"
+    },
+    "A37": {
+      "formula": "COSTO CONSIDERADO POR SISTEMA",
+      "value": "COSTO CONSIDERADO POR SISTEMA"
+    },
+    "B37": {
+      "formula": "=SUM(B31:B36)",
+      "value": 4523.283399999999
+    },
+    "C37": {
+      "formula": "Suma de costos incluidos",
+      "value": "Suma de costos incluidos"
+    },
+    "D37": {
+      "formula": "Base parcial para calcular el precio",
+      "value": "Base parcial para calcular el precio"
+    },
+    "A45": {
+      "formula": "3. Precio, IVA y ganancia",
+      "value": "3. Precio, IVA y ganancia"
+    },
+    "A46": {
+      "formula": "Resultado",
+      "value": "Resultado"
+    },
+    "B46": {
+      "formula": "Monto",
+      "value": "Monto"
+    },
+    "C46": {
+      "formula": "Cálculo",
+      "value": "Cálculo"
+    },
+    "D46": {
+      "formula": "Qué significa",
+      "value": "Qué significa"
+    },
+    "A47": {
+      "formula": "Costo considerado",
+      "value": "Costo considerado"
+    },
+    "B47": {
+      "formula": "=B37",
+      "value": 4523.283399999999
+    },
+    "C47": {
+      "formula": "Resultado anterior",
+      "value": "Resultado anterior"
+    },
+    "D47": {
+      "formula": "Excluye ensamble, pruebas, empaque, envío e instalación",
+      "value": "Excluye ensamble, pruebas, empaque, envío e instalación"
+    },
+    "A48": {
+      "formula": "PRECIO FINAL AL CLIENTE",
+      "value": "PRECIO FINAL AL CLIENTE"
+    },
+    "B48": {
+      "formula": "=B47/((1-'Supuestos'!B21)/(1+'Supuestos'!B20)-'Supuestos'!B19)",
+      "value": 7396.403642514801
+    },
+    "C48": {
+      "formula": "Incluye IVA",
+      "value": "Incluye IVA"
+    },
+    "D48": {
+      "formula": "Precio sugerido con el margen elegido",
+      "value": "Precio sugerido con el margen elegido"
+    },
+    "A49": {
+      "formula": "Venta antes de IVA",
+      "value": "Venta antes de IVA"
+    },
+    "B49": {
+      "formula": "=B48/(1+'Supuestos'!B20)",
+      "value": 6376.21003665069
+    },
+    "C49": {
+      "formula": "Precio ÷ (1 + IVA)",
+      "value": "Precio ÷ (1 + IVA)"
+    },
+    "D49": {
+      "formula": "Ingreso sin contar el impuesto",
+      "value": "Ingreso sin contar el impuesto"
+    },
+    "A50": {
+      "formula": "IVA incluido",
+      "value": "IVA incluido"
+    },
+    "B50": {
+      "formula": "=B48-B49",
+      "value": 1020.1936058641104
+    },
+    "C50": {
+      "formula": "Precio − venta sin IVA",
+      "value": "Precio − venta sin IVA"
+    },
+    "D50": {
+      "formula": "Se entrega al gobierno; no es ganancia",
+      "value": "Se entrega al gobierno; no es ganancia"
+    },
+    "A51": {
+      "formula": "Comisión de venta",
+      "value": "Comisión de venta"
+    },
+    "B51": {
+      "formula": "=B48*'Supuestos'!B19",
+      "value": 258.874127488018
+    },
+    "C51": {
+      "formula": "% del precio final",
+      "value": "% del precio final"
+    },
+    "D51": {
+      "formula": "Costo del cobro o canal",
+      "value": "Costo del cobro o canal"
+    },
+    "A52": {
+      "formula": "GANANCIA POR SISTEMA",
+      "value": "GANANCIA POR SISTEMA"
+    },
+    "B52": {
+      "formula": "=B49-B51-B47",
+      "value": 1594.0525091626732
+    },
+    "C52": {
+      "formula": "Venta sin IVA − comisión − costo",
+      "value": "Venta sin IVA − comisión − costo"
+    },
+    "D52": {
+      "formula": "Antes de impuesto sobre la renta",
+      "value": "Antes de impuesto sobre la renta"
+    },
+    "A53": {
+      "formula": "Margen obtenido",
+      "value": "Margen obtenido"
+    },
+    "B53": {
+      "formula": "=B52/B49",
+      "value": 0.2500000000000001
+    },
+    "C53": {
+      "formula": "Ganancia ÷ venta sin IVA",
+      "value": "Ganancia ÷ venta sin IVA"
+    },
+    "D53": {
+      "formula": "Debe coincidir con el margen deseado",
+      "value": "Debe coincidir con el margen deseado"
+    },
+    "A56": {
+      "formula": "4. Punto de equilibrio",
+      "value": "4. Punto de equilibrio"
+    },
+    "A57": {
+      "formula": "Dato",
+      "value": "Dato"
+    },
+    "B57": {
+      "formula": "Valor",
+      "value": "Valor"
+    },
+    "C57": {
+      "formula": "Cálculo",
+      "value": "Cálculo"
+    },
+    "D57": {
+      "formula": "Interpretación",
+      "value": "Interpretación"
+    },
+    "A58": {
+      "formula": "Costo variable por sistema",
+      "value": "Costo variable por sistema"
+    },
+    "B58": {
+      "formula": "=B37-B32-B33",
+      "value": 3822.5333999999993
+    },
+    "C58": {
+      "formula": "Costo considerado − inversión repartida − servidor",
+      "value": "Costo considerado − inversión repartida − servidor"
+    },
+    "D58": {
+      "formula": "Costos que crecen con cada venta",
+      "value": "Costos que crecen con cada venta"
+    },
+    "A59": {
+      "formula": "Aporte por sistema",
+      "value": "Aporte por sistema"
+    },
+    "B59": {
+      "formula": "=B49-B51-B58",
+      "value": 2294.8025091626732
+    },
+    "C59": {
+      "formula": "Venta sin IVA − comisión − variable",
+      "value": "Venta sin IVA − comisión − variable"
+    },
+    "D59": {
+      "formula": "Disponible para cubrir fijos e inversión",
+      "value": "Disponible para cubrir fijos e inversión"
+    },
+    "A60": {
+      "formula": "Costos fijos mensuales",
+      "value": "Costos fijos mensuales"
+    },
+    "B60": {
+      "formula": "='Supuestos'!B9+'Supuestos'!B24",
+      "value": 3503.75
+    },
+    "C60": {
+      "formula": "Servidor + otros fijos",
+      "value": "Servidor + otros fijos"
+    },
+    "D60": {
+      "formula": "Gasto mensual aunque no se venda",
+      "value": "Gasto mensual aunque no se venda"
+    },
+    "A61": {
+      "formula": "Inversión inicial",
+      "value": "Inversión inicial"
+    },
+    "B61": {
+      "formula": "='Supuestos'!B22+'Supuestos'!B23",
+      "value": 0
+    },
+    "C61": {
+      "formula": "Molde + diseño PCB",
+      "value": "Molde + diseño PCB"
+    },
+    "D61": {
+      "formula": "Desembolso por recuperar",
+      "value": "Desembolso por recuperar"
+    },
+    "A62": {
+      "formula": "Ventas estimadas por mes",
+      "value": "Ventas estimadas por mes"
+    },
+    "B62": {
+      "formula": "='Supuestos'!B10",
+      "value": 5
+    },
+    "C62": {
+      "formula": "Ritmo comercial supuesto",
+      "value": "Ritmo comercial supuesto"
+    },
+    "D62": {
+      "formula": "Se usa para estimar recuperación",
+      "value": "Se usa para estimar recuperación"
+    },
+    "A63": {
+      "formula": "Aporte neto mensual",
+      "value": "Aporte neto mensual"
+    },
+    "B63": {
+      "formula": "=B59*B62-B60",
+      "value": 7970.262545813366
+    },
+    "C63": {
+      "formula": "Aporte × ventas − fijos",
+      "value": "Aporte × ventas − fijos"
+    },
+    "D63": {
+      "formula": "Flujo mensual para recuperar inversión",
+      "value": "Flujo mensual para recuperar inversión"
+    },
+    "A64": {
+      "formula": "Equilibrio operativo exacto",
+      "value": "Equilibrio operativo exacto"
+    },
+    "B64": {
+      "formula": "=IF(B59>0,B60/B59,0)",
+      "value": 1.5268198400560609
+    },
+    "C64": {
+      "formula": "Fijos mensuales ÷ aporte",
+      "value": "Fijos mensuales ÷ aporte"
+    },
+    "D64": {
+      "formula": "Ventas mensuales para cubrir operación",
+      "value": "Ventas mensuales para cubrir operación"
+    },
+    "A65": {
+      "formula": "PUNTO DE EQUILIBRIO",
+      "value": "PUNTO DE EQUILIBRIO"
+    },
+    "B65": {
+      "formula": "=IF(B61>0,ROUNDUP(B66,0),ROUNDUP(B64,0))",
+      "value": 2
+    },
+    "C65": {
+      "formula": "Con inversión: recuperación; sin inversión: operación",
+      "value": "Con inversión: recuperación; sin inversión: operación"
+    },
+    "D65": {
+      "formula": "Sistemas mínimos a vender",
+      "value": "Sistemas mínimos a vender"
+    },
+    "A66": {
+      "formula": "Unidades exactas para recuperar inversión",
+      "value": "Unidades exactas para recuperar inversión"
+    },
+    "B66": {
+      "formula": "=IF(B61=0,0,IF(B59>B60/B62,B61/(B59-B60/B62),0))",
+      "value": 0
+    },
+    "C66": {
+      "formula": "Inversión ÷ aporte neto por unidad",
+      "value": "Inversión ÷ aporte neto por unidad"
+    },
+    "D66": {
+      "formula": "Considera los fijos durante la recuperación",
+      "value": "Considera los fijos durante la recuperación"
+    },
+    "A67": {
+      "formula": "Meses para recuperar inversión",
+      "value": "Meses para recuperar inversión"
+    },
+    "B67": {
+      "formula": "=IF(B61=0,0,IF(B63>0,B61/B63,0))",
+      "value": 0
+    },
+    "C67": {
+      "formula": "Inversión ÷ aporte neto mensual",
+      "value": "Inversión ÷ aporte neto mensual"
+    },
+    "D67": {
+      "formula": "0 significa que no hay inversión inicial",
+      "value": "0 significa que no hay inversión inicial"
+    },
+    "A70": {
+      "formula": "Notas de alcance",
+      "value": "Notas de alcance"
+    },
+    "A71": {
+      "formula": "Pensada para invernadero, vivero o instalación protegida. Los componentes iniciales no se presentan como aptos para intemperie.",
+      "value": "Pensada para invernadero, vivero o instalación protegida. Los componentes iniciales no se presentan como aptos para intemperie."
+    },
+    "A72": {
+      "formula": "No incluye PCB personalizada, molde, ensamble final, pruebas de calidad, empaque, envío, instalación en campo ni remuneración del equipo.",
+      "value": "No incluye PCB personalizada, molde, ensamble final, pruebas de calidad, empaque, envío, instalación en campo ni remuneración del equipo."
+    },
+    "A73": {
+      "formula": "El punto de equilibrio cubre la inversión inicial y los costos fijos del periodo seleccionado; no incluye ISR.",
+      "value": "El punto de equilibrio cubre la inversión inicial y los costos fijos del periodo seleccionado; no incluye ISR."
+    }
+  },
+  "Exterior": {
+    "A1": {
+      "formula": "ECultivo Exterior — componentes actualizados + carcasa 3D",
+      "value": "ECultivo Exterior — componentes actualizados + carcasa 3D"
+    },
+    "A2": {
+      "formula": "Versión con sensores y actuadores actualizados para exterior; carcasa impresa en 3D, sin PCB personalizada y sin módulo LoRa.",
+      "value": "Versión con sensores y actuadores actualizados para exterior; carcasa impresa en 3D, sin PCB personalizada y sin módulo LoRa."
+    },
+    "A3": {
+      "formula": "Ajuste aplicado: módulo LoRa SX1262 retirado (−$309.00 frente a la versión anterior).",
+      "value": "Ajuste aplicado: módulo LoRa SX1262 retirado (−$309.00 frente a la versión anterior)."
+    },
+    "A5": {
+      "formula": "1. Hardware por sistema",
+      "value": "1. Hardware por sistema"
+    },
+    "A6": {
+      "formula": "Categoría",
+      "value": "Categoría"
+    },
+    "B6": {
+      "formula": "Componente",
+      "value": "Componente"
+    },
+    "C6": {
+      "formula": "Cantidad",
+      "value": "Cantidad"
+    },
+    "D6": {
+      "formula": "Costo unitario",
+      "value": "Costo unitario"
+    },
+    "E6": {
+      "formula": "Subtotal",
+      "value": "Subtotal"
+    },
+    "F6": {
+      "formula": "Protección / ubicación",
+      "value": "Protección / ubicación"
+    },
+    "G6": {
+      "formula": "Fuente",
+      "value": "Fuente"
+    },
+    "H6": {
+      "formula": "Observación",
+      "value": "Observación"
+    },
+    "A7": {
+      "formula": "Comunicación",
+      "value": "Comunicación"
+    },
+    "B7": {
+      "formula": "Módulo MCU TTL a RS485",
+      "value": "Módulo MCU TTL a RS485"
+    },
+    "C7": {
+      "formula": 1,
+      "value": 1
+    },
+    "D7": {
+      "formula": 58.54,
+      "value": 58.54
+    },
+    "E7": {
+      "formula": "=C7*D7",
+      "value": 58.54
+    },
+    "F7": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G7": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H7": {
+      "formula": "Interfaz RS485; LoRa eliminado",
+      "value": "Interfaz RS485; LoRa eliminado"
+    },
+    "A8": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B8": {
+      "formula": "MOS PLC controlador de 4 canales",
+      "value": "MOS PLC controlador de 4 canales"
+    },
+    "C8": {
+      "formula": 1,
+      "value": 1
+    },
+    "D8": {
+      "formula": 82.82,
+      "value": 82.82
+    },
+    "E8": {
+      "formula": "=C8*D8",
+      "value": 82.82
+    },
+    "F8": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G8": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H8": {
+      "formula": "Control de cargas",
+      "value": "Control de cargas"
+    },
+    "A9": {
+      "formula": "Actuación",
+      "value": "Actuación"
+    },
+    "B9": {
+      "formula": "Bomba peristáltica Mini 130 actualizada",
+      "value": "Bomba peristáltica Mini 130 actualizada"
+    },
+    "C9": {
+      "formula": 4,
+      "value": 4
+    },
+    "D9": {
+      "formula": 156.505,
+      "value": 156.505
+    },
+    "E9": {
+      "formula": "=C9*D9",
+      "value": 626.02
+    },
+    "F9": {
+      "formula": "Dentro de carcasa sellada",
+      "value": "Dentro de carcasa sellada"
+    },
+    "G9": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H9": {
+      "formula": "$626.02 por las cuatro bombas",
+      "value": "$626.02 por las cuatro bombas"
+    },
+    "A10": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B10": {
+      "formula": "Sensor de suelo 8 en 1 RS485",
+      "value": "Sensor de suelo 8 en 1 RS485"
+    },
+    "C10": {
+      "formula": 1,
+      "value": 1
+    },
+    "D10": {
+      "formula": 843.83,
+      "value": 843.83
+    },
+    "E10": {
+      "formula": "=C10*D10",
+      "value": 843.83
+    },
+    "F10": {
+      "formula": "IP68",
+      "value": "IP68"
+    },
+    "G10": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H10": {
+      "formula": "Apto para exterior/suelo",
+      "value": "Apto para exterior/suelo"
+    },
+    "A11": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B11": {
+      "formula": "Sensor de luz GY-302 / BH1750FVI",
+      "value": "Sensor de luz GY-302 / BH1750FVI"
+    },
+    "C11": {
+      "formula": 1,
+      "value": 1
+    },
+    "D11": {
+      "formula": 157,
+      "value": 157
+    },
+    "E11": {
+      "formula": "=C11*D11",
+      "value": 157
+    },
+    "F11": {
+      "formula": "Módulo sellado",
+      "value": "Módulo sellado"
+    },
+    "G11": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H11": {
+      "formula": "Ventana transparente; sin IP propia",
+      "value": "Ventana transparente; sin IP propia"
+    },
+    "A12": {
+      "formula": "Energía",
+      "value": "Energía"
+    },
+    "B12": {
+      "formula": "Batería 90,000 mAh",
+      "value": "Batería 90,000 mAh"
+    },
+    "C12": {
+      "formula": 1,
+      "value": 1
+    },
+    "D12": {
+      "formula": 433,
+      "value": 433
+    },
+    "E12": {
+      "formula": "=C12*D12",
+      "value": 433
+    },
+    "F12": {
+      "formula": "Interna",
+      "value": "Interna"
+    },
+    "G12": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H12": {
+      "formula": "Almacenamiento de energía",
+      "value": "Almacenamiento de energía"
+    },
+    "A13": {
+      "formula": "Actuación",
+      "value": "Actuación"
+    },
+    "B13": {
+      "formula": "Bomba de agua sumergible",
+      "value": "Bomba de agua sumergible"
+    },
+    "C13": {
+      "formula": 1,
+      "value": 1
+    },
+    "D13": {
+      "formula": 134.51,
+      "value": 134.51
+    },
+    "E13": {
+      "formula": "=C13*D13",
+      "value": 134.51
+    },
+    "F13": {
+      "formula": "IP68",
+      "value": "IP68"
+    },
+    "G13": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H13": {
+      "formula": "Reemplaza bomba inicial",
+      "value": "Reemplaza bomba inicial"
+    },
+    "A14": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B14": {
+      "formula": "SenseCAP CO2, temperatura y humedad",
+      "value": "SenseCAP CO2, temperatura y humedad"
+    },
+    "C14": {
+      "formula": 1,
+      "value": 1
+    },
+    "D14": {
+      "formula": 1688.3,
+      "value": 1688.3
+    },
+    "E14": {
+      "formula": "=C14*D14",
+      "value": 1688.3
+    },
+    "F14": {
+      "formula": "IP65",
+      "value": "IP65"
+    },
+    "G14": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H14": {
+      "formula": "Reemplaza temp./humedad y MQ-2",
+      "value": "Reemplaza temp./humedad y MQ-2"
+    },
+    "A15": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B15": {
+      "formula": "Sensor de lluvia y nieve RS485",
+      "value": "Sensor de lluvia y nieve RS485"
+    },
+    "C15": {
+      "formula": 1,
+      "value": 1
+    },
+    "D15": {
+      "formula": 337.69,
+      "value": 337.69
+    },
+    "E15": {
+      "formula": "=C15*D15",
+      "value": 337.69
+    },
+    "F15": {
+      "formula": "IP65",
+      "value": "IP65"
+    },
+    "G15": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H15": {
+      "formula": "Reemplaza sensor inicial",
+      "value": "Reemplaza sensor inicial"
+    },
+    "A16": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B16": {
+      "formula": "Sensor láser VL53L0X",
+      "value": "Sensor láser VL53L0X"
+    },
+    "C16": {
+      "formula": 5,
+      "value": 5
+    },
+    "D16": {
+      "formula": 39,
+      "value": 39
+    },
+    "E16": {
+      "formula": "=C16*D16",
+      "value": 195
+    },
+    "F16": {
+      "formula": "Protección no indicada",
+      "value": "Protección no indicada"
+    },
+    "G16": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H16": {
+      "formula": "Revisar exposición",
+      "value": "Revisar exposición"
+    },
+    "A17": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B17": {
+      "formula": "Módulo relevador 5 V",
+      "value": "Módulo relevador 5 V"
+    },
+    "C17": {
+      "formula": 1,
+      "value": 1
+    },
+    "D17": {
+      "formula": 74.13,
+      "value": 74.13
+    },
+    "E17": {
+      "formula": "=C17*D17",
+      "value": 74.13
+    },
+    "F17": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G17": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H17": {
+      "formula": "Conmutación",
+      "value": "Conmutación"
+    },
+    "A18": {
+      "formula": "Cableado",
+      "value": "Cableado"
+    },
+    "B18": {
+      "formula": "Cables Dupont",
+      "value": "Cables Dupont"
+    },
+    "C18": {
+      "formula": 1,
+      "value": 1
+    },
+    "D18": {
+      "formula": 51.72,
+      "value": 51.72
+    },
+    "E18": {
+      "formula": "=C18*D18",
+      "value": 51.72
+    },
+    "F18": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G18": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H18": {
+      "formula": "Cableado",
+      "value": "Cableado"
+    },
+    "A19": {
+      "formula": "Cableado",
+      "value": "Cableado"
+    },
+    "B19": {
+      "formula": "Cable USB-C",
+      "value": "Cable USB-C"
+    },
+    "C19": {
+      "formula": 1,
+      "value": 1
+    },
+    "D19": {
+      "formula": 86.6,
+      "value": 86.6
+    },
+    "E19": {
+      "formula": "=C19*D19",
+      "value": 86.6
+    },
+    "F19": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G19": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H19": {
+      "formula": "Alimentación/programación",
+      "value": "Alimentación/programación"
+    },
+    "A20": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B20": {
+      "formula": "ESP32 NodeMCU",
+      "value": "ESP32 NodeMCU"
+    },
+    "C20": {
+      "formula": 1,
+      "value": 1
+    },
+    "D20": {
+      "formula": 178.88,
+      "value": 178.88
+    },
+    "E20": {
+      "formula": "=C20*D20",
+      "value": 178.88
+    },
+    "F20": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G20": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H20": {
+      "formula": "Microcontrolador",
+      "value": "Microcontrolador"
+    },
+    "A21": {
+      "formula": "Energía",
+      "value": "Energía"
+    },
+    "B21": {
+      "formula": "Panel solar 8 W, 6 V",
+      "value": "Panel solar 8 W, 6 V"
+    },
+    "C21": {
+      "formula": 1,
+      "value": 1
+    },
+    "D21": {
+      "formula": 200,
+      "value": 200
+    },
+    "E21": {
+      "formula": "=C21*D21",
+      "value": 200
+    },
+    "F21": {
+      "formula": "IP65",
+      "value": "IP65"
+    },
+    "G21": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H21": {
+      "formula": "Expuesto a intemperie",
+      "value": "Expuesto a intemperie"
+    },
+    "A22": {
+      "formula": "Almacenamiento",
+      "value": "Almacenamiento"
+    },
+    "B22": {
+      "formula": "Módulo MicroSD",
+      "value": "Módulo MicroSD"
+    },
+    "C22": {
+      "formula": 1,
+      "value": 1
+    },
+    "D22": {
+      "formula": 18.58,
+      "value": 18.58
+    },
+    "E22": {
+      "formula": "=C22*D22",
+      "value": 18.58
+    },
+    "F22": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G22": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H22": {
+      "formula": "Interfaz de memoria",
+      "value": "Interfaz de memoria"
+    },
+    "A23": {
+      "formula": "Almacenamiento",
+      "value": "Almacenamiento"
+    },
+    "B23": {
+      "formula": "Tarjeta MicroSD 16 GB",
+      "value": "Tarjeta MicroSD 16 GB"
+    },
+    "C23": {
+      "formula": 1,
+      "value": 1
+    },
+    "D23": {
+      "formula": 129,
+      "value": 129
+    },
+    "E23": {
+      "formula": "=C23*D23",
+      "value": 129
+    },
+    "F23": {
+      "formula": "Interna",
+      "value": "Interna"
+    },
+    "G23": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H23": {
+      "formula": "Almacenamiento local",
+      "value": "Almacenamiento local"
+    },
+    "A24": {
+      "formula": "Sellado",
+      "value": "Sellado"
+    },
+    "B24": {
+      "formula": "Silicona para juntas RTV",
+      "value": "Silicona para juntas RTV"
+    },
+    "C24": {
+      "formula": 1,
+      "value": 1
+    },
+    "D24": {
+      "formula": 155,
+      "value": 155
+    },
+    "E24": {
+      "formula": "=C24*D24",
+      "value": 155
+    },
+    "F24": {
+      "formula": "Refuerzo de sellado",
+      "value": "Refuerzo de sellado"
+    },
+    "G24": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H24": {
+      "formula": "Consumible para exterior",
+      "value": "Consumible para exterior"
+    },
+    "A25": {
+      "formula": "Estructura",
+      "value": "Estructura"
+    },
+    "B25": {
+      "formula": "Carcasa impresa en 3D",
+      "value": "Carcasa impresa en 3D"
+    },
+    "C25": {
+      "formula": "=1",
+      "value": 1
+    },
+    "D25": {
+      "formula": "='Supuestos'!C25",
+      "value": 250
+    },
+    "E25": {
+      "formula": "=C25*D25",
+      "value": 250
+    },
+    "F25": {
+      "formula": "Sellado sujeto al diseño",
+      "value": "Sellado sujeto al diseño"
+    },
+    "G25": {
+      "formula": "Supuesto editable",
+      "value": "Supuesto editable"
+    },
+    "H25": {
+      "formula": "La impresión 3D por sí sola no certifica IP65/IP67",
+      "value": "La impresión 3D por sí sola no certifica IP65/IP67"
+    },
+    "A26": {
+      "formula": "TOTAL DE HARDWARE",
+      "value": "TOTAL DE HARDWARE"
+    },
+    "E26": {
+      "formula": "=SUM(E7:E25)",
+      "value": 5700.620000000001
+    },
+    "A29": {
+      "formula": "2. Costo considerado por sistema",
+      "value": "2. Costo considerado por sistema"
+    },
+    "A30": {
+      "formula": "Concepto",
+      "value": "Concepto"
+    },
+    "B30": {
+      "formula": "Monto",
+      "value": "Monto"
+    },
+    "C30": {
+      "formula": "Cálculo",
+      "value": "Cálculo"
+    },
+    "D30": {
+      "formula": "Explicación",
+      "value": "Explicación"
+    },
+    "A31": {
+      "formula": "Hardware del sistema",
+      "value": "Hardware del sistema"
+    },
+    "B31": {
+      "formula": "=E26",
+      "value": 5700.620000000001
+    },
+    "C31": {
+      "formula": "Suma de componentes",
+      "value": "Suma de componentes"
+    },
+    "D31": {
+      "formula": "Componentes y carcasa; sin LoRa",
+      "value": "Componentes y carcasa; sin LoRa"
+    },
+    "A32": {
+      "formula": "Inversión inicial repartida",
+      "value": "Inversión inicial repartida"
+    },
+    "B32": {
+      "formula": "=('Supuestos'!C22+'Supuestos'!C23)/'Supuestos'!C8",
+      "value": 0
+    },
+    "C32": {
+      "formula": "(Molde + diseño PCB) ÷ lote",
+      "value": "(Molde + diseño PCB) ÷ lote"
+    },
+    "D32": {
+      "formula": "Se asigna una parte a cada equipo",
+      "value": "Se asigna una parte a cada equipo"
+    },
+    "A33": {
+      "formula": "Servidor y servicios por unidad",
+      "value": "Servidor y servicios por unidad"
+    },
+    "B33": {
+      "formula": "='Supuestos'!C9/'Supuestos'!C10",
+      "value": 700.75
+    },
+    "C33": {
+      "formula": "Mensual ÷ ventas",
+      "value": "Mensual ÷ ventas"
+    },
+    "D33": {
+      "formula": "Asignación mensual por equipo",
+      "value": "Asignación mensual por equipo"
+    },
+    "A34": {
+      "formula": "API del LLM",
+      "value": "API del LLM"
+    },
+    "B34": {
+      "formula": "='Supuestos'!C11",
+      "value": 432
+    },
+    "C34": {
+      "formula": "Por equipo",
+      "value": "Por equipo"
+    },
+    "D34": {
+      "formula": "Uso estimado del modelo",
+      "value": "Uso estimado del modelo"
+    },
+    "A35": {
+      "formula": "Remuneración del equipo",
+      "value": "Remuneración del equipo"
+    },
+    "B35": {
+      "formula": "='Supuestos'!C17",
+      "value": 0
+    },
+    "C35": {
+      "formula": "Por equipo",
+      "value": "Por equipo"
+    },
+    "D35": {
+      "formula": "Visible aunque hoy sea $0",
+      "value": "Visible aunque hoy sea $0"
+    },
+    "A36": {
+      "formula": "Reserva de garantía",
+      "value": "Reserva de garantía"
+    },
+    "B36": {
+      "formula": "=B31*'Supuestos'!C18",
+      "value": 171.01860000000002
+    },
+    "C36": {
+      "formula": "% del hardware",
+      "value": "% del hardware"
+    },
+    "D36": {
+      "formula": "Fondo para reparaciones",
+      "value": "Fondo para reparaciones"
+    },
+    "A37": {
+      "formula": "COSTO CONSIDERADO POR SISTEMA",
+      "value": "COSTO CONSIDERADO POR SISTEMA"
+    },
+    "B37": {
+      "formula": "=SUM(B31:B36)",
+      "value": 7004.388600000001
+    },
+    "C37": {
+      "formula": "Suma de costos incluidos",
+      "value": "Suma de costos incluidos"
+    },
+    "D37": {
+      "formula": "Base parcial para calcular el precio",
+      "value": "Base parcial para calcular el precio"
+    },
+    "A45": {
+      "formula": "3. Precio, IVA y ganancia",
+      "value": "3. Precio, IVA y ganancia"
+    },
+    "A46": {
+      "formula": "Resultado",
+      "value": "Resultado"
+    },
+    "B46": {
+      "formula": "Monto",
+      "value": "Monto"
+    },
+    "C46": {
+      "formula": "Cálculo",
+      "value": "Cálculo"
+    },
+    "D46": {
+      "formula": "Qué significa",
+      "value": "Qué significa"
+    },
+    "A47": {
+      "formula": "Costo considerado",
+      "value": "Costo considerado"
+    },
+    "B47": {
+      "formula": "=B37",
+      "value": 7004.388600000001
+    },
+    "C47": {
+      "formula": "Resultado anterior",
+      "value": "Resultado anterior"
+    },
+    "D47": {
+      "formula": "Excluye ensamble, pruebas, empaque, envío e instalación",
+      "value": "Excluye ensamble, pruebas, empaque, envío e instalación"
+    },
+    "A48": {
+      "formula": "PRECIO FINAL AL CLIENTE",
+      "value": "PRECIO FINAL AL CLIENTE"
+    },
+    "B48": {
+      "formula": "=B47/((1-'Supuestos'!C21)/(1+'Supuestos'!C20)-'Supuestos'!C19)",
+      "value": 11453.46881308148
+    },
+    "C48": {
+      "formula": "Incluye IVA",
+      "value": "Incluye IVA"
+    },
+    "D48": {
+      "formula": "Precio sugerido con el margen elegido",
+      "value": "Precio sugerido con el margen elegido"
+    },
+    "A49": {
+      "formula": "Venta antes de IVA",
+      "value": "Venta antes de IVA"
+    },
+    "B49": {
+      "formula": "=B48/(1+'Supuestos'!C20)",
+      "value": 9873.680011277138
+    },
+    "C49": {
+      "formula": "Precio ÷ (1 + IVA)",
+      "value": "Precio ÷ (1 + IVA)"
+    },
+    "D49": {
+      "formula": "Ingreso sin contar el impuesto",
+      "value": "Ingreso sin contar el impuesto"
+    },
+    "A50": {
+      "formula": "IVA incluido",
+      "value": "IVA incluido"
+    },
+    "B50": {
+      "formula": "=B48-B49",
+      "value": 1579.7888018043413
+    },
+    "C50": {
+      "formula": "Precio − venta sin IVA",
+      "value": "Precio − venta sin IVA"
+    },
+    "D50": {
+      "formula": "Se entrega al gobierno; no es ganancia",
+      "value": "Se entrega al gobierno; no es ganancia"
+    },
+    "A51": {
+      "formula": "Comisión de venta",
+      "value": "Comisión de venta"
+    },
+    "B51": {
+      "formula": "=B48*'Supuestos'!C19",
+      "value": 400.8714084578518
+    },
+    "C51": {
+      "formula": "% del precio final",
+      "value": "% del precio final"
+    },
+    "D51": {
+      "formula": "Costo del cobro o canal",
+      "value": "Costo del cobro o canal"
+    },
+    "A52": {
+      "formula": "GANANCIA POR SISTEMA",
+      "value": "GANANCIA POR SISTEMA"
+    },
+    "B52": {
+      "formula": "=B49-B51-B47",
+      "value": 2468.4200028192854
+    },
+    "C52": {
+      "formula": "Venta sin IVA − comisión − costo",
+      "value": "Venta sin IVA − comisión − costo"
+    },
+    "D52": {
+      "formula": "Antes de impuesto sobre la renta",
+      "value": "Antes de impuesto sobre la renta"
+    },
+    "A53": {
+      "formula": "Margen obtenido",
+      "value": "Margen obtenido"
+    },
+    "B53": {
+      "formula": "=B52/B49",
+      "value": 0.2500000000000001
+    },
+    "C53": {
+      "formula": "Ganancia ÷ venta sin IVA",
+      "value": "Ganancia ÷ venta sin IVA"
+    },
+    "D53": {
+      "formula": "Debe coincidir con el margen deseado",
+      "value": "Debe coincidir con el margen deseado"
+    },
+    "A56": {
+      "formula": "4. Punto de equilibrio",
+      "value": "4. Punto de equilibrio"
+    },
+    "A57": {
+      "formula": "Dato",
+      "value": "Dato"
+    },
+    "B57": {
+      "formula": "Valor",
+      "value": "Valor"
+    },
+    "C57": {
+      "formula": "Cálculo",
+      "value": "Cálculo"
+    },
+    "D57": {
+      "formula": "Interpretación",
+      "value": "Interpretación"
+    },
+    "A58": {
+      "formula": "Costo variable por sistema",
+      "value": "Costo variable por sistema"
+    },
+    "B58": {
+      "formula": "=B37-B32-B33",
+      "value": 6303.638600000001
+    },
+    "C58": {
+      "formula": "Costo considerado − inversión repartida − servidor",
+      "value": "Costo considerado − inversión repartida − servidor"
+    },
+    "D58": {
+      "formula": "Costos que crecen con cada venta",
+      "value": "Costos que crecen con cada venta"
+    },
+    "A59": {
+      "formula": "Aporte por sistema",
+      "value": "Aporte por sistema"
+    },
+    "B59": {
+      "formula": "=B49-B51-B58",
+      "value": 3169.1700028192854
+    },
+    "C59": {
+      "formula": "Venta sin IVA − comisión − variable",
+      "value": "Venta sin IVA − comisión − variable"
+    },
+    "D59": {
+      "formula": "Disponible para cubrir fijos e inversión",
+      "value": "Disponible para cubrir fijos e inversión"
+    },
+    "A60": {
+      "formula": "Costos fijos mensuales",
+      "value": "Costos fijos mensuales"
+    },
+    "B60": {
+      "formula": "='Supuestos'!C9+'Supuestos'!C24",
+      "value": 3503.75
+    },
+    "C60": {
+      "formula": "Servidor + otros fijos",
+      "value": "Servidor + otros fijos"
+    },
+    "D60": {
+      "formula": "Gasto mensual aunque no se venda",
+      "value": "Gasto mensual aunque no se venda"
+    },
+    "A61": {
+      "formula": "Inversión inicial",
+      "value": "Inversión inicial"
+    },
+    "B61": {
+      "formula": "='Supuestos'!C22+'Supuestos'!C23",
+      "value": 0
+    },
+    "C61": {
+      "formula": "Molde + diseño PCB",
+      "value": "Molde + diseño PCB"
+    },
+    "D61": {
+      "formula": "Desembolso por recuperar",
+      "value": "Desembolso por recuperar"
+    },
+    "A62": {
+      "formula": "Ventas estimadas por mes",
+      "value": "Ventas estimadas por mes"
+    },
+    "B62": {
+      "formula": "='Supuestos'!C10",
+      "value": 5
+    },
+    "C62": {
+      "formula": "Ritmo comercial supuesto",
+      "value": "Ritmo comercial supuesto"
+    },
+    "D62": {
+      "formula": "Se usa para estimar recuperación",
+      "value": "Se usa para estimar recuperación"
+    },
+    "A63": {
+      "formula": "Aporte neto mensual",
+      "value": "Aporte neto mensual"
+    },
+    "B63": {
+      "formula": "=B59*B62-B60",
+      "value": 12342.100014096428
+    },
+    "C63": {
+      "formula": "Aporte × ventas − fijos",
+      "value": "Aporte × ventas − fijos"
+    },
+    "D63": {
+      "formula": "Flujo mensual para recuperar inversión",
+      "value": "Flujo mensual para recuperar inversión"
+    },
+    "A64": {
+      "formula": "Equilibrio operativo exacto",
+      "value": "Equilibrio operativo exacto"
+    },
+    "B64": {
+      "formula": "=IF(B59>0,B60/B59,0)",
+      "value": 1.105573382583791
+    },
+    "C64": {
+      "formula": "Fijos mensuales ÷ aporte",
+      "value": "Fijos mensuales ÷ aporte"
+    },
+    "D64": {
+      "formula": "Ventas mensuales para cubrir operación",
+      "value": "Ventas mensuales para cubrir operación"
+    },
+    "A65": {
+      "formula": "PUNTO DE EQUILIBRIO",
+      "value": "PUNTO DE EQUILIBRIO"
+    },
+    "B65": {
+      "formula": "=IF(B61>0,ROUNDUP(B66,0),ROUNDUP(B64,0))",
+      "value": 2
+    },
+    "C65": {
+      "formula": "Con inversión: recuperación; sin inversión: operación",
+      "value": "Con inversión: recuperación; sin inversión: operación"
+    },
+    "D65": {
+      "formula": "Sistemas mínimos a vender",
+      "value": "Sistemas mínimos a vender"
+    },
+    "A66": {
+      "formula": "Unidades exactas para recuperar inversión",
+      "value": "Unidades exactas para recuperar inversión"
+    },
+    "B66": {
+      "formula": "=IF(B61=0,0,IF(B59>B60/B62,B61/(B59-B60/B62),0))",
+      "value": 0
+    },
+    "C66": {
+      "formula": "Inversión ÷ aporte neto por unidad",
+      "value": "Inversión ÷ aporte neto por unidad"
+    },
+    "D66": {
+      "formula": "Considera los fijos durante la recuperación",
+      "value": "Considera los fijos durante la recuperación"
+    },
+    "A67": {
+      "formula": "Meses para recuperar inversión",
+      "value": "Meses para recuperar inversión"
+    },
+    "B67": {
+      "formula": "=IF(B61=0,0,IF(B63>0,B61/B63,0))",
+      "value": 0
+    },
+    "C67": {
+      "formula": "Inversión ÷ aporte neto mensual",
+      "value": "Inversión ÷ aporte neto mensual"
+    },
+    "D67": {
+      "formula": "0 significa que no hay inversión inicial",
+      "value": "0 significa que no hay inversión inicial"
+    },
+    "A70": {
+      "formula": "Notas de alcance",
+      "value": "Notas de alcance"
+    },
+    "A71": {
+      "formula": "Los componentes expuestos se actualizaron para exterior cuando existía una alternativa definida; la carcasa 3D no equivale a una certificación IP.",
+      "value": "Los componentes expuestos se actualizaron para exterior cuando existía una alternativa definida; la carcasa 3D no equivale a una certificación IP."
+    },
+    "A72": {
+      "formula": "Las cuatro bombas peristálticas cuestan $626.02 en total. El costo unitario usado es $156.505.",
+      "value": "Las cuatro bombas peristálticas cuestan $626.02 en total. El costo unitario usado es $156.505."
+    },
+    "A73": {
+      "formula": "No incluye PCB personalizada, molde, ensamble final, pruebas de calidad, empaque, envío, instalación en campo ni remuneración del equipo. El precio es una referencia antes de ISR.",
+      "value": "No incluye PCB personalizada, molde, ensamble final, pruebas de calidad, empaque, envío, instalación en campo ni remuneración del equipo. El precio es una referencia antes de ISR."
+    }
+  },
+  "MultiZona 4": {
+    "A1": {
+      "formula": "ECultivo MultiZona 4 — una central para cuatro zonas",
+      "value": "ECultivo MultiZona 4 — una central para cuatro zonas"
+    },
+    "A2": {
+      "formula": "Versión exterior con comunicación RS485 cableada, carcasa de inyección, PCB y control independiente de cuatro zonas; sin módulo LoRa.",
+      "value": "Versión exterior con comunicación RS485 cableada, carcasa de inyección, PCB y control independiente de cuatro zonas; sin módulo LoRa."
+    },
+    "A3": {
+      "formula": "Ajuste aplicado: módulo LoRa SX1262 retirado (−$309.00 frente a la versión anterior).",
+      "value": "Ajuste aplicado: módulo LoRa SX1262 retirado (−$309.00 frente a la versión anterior)."
+    },
+    "A5": {
+      "formula": "1. Hardware por sistema",
+      "value": "1. Hardware por sistema"
+    },
+    "A6": {
+      "formula": "Categoría",
+      "value": "Categoría"
+    },
+    "B6": {
+      "formula": "Componente",
+      "value": "Componente"
+    },
+    "C6": {
+      "formula": "Cantidad",
+      "value": "Cantidad"
+    },
+    "D6": {
+      "formula": "Costo unitario",
+      "value": "Costo unitario"
+    },
+    "E6": {
+      "formula": "Subtotal",
+      "value": "Subtotal"
+    },
+    "F6": {
+      "formula": "Protección / ubicación",
+      "value": "Protección / ubicación"
+    },
+    "G6": {
+      "formula": "Fuente",
+      "value": "Fuente"
+    },
+    "H6": {
+      "formula": "Observación",
+      "value": "Observación"
+    },
+    "A7": {
+      "formula": "Comunicación",
+      "value": "Comunicación"
+    },
+    "B7": {
+      "formula": "Módulo MCU TTL a RS485",
+      "value": "Módulo MCU TTL a RS485"
+    },
+    "C7": {
+      "formula": 1,
+      "value": 1
+    },
+    "D7": {
+      "formula": 58.54,
+      "value": 58.54
+    },
+    "E7": {
+      "formula": "=C7*D7",
+      "value": 58.54
+    },
+    "F7": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G7": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H7": {
+      "formula": "Interfaz RS485; LoRa eliminado",
+      "value": "Interfaz RS485; LoRa eliminado"
+    },
+    "A8": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B8": {
+      "formula": "MOS PLC controlador de 4 canales",
+      "value": "MOS PLC controlador de 4 canales"
+    },
+    "C8": {
+      "formula": 1,
+      "value": 1
+    },
+    "D8": {
+      "formula": 82.82,
+      "value": 82.82
+    },
+    "E8": {
+      "formula": "=C8*D8",
+      "value": 82.82
+    },
+    "F8": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G8": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H8": {
+      "formula": "Control de cargas",
+      "value": "Control de cargas"
+    },
+    "A9": {
+      "formula": "Actuación",
+      "value": "Actuación"
+    },
+    "B9": {
+      "formula": "Bomba peristáltica Mini 130 actualizada",
+      "value": "Bomba peristáltica Mini 130 actualizada"
+    },
+    "C9": {
+      "formula": 4,
+      "value": 4
+    },
+    "D9": {
+      "formula": 156.505,
+      "value": 156.505
+    },
+    "E9": {
+      "formula": "=C9*D9",
+      "value": 626.02
+    },
+    "F9": {
+      "formula": "Dentro de carcasa sellada",
+      "value": "Dentro de carcasa sellada"
+    },
+    "G9": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H9": {
+      "formula": "$626.02 por las cuatro bombas",
+      "value": "$626.02 por las cuatro bombas"
+    },
+    "A10": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B10": {
+      "formula": "Sensor de suelo 8 en 1 RS485",
+      "value": "Sensor de suelo 8 en 1 RS485"
+    },
+    "C10": {
+      "formula": 1,
+      "value": 1
+    },
+    "D10": {
+      "formula": 843.83,
+      "value": 843.83
+    },
+    "E10": {
+      "formula": "=C10*D10",
+      "value": 843.83
+    },
+    "F10": {
+      "formula": "IP68",
+      "value": "IP68"
+    },
+    "G10": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H10": {
+      "formula": "Apto para exterior/suelo",
+      "value": "Apto para exterior/suelo"
+    },
+    "A11": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B11": {
+      "formula": "Sensor de luz GY-302 / BH1750FVI",
+      "value": "Sensor de luz GY-302 / BH1750FVI"
+    },
+    "C11": {
+      "formula": 1,
+      "value": 1
+    },
+    "D11": {
+      "formula": 157,
+      "value": 157
+    },
+    "E11": {
+      "formula": "=C11*D11",
+      "value": 157
+    },
+    "F11": {
+      "formula": "Módulo sellado",
+      "value": "Módulo sellado"
+    },
+    "G11": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H11": {
+      "formula": "Ventana transparente; sin IP propia",
+      "value": "Ventana transparente; sin IP propia"
+    },
+    "A12": {
+      "formula": "Energía",
+      "value": "Energía"
+    },
+    "B12": {
+      "formula": "Batería 90,000 mAh",
+      "value": "Batería 90,000 mAh"
+    },
+    "C12": {
+      "formula": 1,
+      "value": 1
+    },
+    "D12": {
+      "formula": 433,
+      "value": 433
+    },
+    "E12": {
+      "formula": "=C12*D12",
+      "value": 433
+    },
+    "F12": {
+      "formula": "Interna",
+      "value": "Interna"
+    },
+    "G12": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H12": {
+      "formula": "Almacenamiento de energía",
+      "value": "Almacenamiento de energía"
+    },
+    "A13": {
+      "formula": "Actuación",
+      "value": "Actuación"
+    },
+    "B13": {
+      "formula": "Bomba de agua sumergible",
+      "value": "Bomba de agua sumergible"
+    },
+    "C13": {
+      "formula": 1,
+      "value": 1
+    },
+    "D13": {
+      "formula": 134.51,
+      "value": 134.51
+    },
+    "E13": {
+      "formula": "=C13*D13",
+      "value": 134.51
+    },
+    "F13": {
+      "formula": "IP68",
+      "value": "IP68"
+    },
+    "G13": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H13": {
+      "formula": "Reemplaza bomba inicial",
+      "value": "Reemplaza bomba inicial"
+    },
+    "A14": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B14": {
+      "formula": "SenseCAP CO2, temperatura y humedad",
+      "value": "SenseCAP CO2, temperatura y humedad"
+    },
+    "C14": {
+      "formula": 1,
+      "value": 1
+    },
+    "D14": {
+      "formula": 1688.3,
+      "value": 1688.3
+    },
+    "E14": {
+      "formula": "=C14*D14",
+      "value": 1688.3
+    },
+    "F14": {
+      "formula": "IP65",
+      "value": "IP65"
+    },
+    "G14": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H14": {
+      "formula": "Reemplaza temp./humedad y MQ-2",
+      "value": "Reemplaza temp./humedad y MQ-2"
+    },
+    "A15": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B15": {
+      "formula": "Sensor de lluvia y nieve RS485",
+      "value": "Sensor de lluvia y nieve RS485"
+    },
+    "C15": {
+      "formula": 1,
+      "value": 1
+    },
+    "D15": {
+      "formula": 337.69,
+      "value": 337.69
+    },
+    "E15": {
+      "formula": "=C15*D15",
+      "value": 337.69
+    },
+    "F15": {
+      "formula": "IP65",
+      "value": "IP65"
+    },
+    "G15": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H15": {
+      "formula": "Reemplaza sensor inicial",
+      "value": "Reemplaza sensor inicial"
+    },
+    "A16": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B16": {
+      "formula": "Sensor láser VL53L0X",
+      "value": "Sensor láser VL53L0X"
+    },
+    "C16": {
+      "formula": 5,
+      "value": 5
+    },
+    "D16": {
+      "formula": 39,
+      "value": 39
+    },
+    "E16": {
+      "formula": "=C16*D16",
+      "value": 195
+    },
+    "F16": {
+      "formula": "Protección no indicada",
+      "value": "Protección no indicada"
+    },
+    "G16": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H16": {
+      "formula": "Revisar exposición",
+      "value": "Revisar exposición"
+    },
+    "A17": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B17": {
+      "formula": "Módulo relevador 5 V",
+      "value": "Módulo relevador 5 V"
+    },
+    "C17": {
+      "formula": 1,
+      "value": 1
+    },
+    "D17": {
+      "formula": 74.13,
+      "value": 74.13
+    },
+    "E17": {
+      "formula": "=C17*D17",
+      "value": 74.13
+    },
+    "F17": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G17": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H17": {
+      "formula": "Conmutación",
+      "value": "Conmutación"
+    },
+    "A18": {
+      "formula": "Cableado",
+      "value": "Cableado"
+    },
+    "B18": {
+      "formula": "Cables Dupont",
+      "value": "Cables Dupont"
+    },
+    "C18": {
+      "formula": 1,
+      "value": 1
+    },
+    "D18": {
+      "formula": 51.72,
+      "value": 51.72
+    },
+    "E18": {
+      "formula": "=C18*D18",
+      "value": 51.72
+    },
+    "F18": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G18": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H18": {
+      "formula": "Cableado",
+      "value": "Cableado"
+    },
+    "A19": {
+      "formula": "Cableado",
+      "value": "Cableado"
+    },
+    "B19": {
+      "formula": "Cable USB-C",
+      "value": "Cable USB-C"
+    },
+    "C19": {
+      "formula": 1,
+      "value": 1
+    },
+    "D19": {
+      "formula": 86.6,
+      "value": 86.6
+    },
+    "E19": {
+      "formula": "=C19*D19",
+      "value": 86.6
+    },
+    "F19": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G19": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H19": {
+      "formula": "Alimentación/programación",
+      "value": "Alimentación/programación"
+    },
+    "A20": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B20": {
+      "formula": "ESP32 NodeMCU",
+      "value": "ESP32 NodeMCU"
+    },
+    "C20": {
+      "formula": 1,
+      "value": 1
+    },
+    "D20": {
+      "formula": 178.88,
+      "value": 178.88
+    },
+    "E20": {
+      "formula": "=C20*D20",
+      "value": 178.88
+    },
+    "F20": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G20": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H20": {
+      "formula": "Microcontrolador",
+      "value": "Microcontrolador"
+    },
+    "A21": {
+      "formula": "Energía",
+      "value": "Energía"
+    },
+    "B21": {
+      "formula": "Panel solar 8 W, 6 V",
+      "value": "Panel solar 8 W, 6 V"
+    },
+    "C21": {
+      "formula": 1,
+      "value": 1
+    },
+    "D21": {
+      "formula": 200,
+      "value": 200
+    },
+    "E21": {
+      "formula": "=C21*D21",
+      "value": 200
+    },
+    "F21": {
+      "formula": "IP65",
+      "value": "IP65"
+    },
+    "G21": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H21": {
+      "formula": "Expuesto a intemperie",
+      "value": "Expuesto a intemperie"
+    },
+    "A22": {
+      "formula": "Almacenamiento",
+      "value": "Almacenamiento"
+    },
+    "B22": {
+      "formula": "Módulo MicroSD",
+      "value": "Módulo MicroSD"
+    },
+    "C22": {
+      "formula": 1,
+      "value": 1
+    },
+    "D22": {
+      "formula": 18.58,
+      "value": 18.58
+    },
+    "E22": {
+      "formula": "=C22*D22",
+      "value": 18.58
+    },
+    "F22": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G22": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H22": {
+      "formula": "Interfaz de memoria",
+      "value": "Interfaz de memoria"
+    },
+    "A23": {
+      "formula": "Almacenamiento",
+      "value": "Almacenamiento"
+    },
+    "B23": {
+      "formula": "Tarjeta MicroSD 16 GB",
+      "value": "Tarjeta MicroSD 16 GB"
+    },
+    "C23": {
+      "formula": 1,
+      "value": 1
+    },
+    "D23": {
+      "formula": 129,
+      "value": 129
+    },
+    "E23": {
+      "formula": "=C23*D23",
+      "value": 129
+    },
+    "F23": {
+      "formula": "Interna",
+      "value": "Interna"
+    },
+    "G23": {
+      "formula": "Archivo de costos anterior",
+      "value": "Archivo de costos anterior"
+    },
+    "H23": {
+      "formula": "Almacenamiento local",
+      "value": "Almacenamiento local"
+    },
+    "A24": {
+      "formula": "Sellado",
+      "value": "Sellado"
+    },
+    "B24": {
+      "formula": "Silicona para juntas RTV",
+      "value": "Silicona para juntas RTV"
+    },
+    "C24": {
+      "formula": 1,
+      "value": 1
+    },
+    "D24": {
+      "formula": 155,
+      "value": 155
+    },
+    "E24": {
+      "formula": "=C24*D24",
+      "value": 155
+    },
+    "F24": {
+      "formula": "Refuerzo de sellado",
+      "value": "Refuerzo de sellado"
+    },
+    "G24": {
+      "formula": "Tabla actualizada",
+      "value": "Tabla actualizada"
+    },
+    "H24": {
+      "formula": "Consumible para exterior",
+      "value": "Consumible para exterior"
+    },
+    "A25": {
+      "formula": "Estructura",
+      "value": "Estructura"
+    },
+    "B25": {
+      "formula": "Carcasa fabricada por inyección",
+      "value": "Carcasa fabricada por inyección"
+    },
+    "C25": {
+      "formula": "=1",
+      "value": 1
+    },
+    "D25": {
+      "formula": "='Supuestos'!D26",
+      "value": 600
+    },
+    "E25": {
+      "formula": "=C25*D25",
+      "value": 600
+    },
+    "F25": {
+      "formula": "Exterior; sellado sujeto al diseño",
+      "value": "Exterior; sellado sujeto al diseño"
+    },
+    "G25": {
+      "formula": "Supuesto editable",
+      "value": "Supuesto editable"
+    },
+    "H25": {
+      "formula": "Costo unitario; molde separado como inversión",
+      "value": "Costo unitario; molde separado como inversión"
+    },
+    "A26": {
+      "formula": "Integración",
+      "value": "Integración"
+    },
+    "B26": {
+      "formula": "PCB personalizada: fabricación y ensamble",
+      "value": "PCB personalizada: fabricación y ensamble"
+    },
+    "C26": {
+      "formula": "=1",
+      "value": 1
+    },
+    "D26": {
+      "formula": "='Supuestos'!D27",
+      "value": 250
+    },
+    "E26": {
+      "formula": "=C26*D26",
+      "value": 250
+    },
+    "F26": {
+      "formula": "Interna",
+      "value": "Interna"
+    },
+    "G26": {
+      "formula": "Supuesto editable",
+      "value": "Supuesto editable"
+    },
+    "H26": {
+      "formula": "Diseño separado como inversión",
+      "value": "Diseño separado como inversión"
+    },
+    "A27": {
+      "formula": "Sensores",
+      "value": "Sensores"
+    },
+    "B27": {
+      "formula": "Sensores de suelo 8 en 1 RS485 adicionales",
+      "value": "Sensores de suelo 8 en 1 RS485 adicionales"
+    },
+    "C27": {
+      "formula": "='Supuestos'!D6-1",
+      "value": 3
+    },
+    "D27": {
+      "formula": "=843.83",
+      "value": 843.83
+    },
+    "E27": {
+      "formula": "=C27*D27",
+      "value": 2531.4900000000002
+    },
+    "F27": {
+      "formula": "IP68",
+      "value": "IP68"
+    },
+    "G27": {
+      "formula": "Cálculo MultiZona anterior",
+      "value": "Cálculo MultiZona anterior"
+    },
+    "H27": {
+      "formula": "La central ya incluye un sensor",
+      "value": "La central ya incluye un sensor"
+    },
+    "A28": {
+      "formula": "Riego",
+      "value": "Riego"
+    },
+    "B28": {
+      "formula": "Electroválvulas para zonas",
+      "value": "Electroválvulas para zonas"
+    },
+    "C28": {
+      "formula": "='Supuestos'!D6",
+      "value": 4
+    },
+    "D28": {
+      "formula": "=128.54",
+      "value": 128.54
+    },
+    "E28": {
+      "formula": "=C28*D28",
+      "value": 514.16
+    },
+    "F28": {
+      "formula": "Confirmar IP y voltaje",
+      "value": "Confirmar IP y voltaje"
+    },
+    "G28": {
+      "formula": "Estimación editable",
+      "value": "Estimación editable"
+    },
+    "H28": {
+      "formula": "Una por zona",
+      "value": "Una por zona"
+    },
+    "A29": {
+      "formula": "Cableado",
+      "value": "Cableado"
+    },
+    "B29": {
+      "formula": "Cable RS485 para exterior",
+      "value": "Cable RS485 para exterior"
+    },
+    "C29": {
+      "formula": "='Supuestos'!D7",
+      "value": 100
+    },
+    "D29": {
+      "formula": "=15",
+      "value": 15
+    },
+    "E29": {
+      "formula": "=C29*D29",
+      "value": 1500
+    },
+    "F29": {
+      "formula": "Exterior",
+      "value": "Exterior"
+    },
+    "G29": {
+      "formula": "Estimación editable",
+      "value": "Estimación editable"
+    },
+    "H29": {
+      "formula": "Costo por metro",
+      "value": "Costo por metro"
+    },
+    "A30": {
+      "formula": "Protección",
+      "value": "Protección"
+    },
+    "B30": {
+      "formula": "Cajas y kits de conexión impermeables",
+      "value": "Cajas y kits de conexión impermeables"
+    },
+    "C30": {
+      "formula": "='Supuestos'!D6",
+      "value": 4
+    },
+    "D30": {
+      "formula": "=150",
+      "value": 150
+    },
+    "E30": {
+      "formula": "=C30*D30",
+      "value": 600
+    },
+    "F30": {
+      "formula": "Exterior",
+      "value": "Exterior"
+    },
+    "G30": {
+      "formula": "Estimación editable",
+      "value": "Estimación editable"
+    },
+    "H30": {
+      "formula": "Una conexión protegida por zona",
+      "value": "Una conexión protegida por zona"
+    },
+    "A31": {
+      "formula": "Hidráulica",
+      "value": "Hidráulica"
+    },
+    "B31": {
+      "formula": "Manifold, conexiones y tubería corta",
+      "value": "Manifold, conexiones y tubería corta"
+    },
+    "C31": {
+      "formula": "=1",
+      "value": 1
+    },
+    "D31": {
+      "formula": "=600",
+      "value": 600
+    },
+    "E31": {
+      "formula": "=C31*D31",
+      "value": 600
+    },
+    "F31": {
+      "formula": "Exterior",
+      "value": "Exterior"
+    },
+    "G31": {
+      "formula": "Estimación editable",
+      "value": "Estimación editable"
+    },
+    "H31": {
+      "formula": "Distribución principal",
+      "value": "Distribución principal"
+    },
+    "A32": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B32": {
+      "formula": "Módulo adicional de control para válvulas",
+      "value": "Módulo adicional de control para válvulas"
+    },
+    "C32": {
+      "formula": "=1",
+      "value": 1
+    },
+    "D32": {
+      "formula": "=250",
+      "value": 250
+    },
+    "E32": {
+      "formula": "=C32*D32",
+      "value": 250
+    },
+    "F32": {
+      "formula": "Interno",
+      "value": "Interno"
+    },
+    "G32": {
+      "formula": "Estimación editable",
+      "value": "Estimación editable"
+    },
+    "H32": {
+      "formula": "Control de cuatro zonas",
+      "value": "Control de cuatro zonas"
+    },
+    "A33": {
+      "formula": "Integración",
+      "value": "Integración"
+    },
+    "B33": {
+      "formula": "Fuente, cableado y consumibles adicionales",
+      "value": "Fuente, cableado y consumibles adicionales"
+    },
+    "C33": {
+      "formula": "=1",
+      "value": 1
+    },
+    "D33": {
+      "formula": "=400",
+      "value": 400
+    },
+    "E33": {
+      "formula": "=C33*D33",
+      "value": 400
+    },
+    "F33": {
+      "formula": "Mixto",
+      "value": "Mixto"
+    },
+    "G33": {
+      "formula": "Estimación editable",
+      "value": "Estimación editable"
+    },
+    "H33": {
+      "formula": "Integración MultiZona",
+      "value": "Integración MultiZona"
+    },
+    "A34": {
+      "formula": "TOTAL DE HARDWARE",
+      "value": "TOTAL DE HARDWARE"
+    },
+    "E34": {
+      "formula": "=SUM(E7:E33)",
+      "value": 12696.27
+    },
+    "A37": {
+      "formula": "2. Costo considerado por sistema",
+      "value": "2. Costo considerado por sistema"
+    },
+    "A38": {
+      "formula": "Concepto",
+      "value": "Concepto"
+    },
+    "B38": {
+      "formula": "Monto",
+      "value": "Monto"
+    },
+    "C38": {
+      "formula": "Cálculo",
+      "value": "Cálculo"
+    },
+    "D38": {
+      "formula": "Explicación",
+      "value": "Explicación"
+    },
+    "A39": {
+      "formula": "Hardware del sistema",
+      "value": "Hardware del sistema"
+    },
+    "B39": {
+      "formula": "=E34",
+      "value": 12696.27
+    },
+    "C39": {
+      "formula": "Suma de componentes",
+      "value": "Suma de componentes"
+    },
+    "D39": {
+      "formula": "Componentes y carcasa; sin LoRa",
+      "value": "Componentes y carcasa; sin LoRa"
+    },
+    "A40": {
+      "formula": "Inversión inicial repartida",
+      "value": "Inversión inicial repartida"
+    },
+    "B40": {
+      "formula": "=('Supuestos'!D22+'Supuestos'!D23)/'Supuestos'!D8",
+      "value": 1400
+    },
+    "C40": {
+      "formula": "(Molde + diseño PCB) ÷ lote",
+      "value": "(Molde + diseño PCB) ÷ lote"
+    },
+    "D40": {
+      "formula": "Se asigna una parte a cada equipo",
+      "value": "Se asigna una parte a cada equipo"
+    },
+    "A41": {
+      "formula": "Servidor y servicios por unidad",
+      "value": "Servidor y servicios por unidad"
+    },
+    "B41": {
+      "formula": "='Supuestos'!D9/'Supuestos'!D10",
+      "value": 700.75
+    },
+    "C41": {
+      "formula": "Mensual ÷ ventas",
+      "value": "Mensual ÷ ventas"
+    },
+    "D41": {
+      "formula": "Asignación mensual por equipo",
+      "value": "Asignación mensual por equipo"
+    },
+    "A42": {
+      "formula": "API del LLM",
+      "value": "API del LLM"
+    },
+    "B42": {
+      "formula": "='Supuestos'!D11",
+      "value": 432
+    },
+    "C42": {
+      "formula": "Por equipo",
+      "value": "Por equipo"
+    },
+    "D42": {
+      "formula": "Uso estimado del modelo",
+      "value": "Uso estimado del modelo"
+    },
+    "A43": {
+      "formula": "Remuneración del equipo",
+      "value": "Remuneración del equipo"
+    },
+    "B43": {
+      "formula": "='Supuestos'!D17",
+      "value": 0
+    },
+    "C43": {
+      "formula": "Por equipo",
+      "value": "Por equipo"
+    },
+    "D43": {
+      "formula": "Visible aunque hoy sea $0",
+      "value": "Visible aunque hoy sea $0"
+    },
+    "A44": {
+      "formula": "Reserva de garantía",
+      "value": "Reserva de garantía"
+    },
+    "B44": {
+      "formula": "=B39*'Supuestos'!D18",
+      "value": 380.8881
+    },
+    "C44": {
+      "formula": "% del hardware",
+      "value": "% del hardware"
+    },
+    "D44": {
+      "formula": "Fondo para reparaciones",
+      "value": "Fondo para reparaciones"
+    },
+    "A45": {
+      "formula": "COSTO CONSIDERADO POR SISTEMA",
+      "value": "COSTO CONSIDERADO POR SISTEMA"
+    },
+    "B45": {
+      "formula": "=SUM(B39:B44)",
+      "value": 15609.9081
+    },
+    "C45": {
+      "formula": "Suma de costos incluidos",
+      "value": "Suma de costos incluidos"
+    },
+    "D45": {
+      "formula": "Base parcial para calcular el precio",
+      "value": "Base parcial para calcular el precio"
+    },
+    "A53": {
+      "formula": "3. Precio, IVA y ganancia",
+      "value": "3. Precio, IVA y ganancia"
+    },
+    "A54": {
+      "formula": "Resultado",
+      "value": "Resultado"
+    },
+    "B54": {
+      "formula": "Monto",
+      "value": "Monto"
+    },
+    "C54": {
+      "formula": "Cálculo",
+      "value": "Cálculo"
+    },
+    "D54": {
+      "formula": "Qué significa",
+      "value": "Qué significa"
+    },
+    "A55": {
+      "formula": "Costo considerado",
+      "value": "Costo considerado"
+    },
+    "B55": {
+      "formula": "=B45",
+      "value": 15609.9081
+    },
+    "C55": {
+      "formula": "Resultado anterior",
+      "value": "Resultado anterior"
+    },
+    "D55": {
+      "formula": "Excluye ensamble, pruebas, empaque, envío e instalación",
+      "value": "Excluye ensamble, pruebas, empaque, envío e instalación"
+    },
+    "A56": {
+      "formula": "PRECIO FINAL AL CLIENTE",
+      "value": "PRECIO FINAL AL CLIENTE"
+    },
+    "B56": {
+      "formula": "=B55/((1-'Supuestos'!D21)/(1+'Supuestos'!D20)-'Supuestos'!D19)",
+      "value": 25525.082317451368
+    },
+    "C56": {
+      "formula": "Incluye IVA",
+      "value": "Incluye IVA"
+    },
+    "D56": {
+      "formula": "Precio sugerido con el margen elegido",
+      "value": "Precio sugerido con el margen elegido"
+    },
+    "A57": {
+      "formula": "Venta antes de IVA",
+      "value": "Venta antes de IVA"
+    },
+    "B57": {
+      "formula": "=B56/(1+'Supuestos'!D20)",
+      "value": 22004.38130814773
+    },
+    "C57": {
+      "formula": "Precio ÷ (1 + IVA)",
+      "value": "Precio ÷ (1 + IVA)"
+    },
+    "D57": {
+      "formula": "Ingreso sin contar el impuesto",
+      "value": "Ingreso sin contar el impuesto"
+    },
+    "A58": {
+      "formula": "IVA incluido",
+      "value": "IVA incluido"
+    },
+    "B58": {
+      "formula": "=B56-B57",
+      "value": 3520.701009303637
+    },
+    "C58": {
+      "formula": "Precio − venta sin IVA",
+      "value": "Precio − venta sin IVA"
+    },
+    "D58": {
+      "formula": "Se entrega al gobierno; no es ganancia",
+      "value": "Se entrega al gobierno; no es ganancia"
+    },
+    "A59": {
+      "formula": "Comisión de venta",
+      "value": "Comisión de venta"
+    },
+    "B59": {
+      "formula": "=B56*'Supuestos'!D19",
+      "value": 893.377881110798
+    },
+    "C59": {
+      "formula": "% del precio final",
+      "value": "% del precio final"
+    },
+    "D59": {
+      "formula": "Costo del cobro o canal",
+      "value": "Costo del cobro o canal"
+    },
+    "A60": {
+      "formula": "GANANCIA POR SISTEMA",
+      "value": "GANANCIA POR SISTEMA"
+    },
+    "B60": {
+      "formula": "=B57-B59-B55",
+      "value": 5501.095327036932
+    },
+    "C60": {
+      "formula": "Venta sin IVA − comisión − costo",
+      "value": "Venta sin IVA − comisión − costo"
+    },
+    "D60": {
+      "formula": "Antes de impuesto sobre la renta",
+      "value": "Antes de impuesto sobre la renta"
+    },
+    "A61": {
+      "formula": "Margen obtenido",
+      "value": "Margen obtenido"
+    },
+    "B61": {
+      "formula": "=B60/B57",
+      "value": 0.24999999999999997
+    },
+    "C61": {
+      "formula": "Ganancia ÷ venta sin IVA",
+      "value": "Ganancia ÷ venta sin IVA"
+    },
+    "D61": {
+      "formula": "Debe coincidir con el margen deseado",
+      "value": "Debe coincidir con el margen deseado"
+    },
+    "A64": {
+      "formula": "4. Punto de equilibrio",
+      "value": "4. Punto de equilibrio"
+    },
+    "A65": {
+      "formula": "Dato",
+      "value": "Dato"
+    },
+    "B65": {
+      "formula": "Valor",
+      "value": "Valor"
+    },
+    "C65": {
+      "formula": "Cálculo",
+      "value": "Cálculo"
+    },
+    "D65": {
+      "formula": "Interpretación",
+      "value": "Interpretación"
+    },
+    "A66": {
+      "formula": "Costo variable por sistema",
+      "value": "Costo variable por sistema"
+    },
+    "B66": {
+      "formula": "=B45-B40-B41",
+      "value": 13509.1581
+    },
+    "C66": {
+      "formula": "Costo considerado − inversión repartida − servidor",
+      "value": "Costo considerado − inversión repartida − servidor"
+    },
+    "D66": {
+      "formula": "Costos que crecen con cada venta",
+      "value": "Costos que crecen con cada venta"
+    },
+    "A67": {
+      "formula": "Aporte por sistema",
+      "value": "Aporte por sistema"
+    },
+    "B67": {
+      "formula": "=B57-B59-B66",
+      "value": 7601.845327036932
+    },
+    "C67": {
+      "formula": "Venta sin IVA − comisión − variable",
+      "value": "Venta sin IVA − comisión − variable"
+    },
+    "D67": {
+      "formula": "Disponible para cubrir fijos e inversión",
+      "value": "Disponible para cubrir fijos e inversión"
+    },
+    "A68": {
+      "formula": "Costos fijos mensuales",
+      "value": "Costos fijos mensuales"
+    },
+    "B68": {
+      "formula": "='Supuestos'!D9+'Supuestos'!D24",
+      "value": 3503.75
+    },
+    "C68": {
+      "formula": "Servidor + otros fijos",
+      "value": "Servidor + otros fijos"
+    },
+    "D68": {
+      "formula": "Gasto mensual aunque no se venda",
+      "value": "Gasto mensual aunque no se venda"
+    },
+    "A69": {
+      "formula": "Inversión inicial",
+      "value": "Inversión inicial"
+    },
+    "B69": {
+      "formula": "='Supuestos'!D22+'Supuestos'!D23",
+      "value": 140000
+    },
+    "C69": {
+      "formula": "Molde + diseño PCB",
+      "value": "Molde + diseño PCB"
+    },
+    "D69": {
+      "formula": "Desembolso por recuperar",
+      "value": "Desembolso por recuperar"
+    },
+    "A70": {
+      "formula": "Ventas estimadas por mes",
+      "value": "Ventas estimadas por mes"
+    },
+    "B70": {
+      "formula": "='Supuestos'!D10",
+      "value": 5
+    },
+    "C70": {
+      "formula": "Ritmo comercial supuesto",
+      "value": "Ritmo comercial supuesto"
+    },
+    "D70": {
+      "formula": "Se usa para estimar recuperación",
+      "value": "Se usa para estimar recuperación"
+    },
+    "A71": {
+      "formula": "Aporte neto mensual",
+      "value": "Aporte neto mensual"
+    },
+    "B71": {
+      "formula": "=B67*B70-B68",
+      "value": 34505.47663518466
+    },
+    "C71": {
+      "formula": "Aporte × ventas − fijos",
+      "value": "Aporte × ventas − fijos"
+    },
+    "D71": {
+      "formula": "Flujo mensual para recuperar inversión",
+      "value": "Flujo mensual para recuperar inversión"
+    },
+    "A72": {
+      "formula": "Equilibrio operativo exacto",
+      "value": "Equilibrio operativo exacto"
+    },
+    "B72": {
+      "formula": "=IF(B67>0,B68/B67,0)",
+      "value": 0.4609078255694662
+    },
+    "C72": {
+      "formula": "Fijos mensuales ÷ aporte",
+      "value": "Fijos mensuales ÷ aporte"
+    },
+    "D72": {
+      "formula": "Ventas mensuales para cubrir operación",
+      "value": "Ventas mensuales para cubrir operación"
+    },
+    "A73": {
+      "formula": "PUNTO DE EQUILIBRIO",
+      "value": "PUNTO DE EQUILIBRIO"
+    },
+    "B73": {
+      "formula": "=IF(B69>0,ROUNDUP(B74,0),ROUNDUP(B72,0))",
+      "value": 21
+    },
+    "C73": {
+      "formula": "Con inversión: recuperación; sin inversión: operación",
+      "value": "Con inversión: recuperación; sin inversión: operación"
+    },
+    "D73": {
+      "formula": "Sistemas mínimos a vender",
+      "value": "Sistemas mínimos a vender"
+    },
+    "A74": {
+      "formula": "Unidades exactas para recuperar inversión",
+      "value": "Unidades exactas para recuperar inversión"
+    },
+    "B74": {
+      "formula": "=IF(B69=0,0,IF(B67>B68/B70,B69/(B67-B68/B70),0))",
+      "value": 20.286634710219353
+    },
+    "C74": {
+      "formula": "Inversión ÷ aporte neto por unidad",
+      "value": "Inversión ÷ aporte neto por unidad"
+    },
+    "D74": {
+      "formula": "Considera los fijos durante la recuperación",
+      "value": "Considera los fijos durante la recuperación"
+    },
+    "A75": {
+      "formula": "Meses para recuperar inversión",
+      "value": "Meses para recuperar inversión"
+    },
+    "B75": {
+      "formula": "=IF(B69=0,0,IF(B71>0,B69/B71,0))",
+      "value": 4.05732694204387
+    },
+    "C75": {
+      "formula": "Inversión ÷ aporte neto mensual",
+      "value": "Inversión ÷ aporte neto mensual"
+    },
+    "D75": {
+      "formula": "0 significa que no hay inversión inicial",
+      "value": "0 significa que no hay inversión inicial"
+    },
+    "A78": {
+      "formula": "Notas de alcance",
+      "value": "Notas de alcance"
+    },
+    "A79": {
+      "formula": "Incluye cuatro sensores de suelo, cuatro electroválvulas, 100 m de cable RS485, conexiones protegidas y manifold. La instalación en campo está excluida del precio.",
+      "value": "Incluye cuatro sensores de suelo, cuatro electroválvulas, 100 m de cable RS485, conexiones protegidas y manifold. La instalación en campo está excluida del precio."
+    },
+    "A80": {
+      "formula": "Los sensores de clima, la bomba de agua y las cuatro bombas peristálticas se comparten entre las zonas; no hay un equipo completo por zona.",
+      "value": "Los sensores de clima, la bomba de agua y las cuatro bombas peristálticas se comparten entre las zonas; no hay un equipo completo por zona."
+    },
+    "A81": {
+      "formula": "La cobertura depende de la uniformidad del cultivo, longitud hidráulica y cableado. Como referencia, cada zona puede manejar un sector homogéneo, no una superficie fija universal.",
+      "value": "La cobertura depende de la uniformidad del cultivo, longitud hidráulica y cableado. Como referencia, cada zona puede manejar un sector homogéneo, no una superficie fija universal."
+    },
+    "A82": {
+      "formula": "Ensamble final, pruebas de calidad, empaque, envío e instalación están excluidos. La remuneración del equipo está en $0 y la ganancia mostrada es antes de ISR.",
+      "value": "Ensamble final, pruebas de calidad, empaque, envío e instalación están excluidos. La remuneración del equipo está en $0 y la ganancia mostrada es antes de ISR."
+    }
+  },
+  "Supuestos": {
+    "A1": {
+      "formula": "ECultivo — supuestos editables para las tres versiones",
+      "value": "ECultivo — supuestos editables para las tres versiones"
+    },
+    "A2": {
+      "formula": "Modifica únicamente las celdas amarillas. Los costos, precios, IVA, utilidad y punto de equilibrio se recalculan automáticamente.",
+      "value": "Modifica únicamente las celdas amarillas. Los costos, precios, IVA, utilidad y punto de equilibrio se recalculan automáticamente."
+    },
+    "A4": {
+      "formula": "Supuestos comerciales y operativos",
+      "value": "Supuestos comerciales y operativos"
+    },
+    "A5": {
+      "formula": "Concepto",
+      "value": "Concepto"
+    },
+    "B5": {
+      "formula": "Interior",
+      "value": "Interior"
+    },
+    "C5": {
+      "formula": "Exterior",
+      "value": "Exterior"
+    },
+    "D5": {
+      "formula": "MultiZona 4",
+      "value": "MultiZona 4"
+    },
+    "E5": {
+      "formula": "Unidad",
+      "value": "Unidad"
+    },
+    "F5": {
+      "formula": "Explicación",
+      "value": "Explicación"
+    },
+    "A6": {
+      "formula": "Número de zonas",
+      "value": "Número de zonas"
+    },
+    "B6": {
+      "formula": 1,
+      "value": 1
+    },
+    "C6": {
+      "formula": 1,
+      "value": 1
+    },
+    "D6": {
+      "formula": 4,
+      "value": 4
+    },
+    "E6": {
+      "formula": "zonas",
+      "value": "zonas"
+    },
+    "F6": {
+      "formula": "MultiZona usa una central para cuatro áreas de riego",
+      "value": "MultiZona usa una central para cuatro áreas de riego"
+    },
+    "A7": {
+      "formula": "Cable RS485 exterior",
+      "value": "Cable RS485 exterior"
+    },
+    "B7": {
+      "formula": 0,
+      "value": 0
+    },
+    "C7": {
+      "formula": 0,
+      "value": 0
+    },
+    "D7": {
+      "formula": 100,
+      "value": 100
+    },
+    "E7": {
+      "formula": "metros",
+      "value": "metros"
+    },
+    "F7": {
+      "formula": "Solo se agrega como extensión en MultiZona",
+      "value": "Solo se agrega como extensión en MultiZona"
+    },
+    "A8": {
+      "formula": "Tamaño del lote",
+      "value": "Tamaño del lote"
+    },
+    "B8": {
+      "formula": 100,
+      "value": 100
+    },
+    "C8": {
+      "formula": 100,
+      "value": 100
+    },
+    "D8": {
+      "formula": 100,
+      "value": 100
+    },
+    "E8": {
+      "formula": "equipos",
+      "value": "equipos"
+    },
+    "F8": {
+      "formula": "Reparte inversiones únicas",
+      "value": "Reparte inversiones únicas"
+    },
+    "A9": {
+      "formula": "Servidor y servicios",
+      "value": "Servidor y servicios"
+    },
+    "B9": {
+      "formula": 3503.75,
+      "value": 3503.75
+    },
+    "C9": {
+      "formula": 3503.75,
+      "value": 3503.75
+    },
+    "D9": {
+      "formula": 3503.75,
+      "value": 3503.75
+    },
+    "E9": {
+      "formula": "$/mes",
+      "value": "$/mes"
+    },
+    "F9": {
+      "formula": "Servidor, dominio, conectividad y servicios digitales",
+      "value": "Servidor, dominio, conectividad y servicios digitales"
+    },
+    "A10": {
+      "formula": "Ventas estimadas",
+      "value": "Ventas estimadas"
+    },
+    "B10": {
+      "formula": 5,
+      "value": 5
+    },
+    "C10": {
+      "formula": 5,
+      "value": 5
+    },
+    "D10": {
+      "formula": 5,
+      "value": 5
+    },
+    "E10": {
+      "formula": "equipos/mes",
+      "value": "equipos/mes"
+    },
+    "F10": {
+      "formula": "Ritmo usado para asignar servidor y estimar recuperación",
+      "value": "Ritmo usado para asignar servidor y estimar recuperación"
+    },
+    "A11": {
+      "formula": "API del LLM",
+      "value": "API del LLM"
+    },
+    "B11": {
+      "formula": 432,
+      "value": 432
+    },
+    "C11": {
+      "formula": 432,
+      "value": 432
+    },
+    "D11": {
+      "formula": 432,
+      "value": 432
+    },
+    "E11": {
+      "formula": "$/equipo",
+      "value": "$/equipo"
+    },
+    "F11": {
+      "formula": "Estimación acumulada por dispositivo",
+      "value": "Estimación acumulada por dispositivo"
+    },
+    "A12": {
+      "formula": "Ensamble final (excluido)",
+      "value": "Ensamble final (excluido)"
+    },
+    "B12": {
+      "formula": 0,
+      "value": 0
+    },
+    "C12": {
+      "formula": 0,
+      "value": 0
+    },
+    "D12": {
+      "formula": 0,
+      "value": 0
+    },
+    "E12": {
+      "formula": "$/equipo",
+      "value": "$/equipo"
+    },
+    "F12": {
+      "formula": "Excluido del costo y del precio por decisión del equipo",
+      "value": "Excluido del costo y del precio por decisión del equipo"
+    },
+    "A13": {
+      "formula": "Pruebas de calidad (excluido)",
+      "value": "Pruebas de calidad (excluido)"
+    },
+    "B13": {
+      "formula": 0,
+      "value": 0
+    },
+    "C13": {
+      "formula": 0,
+      "value": 0
+    },
+    "D13": {
+      "formula": 0,
+      "value": 0
+    },
+    "E13": {
+      "formula": "$/equipo",
+      "value": "$/equipo"
+    },
+    "F13": {
+      "formula": "Excluido del costo y del precio por decisión del equipo",
+      "value": "Excluido del costo y del precio por decisión del equipo"
+    },
+    "A14": {
+      "formula": "Empaque (excluido)",
+      "value": "Empaque (excluido)"
+    },
+    "B14": {
+      "formula": 0,
+      "value": 0
+    },
+    "C14": {
+      "formula": 0,
+      "value": 0
+    },
+    "D14": {
+      "formula": 0,
+      "value": 0
+    },
+    "E14": {
+      "formula": "$/equipo",
+      "value": "$/equipo"
+    },
+    "F14": {
+      "formula": "Excluido del costo y del precio por decisión del equipo",
+      "value": "Excluido del costo y del precio por decisión del equipo"
+    },
+    "A15": {
+      "formula": "Envío (excluido)",
+      "value": "Envío (excluido)"
+    },
+    "B15": {
+      "formula": 0,
+      "value": 0
+    },
+    "C15": {
+      "formula": 0,
+      "value": 0
+    },
+    "D15": {
+      "formula": 0,
+      "value": 0
+    },
+    "E15": {
+      "formula": "$/equipo",
+      "value": "$/equipo"
+    },
+    "F15": {
+      "formula": "Excluido del costo y del precio por decisión del equipo",
+      "value": "Excluido del costo y del precio por decisión del equipo"
+    },
+    "A16": {
+      "formula": "Instalación en campo (excluida)",
+      "value": "Instalación en campo (excluida)"
+    },
+    "B16": {
+      "formula": 0,
+      "value": 0
+    },
+    "C16": {
+      "formula": 0,
+      "value": 0
+    },
+    "D16": {
+      "formula": 0,
+      "value": 0
+    },
+    "E16": {
+      "formula": "$/equipo",
+      "value": "$/equipo"
+    },
+    "F16": {
+      "formula": "Excluida del costo y del precio por decisión del equipo",
+      "value": "Excluida del costo y del precio por decisión del equipo"
+    },
+    "A17": {
+      "formula": "Remuneración del equipo",
+      "value": "Remuneración del equipo"
+    },
+    "B17": {
+      "formula": 0,
+      "value": 0
+    },
+    "C17": {
+      "formula": 0,
+      "value": 0
+    },
+    "D17": {
+      "formula": 0,
+      "value": 0
+    },
+    "E17": {
+      "formula": "$/equipo",
+      "value": "$/equipo"
+    },
+    "F17": {
+      "formula": "Pendiente de definir; hoy no aumenta el costo",
+      "value": "Pendiente de definir; hoy no aumenta el costo"
+    },
+    "A18": {
+      "formula": "Reserva de garantía",
+      "value": "Reserva de garantía"
+    },
+    "B18": {
+      "formula": 0.03,
+      "value": 0.03
+    },
+    "C18": {
+      "formula": 0.03,
+      "value": 0.03
+    },
+    "D18": {
+      "formula": 0.03,
+      "value": 0.03
+    },
+    "E18": {
+      "formula": "% hardware",
+      "value": "% hardware"
+    },
+    "F18": {
+      "formula": "Fondo para fallas, cambios o reparaciones",
+      "value": "Fondo para fallas, cambios o reparaciones"
+    },
+    "A19": {
+      "formula": "Comisión de venta/cobro",
+      "value": "Comisión de venta/cobro"
+    },
+    "B19": {
+      "formula": 0.035,
+      "value": 0.035
+    },
+    "C19": {
+      "formula": 0.035,
+      "value": 0.035
+    },
+    "D19": {
+      "formula": 0.035,
+      "value": 0.035
+    },
+    "E19": {
+      "formula": "% precio final",
+      "value": "% precio final"
+    },
+    "F19": {
+      "formula": "Pasarela, terminal o canal de venta",
+      "value": "Pasarela, terminal o canal de venta"
+    },
+    "A20": {
+      "formula": "IVA",
+      "value": "IVA"
+    },
+    "B20": {
+      "formula": 0.16,
+      "value": 0.16
+    },
+    "C20": {
+      "formula": 0.16,
+      "value": 0.16
+    },
+    "D20": {
+      "formula": 0.16,
+      "value": 0.16
+    },
+    "E20": {
+      "formula": "%",
+      "value": "%"
+    },
+    "F20": {
+      "formula": "Incluido en el precio al cliente; no es ganancia",
+      "value": "Incluido en el precio al cliente; no es ganancia"
+    },
+    "A21": {
+      "formula": "Margen deseado",
+      "value": "Margen deseado"
+    },
+    "B21": {
+      "formula": 0.25,
+      "value": 0.25
+    },
+    "C21": {
+      "formula": 0.25,
+      "value": 0.25
+    },
+    "D21": {
+      "formula": 0.25,
+      "value": 0.25
+    },
+    "E21": {
+      "formula": "% venta sin IVA",
+      "value": "% venta sin IVA"
+    },
+    "F21": {
+      "formula": "Ganancia objetivo antes de ISR",
+      "value": "Ganancia objetivo antes de ISR"
+    },
+    "A22": {
+      "formula": "Molde de inyección",
+      "value": "Molde de inyección"
+    },
+    "B22": {
+      "formula": 0,
+      "value": 0
+    },
+    "C22": {
+      "formula": 0,
+      "value": 0
+    },
+    "D22": {
+      "formula": 100000,
+      "value": 100000
+    },
+    "E22": {
+      "formula": "$ una vez",
+      "value": "$ una vez"
+    },
+    "F22": {
+      "formula": "Solo MultiZona conserva carcasa inyectada",
+      "value": "Solo MultiZona conserva carcasa inyectada"
+    },
+    "A23": {
+      "formula": "Diseño y desarrollo de PCB",
+      "value": "Diseño y desarrollo de PCB"
+    },
+    "B23": {
+      "formula": 0,
+      "value": 0
+    },
+    "C23": {
+      "formula": 0,
+      "value": 0
+    },
+    "D23": {
+      "formula": 40000,
+      "value": 40000
+    },
+    "E23": {
+      "formula": "$ una vez",
+      "value": "$ una vez"
+    },
+    "F23": {
+      "formula": "Solo MultiZona conserva PCB personalizada",
+      "value": "Solo MultiZona conserva PCB personalizada"
+    },
+    "A24": {
+      "formula": "Otros costos fijos mensuales",
+      "value": "Otros costos fijos mensuales"
+    },
+    "B24": {
+      "formula": 0,
+      "value": 0
+    },
+    "C24": {
+      "formula": 0,
+      "value": 0
+    },
+    "D24": {
+      "formula": 0,
+      "value": 0
+    },
+    "E24": {
+      "formula": "$/mes",
+      "value": "$/mes"
+    },
+    "F24": {
+      "formula": "Sueldos fijos, renta u otros todavía no incluidos",
+      "value": "Sueldos fijos, renta u otros todavía no incluidos"
+    },
+    "A25": {
+      "formula": "Carcasa impresa en 3D",
+      "value": "Carcasa impresa en 3D"
+    },
+    "B25": {
+      "formula": 250,
+      "value": 250
+    },
+    "C25": {
+      "formula": 250,
+      "value": 250
+    },
+    "D25": {
+      "formula": 0,
+      "value": 0
+    },
+    "E25": {
+      "formula": "$/equipo",
+      "value": "$/equipo"
+    },
+    "F25": {
+      "formula": "Interior y exterior usan carcasa 3D",
+      "value": "Interior y exterior usan carcasa 3D"
+    },
+    "A26": {
+      "formula": "Carcasa por inyección",
+      "value": "Carcasa por inyección"
+    },
+    "B26": {
+      "formula": 0,
+      "value": 0
+    },
+    "C26": {
+      "formula": 0,
+      "value": 0
+    },
+    "D26": {
+      "formula": 600,
+      "value": 600
+    },
+    "E26": {
+      "formula": "$/equipo",
+      "value": "$/equipo"
+    },
+    "F26": {
+      "formula": "Costo unitario estimado de la carcasa MultiZona",
+      "value": "Costo unitario estimado de la carcasa MultiZona"
+    },
+    "A27": {
+      "formula": "Fabricación y ensamble de PCB",
+      "value": "Fabricación y ensamble de PCB"
+    },
+    "B27": {
+      "formula": 0,
+      "value": 0
+    },
+    "C27": {
+      "formula": 0,
+      "value": 0
+    },
+    "D27": {
+      "formula": 250,
+      "value": 250
+    },
+    "E27": {
+      "formula": "$/equipo",
+      "value": "$/equipo"
+    },
+    "F27": {
+      "formula": "Costo unitario estimado de la PCB MultiZona",
+      "value": "Costo unitario estimado de la PCB MultiZona"
+    },
+    "A31": {
+      "formula": "Decisiones aplicadas",
+      "value": "Decisiones aplicadas"
+    },
+    "A32": {
+      "formula": "El módulo LoRa SX1262 fue retirado de las tres versiones. El ahorro directo es de $309.00 por sistema, más la reducción correspondiente en la reserva de garantía.",
+      "value": "El módulo LoRa SX1262 fue retirado de las tres versiones. El ahorro directo es de $309.00 por sistema, más la reducción correspondiente en la reserva de garantía."
+    },
+    "A33": {
+      "formula": "Interior y Exterior usan carcasa impresa en 3D y no incluyen PCB personalizada ni inversión inicial de molde/PCB.",
+      "value": "Interior y Exterior usan carcasa impresa en 3D y no incluyen PCB personalizada ni inversión inicial de molde/PCB."
+    },
+    "A34": {
+      "formula": "MultiZona 4 conserva carcasa por inyección y PCB, usa RS485 cableado y contempla cuatro zonas y 100 m de cable.",
+      "value": "MultiZona 4 conserva carcasa por inyección y PCB, usa RS485 cableado y contempla cuatro zonas y 100 m de cable."
+    },
+    "A35": {
+      "formula": "Ensamble final, pruebas de calidad, empaque, envío e instalación en campo fueron retirados del costo y del precio de las tres versiones.",
+      "value": "Ensamble final, pruebas de calidad, empaque, envío e instalación en campo fueron retirados del costo y del precio de las tres versiones."
+    },
+    "A38": {
+      "formula": "Para completar el modelo regional, revisa también: Modelo ingresos, Proyección 12M, Inversión inicial, ROI cliente, Capacidad y riesgos y Evidencias.",
+      "value": "Para completar el modelo regional, revisa también: Modelo ingresos, Proyección 12M, Inversión inicial, ROI cliente, Capacidad y riesgos y Evidencias."
+    }
+  },
+  "Modelo ingresos": {
+    "A1": {
+      "formula": "ECultivo — modelo de ingresos",
+      "value": "ECultivo — modelo de ingresos"
+    },
+    "A2": {
+      "formula": "Supuestos comerciales editables y correspondencia con los requisitos del Plan de Negocios InnovaTecNM.",
+      "value": "Supuestos comerciales editables y correspondencia con los requisitos del Plan de Negocios InnovaTecNM."
+    },
+    "A4": {
+      "formula": "Supuestos comerciales",
+      "value": "Supuestos comerciales"
+    },
+    "A5": {
+      "formula": "Supuesto",
+      "value": "Supuesto"
+    },
+    "B5": {
+      "formula": "Valor",
+      "value": "Valor"
+    },
+    "C5": {
+      "formula": "Unidad",
+      "value": "Unidad"
+    },
+    "D5": {
+      "formula": "Explicación",
+      "value": "Explicación"
+    },
+    "A6": {
+      "formula": "Suscripción Premium EBee IA",
+      "value": "Suscripción Premium EBee IA"
+    },
+    "B6": {
+      "formula": 299,
+      "value": 299
+    },
+    "C6": {
+      "formula": "$/cliente/mes",
+      "value": "$/cliente/mes"
+    },
+    "D6": {
+      "formula": "Propuesta previa; precio final con IVA",
+      "value": "Propuesta previa; precio final con IVA"
+    },
+    "A7": {
+      "formula": "IVA",
+      "value": "IVA"
+    },
+    "B7": {
+      "formula": "='Supuestos'!B20",
+      "value": 0.16
+    },
+    "C7": {
+      "formula": "%",
+      "value": "%"
+    },
+    "D7": {
+      "formula": "Vinculado al supuesto general",
+      "value": "Vinculado al supuesto general"
+    },
+    "A8": {
+      "formula": "Comisión de cobro",
+      "value": "Comisión de cobro"
+    },
+    "B8": {
+      "formula": "='Supuestos'!B19",
+      "value": 0.035
+    },
+    "C8": {
+      "formula": "% precio final",
+      "value": "% precio final"
+    },
+    "D8": {
+      "formula": "Vinculada al supuesto general",
+      "value": "Vinculada al supuesto general"
+    },
+    "A9": {
+      "formula": "Adopción esperada de Premium",
+      "value": "Adopción esperada de Premium"
+    },
+    "B9": {
+      "formula": 0.3,
+      "value": 0.3
+    },
+    "C9": {
+      "formula": "% nuevos clientes",
+      "value": "% nuevos clientes"
+    },
+    "D9": {
+      "formula": "Escenario editable; todavía no validado",
+      "value": "Escenario editable; todavía no validado"
+    },
+    "A10": {
+      "formula": "Cancelación mensual de Premium",
+      "value": "Cancelación mensual de Premium"
+    },
+    "B10": {
+      "formula": 0,
+      "value": 0
+    },
+    "C10": {
+      "formula": "% clientes activos",
+      "value": "% clientes activos"
+    },
+    "D10": {
+      "formula": "Sin historial; actualizar cuando existan datos",
+      "value": "Sin historial; actualizar cuando existan datos"
+    },
+    "A11": {
+      "formula": "API y soporte Premium",
+      "value": "API y soporte Premium"
+    },
+    "B11": {
+      "formula": 18,
+      "value": 18
+    },
+    "C11": {
+      "formula": "$/cliente/mes",
+      "value": "$/cliente/mes"
+    },
+    "D11": {
+      "formula": "Referencia provisional: $432 ÷ 24 meses",
+      "value": "Referencia provisional: $432 ÷ 24 meses"
+    },
+    "A12": {
+      "formula": "Otros costos fijos mensuales",
+      "value": "Otros costos fijos mensuales"
+    },
+    "B12": {
+      "formula": 0,
+      "value": 0
+    },
+    "C12": {
+      "formula": "$/mes",
+      "value": "$/mes"
+    },
+    "D12": {
+      "formula": "Marketing, renta, sueldos fijos u otros",
+      "value": "Marketing, renta, sueldos fijos u otros"
+    },
+    "A13": {
+      "formula": "Clientes Premium al inicio",
+      "value": "Clientes Premium al inicio"
+    },
+    "B13": {
+      "formula": 0,
+      "value": 0
+    },
+    "C13": {
+      "formula": "clientes",
+      "value": "clientes"
+    },
+    "D13": {
+      "formula": "Clientes activos antes del Mes 1",
+      "value": "Clientes activos antes del Mes 1"
+    },
+    "A14": {
+      "formula": "Ventas Interior por mes",
+      "value": "Ventas Interior por mes"
+    },
+    "B14": {
+      "formula": 2,
+      "value": 2
+    },
+    "C14": {
+      "formula": "equipos",
+      "value": "equipos"
+    },
+    "D14": {
+      "formula": "Mezcla base editable",
+      "value": "Mezcla base editable"
+    },
+    "A15": {
+      "formula": "Ventas Exterior por mes",
+      "value": "Ventas Exterior por mes"
+    },
+    "B15": {
+      "formula": 2,
+      "value": 2
+    },
+    "C15": {
+      "formula": "equipos",
+      "value": "equipos"
+    },
+    "D15": {
+      "formula": "Mezcla base editable",
+      "value": "Mezcla base editable"
+    },
+    "A16": {
+      "formula": "Ventas MultiZona por mes",
+      "value": "Ventas MultiZona por mes"
+    },
+    "B16": {
+      "formula": 1,
+      "value": 1
+    },
+    "C16": {
+      "formula": "sistemas",
+      "value": "sistemas"
+    },
+    "D16": {
+      "formula": "Mezcla base editable",
+      "value": "Mezcla base editable"
+    },
+    "A19": {
+      "formula": "Fuentes de ingreso",
+      "value": "Fuentes de ingreso"
+    },
+    "A20": {
+      "formula": "Ingreso",
+      "value": "Ingreso"
+    },
+    "B20": {
+      "formula": "Modalidad",
+      "value": "Modalidad"
+    },
+    "C20": {
+      "formula": "Precio final",
+      "value": "Precio final"
+    },
+    "D20": {
+      "formula": "Frecuencia",
+      "value": "Frecuencia"
+    },
+    "E20": {
+      "formula": "Costo variable",
+      "value": "Costo variable"
+    },
+    "F20": {
+      "formula": "Aporte unitario",
+      "value": "Aporte unitario"
+    },
+    "G20": {
+      "formula": "Estado",
+      "value": "Estado"
+    },
+    "H20": {
+      "formula": "Nota",
+      "value": "Nota"
+    },
+    "A21": {
+      "formula": "ECultivo Interior",
+      "value": "ECultivo Interior"
+    },
+    "B21": {
+      "formula": "Venta directa",
+      "value": "Venta directa"
+    },
+    "C21": {
+      "formula": "='Interior'!B48",
+      "value": 7396.403642514801
+    },
+    "D21": {
+      "formula": "Una vez",
+      "value": "Una vez"
+    },
+    "E21": {
+      "formula": "='Interior'!B58",
+      "value": 3822.5333999999993
+    },
+    "F21": {
+      "formula": "='Interior'!B59",
+      "value": 2294.8025091626732
+    },
+    "G21": {
+      "formula": "Costeado",
+      "value": "Costeado"
+    },
+    "H21": {
+      "formula": "Incluye API estimada para 24 meses",
+      "value": "Incluye API estimada para 24 meses"
+    },
+    "A22": {
+      "formula": "ECultivo Exterior",
+      "value": "ECultivo Exterior"
+    },
+    "B22": {
+      "formula": "Venta directa",
+      "value": "Venta directa"
+    },
+    "C22": {
+      "formula": "='Exterior'!B48",
+      "value": 11453.46881308148
+    },
+    "D22": {
+      "formula": "Una vez",
+      "value": "Una vez"
+    },
+    "E22": {
+      "formula": "='Exterior'!B58",
+      "value": 6303.638600000001
+    },
+    "F22": {
+      "formula": "='Exterior'!B59",
+      "value": 3169.1700028192854
+    },
+    "G22": {
+      "formula": "Costeado",
+      "value": "Costeado"
+    },
+    "H22": {
+      "formula": "Incluye API estimada para 24 meses",
+      "value": "Incluye API estimada para 24 meses"
+    },
+    "A23": {
+      "formula": "ECultivo MultiZona 4",
+      "value": "ECultivo MultiZona 4"
+    },
+    "B23": {
+      "formula": "Venta directa / proyecto",
+      "value": "Venta directa / proyecto"
+    },
+    "C23": {
+      "formula": "='MultiZona 4'!B56",
+      "value": 25525.082317451368
+    },
+    "D23": {
+      "formula": "Una vez",
+      "value": "Una vez"
+    },
+    "E23": {
+      "formula": "='MultiZona 4'!B66",
+      "value": 13509.1581
+    },
+    "F23": {
+      "formula": "='MultiZona 4'!B67",
+      "value": 7601.845327036932
+    },
+    "G23": {
+      "formula": "Costeado",
+      "value": "Costeado"
+    },
+    "H23": {
+      "formula": "Incluye cuatro zonas; ensamble, pruebas, empaque, envío e instalación no están incluidos",
+      "value": "Incluye cuatro zonas; ensamble, pruebas, empaque, envío e instalación no están incluidos"
+    },
+    "A24": {
+      "formula": "EBee IA Premium",
+      "value": "EBee IA Premium"
+    },
+    "B24": {
+      "formula": "Suscripción",
+      "value": "Suscripción"
+    },
+    "C24": {
+      "formula": "=$B$6",
+      "value": 299
+    },
+    "D24": {
+      "formula": "Mensual",
+      "value": "Mensual"
+    },
+    "E24": {
+      "formula": "=$B$11",
+      "value": 18
+    },
+    "F24": {
+      "formula": "=C24/(1+$B$7)-C24*$B$8-E24",
+      "value": 229.29362068965517
+    },
+    "G24": {
+      "formula": "Supuesto por validar",
+      "value": "Supuesto por validar"
+    },
+    "H24": {
+      "formula": "Usar como ingreso adicional solo si Premium ofrece funciones distintas de la versión Base",
+      "value": "Usar como ingreso adicional solo si Premium ofrece funciones distintas de la versión Base"
+    },
+    "A25": {
+      "formula": "Mantenimiento y reemplazos",
+      "value": "Mantenimiento y reemplazos"
+    },
+    "B25": {
+      "formula": "Servicio",
+      "value": "Servicio"
+    },
+    "C25": {
+      "formula": 0,
+      "value": 0
+    },
+    "D25": {
+      "formula": "Según servicio",
+      "value": "Según servicio"
+    },
+    "E25": {
+      "formula": 0,
+      "value": 0
+    },
+    "F25": {
+      "formula": 0,
+      "value": 0
+    },
+    "G25": {
+      "formula": "Pendiente de definir",
+      "value": "Pendiente de definir"
+    },
+    "H25": {
+      "formula": "Agregar precio, materiales, tiempo técnico y periodicidad",
+      "value": "Agregar precio, materiales, tiempo técnico y periodicidad"
+    },
+    "A28": {
+      "formula": "Cobertura de los requisitos InnovaTecNM",
+      "value": "Cobertura de los requisitos InnovaTecNM"
+    },
+    "A29": {
+      "formula": "Requisito",
+      "value": "Requisito"
+    },
+    "B29": {
+      "formula": "Evidencia en el archivo",
+      "value": "Evidencia en el archivo"
+    },
+    "C29": {
+      "formula": "Estado",
+      "value": "Estado"
+    },
+    "D29": {
+      "formula": "Pendiente principal",
+      "value": "Pendiente principal"
+    },
+    "A30": {
+      "formula": "Validación del mercado y cliente",
+      "value": "Validación del mercado y cliente"
+    },
+    "B30": {
+      "formula": "ROI cliente y hoja de Evidencias",
+      "value": "ROI cliente y hoja de Evidencias"
+    },
+    "C30": {
+      "formula": "Parcial",
+      "value": "Parcial"
+    },
+    "D30": {
+      "formula": "Agregar entrevistas, pilotos, hallazgos y barreras de adopción",
+      "value": "Agregar entrevistas, pilotos, hallazgos y barreras de adopción"
+    },
+    "A31": {
+      "formula": "Modelo de comercialización",
+      "value": "Modelo de comercialización"
+    },
+    "B31": {
+      "formula": "Fuentes de ingreso y mezcla mensual",
+      "value": "Fuentes de ingreso y mezcla mensual"
+    },
+    "C31": {
+      "formula": "Parcial",
+      "value": "Parcial"
+    },
+    "D31": {
+      "formula": "Confirmar canal, proceso de compra, aliados y comisión real",
+      "value": "Confirmar canal, proceso de compra, aliados y comisión real"
+    },
+    "A32": {
+      "formula": "Modelo económico y proyección",
+      "value": "Modelo económico y proyección"
+    },
+    "B32": {
+      "formula": "Proyección 12M, inversión y costos por versión",
+      "value": "Proyección 12M, inversión y costos por versión"
+    },
+    "C32": {
+      "formula": "Desarrollado",
+      "value": "Desarrollado"
+    },
+    "D32": {
+      "formula": "Validar ventas, suscripción y costos todavía estimados",
+      "value": "Validar ventas, suscripción y costos todavía estimados"
+    },
+    "A33": {
+      "formula": "Adopción y escalamiento temprano",
+      "value": "Adopción y escalamiento temprano"
+    },
+    "B33": {
+      "formula": "Capacidad y riesgos",
+      "value": "Capacidad y riesgos"
+    },
+    "C33": {
+      "formula": "Parcial",
+      "value": "Parcial"
+    },
+    "D33": {
+      "formula": "Definir pilotos, horas de producción, permisos, aliados y responsables",
+      "value": "Definir pilotos, horas de producción, permisos, aliados y responsables"
+    },
+    "A36": {
+      "formula": "Fuente de los requisitos: Guía Soporte InnovaTecNM 2026, Etapa Regional, Plan de Negocios para cinco categorías, páginas 41–43.",
+      "value": "Fuente de los requisitos: Guía Soporte InnovaTecNM 2026, Etapa Regional, Plan de Negocios para cinco categorías, páginas 41–43."
+    }
+  },
+  "Inversión inicial": {
+    "A1": {
+      "formula": "ECultivo — inversión mínima para iniciar",
+      "value": "ECultivo — inversión mínima para iniciar"
+    },
+    "A2": {
+      "formula": "El total es provisional. Los importes en cero significan que falta una cotización, no que el recurso sea gratuito.",
+      "value": "El total es provisional. Los importes en cero significan que falta una cotización, no que el recurso sea gratuito."
+    },
+    "A4": {
+      "formula": "Recursos e inversiones",
+      "value": "Recursos e inversiones"
+    },
+    "A5": {
+      "formula": "Concepto",
+      "value": "Concepto"
+    },
+    "B5": {
+      "formula": "Monto",
+      "value": "Monto"
+    },
+    "C5": {
+      "formula": "Tipo",
+      "value": "Tipo"
+    },
+    "D5": {
+      "formula": "Evidencia / estado",
+      "value": "Evidencia / estado"
+    },
+    "E5": {
+      "formula": "Fecha",
+      "value": "Fecha"
+    },
+    "F5": {
+      "formula": "Observación",
+      "value": "Observación"
+    },
+    "A6": {
+      "formula": "Molde de inyección",
+      "value": "Molde de inyección"
+    },
+    "B6": {
+      "formula": "='Supuestos'!D22",
+      "value": 100000
+    },
+    "C6": {
+      "formula": "Única",
+      "value": "Única"
+    },
+    "D6": {
+      "formula": "Estimación actual",
+      "value": "Estimación actual"
+    },
+    "F6": {
+      "formula": "Aplica a MultiZona",
+      "value": "Aplica a MultiZona"
+    },
+    "A7": {
+      "formula": "Diseño y desarrollo de PCB",
+      "value": "Diseño y desarrollo de PCB"
+    },
+    "B7": {
+      "formula": "='Supuestos'!D23",
+      "value": 40000
+    },
+    "C7": {
+      "formula": "Única",
+      "value": "Única"
+    },
+    "D7": {
+      "formula": "Estimación actual",
+      "value": "Estimación actual"
+    },
+    "F7": {
+      "formula": "Aplica a MultiZona",
+      "value": "Aplica a MultiZona"
+    },
+    "A8": {
+      "formula": "Equipos para pilotos",
+      "value": "Equipos para pilotos"
+    },
+    "B8": {
+      "formula": 0,
+      "value": 0
+    },
+    "C8": {
+      "formula": "Única",
+      "value": "Única"
+    },
+    "D8": {
+      "formula": "Pendiente cotizar",
+      "value": "Pendiente cotizar"
+    },
+    "F8": {
+      "formula": "Unidades para pruebas con usuarios",
+      "value": "Unidades para pruebas con usuarios"
+    },
+    "A9": {
+      "formula": "Pruebas de sellado / protección",
+      "value": "Pruebas de sellado / protección"
+    },
+    "B9": {
+      "formula": 0,
+      "value": 0
+    },
+    "C9": {
+      "formula": "Única",
+      "value": "Única"
+    },
+    "D9": {
+      "formula": "Pendiente cotizar",
+      "value": "Pendiente cotizar"
+    },
+    "F9": {
+      "formula": "No afirmar certificación IP sin evidencia",
+      "value": "No afirmar certificación IP sin evidencia"
+    },
+    "A10": {
+      "formula": "Calibración de sensores",
+      "value": "Calibración de sensores"
+    },
+    "B10": {
+      "formula": 0,
+      "value": 0
+    },
+    "C10": {
+      "formula": "Inicial / periódica",
+      "value": "Inicial / periódica"
+    },
+    "D10": {
+      "formula": "Pendiente cotizar",
+      "value": "Pendiente cotizar"
+    },
+    "F10": {
+      "formula": "Trazabilidad de mediciones",
+      "value": "Trazabilidad de mediciones"
+    },
+    "A11": {
+      "formula": "Herramientas y plantillas de ensamble",
+      "value": "Herramientas y plantillas de ensamble"
+    },
+    "B11": {
+      "formula": 0,
+      "value": 0
+    },
+    "C11": {
+      "formula": "Única",
+      "value": "Única"
+    },
+    "D11": {
+      "formula": "Pendiente cotizar",
+      "value": "Pendiente cotizar"
+    },
+    "F11": {
+      "formula": "Equipo para producción y pruebas",
+      "value": "Equipo para producción y pruebas"
+    },
+    "A12": {
+      "formula": "Inventario inicial",
+      "value": "Inventario inicial"
+    },
+    "B12": {
+      "formula": 0,
+      "value": 0
+    },
+    "C12": {
+      "formula": "Capital de trabajo",
+      "value": "Capital de trabajo"
+    },
+    "D12": {
+      "formula": "Pendiente definir",
+      "value": "Pendiente definir"
+    },
+    "F12": {
+      "formula": "Componentes antes de cobrar ventas",
+      "value": "Componentes antes de cobrar ventas"
+    },
+    "A13": {
+      "formula": "Registro de marca y propiedad intelectual",
+      "value": "Registro de marca y propiedad intelectual"
+    },
+    "B13": {
+      "formula": 0,
+      "value": 0
+    },
+    "C13": {
+      "formula": "Única",
+      "value": "Única"
+    },
+    "D13": {
+      "formula": "Pendiente cotizar",
+      "value": "Pendiente cotizar"
+    },
+    "F13": {
+      "formula": "IMPI / INDAUTOR según corresponda",
+      "value": "IMPI / INDAUTOR según corresponda"
+    },
+    "A14": {
+      "formula": "Promoción, demostraciones y traslados",
+      "value": "Promoción, demostraciones y traslados"
+    },
+    "B14": {
+      "formula": 0,
+      "value": 0
+    },
+    "C14": {
+      "formula": "Inicial",
+      "value": "Inicial"
+    },
+    "D14": {
+      "formula": "Pendiente definir",
+      "value": "Pendiente definir"
+    },
+    "F14": {
+      "formula": "Adopción temprana",
+      "value": "Adopción temprana"
+    },
+    "A15": {
+      "formula": "Capital de trabajo adicional",
+      "value": "Capital de trabajo adicional"
+    },
+    "B15": {
+      "formula": 0,
+      "value": 0
+    },
+    "C15": {
+      "formula": "Capital de trabajo",
+      "value": "Capital de trabajo"
+    },
+    "D15": {
+      "formula": "Pendiente definir",
+      "value": "Pendiente definir"
+    },
+    "F15": {
+      "formula": "Efectivo para operar antes de cobrar",
+      "value": "Efectivo para operar antes de cobrar"
+    },
+    "A16": {
+      "formula": "Otros permisos o servicios",
+      "value": "Otros permisos o servicios"
+    },
+    "B16": {
+      "formula": 0,
+      "value": 0
+    },
+    "C16": {
+      "formula": "Única",
+      "value": "Única"
+    },
+    "D16": {
+      "formula": "Pendiente revisar",
+      "value": "Pendiente revisar"
+    },
+    "F16": {
+      "formula": "Normatividad y servicios externos",
+      "value": "Normatividad y servicios externos"
+    },
+    "A18": {
+      "formula": "TOTAL PROVISIONAL",
+      "value": "TOTAL PROVISIONAL"
+    },
+    "B18": {
+      "formula": "=SUM(B6:B16)",
+      "value": 140000
+    },
+    "A20": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B20": {
+      "formula": "Valor",
+      "value": "Valor"
+    },
+    "C20": {
+      "formula": "Lectura",
+      "value": "Lectura"
+    },
+    "A21": {
+      "formula": "Inversión conocida",
+      "value": "Inversión conocida"
+    },
+    "B21": {
+      "formula": "=SUM(B6:B7)",
+      "value": 140000
+    },
+    "C21": {
+      "formula": "Molde y desarrollo de PCB",
+      "value": "Molde y desarrollo de PCB"
+    },
+    "A22": {
+      "formula": "Conceptos adicionales cotizados",
+      "value": "Conceptos adicionales cotizados"
+    },
+    "B22": {
+      "formula": "=COUNTIF(B8:B16,\">0\")",
+      "value": 0
+    },
+    "C22": {
+      "formula": "Importes mayores a cero",
+      "value": "Importes mayores a cero"
+    },
+    "A23": {
+      "formula": "Estado",
+      "value": "Estado"
+    },
+    "B23": {
+      "formula": "=IF(B22<9,\"INCOMPLETO\",\"COMPLETO\")",
+      "value": "INCOMPLETO"
+    },
+    "C23": {
+      "formula": "El total permanece provisional hasta adjuntar evidencias",
+      "value": "El total permanece provisional hasta adjuntar evidencias"
+    },
+    "A26": {
+      "formula": "Para la presentación: mostrar $140,000 como inversión conocida y los demás conceptos como pendientes de cotización. No presentar el total provisional como inversión definitiva hasta completar las evidencias.",
+      "value": "Para la presentación: mostrar $140,000 como inversión conocida y los demás conceptos como pendientes de cotización. No presentar el total provisional como inversión definitiva hasta completar las evidencias."
+    }
+  },
+  "Proyección 12M": {
+    "A1": {
+      "formula": "ECultivo — proyección de 12 meses",
+      "value": "ECultivo — proyección de 12 meses"
+    },
+    "A2": {
+      "formula": "Escenario base editable. Separa ingresos, costos variables, gastos fijos e inversión inicial; todos los ingresos se muestran sin IVA.",
+      "value": "Escenario base editable. Separa ingresos, costos variables, gastos fijos e inversión inicial; todos los ingresos se muestran sin IVA."
+    },
+    "A4": {
+      "formula": "Escenario base",
+      "value": "Escenario base"
+    },
+    "F4": {
+      "formula": "Resultados del escenario",
+      "value": "Resultados del escenario"
+    },
+    "A5": {
+      "formula": "Supuesto",
+      "value": "Supuesto"
+    },
+    "B5": {
+      "formula": "Valor",
+      "value": "Valor"
+    },
+    "C5": {
+      "formula": "Unidad",
+      "value": "Unidad"
+    },
+    "D5": {
+      "formula": "Origen",
+      "value": "Origen"
+    },
+    "F5": {
+      "formula": "Resultado",
+      "value": "Resultado"
+    },
+    "G5": {
+      "formula": "Valor",
+      "value": "Valor"
+    },
+    "A6": {
+      "formula": "Ventas Interior por mes",
+      "value": "Ventas Interior por mes"
+    },
+    "B6": {
+      "formula": "='Modelo ingresos'!B14",
+      "value": 2
+    },
+    "C6": {
+      "formula": "equipos",
+      "value": "equipos"
+    },
+    "D6": {
+      "formula": "Modelo ingresos",
+      "value": "Modelo ingresos"
+    },
+    "F6": {
+      "formula": "Sistemas vendidos",
+      "value": "Sistemas vendidos"
+    },
+    "G6": {
+      "formula": "=SUM(E14:E25)",
+      "value": 60
+    },
+    "A7": {
+      "formula": "Ventas Exterior por mes",
+      "value": "Ventas Exterior por mes"
+    },
+    "B7": {
+      "formula": "='Modelo ingresos'!B15",
+      "value": 2
+    },
+    "C7": {
+      "formula": "equipos",
+      "value": "equipos"
+    },
+    "D7": {
+      "formula": "Modelo ingresos",
+      "value": "Modelo ingresos"
+    },
+    "F7": {
+      "formula": "Ingresos de hardware sin IVA",
+      "value": "Ingresos de hardware sin IVA"
+    },
+    "G7": {
+      "formula": "=SUM(F14:F25)",
+      "value": 654049.9368480407
+    },
+    "A8": {
+      "formula": "Ventas MultiZona por mes",
+      "value": "Ventas MultiZona por mes"
+    },
+    "B8": {
+      "formula": "='Modelo ingresos'!B16",
+      "value": 1
+    },
+    "C8": {
+      "formula": "sistemas",
+      "value": "sistemas"
+    },
+    "D8": {
+      "formula": "Modelo ingresos",
+      "value": "Modelo ingresos"
+    },
+    "F8": {
+      "formula": "Ingresos Premium sin IVA",
+      "value": "Ingresos Premium sin IVA"
+    },
+    "G8": {
+      "formula": "=SUM(K14:K25)",
+      "value": 30157.758620689656
+    },
+    "A9": {
+      "formula": "Adopción Premium",
+      "value": "Adopción Premium"
+    },
+    "B9": {
+      "formula": "='Modelo ingresos'!B9",
+      "value": 0.3
+    },
+    "C9": {
+      "formula": "% clientes",
+      "value": "% clientes"
+    },
+    "D9": {
+      "formula": "Modelo ingresos",
+      "value": "Modelo ingresos"
+    },
+    "F9": {
+      "formula": "Flujo neto de 12 meses",
+      "value": "Flujo neto de 12 meses"
+    },
+    "G9": {
+      "formula": "=SUM(P14:P25)",
+      "value": 67139.83783269988
+    },
+    "A10": {
+      "formula": "Inversión inicial provisional",
+      "value": "Inversión inicial provisional"
+    },
+    "B10": {
+      "formula": "='Inversión inicial'!B18",
+      "value": 140000
+    },
+    "C10": {
+      "formula": "$",
+      "value": "$"
+    },
+    "D10": {
+      "formula": "Inversión inicial",
+      "value": "Inversión inicial"
+    },
+    "F10": {
+      "formula": "Estado de recuperación",
+      "value": "Estado de recuperación"
+    },
+    "G10": {
+      "formula": "=IF(Q25>=0,\"Recuperada dentro de 12 meses\",\"No recuperada en 12 meses\")",
+      "value": "Recuperada dentro de 12 meses"
+    },
+    "A12": {
+      "formula": "Proyección mensual",
+      "value": "Proyección mensual"
+    },
+    "A13": {
+      "formula": "Periodo",
+      "value": "Periodo"
+    },
+    "B13": {
+      "formula": "Interior",
+      "value": "Interior"
+    },
+    "C13": {
+      "formula": "Exterior",
+      "value": "Exterior"
+    },
+    "D13": {
+      "formula": "MultiZona",
+      "value": "MultiZona"
+    },
+    "E13": {
+      "formula": "Total",
+      "value": "Total"
+    },
+    "F13": {
+      "formula": "Hardware sin IVA",
+      "value": "Hardware sin IVA"
+    },
+    "G13": {
+      "formula": "Comisión hardware",
+      "value": "Comisión hardware"
+    },
+    "H13": {
+      "formula": "Costo variable",
+      "value": "Costo variable"
+    },
+    "I13": {
+      "formula": "Nuevos Premium",
+      "value": "Nuevos Premium"
+    },
+    "J13": {
+      "formula": "Premium activos",
+      "value": "Premium activos"
+    },
+    "K13": {
+      "formula": "Premium sin IVA",
+      "value": "Premium sin IVA"
+    },
+    "L13": {
+      "formula": "Comisión Premium",
+      "value": "Comisión Premium"
+    },
+    "M13": {
+      "formula": "Costo Premium",
+      "value": "Costo Premium"
+    },
+    "N13": {
+      "formula": "Costos fijos",
+      "value": "Costos fijos"
+    },
+    "O13": {
+      "formula": "Inversión inicial",
+      "value": "Inversión inicial"
+    },
+    "P13": {
+      "formula": "Flujo neto",
+      "value": "Flujo neto"
+    },
+    "Q13": {
+      "formula": "Flujo acumulado",
+      "value": "Flujo acumulado"
+    },
+    "A14": {
+      "formula": "Mes 1",
+      "value": "Mes 1"
+    },
+    "B14": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C14": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D14": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E14": {
+      "formula": "=SUM(B14:D14)",
+      "value": 5
+    },
+    "F14": {
+      "formula": "=B14*'Interior'!$B$49+C14*'Exterior'!$B$49+D14*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G14": {
+      "formula": "=B14*'Interior'!$B$51+C14*'Exterior'!$B$51+D14*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H14": {
+      "formula": "=B14*'Interior'!$B$58+C14*'Exterior'!$B$58+D14*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I14": {
+      "formula": "=E14*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J14": {
+      "formula": "='Modelo ingresos'!$B$13+I14",
+      "value": 1.5
+    },
+    "K14": {
+      "formula": "=J14*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 386.6379310344828
+    },
+    "L14": {
+      "formula": "=J14*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 15.697500000000002
+    },
+    "M14": {
+      "formula": "=J14*'Modelo ingresos'!$B$11",
+      "value": 27
+    },
+    "N14": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O14": {
+      "formula": "='Inversión inicial'!$B$18",
+      "value": 140000
+    },
+    "P14": {
+      "formula": "=F14-G14-H14+K14-L14-M14-N14-O14",
+      "value": -124630.01921796467
+    },
+    "Q14": {
+      "formula": "=P14",
+      "value": -124630.01921796467
+    },
+    "A15": {
+      "formula": "Mes 2",
+      "value": "Mes 2"
+    },
+    "B15": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C15": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D15": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E15": {
+      "formula": "=SUM(B15:D15)",
+      "value": 5
+    },
+    "F15": {
+      "formula": "=B15*'Interior'!$B$49+C15*'Exterior'!$B$49+D15*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G15": {
+      "formula": "=B15*'Interior'!$B$51+C15*'Exterior'!$B$51+D15*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H15": {
+      "formula": "=B15*'Interior'!$B$58+C15*'Exterior'!$B$58+D15*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I15": {
+      "formula": "=E15*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J15": {
+      "formula": "=J14*(1-'Modelo ingresos'!$B$10)+I15",
+      "value": 3
+    },
+    "K15": {
+      "formula": "=J15*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 773.2758620689656
+    },
+    "L15": {
+      "formula": "=J15*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 31.395000000000003
+    },
+    "M15": {
+      "formula": "=J15*'Modelo ingresos'!$B$11",
+      "value": 54
+    },
+    "N15": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O15": {
+      "formula": "=0",
+      "value": 0
+    },
+    "P15": {
+      "formula": "=F15-G15-H15+K15-L15-M15-N15-O15",
+      "value": 15713.921213069818
+    },
+    "Q15": {
+      "formula": "=Q14+P15",
+      "value": -108916.09800489485
+    },
+    "A16": {
+      "formula": "Mes 3",
+      "value": "Mes 3"
+    },
+    "B16": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C16": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D16": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E16": {
+      "formula": "=SUM(B16:D16)",
+      "value": 5
+    },
+    "F16": {
+      "formula": "=B16*'Interior'!$B$49+C16*'Exterior'!$B$49+D16*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G16": {
+      "formula": "=B16*'Interior'!$B$51+C16*'Exterior'!$B$51+D16*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H16": {
+      "formula": "=B16*'Interior'!$B$58+C16*'Exterior'!$B$58+D16*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I16": {
+      "formula": "=E16*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J16": {
+      "formula": "=J15*(1-'Modelo ingresos'!$B$10)+I16",
+      "value": 4.5
+    },
+    "K16": {
+      "formula": "=J16*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 1159.9137931034484
+    },
+    "L16": {
+      "formula": "=J16*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 47.0925
+    },
+    "M16": {
+      "formula": "=J16*'Modelo ingresos'!$B$11",
+      "value": 81
+    },
+    "N16": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O16": {
+      "formula": "=0",
+      "value": 0
+    },
+    "P16": {
+      "formula": "=F16-G16-H16+K16-L16-M16-N16-O16",
+      "value": 16057.861644104305
+    },
+    "Q16": {
+      "formula": "=Q15+P16",
+      "value": -92858.23636079056
+    },
+    "A17": {
+      "formula": "Mes 4",
+      "value": "Mes 4"
+    },
+    "B17": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C17": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D17": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E17": {
+      "formula": "=SUM(B17:D17)",
+      "value": 5
+    },
+    "F17": {
+      "formula": "=B17*'Interior'!$B$49+C17*'Exterior'!$B$49+D17*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G17": {
+      "formula": "=B17*'Interior'!$B$51+C17*'Exterior'!$B$51+D17*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H17": {
+      "formula": "=B17*'Interior'!$B$58+C17*'Exterior'!$B$58+D17*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I17": {
+      "formula": "=E17*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J17": {
+      "formula": "=J16*(1-'Modelo ingresos'!$B$10)+I17",
+      "value": 6
+    },
+    "K17": {
+      "formula": "=J17*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 1546.5517241379312
+    },
+    "L17": {
+      "formula": "=J17*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 62.790000000000006
+    },
+    "M17": {
+      "formula": "=J17*'Modelo ingresos'!$B$11",
+      "value": 108
+    },
+    "N17": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O17": {
+      "formula": "=0",
+      "value": 0
+    },
+    "P17": {
+      "formula": "=F17-G17-H17+K17-L17-M17-N17-O17",
+      "value": 16401.802075138785
+    },
+    "Q17": {
+      "formula": "=Q16+P17",
+      "value": -76456.43428565178
+    },
+    "A18": {
+      "formula": "Mes 5",
+      "value": "Mes 5"
+    },
+    "B18": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C18": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D18": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E18": {
+      "formula": "=SUM(B18:D18)",
+      "value": 5
+    },
+    "F18": {
+      "formula": "=B18*'Interior'!$B$49+C18*'Exterior'!$B$49+D18*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G18": {
+      "formula": "=B18*'Interior'!$B$51+C18*'Exterior'!$B$51+D18*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H18": {
+      "formula": "=B18*'Interior'!$B$58+C18*'Exterior'!$B$58+D18*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I18": {
+      "formula": "=E18*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J18": {
+      "formula": "=J17*(1-'Modelo ingresos'!$B$10)+I18",
+      "value": 7.5
+    },
+    "K18": {
+      "formula": "=J18*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 1933.189655172414
+    },
+    "L18": {
+      "formula": "=J18*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 78.48750000000001
+    },
+    "M18": {
+      "formula": "=J18*'Modelo ingresos'!$B$11",
+      "value": 135
+    },
+    "N18": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O18": {
+      "formula": "=0",
+      "value": 0
+    },
+    "P18": {
+      "formula": "=F18-G18-H18+K18-L18-M18-N18-O18",
+      "value": 16745.74250617327
+    },
+    "Q18": {
+      "formula": "=Q17+P18",
+      "value": -59710.69177947851
+    },
+    "A19": {
+      "formula": "Mes 6",
+      "value": "Mes 6"
+    },
+    "B19": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C19": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D19": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E19": {
+      "formula": "=SUM(B19:D19)",
+      "value": 5
+    },
+    "F19": {
+      "formula": "=B19*'Interior'!$B$49+C19*'Exterior'!$B$49+D19*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G19": {
+      "formula": "=B19*'Interior'!$B$51+C19*'Exterior'!$B$51+D19*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H19": {
+      "formula": "=B19*'Interior'!$B$58+C19*'Exterior'!$B$58+D19*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I19": {
+      "formula": "=E19*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J19": {
+      "formula": "=J18*(1-'Modelo ingresos'!$B$10)+I19",
+      "value": 9
+    },
+    "K19": {
+      "formula": "=J19*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 2319.8275862068967
+    },
+    "L19": {
+      "formula": "=J19*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 94.185
+    },
+    "M19": {
+      "formula": "=J19*'Modelo ingresos'!$B$11",
+      "value": 162
+    },
+    "N19": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O19": {
+      "formula": "=0",
+      "value": 0
+    },
+    "P19": {
+      "formula": "=F19-G19-H19+K19-L19-M19-N19-O19",
+      "value": 17089.682937207752
+    },
+    "Q19": {
+      "formula": "=Q18+P19",
+      "value": -42621.00884227076
+    },
+    "A20": {
+      "formula": "Mes 7",
+      "value": "Mes 7"
+    },
+    "B20": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C20": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D20": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E20": {
+      "formula": "=SUM(B20:D20)",
+      "value": 5
+    },
+    "F20": {
+      "formula": "=B20*'Interior'!$B$49+C20*'Exterior'!$B$49+D20*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G20": {
+      "formula": "=B20*'Interior'!$B$51+C20*'Exterior'!$B$51+D20*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H20": {
+      "formula": "=B20*'Interior'!$B$58+C20*'Exterior'!$B$58+D20*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I20": {
+      "formula": "=E20*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J20": {
+      "formula": "=J19*(1-'Modelo ingresos'!$B$10)+I20",
+      "value": 10.5
+    },
+    "K20": {
+      "formula": "=J20*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 2706.4655172413795
+    },
+    "L20": {
+      "formula": "=J20*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 109.88250000000001
+    },
+    "M20": {
+      "formula": "=J20*'Modelo ingresos'!$B$11",
+      "value": 189
+    },
+    "N20": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O20": {
+      "formula": "=0",
+      "value": 0
+    },
+    "P20": {
+      "formula": "=F20-G20-H20+K20-L20-M20-N20-O20",
+      "value": 17433.623368242235
+    },
+    "Q20": {
+      "formula": "=Q19+P20",
+      "value": -25187.385474028528
+    },
+    "A21": {
+      "formula": "Mes 8",
+      "value": "Mes 8"
+    },
+    "B21": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C21": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D21": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E21": {
+      "formula": "=SUM(B21:D21)",
+      "value": 5
+    },
+    "F21": {
+      "formula": "=B21*'Interior'!$B$49+C21*'Exterior'!$B$49+D21*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G21": {
+      "formula": "=B21*'Interior'!$B$51+C21*'Exterior'!$B$51+D21*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H21": {
+      "formula": "=B21*'Interior'!$B$58+C21*'Exterior'!$B$58+D21*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I21": {
+      "formula": "=E21*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J21": {
+      "formula": "=J20*(1-'Modelo ingresos'!$B$10)+I21",
+      "value": 12
+    },
+    "K21": {
+      "formula": "=J21*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 3093.1034482758623
+    },
+    "L21": {
+      "formula": "=J21*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 125.58000000000001
+    },
+    "M21": {
+      "formula": "=J21*'Modelo ingresos'!$B$11",
+      "value": 216
+    },
+    "N21": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O21": {
+      "formula": "=0",
+      "value": 0
+    },
+    "P21": {
+      "formula": "=F21-G21-H21+K21-L21-M21-N21-O21",
+      "value": 17777.563799276715
+    },
+    "Q21": {
+      "formula": "=Q20+P21",
+      "value": -7409.821674751813
+    },
+    "A22": {
+      "formula": "Mes 9",
+      "value": "Mes 9"
+    },
+    "B22": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C22": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D22": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E22": {
+      "formula": "=SUM(B22:D22)",
+      "value": 5
+    },
+    "F22": {
+      "formula": "=B22*'Interior'!$B$49+C22*'Exterior'!$B$49+D22*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G22": {
+      "formula": "=B22*'Interior'!$B$51+C22*'Exterior'!$B$51+D22*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H22": {
+      "formula": "=B22*'Interior'!$B$58+C22*'Exterior'!$B$58+D22*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I22": {
+      "formula": "=E22*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J22": {
+      "formula": "=J21*(1-'Modelo ingresos'!$B$10)+I22",
+      "value": 13.5
+    },
+    "K22": {
+      "formula": "=J22*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 3479.741379310345
+    },
+    "L22": {
+      "formula": "=J22*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 141.2775
+    },
+    "M22": {
+      "formula": "=J22*'Modelo ingresos'!$B$11",
+      "value": 243
+    },
+    "N22": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O22": {
+      "formula": "=0",
+      "value": 0
+    },
+    "P22": {
+      "formula": "=F22-G22-H22+K22-L22-M22-N22-O22",
+      "value": 18121.5042303112
+    },
+    "Q22": {
+      "formula": "=Q21+P22",
+      "value": 10711.682555559386
+    },
+    "A23": {
+      "formula": "Mes 10",
+      "value": "Mes 10"
+    },
+    "B23": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C23": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D23": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E23": {
+      "formula": "=SUM(B23:D23)",
+      "value": 5
+    },
+    "F23": {
+      "formula": "=B23*'Interior'!$B$49+C23*'Exterior'!$B$49+D23*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G23": {
+      "formula": "=B23*'Interior'!$B$51+C23*'Exterior'!$B$51+D23*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H23": {
+      "formula": "=B23*'Interior'!$B$58+C23*'Exterior'!$B$58+D23*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I23": {
+      "formula": "=E23*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J23": {
+      "formula": "=J22*(1-'Modelo ingresos'!$B$10)+I23",
+      "value": 15
+    },
+    "K23": {
+      "formula": "=J23*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 3866.379310344828
+    },
+    "L23": {
+      "formula": "=J23*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 156.97500000000002
+    },
+    "M23": {
+      "formula": "=J23*'Modelo ingresos'!$B$11",
+      "value": 270
+    },
+    "N23": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O23": {
+      "formula": "=0",
+      "value": 0
+    },
+    "P23": {
+      "formula": "=F23-G23-H23+K23-L23-M23-N23-O23",
+      "value": 18465.444661345682
+    },
+    "Q23": {
+      "formula": "=Q22+P23",
+      "value": 29177.127216905068
+    },
+    "A24": {
+      "formula": "Mes 11",
+      "value": "Mes 11"
+    },
+    "B24": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C24": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D24": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E24": {
+      "formula": "=SUM(B24:D24)",
+      "value": 5
+    },
+    "F24": {
+      "formula": "=B24*'Interior'!$B$49+C24*'Exterior'!$B$49+D24*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G24": {
+      "formula": "=B24*'Interior'!$B$51+C24*'Exterior'!$B$51+D24*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H24": {
+      "formula": "=B24*'Interior'!$B$58+C24*'Exterior'!$B$58+D24*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I24": {
+      "formula": "=E24*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J24": {
+      "formula": "=J23*(1-'Modelo ingresos'!$B$10)+I24",
+      "value": 16.5
+    },
+    "K24": {
+      "formula": "=J24*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 4253.017241379311
+    },
+    "L24": {
+      "formula": "=J24*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 172.6725
+    },
+    "M24": {
+      "formula": "=J24*'Modelo ingresos'!$B$11",
+      "value": 297
+    },
+    "N24": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O24": {
+      "formula": "=0",
+      "value": 0
+    },
+    "P24": {
+      "formula": "=F24-G24-H24+K24-L24-M24-N24-O24",
+      "value": 18809.385092380166
+    },
+    "Q24": {
+      "formula": "=Q23+P24",
+      "value": 47986.51230928523
+    },
+    "A25": {
+      "formula": "Mes 12",
+      "value": "Mes 12"
+    },
+    "B25": {
+      "formula": "='Modelo ingresos'!$B$14",
+      "value": 2
+    },
+    "C25": {
+      "formula": "='Modelo ingresos'!$B$15",
+      "value": 2
+    },
+    "D25": {
+      "formula": "='Modelo ingresos'!$B$16",
+      "value": 1
+    },
+    "E25": {
+      "formula": "=SUM(B25:D25)",
+      "value": 5
+    },
+    "F25": {
+      "formula": "=B25*'Interior'!$B$49+C25*'Exterior'!$B$49+D25*'MultiZona 4'!$B$57",
+      "value": 54504.16140400339
+    },
+    "G25": {
+      "formula": "=B25*'Interior'!$B$51+C25*'Exterior'!$B$51+D25*'MultiZona 4'!$B$59",
+      "value": 2212.8689530025376
+    },
+    "H25": {
+      "formula": "=B25*'Interior'!$B$58+C25*'Exterior'!$B$58+D25*'MultiZona 4'!$B$66",
+      "value": 33761.5021
+    },
+    "I25": {
+      "formula": "=E25*'Modelo ingresos'!$B$9",
+      "value": 1.5
+    },
+    "J25": {
+      "formula": "=J24*(1-'Modelo ingresos'!$B$10)+I25",
+      "value": 18
+    },
+    "K25": {
+      "formula": "=J25*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)",
+      "value": 4639.6551724137935
+    },
+    "L25": {
+      "formula": "=J25*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8",
+      "value": 188.37
+    },
+    "M25": {
+      "formula": "=J25*'Modelo ingresos'!$B$11",
+      "value": 324
+    },
+    "N25": {
+      "formula": "='Supuestos'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12",
+      "value": 3503.75
+    },
+    "O25": {
+      "formula": "=0",
+      "value": 0
+    },
+    "P25": {
+      "formula": "=F25-G25-H25+K25-L25-M25-N25-O25",
+      "value": 19153.32552341465
+    },
+    "Q25": {
+      "formula": "=Q24+P25",
+      "value": 67139.83783269988
+    },
+    "A27": {
+      "formula": "La mezcla 2 Interior + 2 Exterior + 1 MultiZona por mes es un escenario de planeación, no una venta validada. Modifícala en Modelo ingresos y respáldala con pilotos, entrevistas o cartas de interés.",
+      "value": "La mezcla 2 Interior + 2 Exterior + 1 MultiZona por mes es un escenario de planeación, no una venta validada. Modifícala en Modelo ingresos y respáldala con pilotos, entrevistas o cartas de interés."
+    }
+  },
+  "ROI cliente": {
+    "A1": {
+      "formula": "ECultivo — retorno para el cliente",
+      "value": "ECultivo — retorno para el cliente"
+    },
+    "A2": {
+      "formula": "Las celdas amarillas deben llenarse con resultados de pilotos o fuentes verificables. No se incluyen ahorros no demostrados.",
+      "value": "Las celdas amarillas deben llenarse con resultados de pilotos o fuentes verificables. No se incluyen ahorros no demostrados."
+    },
+    "A4": {
+      "formula": "Retorno económico anual",
+      "value": "Retorno económico anual"
+    },
+    "A5": {
+      "formula": "Concepto",
+      "value": "Concepto"
+    },
+    "B5": {
+      "formula": "Interior",
+      "value": "Interior"
+    },
+    "C5": {
+      "formula": "Exterior",
+      "value": "Exterior"
+    },
+    "D5": {
+      "formula": "MultiZona 4",
+      "value": "MultiZona 4"
+    },
+    "E5": {
+      "formula": "Explicación",
+      "value": "Explicación"
+    },
+    "A6": {
+      "formula": "Precio del sistema",
+      "value": "Precio del sistema"
+    },
+    "B6": {
+      "formula": "='Interior'!B48",
+      "value": 7396.403642514801
+    },
+    "C6": {
+      "formula": "='Exterior'!B48",
+      "value": 11453.46881308148
+    },
+    "D6": {
+      "formula": "='MultiZona 4'!B56",
+      "value": 25525.082317451368
+    },
+    "E6": {
+      "formula": "Precio con IVA",
+      "value": "Precio con IVA"
+    },
+    "A7": {
+      "formula": "Suscripción Premium anual",
+      "value": "Suscripción Premium anual"
+    },
+    "B7": {
+      "formula": "='Modelo ingresos'!$B$6*12",
+      "value": 3588
+    },
+    "C7": {
+      "formula": "='Modelo ingresos'!$B$6*12",
+      "value": 3588
+    },
+    "D7": {
+      "formula": "='Modelo ingresos'!$B$6*12",
+      "value": 3588
+    },
+    "E7": {
+      "formula": "Costo si el cliente contrata Premium",
+      "value": "Costo si el cliente contrata Premium"
+    },
+    "A8": {
+      "formula": "Pago total del primer año",
+      "value": "Pago total del primer año"
+    },
+    "B8": {
+      "formula": "=B6+B7",
+      "value": 10984.4036425148
+    },
+    "C8": {
+      "formula": "=C6+C7",
+      "value": 15041.46881308148
+    },
+    "D8": {
+      "formula": "=D6+D7",
+      "value": 29113.082317451368
+    },
+    "E8": {
+      "formula": "Sistema + Premium",
+      "value": "Sistema + Premium"
+    },
+    "A9": {
+      "formula": "Ahorro anual de agua",
+      "value": "Ahorro anual de agua"
+    },
+    "B9": {
+      "formula": 0,
+      "value": 0
+    },
+    "C9": {
+      "formula": 0,
+      "value": 0
+    },
+    "D9": {
+      "formula": 0,
+      "value": 0
+    },
+    "E9": {
+      "formula": "Completar con consumo medido y tarifa",
+      "value": "Completar con consumo medido y tarifa"
+    },
+    "A10": {
+      "formula": "Ahorro anual de fertilizante",
+      "value": "Ahorro anual de fertilizante"
+    },
+    "B10": {
+      "formula": 0,
+      "value": 0
+    },
+    "C10": {
+      "formula": 0,
+      "value": 0
+    },
+    "D10": {
+      "formula": 0,
+      "value": 0
+    },
+    "E10": {
+      "formula": "Completar con kg y precio",
+      "value": "Completar con kg y precio"
+    },
+    "A11": {
+      "formula": "Ahorro anual de mano de obra",
+      "value": "Ahorro anual de mano de obra"
+    },
+    "B11": {
+      "formula": 0,
+      "value": 0
+    },
+    "C11": {
+      "formula": 0,
+      "value": 0
+    },
+    "D11": {
+      "formula": 0,
+      "value": 0
+    },
+    "E11": {
+      "formula": "Completar con horas y costo",
+      "value": "Completar con horas y costo"
+    },
+    "A12": {
+      "formula": "Pérdidas evitadas",
+      "value": "Pérdidas evitadas"
+    },
+    "B12": {
+      "formula": 0,
+      "value": 0
+    },
+    "C12": {
+      "formula": 0,
+      "value": 0
+    },
+    "D12": {
+      "formula": 0,
+      "value": 0
+    },
+    "E12": {
+      "formula": "Solo con evidencia del cultivo",
+      "value": "Solo con evidencia del cultivo"
+    },
+    "A13": {
+      "formula": "Valor por mayor producción",
+      "value": "Valor por mayor producción"
+    },
+    "B13": {
+      "formula": 0,
+      "value": 0
+    },
+    "C13": {
+      "formula": 0,
+      "value": 0
+    },
+    "D13": {
+      "formula": 0,
+      "value": 0
+    },
+    "E13": {
+      "formula": "Solo con evidencia del cultivo",
+      "value": "Solo con evidencia del cultivo"
+    },
+    "A14": {
+      "formula": "Mantenimiento anual",
+      "value": "Mantenimiento anual"
+    },
+    "B14": {
+      "formula": 0,
+      "value": 0
+    },
+    "C14": {
+      "formula": 0,
+      "value": 0
+    },
+    "D14": {
+      "formula": 0,
+      "value": 0
+    },
+    "E14": {
+      "formula": "Servicio, refacciones y visitas",
+      "value": "Servicio, refacciones y visitas"
+    },
+    "A15": {
+      "formula": "BENEFICIO NETO ANUAL",
+      "value": "BENEFICIO NETO ANUAL"
+    },
+    "B15": {
+      "formula": "=IF(SUM(B9:B13)=0,0,SUM(B9:B13)-B7-B14)",
+      "value": 0
+    },
+    "C15": {
+      "formula": "=IF(SUM(C9:C13)=0,0,SUM(C9:C13)-C7-C14)",
+      "value": 0
+    },
+    "D15": {
+      "formula": "=IF(SUM(D9:D13)=0,0,SUM(D9:D13)-D7-D14)",
+      "value": 0
+    },
+    "E15": {
+      "formula": "Ahorros y beneficios menos Premium y mantenimiento",
+      "value": "Ahorros y beneficios menos Premium y mantenimiento"
+    },
+    "A16": {
+      "formula": "Recuperación de la compra (meses)",
+      "value": "Recuperación de la compra (meses)"
+    },
+    "B16": {
+      "formula": "=IF(B15>0,B6/(B15/12),0)",
+      "value": 0
+    },
+    "C16": {
+      "formula": "=IF(C15>0,C6/(C15/12),0)",
+      "value": 0
+    },
+    "D16": {
+      "formula": "=IF(D15>0,D6/(D15/12),0)",
+      "value": 0
+    },
+    "E16": {
+      "formula": "Precio ÷ beneficio mensual",
+      "value": "Precio ÷ beneficio mensual"
+    },
+    "A17": {
+      "formula": "ROI del primer año",
+      "value": "ROI del primer año"
+    },
+    "B17": {
+      "formula": "=IF(SUM(B9:B13)=0,0,IF(B6>0,(B15-B6)/B6,0))",
+      "value": 0
+    },
+    "C17": {
+      "formula": "=IF(SUM(C9:C13)=0,0,IF(C6>0,(C15-C6)/C6,0))",
+      "value": 0
+    },
+    "D17": {
+      "formula": "=IF(SUM(D9:D13)=0,0,IF(D6>0,(D15-D6)/D6,0))",
+      "value": 0
+    },
+    "E17": {
+      "formula": "Beneficio neto menos compra ÷ compra",
+      "value": "Beneficio neto menos compra ÷ compra"
+    },
+    "A18": {
+      "formula": "Estado de evidencia",
+      "value": "Estado de evidencia"
+    },
+    "B18": {
+      "formula": "=IF(SUM(B9:B13)=0,\"PENDIENTE DE PILOTO\",\"REVISAR EVIDENCIA\")",
+      "value": "PENDIENTE DE PILOTO"
+    },
+    "C18": {
+      "formula": "=IF(SUM(C9:C13)=0,\"PENDIENTE DE PILOTO\",\"REVISAR EVIDENCIA\")",
+      "value": "PENDIENTE DE PILOTO"
+    },
+    "D18": {
+      "formula": "=IF(SUM(D9:D13)=0,\"PENDIENTE DE PILOTO\",\"REVISAR EVIDENCIA\")",
+      "value": "PENDIENTE DE PILOTO"
+    },
+    "E18": {
+      "formula": "No afirmar ROI hasta contar con evidencia",
+      "value": "No afirmar ROI hasta contar con evidencia"
+    },
+    "A21": {
+      "formula": "Mediciones de impacto para el piloto",
+      "value": "Mediciones de impacto para el piloto"
+    },
+    "A22": {
+      "formula": "Variable",
+      "value": "Variable"
+    },
+    "B22": {
+      "formula": "Línea base",
+      "value": "Línea base"
+    },
+    "C22": {
+      "formula": "Con ECultivo",
+      "value": "Con ECultivo"
+    },
+    "D22": {
+      "formula": "Cambio",
+      "value": "Cambio"
+    },
+    "E22": {
+      "formula": "Unidad",
+      "value": "Unidad"
+    },
+    "F22": {
+      "formula": "Instrumento",
+      "value": "Instrumento"
+    },
+    "G22": {
+      "formula": "Repeticiones",
+      "value": "Repeticiones"
+    },
+    "H22": {
+      "formula": "Evidencia / archivo",
+      "value": "Evidencia / archivo"
+    },
+    "A23": {
+      "formula": "Consumo de agua",
+      "value": "Consumo de agua"
+    },
+    "D23": {
+      "formula": "=IF(OR(B23=\"\",C23=\"\"),\"\",IF(B23=0,0,(B23-C23)/B23))",
+      "value": null
+    },
+    "E23": {
+      "formula": "L/periodo",
+      "value": "L/periodo"
+    },
+    "A24": {
+      "formula": "Uso de fertilizante",
+      "value": "Uso de fertilizante"
+    },
+    "D24": {
+      "formula": "=IF(OR(B24=\"\",C24=\"\"),\"\",IF(B24=0,0,(B24-C24)/B24))",
+      "value": null
+    },
+    "E24": {
+      "formula": "kg/periodo",
+      "value": "kg/periodo"
+    },
+    "A25": {
+      "formula": "Horas de trabajo",
+      "value": "Horas de trabajo"
+    },
+    "D25": {
+      "formula": "=IF(OR(B25=\"\",C25=\"\"),\"\",IF(B25=0,0,(B25-C25)/B25))",
+      "value": null
+    },
+    "E25": {
+      "formula": "h/periodo",
+      "value": "h/periodo"
+    },
+    "A26": {
+      "formula": "Tiempo de respuesta del riego",
+      "value": "Tiempo de respuesta del riego"
+    },
+    "D26": {
+      "formula": "=IF(OR(B26=\"\",C26=\"\"),\"\",IF(B26=0,0,(B26-C26)/B26))",
+      "value": null
+    },
+    "E26": {
+      "formula": "min",
+      "value": "min"
+    },
+    "A27": {
+      "formula": "Pérdida o estrés del cultivo",
+      "value": "Pérdida o estrés del cultivo"
+    },
+    "D27": {
+      "formula": "=IF(OR(B27=\"\",C27=\"\"),\"\",IF(B27=0,0,(B27-C27)/B27))",
+      "value": null
+    },
+    "E27": {
+      "formula": "% o $",
+      "value": "% o $"
+    },
+    "A30": {
+      "formula": "Formato requerido por la guía para una medición verificable: variable medida, instrumento utilizado, valor obtenido y unidades. Incluyan también el número de repeticiones.",
+      "value": "Formato requerido por la guía para una medición verificable: variable medida, instrumento utilizado, valor obtenido y unidades. Incluyan también el número de repeticiones."
+    }
+  },
+  "Capacidad y riesgos": {
+    "A1": {
+      "formula": "ECultivo — capacidad y riesgos",
+      "value": "ECultivo — capacidad y riesgos"
+    },
+    "A2": {
+      "formula": "Completa las horas y la capacidad del equipo para comprobar que la proyección puede ejecutarse. Estas actividades siguen requiriendo tiempo aunque sus costos se excluyeron del precio.",
+      "value": "Completa las horas y la capacidad del equipo para comprobar que la proyección puede ejecutarse. Estas actividades siguen requiriendo tiempo aunque sus costos se excluyeron del precio."
+    },
+    "A4": {
+      "formula": "Capacidad operativa",
+      "value": "Capacidad operativa"
+    },
+    "A5": {
+      "formula": "Dato",
+      "value": "Dato"
+    },
+    "B5": {
+      "formula": "Interior",
+      "value": "Interior"
+    },
+    "C5": {
+      "formula": "Exterior",
+      "value": "Exterior"
+    },
+    "D5": {
+      "formula": "MultiZona 4",
+      "value": "MultiZona 4"
+    },
+    "E5": {
+      "formula": "Unidad",
+      "value": "Unidad"
+    },
+    "F5": {
+      "formula": "Explicación",
+      "value": "Explicación"
+    },
+    "A6": {
+      "formula": "Unidades planeadas por mes",
+      "value": "Unidades planeadas por mes"
+    },
+    "B6": {
+      "formula": "='Modelo ingresos'!B14",
+      "value": 2
+    },
+    "C6": {
+      "formula": "='Modelo ingresos'!B15",
+      "value": 2
+    },
+    "D6": {
+      "formula": "='Modelo ingresos'!B16",
+      "value": 1
+    },
+    "E6": {
+      "formula": "equipos/mes",
+      "value": "equipos/mes"
+    },
+    "F6": {
+      "formula": "Proyección base",
+      "value": "Proyección base"
+    },
+    "A7": {
+      "formula": "Horas de ensamble por unidad",
+      "value": "Horas de ensamble por unidad"
+    },
+    "E7": {
+      "formula": "h/equipo",
+      "value": "h/equipo"
+    },
+    "F7": {
+      "formula": "Cronometrar el ensamble",
+      "value": "Cronometrar el ensamble"
+    },
+    "A8": {
+      "formula": "Horas de pruebas por unidad",
+      "value": "Horas de pruebas por unidad"
+    },
+    "E8": {
+      "formula": "h/equipo",
+      "value": "h/equipo"
+    },
+    "F8": {
+      "formula": "Incluir calibración y prueba",
+      "value": "Incluir calibración y prueba"
+    },
+    "A9": {
+      "formula": "Horas de instalación por unidad",
+      "value": "Horas de instalación por unidad"
+    },
+    "E9": {
+      "formula": "h/equipo",
+      "value": "h/equipo"
+    },
+    "F9": {
+      "formula": "Traslado y puesta en marcha",
+      "value": "Traslado y puesta en marcha"
+    },
+    "A10": {
+      "formula": "Horas totales por unidad",
+      "value": "Horas totales por unidad"
+    },
+    "B10": {
+      "formula": "=SUM(B7:B9)",
+      "value": 0
+    },
+    "C10": {
+      "formula": "=SUM(C7:C9)",
+      "value": 0
+    },
+    "D10": {
+      "formula": "=SUM(D7:D9)",
+      "value": 0
+    },
+    "E10": {
+      "formula": "h/equipo",
+      "value": "h/equipo"
+    },
+    "F10": {
+      "formula": "Suma de actividades",
+      "value": "Suma de actividades"
+    },
+    "A11": {
+      "formula": "Horas requeridas al mes",
+      "value": "Horas requeridas al mes"
+    },
+    "B11": {
+      "formula": "=B6*B10",
+      "value": 0
+    },
+    "C11": {
+      "formula": "=C6*C10",
+      "value": 0
+    },
+    "D11": {
+      "formula": "=D6*D10",
+      "value": 0
+    },
+    "E11": {
+      "formula": "h/mes",
+      "value": "h/mes"
+    },
+    "F11": {
+      "formula": "Unidades × horas",
+      "value": "Unidades × horas"
+    },
+    "A12": {
+      "formula": "Horas disponibles del equipo",
+      "value": "Horas disponibles del equipo"
+    },
+    "C12": {
+      "formula": "=$B$12",
+      "value": 0
+    },
+    "D12": {
+      "formula": "=$B$12",
+      "value": 0
+    },
+    "E12": {
+      "formula": "h/mes",
+      "value": "h/mes"
+    },
+    "F12": {
+      "formula": "Horas productivas reales, no horas calendario",
+      "value": "Horas productivas reales, no horas calendario"
+    },
+    "A13": {
+      "formula": "Utilización de capacidad",
+      "value": "Utilización de capacidad"
+    },
+    "B13": {
+      "formula": "=IF(B12=\"\",0,SUM(B11:D11)/B12)",
+      "value": 0
+    },
+    "E13": {
+      "formula": "%",
+      "value": "%"
+    },
+    "F13": {
+      "formula": "Horas requeridas ÷ disponibles",
+      "value": "Horas requeridas ÷ disponibles"
+    },
+    "A14": {
+      "formula": "Estado",
+      "value": "Estado"
+    },
+    "B14": {
+      "formula": "=IF(COUNT(B7:D9)<9,\"FALTAN HORAS\",IF(B12=\"\",\"FALTA CAPACIDAD\",IF(B13<=1,\"CAPACIDAD SUFICIENTE\",\"CAPACIDAD INSUFICIENTE\")))",
+      "value": "FALTAN HORAS"
+    },
+    "E14": {
+      "formula": "estado",
+      "value": "estado"
+    },
+    "F14": {
+      "formula": "No presentar capacidad sin completar los datos",
+      "value": "No presentar capacidad sin completar los datos"
+    },
+    "A18": {
+      "formula": "Riesgos para implementación y escalamiento",
+      "value": "Riesgos para implementación y escalamiento"
+    },
+    "A19": {
+      "formula": "Riesgo",
+      "value": "Riesgo"
+    },
+    "B19": {
+      "formula": "Probabilidad",
+      "value": "Probabilidad"
+    },
+    "C19": {
+      "formula": "Impacto",
+      "value": "Impacto"
+    },
+    "D19": {
+      "formula": "Reserva estimada",
+      "value": "Reserva estimada"
+    },
+    "E19": {
+      "formula": "Mitigación",
+      "value": "Mitigación"
+    },
+    "F19": {
+      "formula": "Responsable",
+      "value": "Responsable"
+    },
+    "G19": {
+      "formula": "Estado",
+      "value": "Estado"
+    },
+    "H19": {
+      "formula": "Evidencia necesaria",
+      "value": "Evidencia necesaria"
+    },
+    "A20": {
+      "formula": "La carcasa 3D no acredita IP65/IP67",
+      "value": "La carcasa 3D no acredita IP65/IP67"
+    },
+    "B20": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "C20": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "D20": {
+      "formula": 0,
+      "value": 0
+    },
+    "E20": {
+      "formula": "Realizar prueba de sellado y no anunciar certificación antes de validarla",
+      "value": "Realizar prueba de sellado y no anunciar certificación antes de validarla"
+    },
+    "F20": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "G20": {
+      "formula": "Abierto",
+      "value": "Abierto"
+    },
+    "H20": {
+      "formula": "Resultado de prueba / cotización",
+      "value": "Resultado de prueba / cotización"
+    },
+    "A21": {
+      "formula": "Variación de precio o disponibilidad de sensores",
+      "value": "Variación de precio o disponibilidad de sensores"
+    },
+    "B21": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "C21": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "D21": {
+      "formula": 0,
+      "value": 0
+    },
+    "E21": {
+      "formula": "Segundo proveedor y actualización periódica de cotizaciones",
+      "value": "Segundo proveedor y actualización periódica de cotizaciones"
+    },
+    "F21": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "G21": {
+      "formula": "Abierto",
+      "value": "Abierto"
+    },
+    "H21": {
+      "formula": "Cotizaciones vigentes",
+      "value": "Cotizaciones vigentes"
+    },
+    "A22": {
+      "formula": "Calibración y precisión de sensores",
+      "value": "Calibración y precisión de sensores"
+    },
+    "B22": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "C22": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "D22": {
+      "formula": 0,
+      "value": 0
+    },
+    "E22": {
+      "formula": "Plan de calibración y comparación con instrumento de referencia",
+      "value": "Plan de calibración y comparación con instrumento de referencia"
+    },
+    "F22": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "G22": {
+      "formula": "Abierto",
+      "value": "Abierto"
+    },
+    "H22": {
+      "formula": "Registro de calibración",
+      "value": "Registro de calibración"
+    },
+    "A23": {
+      "formula": "Dependencia de internet, servidor o API",
+      "value": "Dependencia de internet, servidor o API"
+    },
+    "B23": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "C23": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "D23": {
+      "formula": 0,
+      "value": 0
+    },
+    "E23": {
+      "formula": "Modo local básico, monitoreo de disponibilidad y límites de gasto",
+      "value": "Modo local básico, monitoreo de disponibilidad y límites de gasto"
+    },
+    "F23": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "G23": {
+      "formula": "Abierto",
+      "value": "Abierto"
+    },
+    "H23": {
+      "formula": "SLA y costos reales",
+      "value": "SLA y costos reales"
+    },
+    "A24": {
+      "formula": "Distancias y complejidad de instalación",
+      "value": "Distancias y complejidad de instalación"
+    },
+    "B24": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "C24": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "D24": {
+      "formula": 0,
+      "value": 0
+    },
+    "E24": {
+      "formula": "Cotizar por distancia y realizar levantamiento previo",
+      "value": "Cotizar por distancia y realizar levantamiento previo"
+    },
+    "F24": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "G24": {
+      "formula": "Abierto",
+      "value": "Abierto"
+    },
+    "H24": {
+      "formula": "Cotización de instalación",
+      "value": "Cotización de instalación"
+    },
+    "A25": {
+      "formula": "Adopción del productor y curva de aprendizaje",
+      "value": "Adopción del productor y curva de aprendizaje"
+    },
+    "B25": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "C25": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "D25": {
+      "formula": 0,
+      "value": 0
+    },
+    "E25": {
+      "formula": "Pilotos, capacitación y manual sencillo",
+      "value": "Pilotos, capacitación y manual sencillo"
+    },
+    "F25": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "G25": {
+      "formula": "Abierto",
+      "value": "Abierto"
+    },
+    "H25": {
+      "formula": "Entrevistas y prueba piloto",
+      "value": "Entrevistas y prueba piloto"
+    },
+    "A26": {
+      "formula": "Remuneración del equipo todavía en $0",
+      "value": "Remuneración del equipo todavía en $0"
+    },
+    "B26": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "C26": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "D26": {
+      "formula": 0,
+      "value": 0
+    },
+    "E26": {
+      "formula": "Definir pago por unidad o sueldo mensual antes del precio definitivo",
+      "value": "Definir pago por unidad o sueldo mensual antes del precio definitivo"
+    },
+    "F26": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "G26": {
+      "formula": "Abierto",
+      "value": "Abierto"
+    },
+    "H26": {
+      "formula": "Acuerdo interno / nómina",
+      "value": "Acuerdo interno / nómina"
+    },
+    "A27": {
+      "formula": "Normatividad, marca y propiedad intelectual",
+      "value": "Normatividad, marca y propiedad intelectual"
+    },
+    "B27": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "C27": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "D27": {
+      "formula": 0,
+      "value": 0
+    },
+    "E27": {
+      "formula": "Consulta de antecedentes y ruta de registro",
+      "value": "Consulta de antecedentes y ruta de registro"
+    },
+    "F27": {
+      "formula": "Pendiente",
+      "value": "Pendiente"
+    },
+    "G27": {
+      "formula": "Abierto",
+      "value": "Abierto"
+    },
+    "H27": {
+      "formula": "Búsqueda y comprobantes",
+      "value": "Búsqueda y comprobantes"
+    },
+    "A30": {
+      "formula": "La reserva estimada de riesgos no entra todavía al precio. Cuando definan un monto, agréguenlo a Inversión inicial o a los costos por unidad, según sea un gasto único o recurrente.",
+      "value": "La reserva estimada de riesgos no entra todavía al precio. Cuando definan un monto, agréguenlo a Inversión inicial o a los costos por unidad, según sea un gasto único o recurrente."
+    }
+  },
+  "Evidencias": {
+    "A1": {
+      "formula": "ECultivo — evidencias y cotizaciones",
+      "value": "ECultivo — evidencias y cotizaciones"
+    },
+    "A2": {
+      "formula": "Adjunta o referencia aquí cada cotización, prueba, entrevista o carta de interés utilizada en la presentación.",
+      "value": "Adjunta o referencia aquí cada cotización, prueba, entrevista o carta de interés utilizada en la presentación."
+    },
+    "A4": {
+      "formula": "Registro de evidencias",
+      "value": "Registro de evidencias"
+    },
+    "A5": {
+      "formula": "ID",
+      "value": "ID"
+    },
+    "B5": {
+      "formula": "Tipo",
+      "value": "Tipo"
+    },
+    "C5": {
+      "formula": "Concepto",
+      "value": "Concepto"
+    },
+    "D5": {
+      "formula": "Versión",
+      "value": "Versión"
+    },
+    "E5": {
+      "formula": "Proveedor / fuente",
+      "value": "Proveedor / fuente"
+    },
+    "F5": {
+      "formula": "Monto",
+      "value": "Monto"
+    },
+    "G5": {
+      "formula": "Fecha",
+      "value": "Fecha"
+    },
+    "H5": {
+      "formula": "Vigencia",
+      "value": "Vigencia"
+    },
+    "I5": {
+      "formula": "Archivo / enlace",
+      "value": "Archivo / enlace"
+    },
+    "J5": {
+      "formula": "Estado y observación",
+      "value": "Estado y observación"
+    },
+    "A6": {
+      "formula": "E-001",
+      "value": "E-001"
+    },
+    "B6": {
+      "formula": "Cotización",
+      "value": "Cotización"
+    },
+    "C6": {
+      "formula": "Cuatro bombas peristálticas",
+      "value": "Cuatro bombas peristálticas"
+    },
+    "D6": {
+      "formula": "Exterior / MultiZona",
+      "value": "Exterior / MultiZona"
+    },
+    "E6": {
+      "formula": "Tabla de componentes",
+      "value": "Tabla de componentes"
+    },
+    "F6": {
+      "formula": 626.02,
+      "value": 626.02
+    },
+    "J6": {
+      "formula": "Costo registrado; falta adjuntar cotización vigente",
+      "value": "Costo registrado; falta adjuntar cotización vigente"
+    },
+    "A7": {
+      "formula": "E-002",
+      "value": "E-002"
+    },
+    "B7": {
+      "formula": "Cotización",
+      "value": "Cotización"
+    },
+    "C7": {
+      "formula": "Sensor de suelo 8 en 1 RS485",
+      "value": "Sensor de suelo 8 en 1 RS485"
+    },
+    "D7": {
+      "formula": "Todas",
+      "value": "Todas"
+    },
+    "E7": {
+      "formula": "Tabla de componentes",
+      "value": "Tabla de componentes"
+    },
+    "F7": {
+      "formula": 843.83,
+      "value": 843.83
+    },
+    "J7": {
+      "formula": "Costo registrado; falta adjuntar cotización vigente",
+      "value": "Costo registrado; falta adjuntar cotización vigente"
+    },
+    "A8": {
+      "formula": "E-003",
+      "value": "E-003"
+    },
+    "B8": {
+      "formula": "Cotización",
+      "value": "Cotización"
+    },
+    "C8": {
+      "formula": "SenseCAP CO2, temperatura y humedad",
+      "value": "SenseCAP CO2, temperatura y humedad"
+    },
+    "D8": {
+      "formula": "Exterior / MultiZona",
+      "value": "Exterior / MultiZona"
+    },
+    "E8": {
+      "formula": "Tabla de componentes",
+      "value": "Tabla de componentes"
+    },
+    "F8": {
+      "formula": 1688.3,
+      "value": 1688.3
+    },
+    "J8": {
+      "formula": "Costo registrado; falta adjuntar cotización vigente",
+      "value": "Costo registrado; falta adjuntar cotización vigente"
+    },
+    "A9": {
+      "formula": "E-004",
+      "value": "E-004"
+    },
+    "B9": {
+      "formula": "Supuesto",
+      "value": "Supuesto"
+    },
+    "C9": {
+      "formula": "Carcasa impresa en 3D",
+      "value": "Carcasa impresa en 3D"
+    },
+    "D9": {
+      "formula": "Interior / Exterior",
+      "value": "Interior / Exterior"
+    },
+    "E9": {
+      "formula": "Modelo actual",
+      "value": "Modelo actual"
+    },
+    "F9": {
+      "formula": 250,
+      "value": 250
+    },
+    "J9": {
+      "formula": "Confirmar con proveedor de impresión",
+      "value": "Confirmar con proveedor de impresión"
+    },
+    "A10": {
+      "formula": "E-005",
+      "value": "E-005"
+    },
+    "B10": {
+      "formula": "Servicio",
+      "value": "Servicio"
+    },
+    "C10": {
+      "formula": "Servidor y servicios mensuales",
+      "value": "Servidor y servicios mensuales"
+    },
+    "D10": {
+      "formula": "Todas",
+      "value": "Todas"
+    },
+    "E10": {
+      "formula": "Modelo actual",
+      "value": "Modelo actual"
+    },
+    "F10": {
+      "formula": 3503.75,
+      "value": 3503.75
+    },
+    "J10": {
+      "formula": "Desglosar proveedor, plan y servicios incluidos",
+      "value": "Desglosar proveedor, plan y servicios incluidos"
+    },
+    "A11": {
+      "formula": "E-006",
+      "value": "E-006"
+    },
+    "B11": {
+      "formula": "Servicio",
+      "value": "Servicio"
+    },
+    "C11": {
+      "formula": "API del LLM por dispositivo",
+      "value": "API del LLM por dispositivo"
+    },
+    "D11": {
+      "formula": "Todas",
+      "value": "Todas"
+    },
+    "E11": {
+      "formula": "Modelo actual",
+      "value": "Modelo actual"
+    },
+    "F11": {
+      "formula": 432,
+      "value": 432
+    },
+    "J11": {
+      "formula": "Validar con consumo real y límite de uso",
+      "value": "Validar con consumo real y límite de uso"
+    },
+    "A12": {
+      "formula": "E-007",
+      "value": "E-007"
+    },
+    "B12": {
+      "formula": "Cotización",
+      "value": "Cotización"
+    },
+    "C12": {
+      "formula": "Molde de inyección",
+      "value": "Molde de inyección"
+    },
+    "D12": {
+      "formula": "MultiZona",
+      "value": "MultiZona"
+    },
+    "E12": {
+      "formula": "Estimación actual",
+      "value": "Estimación actual"
+    },
+    "F12": {
+      "formula": 100000,
+      "value": 100000
+    },
+    "J12": {
+      "formula": "Falta cotización formal",
+      "value": "Falta cotización formal"
+    },
+    "A13": {
+      "formula": "E-008",
+      "value": "E-008"
+    },
+    "B13": {
+      "formula": "Cotización",
+      "value": "Cotización"
+    },
+    "C13": {
+      "formula": "Diseño y desarrollo de PCB",
+      "value": "Diseño y desarrollo de PCB"
+    },
+    "D13": {
+      "formula": "MultiZona",
+      "value": "MultiZona"
+    },
+    "E13": {
+      "formula": "Estimación actual",
+      "value": "Estimación actual"
+    },
+    "F13": {
+      "formula": 40000,
+      "value": 40000
+    },
+    "J13": {
+      "formula": "Falta alcance y cotización formal",
+      "value": "Falta alcance y cotización formal"
+    },
+    "A14": {
+      "formula": "E-009",
+      "value": "E-009"
+    },
+    "B14": {
+      "formula": "Prueba piloto",
+      "value": "Prueba piloto"
+    },
+    "C14": {
+      "formula": "Ahorro de agua",
+      "value": "Ahorro de agua"
+    },
+    "D14": {
+      "formula": "Por definir",
+      "value": "Por definir"
+    },
+    "E14": {
+      "formula": "Prueba de campo",
+      "value": "Prueba de campo"
+    },
+    "F14": {
+      "formula": 0,
+      "value": 0
+    },
+    "J14": {
+      "formula": "Registrar línea base, instrumento, resultado y repeticiones",
+      "value": "Registrar línea base, instrumento, resultado y repeticiones"
+    },
+    "A15": {
+      "formula": "E-010",
+      "value": "E-010"
+    },
+    "B15": {
+      "formula": "Validación comercial",
+      "value": "Validación comercial"
+    },
+    "C15": {
+      "formula": "Entrevista o carta de interés",
+      "value": "Entrevista o carta de interés"
+    },
+    "D15": {
+      "formula": "Por definir",
+      "value": "Por definir"
+    },
+    "E15": {
+      "formula": "Cliente potencial",
+      "value": "Cliente potencial"
+    },
+    "F15": {
+      "formula": 0,
+      "value": 0
+    },
+    "J15": {
+      "formula": "Registrar hallazgo, cambio realizado y barrera de adopción",
+      "value": "Registrar hallazgo, cambio realizado y barrera de adopción"
+    },
+    "A18": {
+      "formula": "Una cifra puede usarse en la exposición como costo real cuando tiene proveedor o fuente identificable, fecha, monto y evidencia localizable. Si falta alguno, preséntenla como estimación o supuesto.",
+      "value": "Una cifra puede usarse en la exposición como costo real cuando tiene proveedor o fuente identificable, fecha, monto y evidencia localizable. Si falta alguno, preséntenla como estimación o supuesto."
+    },
+    "A22": {
+      "formula": "Control",
+      "value": "Control"
+    },
+    "B22": {
+      "formula": "Resultado",
+      "value": "Resultado"
+    },
+    "C22": {
+      "formula": "Meta",
+      "value": "Meta"
+    },
+    "D22": {
+      "formula": "Lectura",
+      "value": "Lectura"
+    },
+    "A23": {
+      "formula": "Registros totales",
+      "value": "Registros totales"
+    },
+    "B23": {
+      "formula": "=COUNTA(A6:A15)",
+      "value": 10
+    },
+    "C23": {
+      "formula": 10,
+      "value": 10
+    },
+    "D23": {
+      "formula": "Evidencias preparadas",
+      "value": "Evidencias preparadas"
+    },
+    "A24": {
+      "formula": "Con fecha",
+      "value": "Con fecha"
+    },
+    "B24": {
+      "formula": "=COUNT(G6:G15)",
+      "value": 0
+    },
+    "C24": {
+      "formula": 10,
+      "value": 10
+    },
+    "D24": {
+      "formula": "Permite comprobar vigencia",
+      "value": "Permite comprobar vigencia"
+    },
+    "A25": {
+      "formula": "Con archivo o enlace",
+      "value": "Con archivo o enlace"
+    },
+    "B25": {
+      "formula": "=COUNTA(I6:I15)",
+      "value": 0
+    },
+    "C25": {
+      "formula": 10,
+      "value": 10
+    },
+    "D25": {
+      "formula": "Permite localizar el soporte",
+      "value": "Permite localizar el soporte"
+    },
+    "A26": {
+      "formula": "Con monto mayor a cero",
+      "value": "Con monto mayor a cero"
+    },
+    "B26": {
+      "formula": "=COUNTIF(F6:F15,\">0\")",
+      "value": 8
+    },
+    "D26": {
+      "formula": "Aplica a cotizaciones y servicios",
+      "value": "Aplica a cotizaciones y servicios"
+    }
+  }
+}

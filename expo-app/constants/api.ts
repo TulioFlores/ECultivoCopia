@@ -1,16 +1,9 @@
-// URL del backend: usa EXPO_PUBLIC_API_URL (ej. http://192.168.1.100:3000 para dispositivo físico,
-// http://10.0.2.2:3000 para emulador Android). Sin variable, se asume emulador Android.
-import { Platform } from "react-native";
+// Sin configuración local explícita, conectar con el backend público por HTTPS.
 
 function resolveApiUrl(): string {
   const fromEnv = process.env.EXPO_PUBLIC_API_URL;
-  if (fromEnv) return fromEnv.replace(/\/$/, "");
-
-  if (Platform.OS === "android") {
-    // 10.0.2.2 = localhost del host desde el emulador de Android
-    return "http://10.0.2.2:3000";
-  }
-  return "http://localhost:3000";
+  if (fromEnv?.trim()) return fromEnv.trim().replace(/\/+$/, "");
+  return "https://api.ecultivo.xyz";
 }
 
 export const API_URL = resolveApiUrl();

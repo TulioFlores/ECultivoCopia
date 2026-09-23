@@ -1,0 +1,816 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/goif3w",
+    "id": "goif3w",
+    "slide": 11,
+    "backgroundColor": "#F0F5F0",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 960,
+      "height": 540
+    }
+  },
+  "theme": {
+    "colorSchemeName": "Office",
+    "colors": {
+      "accent1": "#4472C4",
+      "accent2": "#ED7D31",
+      "accent3": "#A5A5A5",
+      "accent4": "#FFC000",
+      "accent5": "#5B9BD5",
+      "accent6": "#70AD47",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#44546A",
+      "lt2": "#E7E6E6",
+      "hlink": "#0563C1",
+      "folHlink": "#954F72"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Georgia"
+    ]
+  },
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3e5wr2xw",
+      "id": "1",
+      "bbox": [
+        0,
+        0,
+        960,
+        106
+      ],
+      "geometry": "rect",
+      "fillColor": "#1B3A2B",
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4fexk7y1",
+      "id": "2",
+      "bbox": [
+        48,
+        26,
+        870,
+        60
+      ],
+      "geometry": "rect",
+      "text": "10  Adopción y comercialización",
+      "textPreview": "10  Adopción y comercialización",
+      "resolvedFontSize": 36,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 36,
+        "typeface": "Georgia",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "10  Adopción y comercialización"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "10  Adopción y comercialización",
+          "resolvedTextStyle": {
+            "fontSize": 36,
+            "typeface": "Georgia",
+            "color": "#FFFFFF",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "10  Adopción y comercialización",
+              "fontSize": 36,
+              "typeface": "Georgia",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5g7etcfm",
+      "id": "3",
+      "bbox": [
+        48,
+        128,
+        850,
+        35
+      ],
+      "geometry": "rect",
+      "text": "Ruta propuesta para el primer cliente",
+      "textPreview": "Ruta propuesta para el primer cliente",
+      "resolvedFontSize": 25,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 25,
+        "typeface": "Georgia",
+        "color": "#1B3A2B",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Ruta propuesta para el primer cliente"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Ruta propuesta para el primer cliente",
+          "resolvedTextStyle": {
+            "fontSize": 25,
+            "typeface": "Georgia",
+            "color": "#1B3A2B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Ruta propuesta para el primer cliente",
+              "fontSize": 25,
+              "typeface": "Georgia",
+              "color": "#1B3A2B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/u9wfexgz",
+      "id": "4",
+      "bbox": [
+        48,
+        180,
+        265,
+        55
+      ],
+      "geometry": "rect",
+      "text": "1. Selección del piloto",
+      "textPreview": "1. Selección del piloto",
+      "resolvedFontSize": 21,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 21,
+        "typeface": "Calibri",
+        "color": "#1B3A2B",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1. Selección del piloto"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1. Selección del piloto",
+          "resolvedTextStyle": {
+            "fontSize": 21,
+            "typeface": "Calibri",
+            "color": "#1B3A2B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "1. Selección del piloto",
+              "fontSize": 21,
+              "typeface": "Calibri",
+              "color": "#1B3A2B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/va5wn2xk",
+      "id": "5",
+      "bbox": [
+        330,
+        180,
+        578,
+        60
+      ],
+      "geometry": "rect",
+      "text": "Invernadero o vivero con riego medible. Identificar usuario, comprador y problema prioritario.",
+      "textPreview": "Invernadero o vivero con riego medible. Identificar usuario, comprador y problema prioritario.",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 19,
+        "typeface": "Calibri",
+        "color": "#526652",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Invernadero o vivero con riego medible. Identificar usuario, comprador y"
+          },
+          {
+            "index": 2,
+            "text": "problema prioritario."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Invernadero o vivero con riego medible. Identificar usuario, comprador y problema prioritario.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Invernadero o vivero con riego medible. Identificar usuario, comprador y problema prioritario.",
+              "fontSize": 19,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wbexg7y5",
+      "id": "6",
+      "bbox": [
+        48,
+        250,
+        265,
+        55
+      ],
+      "geometry": "rect",
+      "text": "2. Demostración y prueba",
+      "textPreview": "2. Demostración y prueba",
+      "resolvedFontSize": 21,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 21,
+        "typeface": "Calibri",
+        "color": "#1B3A2B",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "2. Demostración y prueba"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "2. Demostración y prueba",
+          "resolvedTextStyle": {
+            "fontSize": 21,
+            "typeface": "Calibri",
+            "color": "#1B3A2B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "2. Demostración y prueba",
+              "fontSize": 21,
+              "typeface": "Calibri",
+              "color": "#1B3A2B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/hcnepcfq",
+      "id": "7",
+      "bbox": [
+        330,
+        250,
+        578,
+        60
+      ],
+      "geometry": "rect",
+      "text": "Comparar consumo y desempeño con una línea base. Registrar comentarios y barreras de uso.",
+      "textPreview": "Comparar consumo y desempeño con una línea base. Registrar comentarios y barreras de uso.",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 19,
+        "typeface": "Calibri",
+        "color": "#526652",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Comparar consumo y desempeño con una línea base. Registrar"
+          },
+          {
+            "index": 2,
+            "text": "comentarios y barreras de uso."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Comparar consumo y desempeño con una línea base. Registrar comentarios y barreras de uso.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Comparar consumo y desempeño con una línea base. Registrar comentarios y barreras de uso.",
+              "fontSize": 19,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/e5gfq1gj",
+      "id": "8",
+      "bbox": [
+        48,
+        320,
+        265,
+        55
+      ],
+      "geometry": "rect",
+      "text": "3. Cotización y decisión",
+      "textPreview": "3. Cotización y decisión",
+      "resolvedFontSize": 21,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 21,
+        "typeface": "Calibri",
+        "color": "#1B3A2B",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "3. Cotización y decisión"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "3. Cotización y decisión",
+          "resolvedTextStyle": {
+            "fontSize": 21,
+            "typeface": "Calibri",
+            "color": "#1B3A2B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "3. Cotización y decisión",
+              "fontSize": 21,
+              "typeface": "Calibri",
+              "color": "#1B3A2B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/f6pgzmxo",
+      "id": "9",
+      "bbox": [
+        330,
+        320,
+        578,
+        60
+      ],
+      "geometry": "rect",
+      "text": "Elegir versión, distancia de cableado y alcance de instalación. Confirmar precio y condiciones.",
+      "textPreview": "Elegir versión, distancia de cableado y alcance de instalación. Confirmar precio y condiciones.",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 19,
+        "typeface": "Calibri",
+        "color": "#526652",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Elegir versión, distancia de cableado y alcance de instalación. Confirmar"
+          },
+          {
+            "index": 2,
+            "text": "precio y condiciones."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Elegir versión, distancia de cableado y alcance de instalación. Confirmar precio y condiciones.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Elegir versión, distancia de cableado y alcance de instalación. Confirmar precio y condiciones.",
+              "fontSize": 19,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nydwrmd0",
+      "id": "10",
+      "bbox": [
+        48,
+        390,
+        265,
+        55
+      ],
+      "geometry": "rect",
+      "text": "4. Instalación y seguimiento",
+      "textPreview": "4. Instalación y seguimiento",
+      "resolvedFontSize": 21,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 21,
+        "typeface": "Calibri",
+        "color": "#1B3A2B",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "4. Instalación y seguimiento"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "4. Instalación y seguimiento",
+          "resolvedTextStyle": {
+            "fontSize": 21,
+            "typeface": "Calibri",
+            "color": "#1B3A2B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "4. Instalación y seguimiento",
+              "fontSize": 21,
+              "typeface": "Calibri",
+              "color": "#1B3A2B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mx4fyhwf",
+      "id": "11",
+      "bbox": [
+        330,
+        390,
+        578,
+        60
+      ],
+      "geometry": "rect",
+      "text": "Capacitar al operador y medir uso. Ofrecer Premium solo con funciones adicionales definidas.",
+      "textPreview": "Capacitar al operador y medir uso. Ofrecer Premium solo con funciones adicionales definidas.",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 19,
+        "typeface": "Calibri",
+        "color": "#526652",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Capacitar al operador y medir uso. Ofrecer Premium solo con funciones"
+          },
+          {
+            "index": 2,
+            "text": "adicionales definidas."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Capacitar al operador y medir uso. Ofrecer Premium solo con funciones adicionales definidas.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Capacitar al operador y medir uso. Ofrecer Premium solo con funciones adicionales definidas.",
+              "fontSize": 19,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/90vetcv6",
+      "id": "12",
+      "bbox": [
+        48,
+        472,
+        864,
+        57
+      ],
+      "geometry": "rect",
+      "text": "Canal inicial: venta directa. Aliados a gestionar: agrónomos, CADER e instituciones.\nBarreras: inversión, conectividad, confianza en mediciones y aprendizaje. No hay ventas acreditadas.",
+      "textPreview": "Canal inicial: venta directa. Aliados a gestionar: agrónomos, CADER e instituciones. | Barreras: inversión, conectividad, confianza en me...",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 16,
+        "typeface": "Calibri",
+        "color": "#526652",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Canal inicial: venta directa. Aliados a gestionar: agrónomos, CADER e instituciones."
+          },
+          {
+            "index": 2,
+            "text": "Barreras: inversión, conectividad, confianza en mediciones y aprendizaje. No hay ventas acreditadas."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Canal inicial: venta directa. Aliados a gestionar: agrónomos, CADER e instituciones.",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Canal inicial: venta directa. Aliados a gestionar: agrónomos, CADER e instituciones.",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Barreras: inversión, conectividad, confianza en mediciones y aprendizaje. No hay ventas acreditadas.",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Barreras: inversión, conectividad, confianza en mediciones y aprendizaje. No hay ventas acreditadas.",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

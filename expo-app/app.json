@@ -4,11 +4,11 @@
     "slug": "expo-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/ecultivo-icon.png",
     "scheme": "ecultivo",
     "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/images/icon.png",
+      "icon": "./assets/images/ecultivo-icon.png",
       "supportsTablet": true,
       "bundleIdentifier": "com.ecultivo.app",
       "infoPlist": {
@@ -18,12 +18,11 @@
     "android": {
       "package": "com.ecultivo.app",
       "googleServicesFile": "./google-services.json",
-      "icon": "./assets/images/icon.png",
+      "icon": "./assets/images/ecultivo-icon.png",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/ecultivo-adaptive.png",
+        "monochromeImage": "./assets/images/ecultivo-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
@@ -38,19 +37,21 @@
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/ecultivo-favicon.png"
     },
     "plugins": [
+      "./plugins/with-hermes-path.cjs",
+      "./plugins/with-gradle-memory.cjs",
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/ecultivo-splash.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",
           "dark": {
-            "backgroundColor": "#000000"
+            "backgroundColor": "#ffffff"
           }
         }
       ],
@@ -59,6 +60,7 @@
         "expo-notifications",
         {
           "defaultChannel": "cultivo",
+          "icon": "./assets/images/ecultivo-notification.png",
           "color": "#228B22"
         }
       ],
@@ -88,9 +90,9 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "cb39b823-dac0-42cd-8a5e-d4494c9d5f15"
+        "projectId": "f08b7626-d3e2-4a98-a110-e62ab2631611"
       }
     },
-    "owner": "tulioaka"
+    "owner": "tuliok"
   }
 }

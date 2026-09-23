@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#60806b"/></marker>
+ <style>
+ text{font-family:Arial,Helvetica,sans-serif;fill:#193d2c} .over{font-size:13px;font-weight:700;letter-spacing:2px}.title{font-size:23px;font-weight:700}.body{font-size:16px;fill:#52665a}.small{font-size:14px;fill:#52665a}.line{fill:none;stroke:#60806b;stroke-width:2;marker-end:url(#arrow)}.two{marker-start:url(#arrow)}.card{fill:white;stroke:#ccd9cd;stroke-width:1.5}.label{font-size:13px;fill:#315441;font-weight:700}
+ </style>
+</defs>
+<rect width="1600" height="1000" fill="#f3f5ee"/>
+<text x="64" y="57" class="over">ECULTIVO / ARQUITECTURA DEL SISTEMA</text>
+<text x="64" y="114" font-size="44" font-family="Georgia,serif">Del cultivo a la decisión.</text>
+<text x="64" y="149" class="body">Flujos principales de hardware, servidor, inteligencia artificial y aplicaciones.</text>
+<rect x="1330" y="62" width="206" height="40" rx="20" fill="#e9bc23"/><text x="1352" y="88" class="label">IoT + IA · SEPT. 2026</text>
+
+<rect x="48" y="197" width="302" height="649" rx="24" fill="#e7eee2"/>
+<rect x="386" y="197" width="808" height="649" rx="24" fill="#e4ece5"/>
+<rect x="1230" y="197" width="322" height="649" rx="24" fill="#ecebe0"/>
+<text x="72" y="233" class="over">01 / CULTIVO</text><text x="412" y="233" class="over">02 / SERVIDOR · VPS / DOCKER</text><text x="1254" y="233" class="over">03 / PERSONAS</text>
+
+<rect x="72" y="300" width="254" height="174" rx="16" class="card"/>
+<text x="94" y="338" class="title">ESP32</text><text x="94" y="370" class="body">Lectura de sensores</text><text x="94" y="398" class="small">Suelo · ambiente · NPK</text><text x="94" y="440" class="small">Recibe órdenes de actuación</text>
+<rect x="72" y="568" width="254" height="134" rx="16" class="card"/>
+<text x="94" y="607" class="title">Actuadores</text><text x="94" y="642" class="body">Riego y dosificación</text><text x="94" y="674" class="small">Bombas controladas</text>
+<path d="M199 474V568" class="line"/><text x="212" y="526" class="label">Control físico</text>
+
+<rect x="412" y="300" width="218" height="174" rx="16" class="card"/>
+<text x="434" y="338" class="title">Mosquitto</text><text x="434" y="371" class="body">Broker MQTT</text><text x="434" y="406" class="small">Publicación / suscripción</text><text x="434" y="440" class="small">Sensores ↔ comandos</text>
+<path d="M326 357H412" class="line"/><text x="335" y="344" class="label">Datos</text>
+<path d="M412 429H326" class="line"/><text x="333" y="417" class="label">Órdenes</text>
+
+<rect x="716" y="288" width="438" height="198" rx="18" fill="#193d2c"/>
+<text x="742" y="329" style="fill:#ffffff" class="title">API · Node.js / Express</text>
+<text x="742" y="363" style="fill:#dbe8d9" class="body">REST + Socket.IO · Autenticación</text>
+<text x="742" y="397" style="fill:#dbe8d9" class="body">Ingesta · reglas · control de bombas</text>
+<text x="742" y="435" style="fill:#f0cb46" class="body">EBee: contexto, conversación y fotos</text>
+<text x="742" y="464" style="fill:#dbe8d9" class="small">Generación de alertas y envío push</text>
+<path d="M630 366H716" class="line two"/><text x="641" y="351" class="label">MQTT</text>
+
+<rect x="1254" y="288" width="274" height="120" rx="16" class="card"/>
+<text x="1276" y="326" class="title">Web</text><text x="1276" y="356" class="body">Next.js / React</text><text x="1276" y="387" class="small">Panel · gráficas · EBee</text>
+<rect x="1254" y="445" width="274" height="130" rx="16" class="card"/>
+<text x="1276" y="482" class="title">App móvil</text><text x="1276" y="513" class="body">Expo / React Native</text><text x="1276" y="545" class="small">Panel · cámara · EBee</text>
+<path d="M1154 338H1254" class="line two"/>
+<path d="M1154 452H1208V503H1254" class="line two"/>
+<text x="1167" y="317" class="label">HTTPS</text><text x="1166" y="368" class="label">Socket.IO</text>
+<text x="1254" y="616" class="small">Acceso público al backend:</text><text x="1254" y="643" class="label">Caddy · TLS / HTTPS</text>
+
+<rect x="412" y="584" width="320" height="126" rx="16" class="card"/>
+<text x="434" y="623" class="title">TimescaleDB</text><text x="434" y="653" class="body">PostgreSQL · series temporales</text><text x="434" y="685" class="small">Usuarios · plantas · lecturas · alertas</text>
+<path d="M794 486V536H572V584" class="line two"/><text x="598" y="525" class="label">Persistencia y contexto</text>
+<rect x="806" y="584" width="348" height="126" rx="16" class="card"/>
+<text x="828" y="623" class="title">Servicio ML</text><text x="828" y="653" class="body">Python / FastAPI</text><text x="828" y="685" class="small">Diagnóstico · predicción · agrupación</text>
+<path d="M1016 486V584" class="line two"/><text x="1028" y="541" class="label">HTTP / inferencia</text>
+<text x="434" y="766" class="small">Flujo principal: medir → persistir → analizar → notificar o actuar.</text>
+<text x="434" y="797" class="small">El backend prepara el contexto de EBee y mantiene las credenciales de servicios externos.</text>
+
+<rect x="48" y="870" width="1504" height="100" rx="20" fill="#193d2c"/>
+<text x="72" y="905" class="over" style="fill:#e9bc23">SERVICIOS EXTERNOS</text>
+<text x="72" y="939" class="small" style="fill:#e0e9dd">Conectados al backend</text>
+<text x="386" y="908" class="title" style="fill:white">Groq API</text><text x="386" y="940" class="small" style="fill:#e0e9dd">EBee ↔ inferencia del modelo</text>
+<text x="760" y="908" class="title" style="fill:white">Open-Meteo</text><text x="760" y="940" class="small" style="fill:#e0e9dd">Backend ↔ pronóstico exterior</text>
+<text x="1150" y="908" class="title" style="fill:white">Expo Push → FCM</text><text x="1150" y="940" class="small" style="fill:#e0e9dd">Backend → alertas en Android*</text>
+<text x="72" y="825" class="small">Wi-Fi · MQTT</text><text x="1254" y="787" class="small">*Requiere permisos y</text><text x="1254" y="810" class="small">configuración de producción.</text>
+</svg>

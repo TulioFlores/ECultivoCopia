@@ -1,0 +1,261 @@
+{"kind":"deck","id":"pr/nchjja","name":"Deck"}
+{"kind":"layout","layoutId":"/ppt/slideMasters/slideMaster1.xml","name":"","type":"master"}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout1.xml","name":"DEFAULT"}
+{"kind":"slide","id":"sl/y90nupkv","slide":1,"title":"ETAPA REGIONAL 2026 · SECTOR AGROINDUSTRIAL","textShapes":10}
+{"kind":"shape","id":"sh/547294r6","slide":1,"name":"Shape 0","bbox":[643.2,0,316.8,540]}
+{"kind":"shape","id":"sh/k3yl0zql","slide":1,"name":"Shape 1","bbox":[628.8,0,14.4,540]}
+{"kind":"textbox","id":"sh/7qp4be9c","slide":1,"name":"Text 2","text":"ETAPA REGIONAL 2026 · SECTOR AGROINDUSTRIAL","textPreview":"ETAPA REGIONAL 2026 · SECTOR AGROINDUSTRIAL","textChars":43,"textLines":1,"bbox":[52.8,36.48,556.8,26.88]}
+{"kind":"textbox","id":"sh/65g3298r","slide":1,"name":"Text 3","text":"ECultivo","textPreview":"ECultivo","textChars":8,"textLines":1,"bbox":[43.2,69.12,576,139.2]}
+{"kind":"textbox","id":"sh/ts7md4r2","slide":1,"name":"Text 4","text":"El lenguaje de tus plantas,\ndirecto en tu celular.","textPreview":"El lenguaje de tus plantas, | directo en tu celular.","textChars":50,"textLines":2,"bbox":[52.8,211.2,556.8,81.6]}
+{"kind":"shape","id":"sh/sryl4zqx","slide":1,"name":"Shape 5","bbox":[52.8,302.4,172.8,4.8]}
+{"kind":"textbox","id":"sh/fu94fe98","slide":1,"name":"Text 6","text":"Monitoreo de suelo y microclima, control de riego y apoyo agronómico con IoT e IA.","textPreview":"Monitoreo de suelo y microclima, control de riego y apoyo agronómico con IoT e IA.","textChars":82,"textLines":1,"bbox":[43.2,340.8,556.8,38.4]}
+{"kind":"textbox","id":"sh/utg3698n","slide":1,"name":"Text 7","text":"Instituto Tecnológico de Colima · InnovaTecNM 2026","textPreview":"Instituto Tecnológico de Colima · InnovaTecNM 2026","textChars":50,"textLines":1,"bbox":[52.8,489.6,556.8,28.8]}
+{"kind":"shape","id":"sh/wn6dc7eh","slide":1,"name":"Shape 8","bbox":[657.6,57.6,62.4,62.4]}
+{"kind":"shape","id":"sh/hofulsf2","slide":1,"name":"Text 9","bbox":[657.6,57.6,62.4,62.4]}
+{"kind":"textbox","id":"sh/ul4vaxgb","slide":1,"name":"Text 10","text":"Monitoreo inteligente","textPreview":"Monitoreo inteligente","textChars":21,"textLines":1,"bbox":[729.6,67.2,211.2,43.2]}
+{"kind":"shape","id":"sh/vmdcj2xw","slide":1,"name":"Shape 11","bbox":[657.6,163.2,62.4,62.4]}
+{"kind":"shape","id":"sh/4r6dg7et","slide":1,"name":"Text 12","bbox":[657.6,163.2,62.4,62.4]}
+{"kind":"textbox","id":"sh/5sfepcfe","slide":1,"name":"Text 13","text":"Conectividad IoT","textPreview":"Conectividad IoT","textChars":16,"textLines":1,"bbox":[729.6,172.8,211.2,43.2]}
+{"kind":"shape","id":"sh/ipovexwn","slide":1,"name":"Shape 14","bbox":[657.6,268.8,62.4,62.4]}
+{"kind":"shape","id":"sh/3qxwn2x8","slide":1,"name":"Text 15","bbox":[657.6,268.8,62.4,62.4]}
+{"kind":"textbox","id":"sh/sfqdkrep","slide":1,"name":"Text 16","text":"Asistente EBee IA","textPreview":"Asistente EBee IA","textChars":17,"textLines":1,"bbox":[729.6,278.4,211.2,43.2]}
+{"kind":"textbox","id":"sh/zadcv2p8","slide":1,"name":"Text 17","text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[652.8,345.6,144,96]}
+{"kind":"textbox","id":"sh/90ve1w7q","slide":1,"name":"Text 18","text":"variables\ncríticas","textPreview":"variables | críticas","textChars":18,"textLines":2,"bbox":[796.8,369.6,144,72]}
+{"kind":"image","id":"im/zidgfixg","slide":1,"name":"Gráfico 23","bbox":[664.64,275.84,48.32,48.32]}
+{"kind":"image","id":"im/0jmxony1","slide":1,"name":"Gráfico 25","bbox":[664.64,170.4,48,48]}
+{"kind":"image","id":"im/1kvyhsfm","slide":1,"name":"Gráfico 27","bbox":[670.4,67.2,39.36,39.36]}
+{"kind":"notes","id":"nt/y90nupkv","slide":1,"text":"Referencia: Guía Soporte InnovaTecNM 2026, Etapa Regional, Sector Agroindustrial, páginas 10–13 y 41–43. ECultivo integra monitoreo, control y asistencia agronómica. Fuente técnica y visual: ECultivoCorreccion.pptx, material del equipo. Apoyo de IA: Codex para ajuste editorial y comprobación aritmética de los archivos proporcionados."}
+{"kind":"slide","id":"sl/hwbqtkby","slide":2,"title":"01  Problema y aplicación","textShapes":13}
+{"kind":"shape","id":"sh/9072xkry","slide":2,"name":"Shape 0","bbox":[0,0,960,105.6]}
+{"kind":"textbox","id":"sh/ozy1ofad","slide":2,"name":"Text 1","text":"01  Problema y aplicación","textPreview":"01  Problema y aplicación","textChars":25,"textLines":1,"bbox":[48,0,864,105.6]}
+{"kind":"textbox","id":"sh/b29kza94","slide":2,"name":"Text 2","text":"Decisiones de riego sin medición","textPreview":"Decisiones de riego sin medición","textChars":32,"textLines":1,"bbox":[48,120,556.8,46.08]}
+{"kind":"textbox","id":"sh/a10jqpsj","slide":2,"name":"Text 3","text":"En la producción primaria, la falta de medición dificulta ajustar el riego y la fertilización al estado del cultivo.","textPreview":"En la producción primaria, la falta de medición dificulta ajustar el riego y la fertilización al estado del cultivo.","textChars":116,"textLines":1,"bbox":[40.8,164.4,537.6,52.8]}
+{"kind":"shape","id":"sh/x4r21kru","slide":2,"name":"Shape 4","bbox":[585.6,117.12,340.8,76.8]}
+{"kind":"textbox","id":"sh/w3i1sfa9","slide":2,"name":"Text 5","text":"Agronomía de precisión y Tecnologías Agropecuarias.\nAplicación en producción primaria: riego y nutrición del cultivo.","textPreview":"Agronomía de precisión y Tecnologías Agropecuarias. | Aplicación en producción primaria: riego y nutrición del cultivo.","textChars":117,"textLines":2,"bbox":[593.14,98.47,307.2,110.4]}
+{"kind":"shape","id":"sh/r65knqtk","slide":2,"name":"Shape 6","bbox":[43.2,254.4,442.72,120]}
+{"kind":"shape","id":"sh/q5wjelsz","slide":2,"name":"Shape 7","bbox":[43.2,254.4,5.76,120]}
+{"kind":"textbox","id":"sh/mtwrmxg7","slide":2,"name":"Text 10","text":"Decisiones empíricas","textPreview":"Decisiones empíricas","textChars":20,"textLines":1,"bbox":[239.84,256.59,297.6,36.48]}
+{"kind":"textbox","id":"sh/nu58f2hs","slide":2,"name":"Text 11","text":"Riego y fertilización sin registros comparables.","textPreview":"Riego y fertilización sin registros comparables.","textChars":48,"textLines":1,"bbox":[230.77,291.57,230.58,57.6]}
+{"kind":"shape","id":"sh/wjy9sry9","slide":2,"name":"Shape 12","bbox":[43.2,388.8,441.6,120]}
+{"kind":"shape","id":"sh/xk7qlczu","slide":2,"name":"Shape 13","bbox":[43.2,388.8,5.76,120]}
+{"kind":"textbox","id":"sh/cnupgny5","slide":2,"name":"Text 16","text":"Desperdicio de \nrecursos","textPreview":"Desperdicio de  | recursos","textChars":24,"textLines":2,"bbox":[246.06,397.54,297.6,36.48]}
+{"kind":"textbox","id":"sh/do3q9szq","slide":2,"name":"Text 17","text":"Riesgo de exceso de agua y fertilizante.","textPreview":"Riesgo de exceso de agua y fertilizante.","textChars":40,"textLines":1,"bbox":[230.77,440.18,261.19,57.6]}
+{"kind":"shape","id":"sh/t8byxkn2","slide":2,"name":"Shape 18","bbox":[512.09,253.92,436.8,120]}
+{"kind":"shape","id":"sh/s72xofmh","slide":2,"name":"Shape 19","bbox":[508.8,254.4,5.76,120]}
+{"kind":"textbox","id":"sh/hcvy14ne","slide":2,"name":"Text 22","text":"Degradación del suelo","textPreview":"Degradación del suelo","textChars":21,"textLines":1,"bbox":[692.29,251.04,297.6,36.48]}
+{"kind":"textbox","id":"sh/gbmxszmt","slide":2,"name":"Text 23","text":"Alteraciones de pH y salinidad sin control.","textPreview":"Alteraciones de pH y salinidad sin control.","textChars":43,"textLines":1,"bbox":[687.89,282.51,255.97,57.6]}
+{"kind":"shape","id":"sh/fadgzu58","slide":2,"name":"Shape 24","bbox":[508.8,388.8,436.8,120]}
+{"kind":"shape","id":"sh/u94fqp4n","slide":2,"name":"Shape 25","bbox":[508.8,388.8,5.76,120]}
+{"kind":"textbox","id":"sh/mlgvq147","slide":2,"name":"Text 28","text":"Respuesta tardía","textPreview":"Respuesta tardía","textChars":16,"textLines":1,"bbox":[692.29,388.32,297.6,36.48]}
+{"kind":"textbox","id":"sh/nmpcj6ls","slide":2,"name":"Text 29","text":"Se actúa cuando el cultivo ya está estresado.","textPreview":"Se actúa cuando el cultivo ya está estresado.","textChars":45,"textLines":1,"bbox":[680.02,423.95,297.6,57.6]}
+{"kind":"textbox","id":"sh/onydsbmd","slide":2,"name":"Text 30","text":"Ejes: Impacto Social · Sustentabilidad y Sostenibilidad","textPreview":"Ejes: Impacto Social · Sustentabilidad y Sostenibilidad","textChars":55,"textLines":1,"bbox":[48,513.6,864,21.12]}
+{"kind":"image","id":"im/algza9on","slide":2,"name":"Imagen 33","bbox":[48.96,254.43,180.2,119.97]}
+{"kind":"image","id":"im/5sripona","slide":2,"name":"Gráfico 45","bbox":[828.82,2.78,97.58,89.48]}
+{"kind":"image","id":"im/kry1gjmp","slide":2,"name":"Imagen 47","bbox":[48.96,388.8,189.98,119.97]}
+{"kind":"image","id":"im/jqp0ne54","slide":2,"name":"Imagen 49","bbox":[514.56,253.92,168.3,120]}
+{"kind":"image","id":"im/ipgze94z","slide":2,"name":"Imagen 51","bbox":[515.96,388.8,166.9,123.09]}
+{"kind":"notes","id":"nt/hwbqtkby","slide":2,"text":"Referencia: Guía Soporte InnovaTecNM 2026, Etapa Regional, Sector Agroindustrial, páginas 10–13 y 41–43. Aplicación en producción primaria, dentro de Agronomía de precisión y Tecnologías Agropecuarias. Las imágenes ilustran riesgos del manejo del cultivo. La propuesta vincula la medición con decisiones de riego y nutrición."}
+{"kind":"slide","id":"sl/ofy9wn61","slide":3,"title":"02  Propuesta de valor","textShapes":9}
+{"kind":"shape","id":"sh/cza94vmx","slide":3,"name":"Shape 0","bbox":[0,0,960,105.6]}
+{"kind":"textbox","id":"sh/d0jax03i","slide":3,"name":"Text 1","text":"02  Propuesta de valor","textPreview":"02  Propuesta de valor","textChars":22,"textLines":1,"bbox":[48,0,864,105.6]}
+{"kind":"textbox","id":"sh/298ryl4v","slide":3,"name":"Text 2","text":"Innovación incremental: medición y control con asesoría agronómica en un mismo sistema.","textPreview":"Innovación incremental: medición y control con asesoría agronómica en un mismo sistema.","textChars":87,"textLines":1,"bbox":[48,113.28,864,36.48]}
+{"kind":"shape","id":"sh/3ah8rqlg","slide":3,"name":"Shape 3","bbox":[38.4,165.12,278.4,340.8]}
+{"kind":"shape","id":"sh/obq90bml","slide":3,"name":"Shape 4","bbox":[38.4,165.12,278.4,4.8]}
+{"kind":"textbox","id":"sh/m5cra54z","slide":3,"name":"Text 6","text":"Dispositivo y control","textPreview":"Dispositivo y control","textChars":21,"textLines":1,"bbox":[46.56,221.07,285.6,49.92]}
+{"kind":"textbox","id":"sh/n6ls3alk","slide":3,"name":"Text 7","text":"Sensores de suelo y microclima con ESP32. Una bomba de riego y cuatro peristálticas. Versiones de una zona y diseño MultiZona con una central para cuatro áreas.","textPreview":"Sensores de suelo y microclima con ESP32. Una bomba de riego y cuatro peristálticas. Versiones de una zona y diseño MultiZona con una cen...","textChars":160,"textLines":1,"bbox":[50.88,270.17,251.52,196.8]}
+{"kind":"shape","id":"sh/n2l4fq98","slide":3,"name":"Shape 8","bbox":[340.8,165.12,278.4,340.8]}
+{"kind":"shape","id":"sh/m1c3mlsn","slide":3,"name":"Shape 9","bbox":[340.8,165.12,278.4,4.8]}
+{"kind":"textbox","id":"sh/83ulovat","slide":3,"name":"Text 11","text":"Plataforma web\ny app móvil","textPreview":"Plataforma web | y app móvil","textChars":26,"textLines":2,"bbox":[350,228,264,58]}
+{"kind":"textbox","id":"sh/v6l4jq94","slide":3,"name":"Text 12","text":"Telemetría, historial y alertas desde la web o el celular. El productor consulta el estado del cultivo y controla el riego y la fertilización desde una misma plataforma.","textPreview":"Telemetría, historial y alertas desde la web o el celular. El productor consulta el estado del cultivo y controla el riego y la fertiliza...","textChars":169,"textLines":1,"bbox":[348,290,263,180]}
+{"kind":"shape","id":"sh/a5c3ql8z","slide":3,"name":"Shape 13","bbox":[643.2,165.12,278.4,340.8]}
+{"kind":"shape","id":"sh/x8nml0ra","slide":3,"name":"Shape 14","bbox":[643.2,165.12,278.4,4.8]}
+{"kind":"textbox","id":"sh/e10f2twf","slide":3,"name":"Text 18","text":"Ejes: Tecnologías Emergentes · Sustentabilidad · Impacto Social","textPreview":"Ejes: Tecnologías Emergentes · Sustentabilidad · Impacto Social","textChars":63,"textLines":1,"bbox":[48,516.48,864,19.2]}
+{"kind":"textbox","id":"sh/943mhgre","slide":3,"name":"Text 16","text":"EBee IA\nAsistente agronómico","textPreview":"EBee IA | Asistente agronómico","textChars":28,"textLines":2,"bbox":[654,228,260,58]}
+{"kind":"textbox","id":"sh/f29gbyx0","slide":3,"name":"Text 17","text":"Asistente con arquitectura RAG que utiliza datos del cultivo. Interpreta telemetría y analiza fotografías para apoyar la identificación de anomalías y las decisiones del productor.","textPreview":"Asistente con arquitectura RAG que utiliza datos del cultivo. Interpreta telemetría y analiza fotografías para apoyar la identificación d...","textChars":180,"textLines":1,"bbox":[655,290,260,180]}
+{"kind":"image","id":"im/n2tc3y1g","slide":3,"name":"Gráfico 20","bbox":[828.82,2.78,97.58,89.48]}
+{"kind":"image","id":"im/21kvutkb","slide":3,"name":"Gráfico 24","bbox":[45.74,177.6,47.45,47.45]}
+{"kind":"image","id":"im/10bu183q","slide":3,"name":"Gráfico 28","bbox":[653.35,175.14,46.6,51.83]}
+{"kind":"image","id":"im/0z2ds325","slide":3,"name":"Gráfico 30","bbox":[356.61,178.56,48,48]}
+{"kind":"notes","id":"nt/ofy9wn61","slide":3,"text":"Fuente: ECultivoCorreccion.pptx, diapositiva 3. Capacidades descritas por el equipo: web, app móvil, telemetría, control y EBee con RAG y análisis de fotografías. Fuente: ECultivo_3_versiones_costos_y_equilibrio (1).xlsx. Resumen A6:C8 y componentes por versión."}
+{"kind":"slide","id":"sl/jyx0ra1s","slide":4,"title":"03  Arquitectura del sistema","textShapes":9}
+{"kind":"shape","id":"sh/1cj2d8b6","slide":4,"name":"Shape 0","bbox":[0,0,960,105.6]}
+{"kind":"textbox","id":"sh/0ba143al","slide":4,"name":"Text 1","text":"03  Arquitectura del sistema","textPreview":"03  Arquitectura del sistema","textChars":28,"textLines":1,"bbox":[48,0,864,105.6]}
+{"kind":"textbox","id":"sh/rm1k7yt4","slide":4,"name":"Text 2","text":"Arquitectura del Sistema ECultivo","textPreview":"Arquitectura del Sistema ECultivo","textChars":33,"textLines":1,"bbox":[48,115.2,864,33.6]}
+{"kind":"textbox","id":"sh/ql8jytsj","slide":4,"name":"Text 3","text":"ESP32 lee sensores y controla riego y dosificación. MQTT transmite datos a Mosquitto y TimescaleDB. La app web y móvil muestra datos y alertas. El diseño MultiZona utiliza RS485 cableado para cuatro zonas.","textPreview":"ESP32 lee sensores y controla riego y dosificación. MQTT transmite datos a Mosquitto y TimescaleDB. La app web y móvil muestra datos y al...","textChars":205,"textLines":1,"bbox":[48,153.6,528,96]}
+{"kind":"shape","id":"sh/doj29oba","slide":4,"name":"Shape 4","bbox":[591.84,117.6,333.12,53.21]}
+{"kind":"shape","id":"sh/sna103ap","slide":4,"name":"Shape 5","bbox":[593.48,117.6,4.8,51.53]}
+{"kind":"textbox","id":"sh/3ihk3et8","slide":4,"name":"Text 6","text":"ESP32, sensores y RS485.","textPreview":"ESP32, sensores y RS485.","textChars":24,"textLines":1,"bbox":[600.48,120.48,297.6,28.8]}
+{"kind":"textbox","id":"sh/ih8ju9sn","slide":4,"name":"Text 7","text":"Hardware embebido","textPreview":"Hardware embebido","textChars":17,"textLines":1,"bbox":[611.04,142.01,297.6,28.8]}
+{"kind":"shape","id":"sh/kbm987y5","slide":4,"name":"Shape 8","bbox":[591.84,176.64,333.12,51.84]}
+{"kind":"shape","id":"sh/5cva1cfq","slide":4,"name":"Shape 9","bbox":[592.78,176.64,5.5,53.21]}
+{"kind":"textbox","id":"sh/i94r6xgz","slide":4,"name":"Text 10","text":"MQTT + TimescaleDB + Socket.io.","textPreview":"MQTT + TimescaleDB + Socket.io.","textChars":31,"textLines":1,"bbox":[595.53,171.53,297.6,28.8]}
+{"kind":"textbox","id":"sh/jadsz2xk","slide":4,"name":"Text 11","text":"Arquitectura escalable","textPreview":"Arquitectura escalable","textChars":22,"textLines":1,"bbox":[609.6,195.22,297.6,28.8]}
+{"kind":"textbox","id":"sh/a5kr2xg3","slide":4,"name":"Text 14","text":"Integración de sensores, energía y actuadores.","textPreview":"Integración de sensores, energía y actuadores.","textChars":46,"textLines":1,"bbox":[26.06,501.09,403.2,40.32]}
+{"kind":"textbox","id":"sh/g36tgryd","slide":4,"name":"Text 17","text":"Arquitectura de software: TimescaleDB, Node.js, VPS, ML ","textPreview":"Arquitectura de software: TimescaleDB, Node.js, VPS, ML","textChars":56,"textLines":1,"bbox":[494.88,494.95,403.2,40.32]}
+{"kind":"image","id":"im/q5onm50v","slide":4,"name":"Imagen 23","bbox":[102.57,256.25,249.88,237.67]}
+{"kind":"image","id":"im/m1s7e9k3","slide":4,"name":"Gráfico 26","bbox":[828.82,2.78,97.58,89.48]}
+{"kind":"image","id":"im/n2187e1o","slide":4,"name":"Imagen 14","bbox":[439.21,251.04,494.73,253.81]}
+{"kind":"notes","id":"nt/jyx0ra1s","slide":4,"text":"Fuente: arquitectura del equipo en ECultivoCorreccion.pptx, diapositiva 4. ESP32, MQTT, Mosquitto, TimescaleDB, backend e interfaces web/móvil. Fuente: ECultivo_3_versiones_costos_y_equilibrio (1).xlsx. Supuestos A31:A34. MultiZona considera RS485 cableado y 100 metros de cable."}
+{"kind":"slide","id":"sl/i107q5of","slide":5,"title":"04  Prototipo e interfaces","textShapes":7}
+{"kind":"shape","id":"sh/dgbulwnm","slide":5,"name":"Shape 0","bbox":[0,0,960,105.6]}
+{"kind":"textbox","id":"sh/cf2tcr61","slide":5,"name":"Text 1","text":"04  Prototipo e interfaces","textPreview":"04  Prototipo e interfaces","textChars":26,"textLines":1,"bbox":[48,0,864,105.6]}
+{"kind":"textbox","id":"sh/v2twb6dw","slide":5,"name":"Text 4","text":"ECultivo integra energía solar, batería y actuadores. Las interfaces web y móvil permiten consultar telemetría, alertas y diagnósticos, y controlar el riego.","textPreview":"ECultivo integra energía solar, batería y actuadores. Las interfaces web y móvil permiten consultar telemetría, alertas y diagnósticos, y...","textChars":157,"textLines":1,"bbox":[48,161,377,120]}
+{"kind":"textbox","id":"sh/i54fmlc7","slide":5,"name":"Text 5","text":"Carcasa con electrónica integrada y conexiones para sensores.","textPreview":"Carcasa con electrónica integrada y conexiones para sensores.","textChars":61,"textLines":1,"bbox":[48,283,377,50]}
+{"kind":"textbox","id":"sh/sb6xsvu9","slide":5,"name":"Text 6","text":"Alimentación mediante panel solar y banco de baterías.","textPreview":"Alimentación mediante panel solar y banco de baterías.","textChars":54,"textLines":1,"bbox":[48,338,377,50]}
+{"kind":"textbox","id":"sh/hgrmpwj2","slide":5,"name":"Text 7","text":"Una bomba de riego y cuatro bombas peristálticas para dosificación.","textPreview":"Una bomba de riego y cuatro bombas peristálticas para dosificación.","textChars":67,"textLines":1,"bbox":[48,393,377,50]}
+{"kind":"textbox","id":"sh/fe94nm1w","slide":5,"name":"Text 8","text":"Panel web y móvil con telemetría, alertas y asistencia de EBee.","textPreview":"Panel web y móvil con telemetría, alertas y asistencia de EBee.","textChars":63,"textLines":1,"bbox":[48,448,377,65]}
+{"kind":"shape","id":"sh/kny587i9","slide":5,"name":"Shape 2","bbox":[48,117.12,374.74,30.72]}
+{"kind":"textbox","id":"sh/vu5kbihc","slide":5,"name":"Text 3","text":"PROTOTIPO IoT CON ENERGÍA SOLAR","textPreview":"PROTOTIPO IoT CON ENERGÍA SOLAR","textChars":31,"textLines":1,"bbox":[48,117.12,374.74,30.72]}
+{"kind":"image","id":"im/jex07a9g","slide":5,"name":"Gráfico 19","bbox":[828.82,2.78,97.58,89.48]}
+{"kind":"image","id":"im/id4ze58b","slide":5,"name":"Imagen 11","bbox":[449.83,336.61,372.78,187.96]}
+{"kind":"image","id":"im/t4fid4ry","slide":5,"name":"Imagen 13","bbox":[456.42,110.04,251.24,211.73]}
+{"kind":"notes","id":"nt/i107q5of","slide":5,"text":"Fuente: ECultivoCorreccion.pptx, diapositiva 5, imágenes y descripción del equipo. La explicación se centra en las funciones del prototipo: alimentación solar con batería, telemetría y actuación física. Fuente: ECultivo_3_versiones_costos_y_equilibrio (1).xlsx. Componentes de Interior, Exterior y MultiZona 4."}
+{"kind":"slide","id":"sl/x8f69ofe","slide":6,"title":"05  Modelo de ingresos","textShapes":11}
+{"kind":"shape","id":"sh/yhg7epsj","slide":6,"name":"Shape 0","bbox":[0,0,960,105.6]}
+{"kind":"textbox","id":"sh/zi98nu94","slide":6,"name":"Text 1","text":"05  Modelo de ingresos","textPreview":"05  Modelo de ingresos","textChars":22,"textLines":1,"bbox":[48,0,864,105.6]}
+{"kind":"textbox","id":"sh/87ipkzal","slide":6,"name":"Text 2","text":"Venta de sistemas y suscripción opcional EBee IA","textPreview":"Venta de sistemas y suscripción opcional EBee IA","textChars":48,"textLines":1,"bbox":[48,113.28,864,36.48]}
+{"kind":"shape","id":"sh/98rqt4r6","slide":6,"name":"Shape 3","bbox":[48,163.2,422.4,316.8]}
+{"kind":"shape","id":"sh/ml07i9sv","slide":6,"name":"Shape 4","bbox":[48,163.2,5.76,316.8]}
+{"kind":"textbox","id":"sh/7m98ru9g","slide":6,"name":"Text 5","text":"INTERIOR · PRECIO DESDE","textPreview":"INTERIOR · PRECIO DESDE","textChars":23,"textLines":1,"bbox":[67.2,174.72,384,26.88]}
+{"kind":"textbox","id":"sh/oryp8fah","slide":6,"name":"Text 6","text":"$7,396.40","textPreview":"$7,396.40","textChars":9,"textLines":1,"bbox":[67.2,211.2,364.8,76.8]}
+{"kind":"textbox","id":"sh/pc76hkr2","slide":6,"name":"Text 7","text":"MXN con IVA · pago único","textPreview":"MXN con IVA · pago único","textChars":24,"textLines":1,"bbox":[67.2,293.76,364.8,28.8]}
+{"kind":"shape","id":"sh/w32twb6l","slide":6,"name":"Shape 9","bbox":[489.6,163.2,422.4,316.8]}
+{"kind":"shape","id":"sh/v2tcn650","slide":6,"name":"Shape 10","bbox":[489.6,163.2,5.76,316.8]}
+{"kind":"textbox","id":"sh/u1kbu1ov","slide":6,"name":"Text 11","text":"SUSCRIPCIÓN PREMIUM","textPreview":"SUSCRIPCIÓN PREMIUM","textChars":19,"textLines":1,"bbox":[508.8,174.72,384,26.88]}
+{"kind":"textbox","id":"sh/5svutgni","slide":6,"name":"Text 12","text":"$299.00","textPreview":"$299.00","textChars":7,"textLines":1,"bbox":[508.8,211.2,364.8,76.8]}
+{"kind":"textbox","id":"sh/47mt0b6x","slide":6,"name":"Text 13","text":"MXN con IVA / cliente / mes","textPreview":"MXN con IVA / cliente / mes","textChars":27,"textLines":1,"bbox":[508.8,293.76,364.8,28.8]}
+{"kind":"textbox","id":"sh/i54bylor","slide":6,"name":"Text 15","text":"Propuesta comercial: compra del sistema y acceso Base por 24 meses, con Premium opcional.","textPreview":"Propuesta comercial: compra del sistema y acceso Base por 24 meses, con Premium opcional.","textChars":89,"textLines":1,"bbox":[48,501.12,873.6,26.88]}
+{"kind":"textbox","id":"sh/svmt4v6t","slide":6,"name":"Text 8","text":"Incluye equipo físico: sensores, panel solar y microcontrolador.\nAcceso gratis 24 meses a la versión base de la plataforma.\nMonitoreo y alertas preventivas con ML local.","textPreview":"Incluye equipo físico: sensores, panel solar y microcontrolador. | Acceso gratis 24 meses a la versión base de la plataforma. | Monitoreo...","textChars":169,"textLines":3,"bbox":[67.2,328.32,369.6,124.8]}
+{"kind":"textbox","id":"sh/dcnm98zm","slide":6,"name":"Text 14","text":"Asesoría agronómica con EBee IA.\nAnálisis del historial del cultivo.\nInterpretación de fotografías para apoyar la detección de anomalías.","textPreview":"Asesoría agronómica con EBee IA. | Análisis del historial del cultivo. | Interpretación de fotografías para apoyar la detección de anomal...","textChars":137,"textLines":3,"bbox":[508.8,328.32,369.6,124.8]}
+{"kind":"image","id":"im/1cfql0ra","slide":6,"name":"Gráfico 17","bbox":[828.82,2.78,97.58,89.48]}
+{"kind":"notes","id":"nt/x8f69ofe","slide":6,"text":"Fuente: ECultivo_3_versiones_costos_y_equilibrio (1).xlsx. Resumen I6:I8; Modelo ingresos B6:B11, A21:H24. Interior $7,396.40, Exterior $11,453.47, MultiZona $25,525.08, con IVA. Premium 299 MXN/mes con IVA. Base por 24 meses según la propuesta comercial del equipo. Premium incorpora asesoría y análisis de fotografías según ECultivoCorreccion.pptx. Tarifas propuestas."}
+{"kind":"slide","id":"sl/gnmp4jqx","slide":7,"title":"06  Precios por versión","textShapes":4}
+{"kind":"shape","id":"sh/l0vuh0rm","slide":7,"name":"Rectángulo 6","bbox":[0,0,960,106]}
+{"kind":"textbox","id":"sh/cb2tkvap","slide":7,"name":"Rectángulo 1","text":"06  Precios por versión","textPreview":"06  Precios por versión","textChars":23,"textLines":1,"bbox":[48,26,870,60]}
+{"kind":"textbox","id":"sh/dcbud0ra","slide":7,"name":"Rectángulo 2","text":"Precios propuestos en MXN por sistema","textPreview":"Precios propuestos en MXN por sistema","textChars":37,"textLines":1,"bbox":[48,122,860,30]}
+{"kind":"textbox","id":"sh/zedcfa9g","slide":7,"name":"Rectángulo 4","text":"Margen del modelo: 25 % sin IVA. Comisión: 3.5 % del precio con IVA.","textPreview":"Margen del modelo: 25 % sin IVA. Comisión: 3.5 % del precio con IVA.","textChars":68,"textLines":1,"bbox":[48,458,864,28]}
+{"kind":"textbox","id":"sh/kzmdova1","slide":7,"name":"Rectángulo 5","text":"¹ Modelo sin ensamble, pruebas, empaque, envío, instalación ni remuneración.\nResultado después de comisión y costos considerados, antes de ISR.","textPreview":"¹ Modelo sin ensamble, pruebas, empaque, envío, instalación ni remuneración. | Resultado después de comisión y costos considerados, antes...","textChars":143,"textLines":2,"bbox":[48,490,864,44]}
+{"kind":"table","id":"tb/bm98jid4","slide":7,"name":"Tabla 9","rows":7,"cols":4,"preview":"Concepto | Interior + 3D | Exterior + 3D | MultiZona 4","bbox":[48,160,864,285]}
+{"kind":"notes","id":"nt/gnmp4jqx","slide":7,"text":"Fuente: ECultivo_3_versiones_costos_y_equilibrio (1).xlsx. Resumen D6:K8; Interior y Exterior B31:B53; MultiZona 4 B39:B61. Costo considerado incluye hardware, servidor asignado, API y reserva de garantía. MultiZona agrega 1400 de inversión asignada por equipo. Precio = costo / ((1−0.25)/1.16−0.035). Resultado estimado = venta sin IVA − comisión − costo considerado. Alcance del modelo: ensamble, pruebas, empaque, envío, instalación y remuneración tienen costo cero en este escenario. El 25% es margen sobre los costos considerados, antes de ISR, no una utilidad neta integral."}
+{"kind":"slide","id":"sl/fu1gfa1s","slide":8,"title":"07  Equilibrio e inversión","textShapes":10}
+{"kind":"shape","id":"sh/18byd4zy","slide":8,"name":"Shape 0","bbox":[0,0,960,105.6]}
+{"kind":"textbox","id":"sh/g72x4zyd","slide":8,"name":"Text 1","text":"07  Equilibrio e inversión","textPreview":"07  Equilibrio e inversión","textChars":26,"textLines":1,"bbox":[48,0,864,105.6]}
+{"kind":"shape","id":"sh/ri9g7uhw","slide":8,"name":"Shape 2","bbox":[43.2,117.12,436.8,307.2]}
+{"kind":"shape","id":"sh/6h0fypgb","slide":8,"name":"Shape 3","bbox":[43.2,117.12,5.76,307.2]}
+{"kind":"textbox","id":"sh/tkby9kzm","slide":8,"name":"Text 4","text":"Equilibrio operativo mensual","textPreview":"Equilibrio operativo mensual","textChars":28,"textLines":1,"bbox":[60.48,126.72,403.2,38.4]}
+{"kind":"textbox","id":"sh/sjix0zy1","slide":8,"name":"Text 5","text":"Costos fijos: $3,503.75 MXN/mes en cada escenario independiente.","textPreview":"Costos fijos: $3,503.75 MXN/mes en cada escenario independiente.","textChars":64,"textLines":1,"bbox":[60.48,174.72,403.2,59.52]}
+{"kind":"textbox","id":"sh/je9g3ahk","slide":8,"name":"Text 6","text":"Ventas mínimas: 2 Interior, 2 Exterior o 1 MultiZona al mes.","textPreview":"Ventas mínimas: 2 Interior, 2 Exterior o 1 MultiZona al mes.","textChars":60,"textLines":1,"bbox":[60.48,240,403.2,59.52]}
+{"kind":"textbox","id":"sh/id0fu50z","slide":8,"name":"Text 7","text":"Aporte por sistema: $2,294.80 / $3,169.17 / $7,601.85, respectivamente.","textPreview":"Aporte por sistema: $2,294.80 / $3,169.17 / $7,601.85, respectivamente.","textChars":71,"textLines":1,"bbox":[60.48,305.28,403.2,59.52]}
+{"kind":"shape","id":"sh/o7ydoret","slide":8,"name":"Shape 8","bbox":[508.8,117.12,436.8,307.2]}
+{"kind":"shape","id":"sh/98rehwve","slide":8,"name":"Shape 9","bbox":[508.8,117.12,5.76,307.2]}
+{"kind":"textbox","id":"sh/m5gvmhwn","slide":8,"name":"Text 10","text":"Inversión en molde y PCB","textPreview":"Inversión en molde y PCB","textChars":24,"textLines":1,"bbox":[526.08,126.72,403.2,38.4]}
+{"kind":"textbox","id":"sh/n6pwfmd8","slide":8,"name":"Text 11","text":"$140,000 MXN: molde $100,000 y diseño de PCB $40,000.","textPreview":"$140,000 MXN: molde $100,000 y diseño de PCB $40,000.","textChars":53,"textLines":1,"bbox":[526.08,174.72,403.2,59.52]}
+{"kind":"textbox","id":"sh/0jydkreh","slide":8,"name":"Text 12","text":"Recuperación estimada: 21 sistemas o 4.06 meses a 5 MultiZona/mes.","textPreview":"Recuperación estimada: 21 sistemas o 4.06 meses a 5 MultiZona/mes.","textChars":66,"textLines":1,"bbox":[526.08,240,403.2,59.52]}
+{"kind":"textbox","id":"sh/1k7edwv2","slide":8,"name":"Text 13","text":"Asignación de inversión: $1,400 por sistema, calculada sobre un lote de 100 equipos.","textPreview":"Asignación de inversión: $1,400 por sistema, calculada sobre un lote de 100 equipos.","textChars":84,"textLines":1,"bbox":[526.08,305.28,403.2,59.52]}
+{"kind":"shape","id":"sh/ehgvihwr","slide":8,"name":"Shape 14","bbox":[48,441.6,873.6,78.72]}
+{"kind":"shape","id":"sh/zipwbmdc","slide":8,"name":"Shape 15","bbox":[48,441.6,5.76,78.72]}
+{"kind":"textbox","id":"sh/kfixwbe1","slide":8,"name":"Text 16","text":"Equilibrio operativo: costos fijos mensuales divididos entre el aporte por sistema.\nEscenario MultiZona: recuperación de $140,000 de molde y PCB con el alcance de costos del modelo.","textPreview":"Equilibrio operativo: costos fijos mensuales divididos entre el aporte por sistema. | Escenario MultiZona: recuperación de $140,000 de mo...","textChars":181,"textLines":2,"bbox":[65.28,449.28,835.2,62.4]}
+{"kind":"notes","id":"nt/fu1gfa1s","slide":8,"text":"Fuente: ECultivo_3_versiones_costos_y_equilibrio (1).xlsx. Interior B58:B67; Exterior B58:B67; MultiZona 4 B66:B75. Aportes por sistema: $2,294.80, $3,169.17, $7,601.85. Equilibrio = redondeo hacia arriba de 3503.75/aporte. Los umbrales 2, 2 y 1 son escenarios alternativos. MultiZona: 140000/(7601.845327*5−3503.75) = 4.0573 meses. Unidades equivalentes 20.2866, redondeadas a 21. Inversión en molde y PCB únicamente. Lote de asignación: 100 equipos. Alcance económico según diapositiva de precios."}
+{"kind":"slide","id":"sl/udsvah03","slide":9,"title":"08  Proyección de 12 meses","textShapes":3}
+{"kind":"shape","id":"sh/9gzml0nq","slide":9,"name":"Rectángulo 5","bbox":[0,0,960,106]}
+{"kind":"textbox","id":"sh/1cfmhgne","slide":9,"name":"Rectángulo 1","text":"08  Proyección de 12 meses","textPreview":"08  Proyección de 12 meses","textChars":26,"textLines":1,"bbox":[48,26,870,60]}
+{"kind":"textbox","id":"sh/0b65obm9","slide":9,"name":"Rectángulo 2","text":"Escenario de planeación: 2 Interior + 2 Exterior + 1 MultiZona al mes","textPreview":"Escenario de planeación: 2 Interior + 2 Exterior + 1 MultiZona al mes","textChars":69,"textLines":1,"bbox":[48,122,864,32]}
+{"kind":"textbox","id":"sh/mdonql4z","slide":9,"name":"Rectángulo 4","text":"Supuestos: 30 % adopta Premium, 0 % de cancelación y $18/cliente/mes de costo.\nProyección antes de ISR, con el mismo alcance de costos mostrado en precios.","textPreview":"Supuestos: 30 % adopta Premium, 0 % de cancelación y $18/cliente/mes de costo. | Proyección antes de ISR, con el mismo alcance de costos ...","textChars":155,"textLines":2,"bbox":[48,477,864,51]}
+{"kind":"table","id":"tb/183ylg7e","slide":9,"name":"Tabla 8","rows":7,"cols":2,"preview":"Resultado del escenario | Estimación","bbox":[48,166,864,290]}
+{"kind":"notes","id":"nt/udsvah03","slide":9,"text":"Fuente: ECultivo_3_versiones_costos_y_equilibrio (1).xlsx. Proyección 12M B6:B10, G6:G10 y filas 14:25. Mezcla de 2 Interior, 2 Exterior y 1 MultiZona/mes. 60 sistemas/año. Hardware sin IVA $654,049.94; Premium sin IVA $30,157.76; flujo acumulado $67,139.84. Recuperación en mes 9. Adopción Premium 30%, cancelación 0%, costo 18 MXN por cliente/mes. Promedio de 1.5 altas mensuales en el escenario. Fijos compartidos de 3503.75/mes se descuentan una sola vez. La inversión de molde/PCB se descuenta al inicio. Costos variables excluyen el servidor asignado y la inversión repartida para evitar doble conteo. El flujo corresponde al alcance de costos mostrado, antes de ISR."}
+{"kind":"slide","id":"sl/m90b6t0r","slide":10,"title":"09  Mercado e impacto","textShapes":18}
+{"kind":"shape","id":"sh/xc3mho32","slide":10,"name":"Shape 0","bbox":[0,0,960,105.6]}
+{"kind":"textbox","id":"sh/cbu58j2h","slide":10,"name":"Text 1","text":"09  Mercado e impacto","textPreview":"09  Mercado e impacto","textChars":21,"textLines":1,"bbox":[48,0,864,105.6]}
+{"kind":"shape","id":"sh/zelojyl8","slide":10,"name":"Shape 2","bbox":[38.4,120,489.6,91.2]}
+{"kind":"textbox","id":"sh/ydcnatkn","slide":10,"name":"Text 3","text":"Mercado objetivo","textPreview":"Mercado objetivo","textChars":16,"textLines":1,"bbox":[55.68,125.76,460.8,28.8]}
+{"kind":"textbox","id":"sh/l036l83y","slide":10,"name":"Text 4","text":"Invernaderos, viveros y pequeños productores con riego controlable.","textPreview":"Invernaderos, viveros y pequeños productores con riego controlable.","textChars":67,"textLines":1,"bbox":[48,156.48,460.8,48]}
+{"kind":"shape","id":"sh/kzu5c32t","slide":10,"name":"Shape 5","bbox":[38.4,215.31,489.6,91.2]}
+{"kind":"textbox","id":"sh/725onyl4","slide":10,"name":"Text 6","text":"Usuario y comprador","textPreview":"Usuario y comprador","textChars":19,"textLines":1,"bbox":[55.68,221.07,460.8,28.8]}
+{"kind":"textbox","id":"sh/m1cnetkj","slide":10,"name":"Text 7","text":"Operador o agrónomo usa el sistema. Productor o administrador decide la compra.","textPreview":"Operador o agrónomo usa el sistema. Productor o administrador decide la compra.","textChars":79,"textLines":1,"bbox":[46.08,249.36,460.8,48]}
+{"kind":"shape","id":"sh/s7yt4b21","slide":10,"name":"Shape 8","bbox":[38.4,310.63,489.6,91.2]}
+{"kind":"textbox","id":"sh/d87uxg3m","slide":10,"name":"Text 9","text":"Aliados potenciales","textPreview":"Aliados potenciales","textChars":19,"textLines":1,"bbox":[55.68,316.39,460.8,28.8]}
+{"kind":"textbox","id":"sh/q5gb21kb","slide":10,"name":"Text 10","text":"Instituciones educativas, CADER y centros de investigación agropecuaria.","textPreview":"Instituciones educativas, CADER y centros de investigación agropecuaria.","textChars":72,"textLines":1,"bbox":[46.08,345.67,496.32,48]}
+{"kind":"shape","id":"sh/r6pcv6lw","slide":10,"name":"Shape 11","bbox":[38.4,406.63,489.6,121.51]}
+{"kind":"textbox","id":"sh/0bit8b2d","slide":10,"name":"Text 12","text":"Aplicación por entorno","textPreview":"Aplicación por entorno","textChars":22,"textLines":1,"bbox":[55.68,411.43,460.8,28.8]}
+{"kind":"textbox","id":"sh/1cru1g3y","slide":10,"name":"Text 13","text":"Interior para ambientes protegidos. Exterior para campo. MultiZona para cuatro sectores de riego con una central.","textPreview":"Interior para ambientes protegidos. Exterior para campo. MultiZona para cuatro sectores de riego con una central.","textChars":113,"textLines":1,"bbox":[46.08,446,460.8,65]}
+{"kind":"textbox","id":"sh/e9gb61k7","slide":10,"name":"Text 14","text":"EJES TRANSVERSALES","textPreview":"EJES TRANSVERSALES","textChars":18,"textLines":1,"bbox":[561.6,120,364.8,28.8]}
+{"kind":"shape","id":"sh/fapcz6ls","slide":10,"name":"Shape 15","bbox":[561.6,158.4,364.8,76.8]}
+{"kind":"textbox","id":"sh/ozitcv29","slide":10,"name":"Text 16","text":"Inclusión y Equidad","textPreview":"Inclusión y Equidad","textChars":19,"textLines":1,"bbox":[576,161.42,336,26.88]}
+{"kind":"textbox","id":"sh/p0ru503u","slide":10,"name":"Text 17","text":"Acceso a información del cultivo desde web y celular.","textPreview":"Acceso a información del cultivo desde web y celular.","textChars":53,"textLines":1,"bbox":[568.46,190.9,336,34.56]}
+{"kind":"shape","id":"sh/xwnupgvy","slide":10,"name":"Shape 18","bbox":[561.6,249.6,364.8,76.8]}
+{"kind":"textbox","id":"sh/wvetgbud","slide":10,"name":"Text 19","text":"Impacto Social","textPreview":"Impacto Social","textChars":14,"textLines":1,"bbox":[576,256.32,336,26.88]}
+{"kind":"textbox","id":"sh/bu5cnqd8","slide":10,"name":"Text 20","text":"Objetivo: facilitar el seguimiento y la respuesta del productor.","textPreview":"Objetivo: facilitar el seguimiento y la respuesta del productor.","textChars":64,"textLines":1,"bbox":[567.77,286.08,358.63,34.56]}
+{"kind":"shape","id":"sh/atwbelcn","slide":10,"name":"Shape 21","bbox":[561.6,340.8,364.8,76.8]}
+{"kind":"textbox","id":"sh/lk7ut0va","slide":10,"name":"Text 22","text":"Sustentabilidad","textPreview":"Sustentabilidad","textChars":15,"textLines":1,"bbox":[576,347.52,336,26.88]}
+{"kind":"textbox","id":"sh/kjytkvup","slide":10,"name":"Text 23","text":"Objetivo: ajustar el uso de agua y fertilizante al cultivo.","textPreview":"Objetivo: ajustar el uso de agua y fertilizante al cultivo.","textChars":59,"textLines":1,"bbox":[571.2,374.26,336,34.56]}
+{"kind":"shape","id":"sh/jypcrqd4","slide":10,"name":"Shape 24","bbox":[561.6,432,364.8,76.8]}
+{"kind":"textbox","id":"sh/yxgbilcj","slide":10,"name":"Text 25","text":"Tecnologías Emergentes","textPreview":"Tecnologías Emergentes","textChars":22,"textLines":1,"bbox":[576,438.72,336,26.88]}
+{"kind":"textbox","id":"sh/1o3ahwvq","slide":10,"name":"Text 26","text":"Sensores IoT, modelos de IA y análisis de fotografías.","textPreview":"Sensores IoT, modelos de IA y análisis de fotografías.","textChars":54,"textLines":1,"bbox":[571.2,466.42,350.4,34.56]}
+{"kind":"image","id":"im/batcnm9g","slide":10,"name":"Gráfico 28","bbox":[828.82,2.78,97.58,89.48]}
+{"kind":"notes","id":"nt/m90b6t0r","slide":10,"text":"Referencia: Guía Soporte InnovaTecNM 2026, Etapa Regional, Sector Agroindustrial, páginas 10–13 y 41–43. Fuente: ECultivo_3_versiones_costos_y_equilibrio (1).xlsx. Resumen B6:C8; ROI cliente A21:H27. Mercado objetivo y posibles aliados corresponden a la estrategia comercial. Los objetivos de impacto son facilitar decisiones y ajustar insumos al estado del cultivo. Indicadores de evaluación: litros de agua, kg de fertilizante, horas de trabajo y minutos de respuesta. Se presentan objetivos, no porcentajes de ahorro medidos."}
+{"kind":"slide","id":"sl/jetc3ut0","slide":11,"title":"10  Adopción y comercialización","textShapes":11}
+{"kind":"shape","id":"sh/nehs7iho","slide":11,"name":"Rectángulo 12","bbox":[0,0,960,106]}
+{"kind":"textbox","id":"sh/xcryxg7y","slide":11,"name":"Rectángulo 1","text":"10  Adopción y comercialización","textPreview":"10  Adopción y comercialización","textChars":31,"textLines":1,"bbox":[48,26,870,60]}
+{"kind":"textbox","id":"sh/wbih4b6d","slide":11,"name":"Rectángulo 2","text":"Estrategia de venta directa y acompañamiento","textPreview":"Estrategia de venta directa y acompañamiento","textChars":44,"textLines":1,"bbox":[48,128,850,35]}
+{"kind":"textbox","id":"sh/n69grmpw","slide":11,"name":"Rectángulo 3","text":"1. Diagnóstico del cultivo","textPreview":"1. Diagnóstico del cultivo","textChars":26,"textLines":1,"bbox":[48,180,265,55]}
+{"kind":"textbox","id":"sh/250zy18b","slide":11,"name":"Rectángulo 4","text":"Identificación del entorno, sistema de riego y necesidades del productor.","textPreview":"Identificación del entorno, sistema de riego y necesidades del productor.","textChars":73,"textLines":1,"bbox":[330,180,578,60]}
+{"kind":"textbox","id":"sh/98rytw72","slide":11,"name":"Rectángulo 5","text":"2. Demostración y prueba","textPreview":"2. Demostración y prueba","textChars":24,"textLines":1,"bbox":[48,250,265,55]}
+{"kind":"textbox","id":"sh/o7ih0r6h","slide":11,"name":"Rectángulo 6","text":"Demostración de telemetría, alertas y actuación sobre el riego.","textPreview":"Demostración de telemetría, alertas y actuación sobre el riego.","textChars":63,"textLines":1,"bbox":[330,250,578,60]}
+{"kind":"textbox","id":"sh/72t03qp0","slide":11,"name":"Rectángulo 7","text":"3. Cotización y decisión","textPreview":"3. Cotización y decisión","textChars":24,"textLines":1,"bbox":[48,320,265,55]}
+{"kind":"textbox","id":"sh/61kzalof","slide":11,"name":"Rectángulo 8","text":"Selección de versión y alcance según las zonas, el cableado y la instalación.","textPreview":"Selección de versión y alcance según las zonas, el cableado y la instalación.","textChars":77,"textLines":1,"bbox":[330,320,578,60]}
+{"kind":"textbox","id":"sh/ofqtgnyt","slide":11,"name":"Rectángulo 9","text":"4. Instalación y seguimiento","textPreview":"4. Instalación y seguimiento","textChars":28,"textLines":1,"bbox":[48,390,265,55]}
+{"kind":"textbox","id":"sh/9gza9sze","slide":11,"name":"Rectángulo 10","text":"Capacitación en la plataforma y acompañamiento de uso. Premium como servicio opcional.","textPreview":"Capacitación en la plataforma y acompañamiento de uso. Premium como servicio opcional.","textChars":86,"textLines":1,"bbox":[330,390,578,60]}
+{"kind":"textbox","id":"sh/mdobedg3","slide":11,"name":"Rectángulo 11","text":"Canal previsto: venta directa al productor. Vinculación potencial con agrónomos e instituciones.\nLa demostración y el acompañamiento forman parte de la estrategia de adopción.","textPreview":"Canal previsto: venta directa al productor. Vinculación potencial con agrónomos e instituciones. | La demostración y el acompañamiento fo...","textChars":175,"textLines":2,"bbox":[48,472,864,57]}
+{"kind":"notes","id":"nt/jetc3ut0","slide":11,"text":"Referencia: Guía Soporte InnovaTecNM 2026, Etapa Regional, Sector Agroindustrial, páginas 10–13 y 41–43. Páginas 41–43. Fuente: ECultivo_3_versiones_costos_y_equilibrio (1).xlsx. Modelo ingresos A21:H24. Estrategia propuesta de venta directa con diagnóstico, demostración, cotización y acompañamiento. La configuración comercial depende del número de zonas y las condiciones de instalación."}
+{"kind":"slide","id":"sl/8f2psfyx","slide":12,"title":"11  Estrategia de protección","textShapes":13}
+{"kind":"shape","id":"sh/1gbm9s3a","slide":12,"name":"Shape 0","bbox":[0,0,960,105.6]}
+{"kind":"textbox","id":"sh/0f2lgnmp","slide":12,"name":"Text 1","text":"11  Estrategia de protección","textPreview":"11  Estrategia de protección","textChars":28,"textLines":1,"bbox":[48,0,864,105.6]}
+{"kind":"shape","id":"sh/q903ad4n","slide":12,"name":"Shape 3","bbox":[43.2,134.4,792,122.88]}
+{"kind":"shape","id":"sh/dcbm583y","slide":12,"name":"Shape 4","bbox":[43.2,134.4,5.76,122.88]}
+{"kind":"shape","id":"sh/sb2lcnmd","slide":12,"name":"Shape 5","bbox":[691.2,144.5,129.6,26.88]}
+{"kind":"textbox","id":"sh/b6d4f2lc","slide":12,"name":"Text 6","text":"Ruta propuesta","textPreview":"Ruta propuesta","textChars":14,"textLines":1,"bbox":[695.4,144.5,129.6,26.88]}
+{"kind":"textbox","id":"sh/a543mx4r","slide":12,"name":"Text 7","text":"Dispositivo físico","textPreview":"Dispositivo físico","textChars":18,"textLines":1,"bbox":[62.4,143.73,604.8,30.72]}
+{"kind":"textbox","id":"sh/wvupgz6t","slide":12,"name":"Text 8","text":"Ruta propuesta: modelo de utilidad ante IMPI","textPreview":"Ruta propuesta: modelo de utilidad ante IMPI","textChars":44,"textLines":1,"bbox":[55.2,172.8,528,19.2]}
+{"kind":"textbox","id":"sh/xw3q94ne","slide":12,"name":"Text 9","text":"Integración física de energía solar, sensores y actuadores para monitoreo y control del cultivo.","textPreview":"Integración física de energía solar, sensores y actuadores para monitoreo y control del cultivo.","textChars":96,"textLines":1,"bbox":[55.2,198.45,710.4,36.48]}
+{"kind":"shape","id":"sh/atc7epon","slide":12,"name":"Shape 10","bbox":[43.2,268.8,792,120.27]}
+{"kind":"shape","id":"sh/bulo7u58","slide":12,"name":"Shape 11","bbox":[43.2,268.8,5.76,120.27]}
+{"kind":"shape","id":"sh/orapcf6h","slide":12,"name":"Shape 12","bbox":[691.2,280.32,129.6,26.88]}
+{"kind":"textbox","id":"sh/9sj65kn2","slide":12,"name":"Text 13","text":"Ruta propuesta","textPreview":"Ruta propuesta","textChars":14,"textLines":1,"bbox":[691.2,280.32,129.6,26.88]}
+{"kind":"textbox","id":"sh/mps7a5or","slide":12,"name":"Text 14","text":"Software","textPreview":"Software","textChars":8,"textLines":1,"bbox":[62.4,281.28,604.8,30.72]}
+{"kind":"textbox","id":"sh/nq1o3a5w","slide":12,"name":"Text 15","text":"Ruta propuesta: programa de cómputo ante INDAUTOR","textPreview":"Ruta propuesta: programa de cómputo ante INDAUTOR","textChars":49,"textLines":1,"bbox":[57.6,313.65,528,19.2]}
+{"kind":"textbox","id":"sh/0nap8f6l","slide":12,"name":"Text 16","text":"Firmware ESP32, backend e interfaces web y móvil. La estrategia contempla documentar y proteger el desarrollo de software del equipo.","textPreview":"Firmware ESP32, backend e interfaces web y móvil. La estrategia contempla documentar y proteger el desarrollo de software del equipo.","textChars":133,"textLines":1,"bbox":[57.6,336,710.4,36.48]}
+{"kind":"shape","id":"sh/1oj61kn6","slide":12,"name":"Shape 17","bbox":[43.2,400,792,125.44]}
+{"kind":"shape","id":"sh/hkbm5wzu","slide":12,"name":"Shape 18","bbox":[43.2,400,4.8,125.44]}
+{"kind":"shape","id":"sh/gj25cry9","slide":12,"name":"Shape 19","bbox":[691.2,410.88,129.6,26.88]}
+{"kind":"textbox","id":"sh/fit436ho","slide":12,"name":"Text 20","text":"Ruta propuesta","textPreview":"Ruta propuesta","textChars":14,"textLines":1,"bbox":[691.2,411.52,129.6,26.88]}
+{"kind":"textbox","id":"sh/uh0na1g3","slide":12,"name":"Text 21","text":"Marca ECultivo y EBee","textPreview":"Marca ECultivo y EBee","textChars":21,"textLines":1,"bbox":[62.4,413.49,604.8,30.72]}
+{"kind":"textbox","id":"sh/tgrm1wzy","slide":12,"name":"Text 22","text":"Ruta propuesta: búsqueda y registro ante IMPI","textPreview":"Ruta propuesta: búsqueda y registro ante IMPI","textChars":45,"textLines":1,"bbox":[57.6,444.89,528,19.2]}
+{"kind":"textbox","id":"sh/sfi58ryd","slide":12,"name":"Text 23","text":"Nombre e identidad visual del sistema y su asistente agronómico. La estrategia contempla protección de marca para su comercialización.","textPreview":"Nombre e identidad visual del sistema y su asistente agronómico. La estrategia contempla protección de marca para su comercialización.","textChars":134,"textLines":1,"bbox":[57.6,466.01,710.4,36.48]}
+{"kind":"notes","id":"nt/8f2psfyx","slide":12,"text":"Referencia: Guía Soporte InnovaTecNM 2026, Etapa Regional, Sector Agroindustrial, páginas 10–13 y 41–43. Página 12. Fuente: rutas propuestas por el equipo en ECultivoCorreccion.pptx. La diapositiva describe una estrategia de protección de dispositivo, software e identidad comercial. Las rutas se presentan como propuestas, no como títulos concedidos."}
+{"kind":"slide","id":"sl/hgzapcr6","slide":13,"title":"12  MultiZona: una central, cuatro zonas","textShapes":7}
+{"kind":"shape","id":"sh/1076lobm","slide":13,"name":"Rectángulo 8","bbox":[0,0,960,106]}
+{"kind":"textbox","id":"sh/q50nydsj","slide":13,"name":"Rectángulo 1","text":"12  MultiZona: una central, cuatro zonas","textPreview":"12  MultiZona: una central, cuatro zonas","textChars":40,"textLines":1,"bbox":[48,26,870,60]}
+{"kind":"textbox","id":"sh/bq9orito","slide":13,"name":"Rectángulo 2","text":"Diseño compartido","textPreview":"Diseño compartido","textChars":17,"textLines":1,"bbox":[48,125,420,38]}
+{"kind":"textbox","id":"sh/o3i5w3ad","slide":13,"name":"Rectángulo 3","text":"Una central concentra los sensores de clima, la bomba de agua y las cuatro bombas peristálticas.\n\nCada zona incorpora un sensor de suelo y una electroválvula para el control del riego.","textPreview":"Una central concentra los sensores de clima, la bomba de agua y las cuatro bombas peristálticas. |  | Cada zona incorpora un sensor de su...","textChars":184,"textLines":3,"bbox":[48,179,411,185]}
+{"kind":"textbox","id":"sh/p4r6p8by","slide":13,"name":"Rectángulo 4","text":"Configuración del sistema","textPreview":"Configuración del sistema","textChars":25,"textLines":1,"bbox":[48,378,420,38]}
+{"kind":"textbox","id":"sh/21gnuts7","slide":13,"name":"Rectángulo 5","text":"Carcasa por inyección y PCB personalizada. La arquitectura distribuye medición y control mediante RS485.","textPreview":"Carcasa por inyección y PCB personalizada. La arquitectura distribuye medición y control mediante RS485.","textChars":104,"textLines":1,"bbox":[48,424,409,80]}
+{"kind":"textbox","id":"sh/32ponyts","slide":13,"name":"Rectángulo 6","text":"Alcance de la configuración","textPreview":"Alcance de la configuración","textChars":27,"textLines":1,"bbox":[505,125,410,38]}
+{"kind":"textbox","id":"sh/gzy5s3a1","slide":13,"name":"Rectángulo 7","text":"4 zonas de riego\n4 sensores de suelo\n4 electroválvulas\n100 m de cable RS485\n\nConexiones protegidas y distribución hidráulica mediante manifold.\n\nCada zona representa un sector homogéneo del cultivo. La cobertura depende del trazado hidráulico y del cableado.","textPreview":"4 zonas de riego | 4 sensores de suelo | 4 electroválvulas | 100 m de cable RS485 |  | Conexiones protegidas y distribución hidráulica me...","textChars":258,"textLines":8,"bbox":[505,179,402,305]}
+{"kind":"notes","id":"nt/hgzapcr6","slide":13,"text":"Fuente: ECultivo_3_versiones_costos_y_equilibrio (1).xlsx. MultiZona 4 A7:H34 y A79:A81; Supuestos D6:D8, D22:D27. Configuración: cuatro sensores de suelo, cuatro electroválvulas, 100 m de cable, una central y actuadores compartidos. La cobertura se define por sectores homogéneos y condiciones de cableado e hidráulica. Molde 100000 y diseño de PCB 40000 corresponden a inversión de esta configuración."}
+{"kind":"slide","id":"sl/6lsnupw7","slide":14,"title":"ECultivo","textShapes":10}
+{"kind":"shape","id":"sh/xc7eds76","slide":14,"name":"Shape 0","bbox":[643.2,0,316.8,540]}
+{"kind":"shape","id":"sh/wbydknq1","slide":14,"name":"Shape 1","bbox":[628.8,0,14.4,540]}
+{"kind":"textbox","id":"sh/jepwf2pc","slide":14,"name":"Text 2","text":"ECultivo","textPreview":"ECultivo","textChars":8,"textLines":1,"bbox":[48,52.8,556.8,124.8]}
+{"kind":"textbox","id":"sh/idgvmx8r","slide":14,"name":"Text 3","text":"El lenguaje de tus plantas, en tus manos.","textPreview":"El lenguaje de tus plantas, en tus manos.","textChars":41,"textLines":1,"bbox":[52.8,182.4,547.2,48]}
+{"kind":"shape","id":"sh/5grehs7i","slide":14,"name":"Shape 4","bbox":[52.8,240,172.8,4.8]}
+{"kind":"textbox","id":"sh/kfidonqx","slide":14,"name":"Text 5","text":"Monitoreo y control desde web y app móvil","textPreview":"Monitoreo y control desde web y app móvil","textChars":41,"textLines":1,"bbox":[52.8,259.2,556.8,44.16]}
+{"kind":"textbox","id":"sh/zi5c3y98","slide":14,"name":"Text 6","text":"Tres versiones para uno o cuatro sectores de cultivo","textPreview":"Tres versiones para uno o cuatro sectores de cultivo","textChars":52,"textLines":1,"bbox":[52.8,309.12,556.8,44.16]}
+{"kind":"textbox","id":"sh/ehwvat8n","slide":14,"name":"Text 7","text":"EBee IA conecta telemetría y análisis de fotografías","textPreview":"EBee IA conecta telemetría y análisis de fotografías","textChars":52,"textLines":1,"bbox":[52.8,359.04,556.8,44.16]}
+{"kind":"textbox","id":"sh/c3e1gjyd","slide":14,"name":"Text 8","text":"Sistemas desde $7,396.40 MXN con IVA","textPreview":"Sistemas desde $7,396.40 MXN con IVA","textChars":36,"textLines":1,"bbox":[52.8,408.96,556.8,44.16]}
+{"kind":"shape","id":"sh/x4ni9ofy","slide":14,"name":"Text 9","bbox":[52.8,494.4,556.8,26.88]}
+{"kind":"textbox","id":"sh/ls7idofu","slide":14,"name":"Text 13","text":"Etapa","textPreview":"Etapa","textChars":5,"textLines":1,"bbox":[648,184.53,297.6,62.4]}
+{"kind":"textbox","id":"sh/y5wjitgj","slide":14,"name":"Text 14","text":"Regional 2026","textPreview":"Regional 2026","textChars":13,"textLines":1,"bbox":[648,249.81,297.6,28.8]}
+{"kind":"textbox","id":"sh/z650byxo","slide":14,"name":"Text 15","text":"Sector","textPreview":"Sector","textChars":6,"textLines":1,"bbox":[643.2,350.13,297.6,62.4]}
+{"kind":"textbox","id":"sh/0buh8zy5","slide":14,"name":"Text 16","text":"Agroindustrial","textPreview":"Agroindustrial","textChars":14,"textLines":1,"bbox":[643.2,415.41,297.6,28.8]}
+{"kind":"image","id":"im/alcvepkf","slide":14,"name":"Gráfico 18","bbox":[743.21,8.06,97.58,89.48]}
+{"kind":"notes","id":"nt/6lsnupw7","slide":14,"text":"ECultivo propone unir medición, control y asistencia agronómica en una plataforma para el productor. Fuente: ECultivo_3_versiones_costos_y_equilibrio (1).xlsx. Resumen I6. Precio Interior propuesto desde 7396.40 MXN con IVA, con alcance de costos definido en la diapositiva de precios."}

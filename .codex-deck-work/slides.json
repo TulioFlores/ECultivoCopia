@@ -1,0 +1,1369 @@
+[
+  {
+    "slide": "ppt/slides/slide1.xml",
+    "shapes": [
+      {
+        "id": [
+          "2"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "3"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "4"
+        ],
+        "text": [
+          "CERTAMEN DE PROYECTOS · SECTOR AGROINDUSTRIAL · InnovaTecNM 2026"
+        ]
+      },
+      {
+        "id": [
+          "5"
+        ],
+        "text": [
+          "ECultivo"
+        ]
+      },
+      {
+        "id": [
+          "6"
+        ],
+        "text": [
+          "El lenguaje de tus plantas,",
+          "directo en tu celular."
+        ]
+      },
+      {
+        "id": [
+          "7"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "8"
+        ],
+        "text": [
+          "Ecosistema IoT + IA para agricultura de ",
+          "precisión",
+          " ",
+          "accesible",
+          ": autónoma, inteligente y basada en datos."
+        ]
+      },
+      {
+        "id": [
+          "9"
+        ],
+        "text": [
+          "Instituto Tecnológico de Colima  ·  Mayo 2026"
+        ]
+      },
+      {
+        "id": [
+          "10"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "11"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "12"
+        ],
+        "text": [
+          "Monitoreo inteligente"
+        ]
+      },
+      {
+        "id": [
+          "13"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "14"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "15"
+        ],
+        "text": [
+          "Conectividad IoT total"
+        ]
+      },
+      {
+        "id": [
+          "16"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "17"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "18"
+        ],
+        "text": [
+          "IA agrónoma 24/7"
+        ]
+      },
+      {
+        "id": [
+          "19"
+        ],
+        "text": [
+          "13"
+        ]
+      },
+      {
+        "id": [
+          "20"
+        ],
+        "text": [
+          "variables",
+          "críticas"
+        ]
+      }
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide2.xml",
+    "shapes": [
+      {
+        "id": [
+          "2"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "3"
+        ],
+        "text": [
+          "01 — El campo opera a ciegas"
+        ]
+      },
+      {
+        "id": [
+          "4"
+        ],
+        "text": [
+          "El agricultor decide sin datos."
+        ]
+      },
+      {
+        "id": [
+          "5"
+        ],
+        "text": [
+          "Los productores toman decisiones sin evidencia del suelo y los cultivos sufren las consecuencias."
+        ]
+      },
+      {
+        "id": [
+          "6"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "7"
+        ],
+        "text": [
+          "\"Decisiones empíricas, uso excesivo de recursos y respuestas tardías son el resultado de no tener datos en tiempo real.\""
+        ]
+      },
+      {
+        "id": [
+          "8"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "9"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "12"
+        ],
+        "text": [
+          "Decisiones empíricas"
+        ]
+      },
+      {
+        "id": [
+          "13"
+        ],
+        "text": [
+          "Basadas en la intuición, no en datos reales."
+        ]
+      },
+      {
+        "id": [
+          "14"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "15"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "18"
+        ],
+        "text": [
+          "Desperdicio de ",
+          "recursos"
+        ]
+      },
+      {
+        "id": [
+          "19"
+        ],
+        "text": [
+          "Sobreexplotación de agua y exceso de fertilizantes."
+        ]
+      },
+      {
+        "id": [
+          "20"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "21"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "24"
+        ],
+        "text": [
+          "Degradación del suelo"
+        ]
+      },
+      {
+        "id": [
+          "25"
+        ],
+        "text": [
+          "Alteraciones de pH y salinidad sin control."
+        ]
+      },
+      {
+        "id": [
+          "26"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "27"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "30"
+        ],
+        "text": [
+          "Respuesta tardía"
+        ]
+      },
+      {
+        "id": [
+          "31"
+        ],
+        "text": [
+          "Se actúa cuando el cultivo ya está estresado."
+        ]
+      },
+      {
+        "id": [
+          "32"
+        ],
+        "text": [
+          "Ejes: Impacto Social · Sustentabilidad y Sostenibilidad"
+        ]
+      }
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide3.xml",
+    "shapes": [
+      {
+        "id": [
+          "2"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "3"
+        ],
+        "text": [
+          "02 — La Solución"
+        ]
+      },
+      {
+        "id": [
+          "4"
+        ],
+        "text": [
+          "ECultivo transforma incertidumbre en acción precisa."
+        ]
+      },
+      {
+        "id": [
+          "5"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "6"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "8"
+        ],
+        "text": [
+          "Dispositivo Autónomo"
+        ]
+      },
+      {
+        "id": [
+          "9"
+        ],
+        "text": [
+          "Dispositivo solar autónomo con batería integrada. Monitoreo de 13 variables críticas de suelo y microclima en tiempo real. 1 bomba de riego + 4 bombas peristálticas para dosificación NPK precisa."
+        ]
+      },
+      {
+        "id": [
+          "10"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "11"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "13"
+        ],
+        "text": [
+          "Plataforma Web en Tiempo Real"
+        ]
+      },
+      {
+        "id": [
+          "14"
+        ],
+        "text": [
+          "Dashboard web con alertas y decisiones de riego y fertilización mediante modelos de IA. Soporte de gestión multi-nodo de parcelas para control escalable."
+        ]
+      },
+      {
+        "id": [
+          "15"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "16"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "18"
+        ],
+        "text": [
+          "EBee IA: Agrónomo 24/7"
+        ]
+      },
+      {
+        "id": [
+          "19"
+        ],
+        "text": [
+          "Asistente agronómico IA con arquitectura RAG. Interpreta telemetría real del cultivo y responde con información precisa y clara para el agricultor."
+        ]
+      },
+      {
+        "id": [
+          "20"
+        ],
+        "text": [
+          "Ejes: Tecnologías Emergentes · Sustentabilidad · Impacto Social"
+        ]
+      }
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide4.xml",
+    "shapes": [
+      {
+        "id": [
+          "2"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "3"
+        ],
+        "text": [
+          "03 — Arquitectura HW + SW"
+        ]
+      },
+      {
+        "id": [
+          "4"
+        ],
+        "text": [
+          "Arquitectura del Sistema ECultivo"
+        ]
+      },
+      {
+        "id": [
+          "5"
+        ],
+        "text": [
+          "La capa hardware embebida con ESP32, sensores de suelo y actuadores NPK entrega telemetría a bajo consumo hacia ",
+          "Mosquitto",
+          ". El software valida y persiste los datos en ",
+          "TimescaleDB",
+          ", retransmite eventos al ",
+          "frontend",
+          " Next.js por Socket.io y alimenta a los modelos de ML y al asistente ",
+          "EBee",
+          " IA con contexto agronómico."
+        ]
+      },
+      {
+        "id": [
+          "6"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "7"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "8"
+        ],
+        "text": [
+          "ESP32 + sensores Modbus/I2C."
+        ]
+      },
+      {
+        "id": [
+          "9"
+        ],
+        "text": [
+          "Hardware embebido"
+        ]
+      },
+      {
+        "id": [
+          "10"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "11"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "12"
+        ],
+        "text": [
+          "MQTT + TimescaleDB + Socket.io."
+        ]
+      },
+      {
+        "id": [
+          "13"
+        ],
+        "text": [
+          "Arquitectura escalable"
+        ]
+      },
+      {
+        "id": [
+          "19"
+        ],
+        "text": [
+          "Arquitectura de software: MQTT, TimescaleDB, Next.js, EBee",
+          "."
+        ]
+      },
+      {
+        "id": [
+          "16"
+        ],
+        "text": [
+          "Arquitectura del hardware: ESP32, sensores y actuadores NPK."
+        ]
+      }
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide5.xml",
+    "shapes": [
+      {
+        "id": [
+          "2"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "3"
+        ],
+        "text": [
+          "04 — Prototipo y Panel de Control"
+        ]
+      },
+      {
+        "id": [
+          "4"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "5"
+        ],
+        "text": [
+          "PROTOTIPO 100% FUNCIONAL Y AUTÓNOMO"
+        ]
+      },
+      {
+        "id": [
+          "6"
+        ],
+        "text": [
+          "ECultivo ya opera con energía solar, batería y actuadores NPK. La interfaz web muestra telemetría en tiempo real, alertas agronómicas, diagnósticos y control escalable sin recarga."
+        ]
+      },
+      {
+        "id": [
+          "7"
+        ],
+        "text": [
+          "• Chasis para exteriores: electrónica encapsulada y resistente."
+        ]
+      },
+      {
+        "id": [
+          "8"
+        ],
+        "text": [
+          "• Energía autónoma: panel solar + banco de baterías."
+        ]
+      },
+      {
+        "id": [
+          "9"
+        ],
+        "text": [
+          "• Actuación física: 1 bomba de riego + 4 bombas peristálticas NPK."
+        ]
+      },
+      {
+        "id": [
+          "10"
+        ],
+        "text": [
+          "• Software propio: dashboard Next.js con telemetría, alertas y diagnósticos."
+        ]
+      }
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide6.xml",
+    "shapes": [
+      {
+        "id": [
+          "2"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "3"
+        ],
+        "text": [
+          "05A — Modelo de Ingresos"
+        ]
+      },
+      {
+        "id": [
+          "4"
+        ],
+        "text": [
+          "Modelo híbrido — venta de hardware + suscripción SaaS Freemium"
+        ]
+      },
+      {
+        "id": [
+          "5"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "6"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "7"
+        ],
+        "text": [
+          "COBRO POR DISPOSITIVO"
+        ]
+      },
+      {
+        "id": [
+          "8"
+        ],
+        "text": [
+          "$4,220.08"
+        ]
+      },
+      {
+        "id": [
+          "9"
+        ],
+        "text": [
+          "MXN · pago único"
+        ]
+      },
+      {
+        "id": [
+          "10"
+        ],
+        "text": [
+          "Incluye equipo físico: sensores, panel solar y microcontrolador.\nAcceso gratis 24 meses a la versión base de la plataforma.\nMonitoreo y alertas preventivas con ML local."
+        ]
+      },
+      {
+        "id": [
+          "11"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "12"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "13"
+        ],
+        "text": [
+          "SUSCRIPCIÓN PREMIUM"
+        ]
+      },
+      {
+        "id": [
+          "14"
+        ],
+        "text": [
+          "$299.00"
+        ]
+      },
+      {
+        "id": [
+          "15"
+        ],
+        "text": [
+          "MXN / mes · Agrónomo IA"
+        ]
+      },
+      {
+        "id": [
+          "16"
+        ],
+        "text": [
+          "Chatbot IA con asesoría agrícola 24/7.\nAnálisis de datos históricos para decisiones inteligentes.\nFuncionalidades avanzadas opcionales."
+        ]
+      },
+      {
+        "id": [
+          "17"
+        ],
+        "text": [
+          "La venta de hardware recupera la inversión inicial · la suscripción genera ingreso recurrente y escala la rentabilidad."
+        ]
+      }
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide7.xml",
+    "shapes": [
+      {
+        "id": [
+          "2"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "3"
+        ],
+        "text": [
+          "05B — Precios y Rentabilidad"
+        ]
+      },
+      {
+        "id": [
+          "4"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "5"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "6"
+        ],
+        "text": [
+          "Determinación de Precios"
+        ]
+      },
+      {
+        "id": [
+          "7"
+        ],
+        "text": [
+          "• Costo de producción por unidad: $3,014.34 MXN."
+        ]
+      },
+      {
+        "id": [
+          "8"
+        ],
+        "text": [
+          "• Precio del dispositivo definido para ser accesible y operativo desde la primera venta."
+        ]
+      },
+      {
+        "id": [
+          "9"
+        ],
+        "text": [
+          "• Suscripción fijada en función del valor entregado, costo operativo IA y benchmarks de mercado."
+        ]
+      },
+      {
+        "id": [
+          "10"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "11"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "12"
+        ],
+        "text": [
+          "Márgenes y Rentabilidad"
+        ]
+      },
+      {
+        "id": [
+          "13"
+        ],
+        "text": [
+          "• Margen de hardware: 40% = $1,205.74 MXN por unidad."
+        ]
+      },
+      {
+        "id": [
+          "14"
+        ],
+        "text": [
+          "• Este margen cubre garantías, mantenimiento y soporte técnico."
+        ]
+      },
+      {
+        "id": [
+          "15"
+        ],
+        "text": [
+          "• El SaaS proyecta márgenes altos porque los costos variables se centran en APIs e infraestructura."
+        ]
+      },
+      {
+        "id": [
+          "16"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "17"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "18"
+        ],
+        "text": [
+          "Esta estructura permite recuperar inversión con ventas de hardware y generar ingresos recurrentes con la suscripción, escalando la rentabilidad a medida que crece la base de usuarios."
+        ]
+      }
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide8.xml",
+    "shapes": [
+      {
+        "id": [
+          "2"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "3"
+        ],
+        "text": [
+          "06 — Mercado e Impacto"
+        ]
+      },
+      {
+        "id": [
+          "4"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "5"
+        ],
+        "text": [
+          "Segmento Primario"
+        ]
+      },
+      {
+        "id": [
+          "6"
+        ],
+        "text": [
+          "Pequeños y medianos agricultores (1–50 ha) sin acceso a tecnología de precisión. "
+        ]
+      },
+      {
+        "id": [
+          "7"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "8"
+        ],
+        "text": [
+          "Segmento Secundario"
+        ]
+      },
+      {
+        "id": [
+          "9"
+        ],
+        "text": [
+          "Empresas agroindustriales con necesidad de trazabilidad y reportes de calidad para exportación."
+        ]
+      },
+      {
+        "id": [
+          "10"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "11"
+        ],
+        "text": [
+          "Segmento Terciario"
+        ]
+      },
+      {
+        "id": [
+          "12"
+        ],
+        "text": [
+          "Instituciones educativas, CADER y centros de investigación agropecuaria."
+        ]
+      },
+      {
+        "id": [
+          "13"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "14"
+        ],
+        "text": [
+          "Rentabilidad con Propósito"
+        ]
+      },
+      {
+        "id": [
+          "15"
+        ],
+        "text": [
+          "Mercado: Invernaderos, agricultura de alto valor y agroindustria mediana. Impacto Ambiental: Reducción de huella hídrica. Impacto Económico: Maximización del rendimiento."
+        ]
+      },
+      {
+        "id": [
+          "16"
+        ],
+        "text": [
+          "EJES TRANSVERSALES"
+        ]
+      },
+      {
+        "id": [
+          "17"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "18"
+        ],
+        "text": [
+          "Inclusión y Equidad"
+        ]
+      },
+      {
+        "id": [
+          "19"
+        ],
+        "text": [
+          "Democratiza tecnología de precisión para pequeños productores."
+        ]
+      },
+      {
+        "id": [
+          "20"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "21"
+        ],
+        "text": [
+          "Impacto Social"
+        ]
+      },
+      {
+        "id": [
+          "22"
+        ],
+        "text": [
+          "Mejora rendimiento y bienestar de familias agricultoras."
+        ]
+      },
+      {
+        "id": [
+          "23"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "24"
+        ],
+        "text": [
+          "Sustentabilidad y Sostenibilidad"
+        ]
+      },
+      {
+        "id": [
+          "25"
+        ],
+        "text": [
+          "Reduce uso de agua y ",
+          "fertilizantes",
+          "."
+        ]
+      },
+      {
+        "id": [
+          "26"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "27"
+        ],
+        "text": [
+          "Tecnologías Emergentes"
+        ]
+      },
+      {
+        "id": [
+          "28"
+        ],
+        "text": [
+          "IoT, IA, arquitectura RAG, edge computing."
+        ]
+      }
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide9.xml",
+    "shapes": [
+      {
+        "id": [
+          "2"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "3"
+        ],
+        "text": [
+          "07 — Propiedad Intelectual"
+        ]
+      },
+      {
+        "id": [
+          "5"
+        ],
+        "text": [
+          "     "
+        ]
+      },
+      {
+        "id": [
+          "6"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "7"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "8"
+        ],
+        "text": [
+          "A iniciar trámite"
+        ]
+      },
+      {
+        "id": [
+          "9"
+        ],
+        "text": [
+          "Modelo de Utilidad"
+        ]
+      },
+      {
+        "id": [
+          "10"
+        ],
+        "text": [
+          "Propiedad Industrial · IMPI"
+        ]
+      },
+      {
+        "id": [
+          "11"
+        ],
+        "text": [
+          "Para el dispositivo físico integrado: sistema solar + batería + sensores + bombas peristálticas en una arquitectura diseñada para campo abierto sin infraestructura eléctrica."
+        ]
+      },
+      {
+        "id": [
+          "12"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "13"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "14"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "15"
+        ],
+        "text": [
+          "Tramitable ahora"
+        ]
+      },
+      {
+        "id": [
+          "16"
+        ],
+        "text": [
+          "Derechos de Autor — Programa de Cómputo"
+        ]
+      },
+      {
+        "id": [
+          "17"
+        ],
+        "text": [
+          "INDAUTOR · Trámite inmediato"
+        ]
+      },
+      {
+        "id": [
+          "18"
+        ],
+        "text": [
+          "Para el firmware ESP32, el backend Node.js/TypeScript, la plataforma Next.js, ",
+          "los",
+          " ",
+          "modelos",
+          " IA y ",
+          "el",
+          " chatbot EBee con arquitectura RAG. Trámite más rápido del portafolio."
+        ]
+      },
+      {
+        "id": [
+          "19"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "20"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "21"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "22"
+        ],
+        "text": [
+          "Búsqueda de anterioridades"
+        ]
+      },
+      {
+        "id": [
+          "23"
+        ],
+        "text": [
+          "Signo Distintivo — Marca"
+        ]
+      },
+      {
+        "id": [
+          "24"
+        ],
+        "text": [
+          "IMPI · Marca ECultivo + EBee"
+        ]
+      },
+      {
+        "id": [
+          "25"
+        ],
+        "text": [
+          "Registro del nombre comercial 'ECultivo' y la mascota 'EBee' como elementos de identidad para proteger la comercialización del producto."
+        ]
+      }
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide10.xml",
+    "shapes": [
+      {
+        "id": [
+          "2"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "3"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "4"
+        ],
+        "text": [
+          "ECultivo"
+        ]
+      },
+      {
+        "id": [
+          "5"
+        ],
+        "text": [
+          "Listo para escalar."
+        ]
+      },
+      {
+        "id": [
+          "6"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "7"
+        ],
+        "text": [
+          "• ",
+          "Prototipo",
+          " ",
+          "validado"
+        ]
+      },
+      {
+        "id": [
+          "8"
+        ],
+        "text": [
+          "• Modelo de negocios híbrido con márgenes positivos desde unidad 1"
+        ]
+      },
+      {
+        "id": [
+          "9"
+        ],
+        "text": [
+          "• PI identificada: Modelo de Utilidad + DA Programa de Cómputo + Marca"
+        ]
+      },
+      {
+        "id": [
+          "10"
+        ],
+        "text": [
+          "• Hoja de ruta clara hacia Kit Pro comercial"
+        ]
+      },
+      {
+        "id": [
+          "11"
+        ],
+        "text": []
+      },
+      {
+        "id": [
+          "15"
+        ],
+        "text": [
+          "Etapa"
+        ]
+      },
+      {
+        "id": [
+          "16"
+        ],
+        "text": [
+          "Local 2026"
+        ]
+      },
+      {
+        "id": [
+          "17"
+        ],
+        "text": [
+          "Sector"
+        ]
+      },
+      {
+        "id": [
+          "18"
+        ],
+        "text": [
+          "Agroindustrial"
+        ]
+      }
+    ]
+  }
+]

@@ -23,12 +23,9 @@ App Android/iOS de **ECultivo**, plataforma IoT para monitoreo agronómico. Repl
 
 ## Configuración
 
-La URL del backend se toma de la variable de entorno `EXPO_PUBLIC_API_URL`. Si no está definida, usa:
+La URL del backend se toma de `EXPO_PUBLIC_API_URL`. Por defecto usa `https://api.ecultivo.xyz`; los perfiles preview y production de EAS también configuran esa dirección explícitamente.
 
-- Emulador Android: `http://10.0.2.2:3000`
-- Otros entornos: `http://localhost:3000`
-
-Crea un archivo `.env` en la raíz si el backend no está en `localhost`:
+Solo para desarrollo local, crea un archivo `.env` en la raíz de expo-app con la dirección de tu servidor (HTTP puede requerir una compilación de desarrollo que lo permita):
 
 ```
 EXPO_PUBLIC_API_URL=http://192.168.1.50:3000

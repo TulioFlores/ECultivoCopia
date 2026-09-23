@@ -1,0 +1,712 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/7uscs0",
+    "id": "7uscs0",
+    "slide": 13,
+    "backgroundColor": "#F0F5F0",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 960,
+      "height": 540
+    }
+  },
+  "theme": {
+    "colorSchemeName": "Office",
+    "colors": {
+      "accent1": "#4472C4",
+      "accent2": "#ED7D31",
+      "accent3": "#A5A5A5",
+      "accent4": "#FFC000",
+      "accent5": "#5B9BD5",
+      "accent6": "#70AD47",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#44546A",
+      "lt2": "#E7E6E6",
+      "hlink": "#0563C1",
+      "folHlink": "#954F72"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Georgia"
+    ]
+  },
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/x0r2povi",
+      "id": "1",
+      "bbox": [
+        0,
+        0,
+        960,
+        106
+      ],
+      "geometry": "rect",
+      "fillColor": "#1B3A2B",
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/axgje9wr",
+      "id": "2",
+      "bbox": [
+        48,
+        26,
+        870,
+        60
+      ],
+      "geometry": "rect",
+      "text": "12  Avance y condiciones de escala",
+      "textPreview": "12  Avance y condiciones de escala",
+      "resolvedFontSize": 36,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 36,
+        "typeface": "Georgia",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "12  Avance y condiciones de escala"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "12  Avance y condiciones de escala",
+          "resolvedTextStyle": {
+            "fontSize": 36,
+            "typeface": "Georgia",
+            "color": "#FFFFFF",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "12  Avance y condiciones de escala",
+              "fontSize": 36,
+              "typeface": "Georgia",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bypknedc",
+      "id": "3",
+      "bbox": [
+        48,
+        125,
+        420,
+        38
+      ],
+      "geometry": "rect",
+      "text": "Evolución del modelo",
+      "textPreview": "Evolución del modelo",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Georgia",
+        "color": "#1B3A2B",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Evolución del modelo"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Evolución del modelo",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "typeface": "Georgia",
+            "color": "#1B3A2B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Evolución del modelo",
+              "fontSize": 24,
+              "typeface": "Georgia",
+              "color": "#1B3A2B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/k3ilkjet",
+      "id": "4",
+      "bbox": [
+        48,
+        179,
+        411,
+        185
+      ],
+      "geometry": "rect",
+      "text": "Antes: un equipo y precio de $4,220.08.\nAhora: tres versiones con IVA, comisiones, garantía y costos operativos.\n\nInterior y Exterior usan carcasa 3D. MultiZona contempla PCB y molde. Se retiró LoRa del costo.",
+      "textPreview": "Antes: un equipo y precio de $4,220.08. | Ahora: tres versiones con IVA, comisiones, garantía y costos operativos. |  | Interior y Exteri...",
+      "resolvedFontSize": 20,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 20,
+        "typeface": "Calibri",
+        "color": "#526652",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 6,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Antes: un equipo y precio de $4,220.08."
+          },
+          {
+            "index": 2,
+            "text": "Ahora: tres versiones con IVA, comisiones,"
+          },
+          {
+            "index": 3,
+            "text": "garantía y costos operativos."
+          },
+          {
+            "index": 4,
+            "text": ""
+          },
+          {
+            "index": 5,
+            "text": "Interior y Exterior usan carcasa 3D. MultiZona"
+          },
+          {
+            "index": 6,
+            "text": "contempla PCB y molde. Se retiró LoRa del costo."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Antes: un equipo y precio de $4,220.08.",
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Antes: un equipo y precio de $4,220.08.",
+              "fontSize": 20,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Ahora: tres versiones con IVA, comisiones, garantía y costos operativos.",
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Ahora: tres versiones con IVA, comisiones, garantía y costos operativos.",
+              "fontSize": 20,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "Interior y Exterior usan carcasa 3D. MultiZona contempla PCB y molde. Se retiró LoRa del costo.",
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Interior y Exterior usan carcasa 3D. MultiZona contempla PCB y molde. Se retiró LoRa del costo.",
+              "fontSize": 20,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/l4r2tove",
+      "id": "5",
+      "bbox": [
+        48,
+        378,
+        420,
+        38
+      ],
+      "geometry": "rect",
+      "text": "Próximo paso: piloto medido",
+      "textPreview": "Próximo paso: piloto medido",
+      "resolvedFontSize": 23,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 23,
+        "typeface": "Georgia",
+        "color": "#1B3A2B",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Próximo paso: piloto medido"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Próximo paso: piloto medido",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Georgia",
+            "color": "#1B3A2B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Próximo paso: piloto medido",
+              "fontSize": 23,
+              "typeface": "Georgia",
+              "color": "#1B3A2B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y10jitwn",
+      "id": "6",
+      "bbox": [
+        48,
+        424,
+        409,
+        80
+      ],
+      "geometry": "rect",
+      "text": "Vincular cada mejora técnica con una prueba, fecha y resultado. TRL y avance físico pendientes de evidencia.",
+      "textPreview": "Vincular cada mejora técnica con una prueba, fecha y resultado. TRL y avance físico pendientes de evidencia.",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 19,
+        "typeface": "Calibri",
+        "color": "#526652",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Vincular cada mejora técnica con una prueba, fecha"
+          },
+          {
+            "index": 2,
+            "text": "y resultado. TRL y avance físico pendientes de"
+          },
+          {
+            "index": 3,
+            "text": "evidencia."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Vincular cada mejora técnica con una prueba, fecha y resultado. TRL y avance físico pendientes de evidencia.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Vincular cada mejora técnica con una prueba, fecha y resultado. TRL y avance físico pendientes de evidencia.",
+              "fontSize": 19,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z29kred8",
+      "id": "7",
+      "bbox": [
+        505,
+        125,
+        410,
+        38
+      ],
+      "geometry": "rect",
+      "text": "Capacidad y riesgos abiertos",
+      "textPreview": "Capacidad y riesgos abiertos",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Georgia",
+        "color": "#1B3A2B",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Capacidad y riesgos abiertos"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Capacidad y riesgos abiertos",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "typeface": "Georgia",
+            "color": "#1B3A2B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Capacidad y riesgos abiertos",
+              "fontSize": 24,
+              "typeface": "Georgia",
+              "color": "#1B3A2B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8r2lo3u5",
+      "id": "8",
+      "bbox": [
+        505,
+        179,
+        402,
+        305
+      ],
+      "geometry": "rect",
+      "text": "5 sistemas/mes es una meta, no capacidad probada. Faltan horas de ensamble, pruebas e instalación.\n\nSellado y calibración: ensayos y trazabilidad.\nInternet y API: probar modo local y límites.\nSuministro: cotizaciones y segundo proveedor.\nNormatividad: determinar requisitos aplicables.\nEquipo: definir remuneración y responsables.",
+      "textPreview": "5 sistemas/mes es una meta, no capacidad probada. Faltan horas de ensamble, pruebas e instalación. |  | Sellado y calibración: ensayos y ...",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 19,
+        "typeface": "Calibri",
+        "color": "#526652",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 9,
+        "lines": [
+          {
+            "index": 1,
+            "text": "5 sistemas/mes es una meta, no capacidad"
+          },
+          {
+            "index": 2,
+            "text": "probada. Faltan horas de ensamble, pruebas e"
+          },
+          {
+            "index": 3,
+            "text": "instalación."
+          },
+          {
+            "index": 4,
+            "text": ""
+          },
+          {
+            "index": 5,
+            "text": "Sellado y calibración: ensayos y trazabilidad."
+          },
+          {
+            "index": 6,
+            "text": "Internet y API: probar modo local y límites."
+          },
+          {
+            "index": 7,
+            "text": "Suministro: cotizaciones y segundo proveedor."
+          },
+          {
+            "index": 8,
+            "text": "Normatividad: determinar requisitos aplicables."
+          },
+          {
+            "index": 9,
+            "text": "Equipo: definir remuneración y responsables."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "5 sistemas/mes es una meta, no capacidad probada. Faltan horas de ensamble, pruebas e instalación.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "5 sistemas/mes es una meta, no capacidad probada. Faltan horas de ensamble, pruebas e instalación.",
+              "fontSize": 19,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "Sellado y calibración: ensayos y trazabilidad.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Sellado y calibración: ensayos y trazabilidad.",
+              "fontSize": 19,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "Internet y API: probar modo local y límites.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Internet y API: probar modo local y límites.",
+              "fontSize": 19,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 5,
+          "text": "Suministro: cotizaciones y segundo proveedor.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Suministro: cotizaciones y segundo proveedor.",
+              "fontSize": 19,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 6,
+          "text": "Normatividad: determinar requisitos aplicables.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Normatividad: determinar requisitos aplicables.",
+              "fontSize": 19,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 7,
+          "text": "Equipo: definir remuneración y responsables.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Equipo: definir remuneración y responsables.",
+              "fontSize": 19,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

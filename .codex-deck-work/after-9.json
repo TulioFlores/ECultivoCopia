@@ -1,0 +1,823 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/0hnjcw",
+    "id": "0hnjcw",
+    "slide": 9,
+    "backgroundColor": "#F0F5F0",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 960,
+      "height": 540
+    }
+  },
+  "theme": {
+    "colorSchemeName": "Office",
+    "colors": {
+      "accent1": "#4472C4",
+      "accent2": "#ED7D31",
+      "accent3": "#A5A5A5",
+      "accent4": "#FFC000",
+      "accent5": "#5B9BD5",
+      "accent6": "#70AD47",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#44546A",
+      "lt2": "#E7E6E6",
+      "hlink": "#0563C1",
+      "folHlink": "#954F72"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Georgia"
+    ]
+  },
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kfalwj6l",
+      "id": "1",
+      "bbox": [
+        0,
+        0,
+        960,
+        106
+      ],
+      "geometry": "rect",
+      "fillColor": "#1B3A2B",
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/je1k3e50",
+      "id": "2",
+      "bbox": [
+        48,
+        26,
+        870,
+        60
+      ],
+      "geometry": "rect",
+      "text": "08  Proyección de 12 meses",
+      "textPreview": "08  Proyección de 12 meses",
+      "resolvedFontSize": 36,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 36,
+        "typeface": "Georgia",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "08  Proyección de 12 meses"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "08  Proyección de 12 meses",
+          "resolvedTextStyle": {
+            "fontSize": 36,
+            "typeface": "Georgia",
+            "color": "#FFFFFF",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "08  Proyección de 12 meses",
+              "fontSize": 36,
+              "typeface": "Georgia",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yts3utof",
+      "id": "3",
+      "bbox": [
+        48,
+        122,
+        864,
+        32
+      ],
+      "geometry": "rect",
+      "text": "Escenario de planeación: 2 Interior + 2 Exterior + 1 MultiZona al mes",
+      "textPreview": "Escenario de planeación: 2 Interior + 2 Exterior + 1 MultiZona al mes",
+      "resolvedFontSize": 20,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 20,
+        "typeface": "Calibri",
+        "color": "#1B3A2B",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Escenario de planeación: 2 Interior + 2 Exterior + 1 MultiZona al mes"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Escenario de planeación: 2 Interior + 2 Exterior + 1 MultiZona al mes",
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "typeface": "Calibri",
+            "color": "#1B3A2B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Escenario de planeación: 2 Interior + 2 Exterior + 1 MultiZona al mes",
+              "fontSize": 20,
+              "typeface": "Calibri",
+              "color": "#1B3A2B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "table",
+      "scope": "slide",
+      "aid": "tb/cvyxkzu5",
+      "id": "4",
+      "bbox": [
+        48,
+        166,
+        864,
+        290
+      ],
+      "text": "Resultado del escenario | Estimación\nSistemas vendidos en 12 meses | 60\nIngresos de hardware sin IVA | $751,484.39\nIngresos Premium sin IVA | $30,157.76\nInversión inicial provisional | $140,000.00\nFlujo neto acumulado al mes 12 | $91,498.45\nPrimer mes con acumulado positivo | Mes 8",
+      "textPreview": "Resultado del escenario | Estimación | Sistemas vendidos en 12 meses | 60 | Ingresos de hardware sin IVA | $751,484.39 | Ingresos Premium...",
+      "rows": 7,
+      "cols": 2,
+      "cells": [
+        {
+          "index": 1,
+          "row": 1,
+          "column": 1,
+          "bbox": [
+            48,
+            166,
+            590,
+            41.43
+          ],
+          "text": "Resultado del escenario",
+          "textPreview": "Resultado del escenario",
+          "fillColor": "#1B3A2B",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Resultado del escenario",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#FFFFFF",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Resultado del escenario",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#FFFFFF",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "row": 1,
+          "column": 2,
+          "bbox": [
+            638,
+            166,
+            274,
+            41.43
+          ],
+          "text": "Estimación",
+          "textPreview": "Estimación",
+          "fillColor": "#1B3A2B",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Estimación",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#FFFFFF",
+                "bold": true,
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Estimación",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#FFFFFF",
+                  "bold": true,
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "row": 2,
+          "column": 1,
+          "bbox": [
+            48,
+            207.43,
+            590,
+            41.43
+          ],
+          "text": "Sistemas vendidos en 12 meses",
+          "textPreview": "Sistemas vendidos en 12 meses",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Sistemas vendidos en 12 meses",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Sistemas vendidos en 12 meses",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "row": 2,
+          "column": 2,
+          "bbox": [
+            638,
+            207.43,
+            274,
+            41.43
+          ],
+          "text": "60",
+          "textPreview": "60",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "60",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "60",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "row": 3,
+          "column": 1,
+          "bbox": [
+            48,
+            248.86,
+            590,
+            41.43
+          ],
+          "text": "Ingresos de hardware sin IVA",
+          "textPreview": "Ingresos de hardware sin IVA",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Ingresos de hardware sin IVA",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Ingresos de hardware sin IVA",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "row": 3,
+          "column": 2,
+          "bbox": [
+            638,
+            248.86,
+            274,
+            41.43
+          ],
+          "text": "$751,484.39",
+          "textPreview": "$751,484.39",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$751,484.39",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$751,484.39",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "row": 4,
+          "column": 1,
+          "bbox": [
+            48,
+            290.29,
+            590,
+            41.43
+          ],
+          "text": "Ingresos Premium sin IVA",
+          "textPreview": "Ingresos Premium sin IVA",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Ingresos Premium sin IVA",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Ingresos Premium sin IVA",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "row": 4,
+          "column": 2,
+          "bbox": [
+            638,
+            290.29,
+            274,
+            41.43
+          ],
+          "text": "$30,157.76",
+          "textPreview": "$30,157.76",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$30,157.76",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$30,157.76",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "row": 5,
+          "column": 1,
+          "bbox": [
+            48,
+            331.71,
+            590,
+            41.43
+          ],
+          "text": "Inversión inicial provisional",
+          "textPreview": "Inversión inicial provisional",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Inversión inicial provisional",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Inversión inicial provisional",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "row": 5,
+          "column": 2,
+          "bbox": [
+            638,
+            331.71,
+            274,
+            41.43
+          ],
+          "text": "$140,000.00",
+          "textPreview": "$140,000.00",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$140,000.00",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$140,000.00",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "row": 6,
+          "column": 1,
+          "bbox": [
+            48,
+            373.14,
+            590,
+            41.43
+          ],
+          "text": "Flujo neto acumulado al mes 12",
+          "textPreview": "Flujo neto acumulado al mes 12",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Flujo neto acumulado al mes 12",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Flujo neto acumulado al mes 12",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "row": 6,
+          "column": 2,
+          "bbox": [
+            638,
+            373.14,
+            274,
+            41.43
+          ],
+          "text": "$91,498.45",
+          "textPreview": "$91,498.45",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$91,498.45",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$91,498.45",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "row": 7,
+          "column": 1,
+          "bbox": [
+            48,
+            414.57,
+            590,
+            41.43
+          ],
+          "text": "Primer mes con acumulado positivo",
+          "textPreview": "Primer mes con acumulado positivo",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Primer mes con acumulado positivo",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "bold": true,
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Primer mes con acumulado positivo",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true,
+                  "alignment": "left"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "row": 7,
+          "column": 2,
+          "bbox": [
+            638,
+            414.57,
+            274,
+            41.43
+          ],
+          "text": "Mes 8",
+          "textPreview": "Mes 8",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Mes 8",
+              "resolvedTextStyle": {
+                "fontSize": 20,
+                "typeface": "Calibri",
+                "color": "#1B3A2B",
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Mes 8",
+                  "fontSize": 20,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "alignment": "center"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wra1sj69",
+      "id": "5",
+      "bbox": [
+        48,
+        477,
+        864,
+        51
+      ],
+      "geometry": "rect",
+      "text": "Supuestos: 30 % adopta Premium, 0 % de cancelación y $18/cliente/mes de costo.\nCapacidad y ventas sin validar. Antes de ISR, remuneración y gastos aún no cotizados.",
+      "textPreview": "Supuestos: 30 % adopta Premium, 0 % de cancelación y $18/cliente/mes de costo. | Capacidad y ventas sin validar. Antes de ISR, remuneraci...",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 16,
+        "typeface": "Calibri",
+        "color": "#526652",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Supuestos: 30 % adopta Premium, 0 % de cancelación y $18/cliente/mes de costo."
+          },
+          {
+            "index": 2,
+            "text": "Capacidad y ventas sin validar. Antes de ISR, remuneración y gastos aún no cotizados."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Supuestos: 30 % adopta Premium, 0 % de cancelación y $18/cliente/mes de costo.",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Supuestos: 30 % adopta Premium, 0 % de cancelación y $18/cliente/mes de costo.",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Capacidad y ventas sin validar. Antes de ISR, remuneración y gastos aún no cotizados.",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Calibri",
+            "color": "#526652"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Capacidad y ventas sin validar. Antes de ISR, remuneración y gastos aún no cotizados.",
+              "fontSize": 16,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

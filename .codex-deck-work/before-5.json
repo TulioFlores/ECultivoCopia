@@ -1,0 +1,687 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/i107q5of",
+    "id": "i107q5of",
+    "slide": 5,
+    "layoutId": "/ppt/slideLayouts/slideLayout1.xml",
+    "layoutName": "DEFAULT",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "backgroundColor": "#F0F5F0",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 960,
+      "height": 540
+    }
+  },
+  "theme": {
+    "colorSchemeName": "Office",
+    "colors": {
+      "accent1": "#4472C4",
+      "accent2": "#ED7D31",
+      "accent3": "#A5A5A5",
+      "accent4": "#FFC000",
+      "accent5": "#5B9BD5",
+      "accent6": "#70AD47",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#44546A",
+      "lt2": "#E7E6E6",
+      "hlink": "#0563C1",
+      "folHlink": "#954F72"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Georgia"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout1.xml",
+      "name": "DEFAULT",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dgbulwnm",
+      "id": "2",
+      "name": "Shape 0",
+      "bbox": [
+        0,
+        0,
+        960,
+        105.6
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#1A3A2A",
+      "lineColor": "#1A3A2A",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/cf2tcr61",
+      "id": "3",
+      "name": "Text 1",
+      "bbox": [
+        48,
+        0,
+        864,
+        105.6
+      ],
+      "geometry": "rect",
+      "text": "04 — Prototipo y Panel de Control",
+      "textPreview": "04 — Prototipo y Panel de Control",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "04 — Prototipo y Panel de Control"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "04 — Prototipo y Panel de Control",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "04 — Prototipo y Panel de Control",
+              "fontSize": 40,
+              "typeface": "Georgia",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z2tcnm5s",
+      "id": "4",
+      "name": "Shape 2",
+      "bbox": [
+        48,
+        117.12,
+        374.74,
+        30.72
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#E8B800",
+      "lineColor": "#E8B800",
+      "lineWidth": 1.33
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yhkbe1o7",
+      "id": "5",
+      "name": "Text 3",
+      "bbox": [
+        48,
+        117.12,
+        374.74,
+        30.72
+      ],
+      "geometry": "rect",
+      "text": "PROTOTIPO 100% FUNCIONAL Y AUTÓNOMO",
+      "textPreview": "PROTOTIPO 100% FUNCIONAL Y AUTÓNOMO",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "PROTOTIPO 100% FUNCIONAL Y AUTÓNOMO"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "PROTOTIPO 100% FUNCIONAL Y AUTÓNOMO",
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "PROTOTIPO 100% FUNCIONAL Y AUTÓNOMO",
+              "fontSize": 9.33,
+              "typeface": "Calibri",
+              "color": "#1A3A2A",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/l4bupwny",
+      "id": "6",
+      "name": "Text 4",
+      "bbox": [
+        48,
+        192,
+        374.74,
+        67.2
+      ],
+      "geometry": "rect",
+      "text": "ECultivo ya opera con energía solar, batería y actuadores NPK. La interfaz web muestra telemetría en tiempo real, alertas agronómicas, diagnósticos y control escalable sin recarga.",
+      "textPreview": "ECultivo ya opera con energía solar, batería y actuadores NPK. La interfaz web muestra telemetría en tiempo real, alertas agronómicas, di...",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ECultivo ya opera con energía solar, batería y"
+          },
+          {
+            "index": 2,
+            "text": "actuadores NPK. La interfaz web muestra"
+          },
+          {
+            "index": 3,
+            "text": "telemetría en tiempo real, alertas"
+          },
+          {
+            "index": 4,
+            "text": "agronómicas, diagnósticos y control escalable"
+          },
+          {
+            "index": 5,
+            "text": "sin recarga."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ECultivo ya opera con energía solar, batería y actuadores NPK. La interfaz web muestra telemetría en tiempo real, alertas agronómicas, diagnósticos y control escalable sin recarga.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "ECultivo ya opera con energía solar, batería y actuadores NPK. La interfaz web muestra telemetría en tiempo real, alertas agronómicas, diagnósticos y control escalable sin recarga.",
+              "fontSize": 18.67,
+              "typeface": "Calibri",
+              "color": "#556655"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/032tgr6d",
+      "id": "7",
+      "name": "Text 5",
+      "bbox": [
+        48,
+        288.17,
+        353.94,
+        33.6
+      ],
+      "geometry": "rect",
+      "text": "• Chasis para exteriores: electrónica encapsulada y resistente.",
+      "textPreview": "• Chasis para exteriores: electrónica encapsulada y resistente.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "• Chasis para exteriores: electrónica"
+          },
+          {
+            "index": 2,
+            "text": "encapsulada y resistente."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "• Chasis para exteriores: electrónica encapsulada y resistente.",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "• Chasis para exteriores: electrónica encapsulada y resistente.",
+              "fontSize": 18.67,
+              "typeface": "Calibri",
+              "color": "#556655"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/n6dcr65o",
+      "id": "8",
+      "name": "Text 6",
+      "bbox": [
+        48,
+        341.91,
+        340.46,
+        33.6
+      ],
+      "geometry": "rect",
+      "text": "• Energía autónoma: panel solar + banco de baterías.",
+      "textPreview": "• Energía autónoma: panel solar + banco de baterías.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "• Energía autónoma: panel solar + banco"
+          },
+          {
+            "index": 2,
+            "text": "de baterías."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "• Energía autónoma: panel solar + banco de baterías.",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "• Energía autónoma: panel solar + banco de baterías.",
+              "fontSize": 18.67,
+              "typeface": "Calibri",
+              "color": "#556655"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/m5kbi1oj",
+      "id": "9",
+      "name": "Text 7",
+      "bbox": [
+        48,
+        395.65,
+        348.04,
+        33.6
+      ],
+      "geometry": "rect",
+      "text": "• Actuación física: 1 bomba de riego + 4 bombas peristálticas NPK.",
+      "textPreview": "• Actuación física: 1 bomba de riego + 4 bombas peristálticas NPK.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "• Actuación física: 1 bomba de riego + 4"
+          },
+          {
+            "index": 2,
+            "text": "bombas peristálticas NPK."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "• Actuación física: 1 bomba de riego + 4 bombas peristálticas NPK.",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "• Actuación física: 1 bomba de riego + 4 bombas peristálticas NPK.",
+              "fontSize": 18.67,
+              "typeface": "Calibri",
+              "color": "#556655"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/w32dkbuh",
+      "id": "10",
+      "name": "Text 8",
+      "bbox": [
+        48,
+        450.45,
+        329.52,
+        33.6
+      ],
+      "geometry": "rect",
+      "text": "• Software propio: dashboard Next.js con telemetría, alertas y diagnósticos.",
+      "textPreview": "• Software propio: dashboard Next.js con telemetría, alertas y diagnósticos.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "• Software propio: dashboard Next.js"
+          },
+          {
+            "index": 2,
+            "text": "con telemetría, alertas y diagnósticos."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "• Software propio: dashboard Next.js con telemetría, alertas y diagnósticos.",
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "• Software propio: dashboard Next.js con telemetría, alertas y diagnósticos.",
+              "fontSize": 18.67,
+              "typeface": "Calibri",
+              "color": "#556655"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/6p4fyl47",
+      "id": "11",
+      "name": "Imagen 16",
+      "bbox": [
+        454.74,
+        113.54,
+        283.2,
+        208.06
+      ],
+      "contentType": "image/jpeg",
+      "imageCrop": {
+        "left": 0.11472,
+        "top": 0,
+        "right": 0.12612,
+        "bottom": 0
+      },
+      "asset": {
+        "assetId": "/ppt/media/image14.jpg",
+        "contentType": "image/jpeg",
+        "byteLength": 590763
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/image14.jpg",
+        "contentType": "image/jpeg",
+        "byteLength": 590763
+      }
+    },
+    {
+      "order": 11,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/tcve903i",
+      "id": "12",
+      "name": "Gráfico 19",
+      "bbox": [
+        828.82,
+        2.78,
+        97.58,
+        89.48
+      ],
+      "contentType": "image/svg+xml",
+      "asset": {
+        "assetId": "/ppt/media/image5.svg",
+        "contentType": "image/svg+xml",
+        "byteLength": 6698
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/image5.svg",
+        "contentType": "image/svg+xml",
+        "byteLength": 6698
+      }
+    },
+    {
+      "order": 12,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/srmx0vmd",
+      "id": "13",
+      "name": "Imagen 21",
+      "bbox": [
+        454.74,
+        332.39,
+        374.74,
+        189.62
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/image15.png",
+        "contentType": "image/png",
+        "byteLength": 337367
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/image15.png",
+        "contentType": "image/png",
+        "byteLength": 337367
+      }
+    }
+  ],
+  "composeRuns": []
+}

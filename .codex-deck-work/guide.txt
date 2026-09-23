@@ -1,0 +1,3890 @@
+PAGE 1
+ 
+ 
+Página 1 
+ 
+ 
+ 
+Tecnológico Nacional de México 
+Secretaría de Extensión y Vinculación 
+Dirección de Vinculación e Intercambio Académico
+ 
+ 
+CUMBRE NACIONAL DE DESARROLLO TECNOLÓGICO, 
+EMPRENDIMIENTO E INNOVACIÓN 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Guía Soporte de 
+Certamen de Proyectos 
+Etapa Regional 
+ 
+Mayo 2026 
+ 
+
+
+PAGE 2
+ 
+ 
+Página 2 
+ 
+ÍNDICE 
+ 
+  Página 
+INTRODUCCIÓN 3 
+1. PARÁMETROS GENERALES DE VALORACIÓN ……………………………………………………. 4 
+2. UTILIZACIÓN ÉTICA Y RESPONSABLE DE APLICACIONES DE INTELIGENCIA 
+ARTIFICIAL ………………………………………………………………………………………………………… 
+6 
+3. ESTRUCTURA DE MEMORIA TÉCNICA POR CATEGORÍAS ………………………………………. 10 
+3.1. Sector Agroindustrial …………………………………………………………………….…………….. 10 
+3.2. Industria Eléctrica y Electrónica .………………………………………………………………….. 15 
+3.3. Sector Energético y Electromovilidad ……………………………….………...................... 20 
+3.4. Tecnologías para la Salud Humana ……………………………………………………………… 25 
+3.5. Sostenibilidad Ambiental ……………………………….………………..………………………….. 30 
+3.6. Bienes de Consumo Final ……………………………….………………..………………………….. 36 
+4. ESTRUCTURA DEL PLAN DE NEGOCIOS INICIAL PARA CINCO CATEGORÍAS ………. 41 
+5. ESTRUCTURA DEL PLAN DE NEGOCIOS INICIAL PARA BIENES DE CONSUMO ……. 44 
+6. ESPECIFICACIONES Y CARACTERÍSTICAS DE LOS VIDEOS ………………………………….. 47 
+  
+  
+  
+ 
+ 
+
+PAGE 3
+ 
+ 
+Página 3 
+ 
+Cumbre Nacional de Desarrollo Tecnológico, Emprendimiento e 
+Innovación, InnovaTecNM 2026 
+ 
+INTRODUCCIÓN 
+ 
+¡Bienvenidas y Bienvenidos al InnovaTecNM 2026 en su Etapa Regional! 
+ 
+Estimadas y estimados estudiantes, asesoras y asesores: 
+ 
+La Guía Soporte para la Etapa Regional se presenta como una herramienta de 
+orientación para contribuir en el proceso de  transición de la propuesta inicial expuesta 
+en la Etapa Local a un proyecto validado de mayor impacto que pueda convertirse en un 
+emprendimiento o una innovación.  
+ 
+Este documento ha sido estructurado y elaborado para acompañarles paso a paso en el 
+desarrollo y consolidación de la Memoria Técnica, el Plan de Negocios  Inicial y los 
+videos necesarios para su participación en la Etapa Regional.  
+ 
+El objetivo de esta Guía Soporte  es impulsar el escalamiento de los  proyectos, 
+asegurando que cada aspecto de validación técnica, financiera y sostenible se encuentre 
+alineado con los estándares establecidos con miras a  la Etapa Nacional del 
+InnovaTecNM 2026. 
+ 
+Asimismo, se espera que esta guía funcione como un instrumento  de consul ta 
+permanente que les permita resolver dudas, mejorar los procesos y comunicar con 
+claridad, pasión y rigor el valor de su innovación ante  una audiencia especializada , un 
+Jurado Calificador y/o el público en general.   
+ 
+Su talento es la fuerza que impulsa el desarrollo tecnológico de nuestro país.  
+ 
+ 
+ 
+ 
+
+PAGE 4
+ 
+ 
+Página 4 
+1. PARÁMETROS GENERALES DE VALORACIÓN 
+ 
+El transitar de los proyectos de la Etapa Local  a la Etapa Regional  representa un salto cuantitativo y 
+cualitativo en la exigencia técnica - académica, la investigación científica y/o aplicada y en el trayecto hacia 
+el emprendimiento, la propiedad intelectual  y/o transferencia de tecnología, objetivos primordiales de la 
+Cumbre Nacional, InnovaTecNM 2026. 
+ 
+El conjunto de lineamientos p ara el desarrollo de la Memoria Técnica, el Plan de Negocios Inicial y los 
+videos han sido estructurados con el firme propósito de estandarizar y unificar los criterios de valoración 
+de cada una de las categorías a evaluar por el Jurado Calificador , garantizando y fortaleciendo la 
+objetividad del proceso y su alto rigor en temas de desarrollo tecnológico, emprendimiento e innovación.  
+ 
+Para asegurar que los proyectos acreditados a la Etapa Regional demuestren una verdadera viabilidad de 
+implementación y consolidación  en el entorno real, la evaluación se fundamenta en siete parámetros 
+estratégicos: 
+ 
+• Pertinencia de la propuesta. 
+• Innovación y valor diferencial. 
+• Diseño técnico confiable. 
+• Capacidad de implementación. 
+• Impacto esperado. 
+• Prototipo / Validación Tecnológica. 
+• Grado de avance en el desarrollo. 
+ 
+Descripción de los parámetros: 
+ 
+1. Pertinencia de la propuesta: evaluación detallada del grado en que la problemática ataca un "dolor" 
+significativo y real del sector, fundamentando las causas raíz y demostrando que la solución aporta un 
+valor tangible y contextualizado. 
+ 
+2. Innovación y valor diferencial: análisis de la originalidad y la ventaja competitiva de la propuesta, 
+validando los beneficios únicos que la hacen superior a las alternativas actuales  del mercado y su 
+sostenibilidad en el sector. 
+ 
+3. Diseño técnico confiable: verificación de la fiabilidad, la viabilidad técnica y la coherencia entre los 
+materiales, procesos y metodologías de desarrollo empleados, así como la alineación con la 
+normatividad y aprobaciones regulatorias vigentes. Capacidad de una solución para ser fiable, 
+funcional y resistente. 
+ 
+4. Capacidad de implementación: diagnóstico de la factibilidad económica y operativa del proyecto, 
+midiendo la probabilidad de éxito en su ejecución y su potencial de escalabilidad e integración dentro 
+de un entorno real o industrial. 
+ 
+ 
+
+PAGE 5
+ 
+ 
+Página 5 
+5. Impacto esperado: medición del cambio que el proyecto busca generar a mediano o largo plazo 
+mediante el establecimiento de una línea base, el mapeo de actividades y el diseño de indicadores 
+clave de desempeño (KPIs) medibles y relevantes. 
+ 
+6. Prototipo / Validación Tecnológica: demostración física o digital de una prueba de concepto o 
+evidencia funcional que incorpore tecnologías avanzadas (como IoT, software o IA) y que cu ente con 
+el respaldo de ensayos experimentales en entornos de laboratorio, simulados o reales, declarando con 
+precisión su nivel de madurez tecnológica (TRL). 
+ 
+7. Grado de avance en el desarrollo : descripción clara, concisa y orientada a resultados, cuantificando 
+el progreso del proyecto, el avance en el desarrollo de prototipos (etapa de prototipo funcional o en 
+fase de pruebas piloto con usuarios, etc.), validando pruebas de mercado y respaldando con evidencias 
+concretas (como métricas de validación, pruebas de rendimiento, logros técnicos o comerciales 
+comprobables, etc.), principales retos técnicos y cuál sería el próximo objetivo por lograr. 
+ 
+Exhortamos a cada uno de los equipos que han acreditado a la Etapa Regional a aplicar estos parámetros 
+con la ética, el pensamiento crítico y el compromiso institucional que distingue al Tecnológico Nacional de 
+México, a fin de continuar impulsando el talento de los jóvenes estudiantes que transformarán los sectores 
+productivos y sociales de nuestro país. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 6
+ 
+ 
+Página 6 
+2. UTILIZACIÓN ÉTICA Y RESPONSABLE DE APLICACIONES DE 
+INTELIGENCIA ARTIFICIAL 
+ 
+El Tecnológico Nacional de México  reconoce que las herramientas de Inteligencia Artificial (IA)  
+representan una tecnología emergente con alto potencial para fortalecer  la creatividad, el análisis, la 
+sistematización de información, los procesos de aprendizaje, el desarrollo tecnológico y la innovación. 
+ 
+En el marco de la Cumbre Nacional de Desarrollo Tecnológico, Emprendimiento e Innovación , 
+InnovaTecNM 2026 , el uso de herramientas de IA se concibe como un apoyo complementario al 
+pensamiento crítico, la investigación aplicada, la experimentación, el diseño de ingeniería y el 
+emprendimiento, y no como un sustituto del trabajo académico, técnico o científico realizado por las y los 
+estudiantes. 
+ 
+La participación en el Certamen de Proyectos  implica demostrar capacidades de análisis, diseño, 
+validación, desarrollo tecnológico y resolución de problemas reales; por ello, toda información presentada 
+en la Memoria Técnica, el Plan de Negocios Inicial, videos y evidencias  deberá reflejar el trabaj o 
+auténtico, verificable y contextualizado del equipo participante. 
+ 
+El uso no supervisado de herramientas de IA puede derivar en la presentación de información no verificada, 
+datos simulados o desarrollos documentales desconectados del trabajo real del eq uipo. Esta política 
+establece los criterios institucionales para prevenir dichas prácticas y garantizar la autenticidad, 
+trazabilidad e integridad de los proyectos participantes.  Las y los asesores de cada proyecto tienen la 
+responsabilidad ética e institucional de validar los documentos de sus estudiantes antes de brindar el visto 
+bueno en la plataforma del SISTEMA InnovaTecNM para la Etapa Regional.  
+ 
+Principios para el uso ético de Inteligencia Artificial 
+ 
+Durante la Etapa Regional del InnovaTecNM 2026 , el uso de herramientas de IA deberá  regirse bajo los 
+siguientes principios: 
+ 
+Principio 1. Transparencia 
+ 
+Las y los participantes deberán declarar el uso de herramientas de IA  cuando estas hayan contribuido 
+de forma relevante al desarrollo documental, análisis, organización o estructuración de contenidos del 
+proyecto. La declaración del uso de IA fortalece la integridad académica y la trazabilidad del trabajo 
+realizado. 
+ 
+Ejemplos de uso declarable: 
+• Revisión de redacción y ortografía. 
+• Organización de contenidos. 
+• Análisis preliminar de información. 
+• Generación de ideas iniciales o exploración de alternativas. 
+• Apoyo en traducción técnica. 
+• Estructuración de referencias o formatos. 
+ 
+
+PAGE 7
+ 
+ 
+Página 7 
+Principio 2. Autoría y responsabilidad del contenido 
+ 
+La responsabilidad sobre toda la información presentada corresponde exclusivamente al equipo 
+participante y a sus asesoras o asesores. El uso de herramientas de IA no sustituye la obligación de:  
+• Verificar datos y validar resultados. 
+• Sustentar afirmaciones técnicas. 
+• Justificar decisiones metodológicas. 
+• Documentar evidencias experimentales, operativas o de campo. 
+ 
+Toda evidencia técnica, financiera, experimental, de validación o de desempeño deberá derivarse del 
+trabajo realizado por el equipo. 
+ 
+Principio 3. Integridad académica y técnica 
+ 
+La Memoria Técnica y el Plan de Negocios Inicial  deberán reflejar el desarrollo auténtico del proyecto, 
+priorizando: 
+• Observación directa. 
+• Experimentación. 
+• Diseño y validación. 
+• Pruebas funcionales. 
+• Consultas con usuarios, expertos o actores relevantes. 
+• Recopilación y análisis de datos propios. 
+ 
+Los apartados relacionados con la problemática identificada, validación del proyecto, resultados, 
+costos, pruebas realizadas, prototipos, indicadores de desempeño y evidencia experimental deberán 
+sustentarse con información verificable, trazable y consistente con el estado real del proyecto.  
+ 
+La Bitácora de Desarrollo, una sección contenida en la Memoria Técnica, busca fungir como un portafolio 
+de evidencias del proceso de trabajo del equipo. Su incorporación resulta particularmente relevante en 
+aquellos casos en que herramientas de detección de contenido generado por inteligencia artificial 
+clasifiquen erróneamente como sintético un texto original, debido al uso de tecnicismos, estructuras rígidas 
+de redacción u otros factores. En estas circunstancias, la Bitácora de Desarrollo constituye un medio de 
+respaldo para acreditar ante el Jurado Calificador la autenticidad, evolución y ejecución real del proyecto. 
+Una bitácora detallada, que documente actividades y fechas de realización, firmas de asesoría, registros 
+fotográficos de pruebas, iteraciones, errores, fallas técnicas, ajustes realizados y resultados obtenidos  en 
+talleres o laboratorios, proporciona evidencia objetiva del proceso de desarrollo y del trabajo efectuado por 
+el equipo. 
+ 
+Principio 4. Pensamiento crítico y uso responsable de tecnología 
+ 
+La Inteligencia Artificial debe utilizarse como una herramienta de apoyo para fortalecer el razonamiento 
+y no para reemplazarlo. Las y los participantes deberán analizar críticamente toda sugerencia generada 
+por sistemas de IA, verificando: 
+• Precisión técnica. 
+• Actualidad. 
+• Pertinencia. 
+
+PAGE 8
+ 
+ 
+Página 8 
+• Aplicabilidad. 
+• Coherencia con el contexto del proyecto. 
+ 
+La adopción tecnológica responsable implica comprender las limitaciones, sesgos y posibles errores 
+de estas herramientas. Un equipo que incorpora IA de forma acrítica y sin verificación no demuestra 
+competencia tecnológica; la demuest ra cuando es capaz de evaluar, contrastar y validar lo que la 
+herramienta genera. 
+ 
+Usos permitidos de la IA 
+ 
+• Mejora de redacción, ortografía y claridad. 
+• Organización y estructuración de contenidos. 
+• Síntesis preliminar de literatura. 
+• Generación de ideas exploratorias. 
+• Apoyo para estructurar contenidos. 
+• Traducción técnica. 
+• Apoyo en programación, simulación o documentación técnica. 
+• Apoyo en análisis preliminar de datos. 
+• Construcción inicial de modelos conceptuales. 
+ 
+Prácticas no permitidas 
+ 
+• Sustituir trabajo experimental o de laboratorio. 
+• Generar o inventar resultados técnicos, financieros o de mercado . 
+• Presentar validaciones no realizadas. 
+• Fabricar entrevistas, encuestas o evidencia de usuarios. 
+• Construir documentación desconectada del desarrollo real del proyecto. 
+• Sustituir el razonamiento técnico o científico del equipo. 
+• Presentar datos no verificados como propios y verídicos o validados. 
+ 
+Declaración de uso de Inteligencia Artificial  
+ 
+Con el propósito de fortalecer la transparencia académica, los equipos deberán incluir en sus entregables, 
+específicamente en la sección de Fuentes consultadas, una nota metodológica cuando el uso de IA haya 
+sido relevante para la construcción del documento. Esta declaración no penaliza al equipo, por el contrario, 
+evidencia el uso responsable y reflexivo de la tecnología. 
+ 
+En caso de que el Jurado Calificador identifique indicios de uso no declarado de IA de forma determinante, 
+el equipo deberá poder demostrar el origen y la verificación de la información presentada. La incapacidad 
+de hacerlo derivará en una penalización en la evaluación del proyecto.  
+ 
+La declaración podrá presentarse de la siguiente forma: 
+ 
+Herramientas utilizadas: Por ejemplo: ChatGPT, Gemini, Copilot, Claude, Perplexity… 
+Uso aplicado: Por ejemplo: Revisión de redacción, organización del documento, 
+traducción técnica, apoyo en programación… 
+
+PAGE 9
+ 
+ 
+Página 9 
+Validación efectuada por 
+el equipo: 
+Por ejemplo: Verificación de datos, contrastación bibliográfica, validación 
+experimental, revisión de consistencia… 
+ 
+Cualquier uso de herramientas de IA deberá declararse y citarse adecuadamente. Se considerará  
+incumplimiento: 
+▪ Presentar documentos elaborados mayoritariamente mediante IA. 
+▪ Copiar contenido sin atribución correspondiente. 
+▪ Entregar proyectos que no reflejen el desarrollo auténtico de la innovación por parte del equipo.  
+ 
+El Jurado Calificador Interno  y Externo de la Etapa Regional aplicarán un protocolo de doble 
+verificación de uso de la IA a través del uso de las aplicaciones que sean necesarias.   
+ 
+Consideraciones finales 
+ 
+El InnovaTecNM 2026 prioriza el fortalecer el talento creativo, tecnológico, científico y emprendedor de las 
+y los estudiantes del Tecnológico Nacional de México. La Inteligencia Artificial constituye una herramienta 
+valiosa cuando se utiliza con responsabilidad, ética y pensamiento crítico. 
+ 
+El valor central de un proyecto no radica en la sofisticación de las herramientas empleadas para 
+documentarlo, sino en la capacidad del equipo para comprender una problemática, diseñar soluciones 
+pertinentes, validar sus resultados y generar propuestas con impacto tecnológico, social y económico. 
+ 
+Un equipo que usa IA con responsabilidad no es un equipo que la evita, sino un equipo que sabe 
+cuándo usarla, cómo verificar lo que genera y cómo integrarlo a un trabajo auténtico. Esa es 
+precisamente la competencia tecnológica que InnovaTecNM 2026 busca reconocer.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 10
+ 
+ 
+Página 10 
+ 
+3. ESTRUCTURA DE MEMORIA TÉCNICA POR CATEGORÍAS 
+3.1. SECTOR AGROINDUSTRIAL 
+ 
+La Memoria Técnica del proyecto que se deberá registrar en el SISTEMA InnovaTecNM para la Etapa 
+Regional comprenderá la siguiente información: 
+ 
+Sección Objetivos Requisitos 
+1. Definición del 
+problema y 
+necesidad real 
+ 
+Definición objetiva de la propuesta  
+ 
+• Describir en detalle qué hace tu producto o proceso, o qué proporciona tu 
+servicio, permitiendo comprender el propósito y la generación de un resultado 
+que sea útil y cuantificable para el segmento objetivo. Se deberá desarrollar una 
+caracterización integral de la problemática u oportunidad identificada, 
+sustentada en información técnica , datos cuantificables y evidencia de fuentes 
+confiables*, que permita dimensionar su relevancia dentro del Sector 
+Agroindustrial. 
+• El análisis deberá explicar el origen del problema , sus implicaciones en el 
+sistema productivo o cadena de valor, así como lo s efectos que genera en 
+términos de eficiencia, costos, calidad, sostenibilidad o competitividad. 
+• Se deberá justificar con claridad Área de aplicación del Sector Agroindustrial 
+(Agronomía de precisión y Tecnologías Agropecuarias, Biotecnología y 
+Mejora de Modelos de Producción Agropecuarios, Soberanía Alimentaria e 
+Inocuidad y Manejo Postcosecha) donde esté inmersa la propuesta, así como 
+su relación con dos o más ejes transversales (Inclusión y Equidad, Impacto Social, 
+Sustentabilidad y Sostenibilidad y Tec nologías Emergentes) evidenciando la 
+manera en que estos influyen en la problemática identificada. 
+• El planteamiento deberá reflejar un entendimiento técnico del contexto , 
+evitando descripciones generales y priorizando el uso de información verificable, 
+actualizada y relevante, que permita establecer una base sólida para el desarrollo 
+de la solución propuesta. 
+• Explicar el grado en que la problemática y la solución propuesta se ubican de 
+manera clara dentro de la cadena de valor Agroindustrial (producción primaria, 
+manejo, transformación inicial, postcosecha o aprovechamiento), demostrando 
+su relevancia en el sistema productivo. 
+ 
+Nota 1:  *Bases de datos oficiales, por ejemplo: SIGA, WIPO, Consorcio Nacional de 
+Recursos de Información Científica y Tecnológica (CONRICYT), SCOPUS, Google 
+Académico, Scielo, Redalyc u otras similares. 
+ 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+ 
+2. Propuesta de 
+valor de la 
+solución en el 
+sector 
+estratégico 
+ 
+Caracterización de la Propuesta de Valor 
+ 
+• Argumentar la propuesta de valor a partir de un análisis claro del usuario o 
+cliente, evidenciando la comprensión de sus necesidades, limitantes y 
+expectativas dentro del Contexto Agroindustrial. Se deberá identificar cómo 
+se atiende ac tualmente la problemática, cuáles son las deficiencias de las 
+soluciones existentes y qué elementos justifican y generan la diferencia de una 
+alternativa innovadora. 
+• La solución propuesta deberá describirse de manera precisa, destacando sus 
+atributos técnicos, funcionales y diferenciadores, así como los beneficios que 
+aporta en comparación con las alternativas actuales. Se deberá evidenciar que 
+la propuesta incorpora uno o varios elementos de innovación o mejora 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 11
+ 
+ 
+Página 11 
+sustancial en el proceso, sistema o tecnologí a, y no únicamente en aspectos 
+superficiales. 
+• Se deberá demostrar que la propuesta ha sido validada  utilizando 
+metodologías que permitan sustentar la pertinencia de la solución, 
+asegurando que responde a una necesidad real y que su planteamiento es 
+viable dentro del contexto en el que se pretende implementar. 
+ 
+Nota 1: Evidenciar la consulta a usuarios, expertos o actores de la categoría y/o área 
+de aplicación del Sector Agroindustrial para validar la necesidad o dolor del cliente o 
+usuario. Se sugiere utilizar la metodología Design Thinking, aplicando las siguientes 
+fases: 
+• Empatizar: Comprender profundamente las necesidades, deseos y 
+motivaciones de los usuarios para quienes se diseña, utilizando técnicas 
+como entrevistas, observación y grupos focales. 
+• Definir: Enfocar la información obtenida para identificar el problema central 
+y las oportunidades clave, replanteando el problema desde la perspectiva 
+del usuario. 
+• Idear: Generar una amplia gama de soluciones innovadoras y creativas 
+mediante técnicas de lluvia de ideas, sin juzgar la viabilidad inicialmente. 
+• Prototipar: Crear representaciones tangibles y de bajo costo de las mejores 
+ideas, lo que permite visualizar la solución y tangibilizar el concepto. 
+• Evaluar/Probar: Probar los prototipos con usuarios reales para 
+obtener retroalimentación, entender qué funciona y qué no, e iterar el 
+diseño. 
+ 
+Nota 2: Se pueden utilizar para validar la Propuesta de Valor encuestas, entrevistas, 
+grupos de discusión, análisis de  datos, pruebas de campo y benchmarking, con la 
+intención de entender mejor las necesidades del cliente, sus expectativas y cómo 
+la propuesta innovadora podría satisfacerlas. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* 450 palabras 
+como máximo 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+3. Factibilidad 
+técnica y 
+normatividad 
+aplicable 
+ 
+Definición técnica de la solución y normatividad 
+ 
+• Describir de manera detallada la solución desde un enfoque técnico, explicando 
+su funcionamiento, componentes, proceso de operación y condiciones necesarias 
+para su implementación en entornos relevantes o reales. 
+• Describir la capacidad de solución para mejorar indicadores técnicos del 
+sistema Agroindustrial, tales como rendimiento, eficiencia en el uso de los 
+insumos, reducción de pérdidas o aprovec hamiento de subproductos, con base 
+en estimaciones o datos sustentados en pruebas metodológicas en entornos 
+relevantes o reales. 
+• Indicar el uso de tecnologías emergentes en una o varias etapas de su 
+desarrollo, comercialización y/o distribución, lo que permite potenciar su impacto 
+y eficiencia. Ejemplo: Sensores avanzados, drones y tecnología satelital, 
+inteligencia artificial (IA), dispositivos IoT, AR y VR, Robótica, etc. 
+• El nivel de desarrollo del proyecto deberá quedar claramente identificado, 
+indicando que cuenta con simulaciones, pruebas experimentales, prototipos o 
+validaciones en entorno real o relevante. 
+• Especificar el grado de innovación de la propuesta (innovación incremental, 
+radical o disruptiva), justificando en qué medida representa una mejora respecto 
+a las soluciones existentes, así como su potencial de escalabilidad y aplicación en 
+el Sector Agroindustrial.  
+• Describir los riesgos asociados al desarrollo  e implementación de la solución 
+(tecnológicos y de infraestructura, de adopción y mercado), así como las 
+estrategias consideradas para su control o mitigación. 
+• El análisis deberá incluir las posibles barreras de implementación , 
+considerando factores técnicos , económicos, sociales, ambientales y 
+regulatorios, así como el cumplimiento de la Normatividad aplicable vigente, 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 12
+ 
+ 
+Página 12 
+tanto a nivel nacional como internacional, demostrando la viabilidad legal y 
+operativa del proyecto. Por ejemplo: Normas Oficiales Mexicanas (NOM) y 
+Normas Mexicanas  (NMX), Decretos y normativas de Secretaría de  Salud, 
+Secretaría de Economía, Secretaría de Agricultura y Desarrollo Rural y/o CODEX 
+ALIMENTARIO, etc., Estándares FAO: Guías para la Agricultura Digital y los 
+Objetivos de Desarrollo Sostenible (ODS 2 y 13), considerando la aprobación del 
+comité de bioética (sí aplica) para su elaboración, escalamiento, producción y 
+comercialización en el mercado objetivo. 
+ 
+ 
+4. Trámite de 
+Propiedad 
+Intelectual 
+ 
+Procedimientos para llevar a cabo la protección de Propiedad Intelectual 
+ 
+• Describir y justificar con evidencias el estatus del proceso de investigación y 
+validación de protección de los elementos del proyecto susceptibles de ser 
+protegidos bajo las distintas figuras jurídicas de Propiedad Intelectual , 
+considerando tanto los aspectos técnicos como los creativos o de aplicación 
+industrial ( búsqueda de anterioridad, tipos de solicitud de registro de patente, 
+diversos pagos de derechos, etc.) considerando las páginas oficiales del IMPI* y/o 
+INDAUTOR*. 
+Propiedad Industrial . Regida por la Ley Federal de Protección a la 
+Propiedad Industrial. Esta área protege las creaciones relacionadas con la 
+industria y el comercio, enfocadas en la aplicación práctica y comercial: 
+Invenciones, Signos Distintivos, Secretos Industriales, Circuitos 
+Integrados.  
+Derechos de Autor. Regidos por la Ley Federal del Dere cho de Autor. 
+Protegen las obras creativas del ingenio, literarias y artísticas, sin 
+necesidad de registro para que exista el derecho, aunque este es 
+recomendable: Obras Literarias, Obras Artísticas, Obras Musicales, Obras 
+Audiovisuales, Programas de Compu tación (Software), Obras de Arte 
+Aplicado, Obras de Fotografía. 
+ 
+• El análisis deberá reflejar el nivel de innovación  del proyecto y su potencial de 
+diferenciación, permitiendo reconocer aquellos componentes que representen una 
+ventaja competitiva y elemento s a proteger. Asimismo, se deberá evidenciar la 
+originalidad de la propuesta y su posible aplicación en el sector, considerando los 
+mecanismos de protección adecuados conforme a la legislación vigente. Este 
+apartado deberá ser congruente con la naturaleza del proyecto y con el nivel de 
+desarrollo alcanzado, evitando generalidades y enfocándose en los elementos 
+específicos que aportan valor al proyecto. 
+• Mostrar una búsqueda en Google Patents o en la página del IMPI utilizando los 
+términos adecuados del proyecto y/o palabras clave. Colocar capturas de pantalla 
+con rango de productos de resultados (nombre del concepto a buscar + resultados 
+encontrados):  https://patents.google.com/ 
+                       https://patenteslibres.impi.gob.mx/ 
+ 
+Nota 1: *Consultar los siguientes enlaces:  
+https://www.gob.mx/impi  
+https://www.wipo.int/about-ip/es/index.html  
+https://www.indautor.gob.mx/ 
+https://siga.impi.gob.mx/newSIGA/content/common/principal.jf  
+ 
+Nota 2: Propiedad Intelectual e IA. 
+El Instituto Mexicano de la Propiedad Industrial (IMPI) y la legislación mexicana no 
+otorgan patentes, modelos de utilidad, ni derechos de autor a desarrollos  
+generados por IA . Por ejemplo, s i la Memoria Técnica de un proyecto está 
+compuesta por diseños de circuitos o algoritmos de software generados en su 
+totalidad por un LLM, el proyecto carece de viabilidad jurídica de protección. 
+* 350 
+palabras 
+como 
+máximo 
+ 
+ 
+* 3 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 13
+ 
+ 
+Página 13 
+ 
+ 
+ 
+ 
+ 
+ 
+5. Bitácora de 
+desarrollo del 
+proyecto 
+ 
+ 
+Nota: esta 
+sección se 
+registrará en el 
+MOMENTO 2 
+ 
+ 
+ 
+ 
+ 
+ 
+Avance progresivo del proyecto de la Etapa Local a la Etapa Regional 
+ 
+• Se debe demostrar un progreso sustancial y coherente en el estado de madurez 
+del proyecto, evidenciando que los cambios realizados fortalecen la viabilidad del 
+negocio y su alineación con las necesidades reales del mercado 
+• Describe con claridad en qué etapa de desarrollo se en cuentra tu proyecto , 
+cómo mejoró la idea o propuesta (retroalimentación del Jurado en la Etapa Local, 
+validación con expertos, focus group, experimentación, simulación, etc.). 
+• De acuerdo al Nivel de Madurez de la Tecnología (TRL)*, describir en qué nivel 
+se encuentra la propuesta. Se anexa Guía de Diagnóstico de Nivel de Madurez 
+TRL: Anexo1_RT_guiaTRL_conv2025.xlsx 
+• Qué tan listo está para salir al mercado y con qué capacidades y recursos cuentas 
+para seguir avanzando.  
+ 
+Nota 1:  Agregar a la bitácora de la Etapa Local  las nuevas  actividades que 
+describan el avance del proyecto para presentarse en la Etapa Regional. 
+ 
+Nota 2: *El nivel de madurez del desarrollo del prototipo se evaluará en el stand 
+al momento de observar el funcion amiento del prototipo o prueba de concepto o 
+producto que materializa el diseño de la innovación.  
+ 
+Nota 3 : *Consultar como apoyo la Guía para la Evaluación del Nivel de 
+Maduración Tecnológica (TRL) de Jaltec.mx  https://innovaciones.jaltec.mx/wp-
+content/uploads/2022/02/Gui%CC%81a-de-evaluacio%CC%81n-
+maduracio%CC%81n-tecnolo%CC%81gica.pdf 
+ 
+Preguntas guía:  
+ 
+• ¿En qué etapa se encuentra actualmente tu proyecto (idea, prototipo 
+experimental de laboratorio, prototipo de simulación en entorno real, prototipo 
+funcional validado en entorno relevante, PMV, primeras ventas)?  
+• ¿Qué elementos específicos te harían falta para estar listo para salir al mercado 
+(normativo, regulatorio, técnico, financiero, comercial)?  
+• ¿Cuentas con los conocimientos técnicos, de negocio y del sector necesarios para 
+continuar desarrollando el proyecto?  
+• ¿Qué brechas de conocimiento o experien cia identificas y cómo planeas 
+resolverlas?  
+• ¿Qué herramientas, recursos, alianzas o apoyos institucionales te harían falta 
+para avanzar a la siguiente etapa, y tienes alguno ya gestionado o en proceso?  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* 600 palabras 
+como máximo 
+ 
+* 10 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+ 
+Nota: tienes 
+la opción de 
+mostrar con 
+las imágenes 
+el avance del 
+proyecto 
+ 
+6. Fuentes 
+consultadas 
+ 
+Fuentes Bibliográficas y otras 
+ 
+• Se deberán presentar las fuentes de información utilizadas para sustentar el 
+desarrollo del proyecto, priorizando aquellas de carácter técnico, científico y 
+especializado que respalden la problemática, la solución propuesta y su 
+validación. La selección de  fuentes deberá reflejar rigor en la investigación y 
+coherencia con el enfoque del proyecto. 
+• Asimismo, se podrán incluir otras fuentes relevantes como consultas a expertos, 
+validaciones en campo, información generada a partir de pruebas o análisis 
+propios, siempre que contribuyan a fortalecer el sustento técnico del proyecto. La 
+información deberá presentarse de manera ordenada y conforme a los formatos 
+establecidos, asegurando su trazabilidad y confiabilidad. 
+ 
+• Fuentes bibliográficas: Listar las fuentes considerando el formato APA: 
+https://normas-apa.org/  
+* 250 palabras 
+como máximo 
+ 
+* 2 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 14
+ 
+ 
+Página 14 
+• Otras fuentes:  Listar otras fuentes como expertos en el tema Agroindustrial , 
+sitios web especializados, Inteligencia Artificial (IA), etc.  
+ 
+Nota 1:  *Cómo citar contenidos generados por la IA: 
+https://biblioguias.unex.es/c.php?g=657103&p=5179370  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 15
+ 
+ 
+Página 15 
+ 
+3.2. INDUSTRIA ELÉCTRICA Y ELECTRÓNICA  
+ 
+La Memoria Técnica del proyecto que se deberá registrar en el SISTEMA InnovaTecNM para la Etapa 
+Regional comprenderá la siguiente información: 
+ 
+Sección Objetivos Requisitos 
+1. Definición del 
+problema y 
+necesidad real 
+ 
+Definición objetiva de la propuesta  
+ 
+• Describir en detalle qué hace tu producto o proceso, o qué proporciona tu 
+servicio, permitiendo comprender el propósito y la generación de un resultado 
+que sea útil y cuantificable para el segmento objetivo. Se deberá desarrollar una 
+caracterización integral de la problemática u oportunidad identificada, 
+sustentada en información técnic a, datos cuantificables y evidencia de fuentes 
+confiables*, que permita dimensionar su relevancia dentro de la Industria 
+Eléctrica Electrónica. 
+• El análisis deberá explicar el origen del problema , sus implicaciones en el 
+sistema productivo o cadena de valor , así como los efectos que genera en 
+términos de eficiencia, costos, calidad, sostenibilidad o competitividad. 
+• Se deberá justificar con claridad el Área de aplicación de la Industria Eléctrica 
+Electrónica (Diseño, Rediseño, Fabricación e Integración de dis positivos 
+semiconductores, Electrónica de Potencia y Sistemas de Control, 
+Digitalización y Automatización y Telecomunicaciones ), donde esté inmersa 
+la propuesta así como su relación con dos o más ejes transversales (Inclusión y 
+Equidad, Impacto Social, Sus tentabilidad y Sostenibilidad y Tecnologías 
+Emergentes) evidenciando la manera en que estos influyen en la problemática 
+identificada. 
+• El planteamiento deberá reflejar un entendimiento técnico del contexto,  
+evitando descripciones generales y priorizando el uso de información verificable, 
+actualizada y relevante, que permita establecer una base sólida para el desarrollo 
+de la solución propuesta. 
+• Explicar el grado en que la problemática y la solución propuesta se ubican de 
+manera clara dentro de la cadena de valor de la Industria Eléctrica Electrónica 
+(producción, manejo, transformación inicial o aprovechamiento de la tecnología 
+actual), demostrando su relevancia en el sector). 
+ 
+Nota 1: *Bases de datos oficiales, por ejemplo: SIGA, WIPO, Consorcio Nacional 
+de Recursos de Información Científica y Tecnológica (CONRICYT), SCOPUS, Google 
+Académico, Scielo, Redalyc u otras similares. 
+ 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+2. Propuesta de 
+valor de la 
+solución en el 
+sector 
+estratégico 
+ 
+Caracterización de la Propuesta de Valor 
+ 
+• Argumentar la propuesta de valor a partir de un análisis claro del usuario o 
+cliente, evidenciando la comprensión de sus necesidades, limitantes y 
+expectativas dentro de la Industria Eléctrica Electrónica. Se deberá identificar 
+cómo se atiende actualmente la problemática, cuáles son las deficiencias de las 
+soluciones existentes y qué elementos justifican y generan la diferencia de una 
+alternativa innovadora. 
+• La solución propuesta deberá describirse de manera precisa, destacando sus 
+atributos técnicos, funcionales y diferenciadores, así como los beneficios que 
+aporta en comparación con las alternativas actuales. Se deberá evidenciar que la 
+propuesta incorpora uno o varios elementos de innovación o mejora sustancial 
+en el proceso, sistema o tecnología, y no únicamente en aspectos superficiales. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 16
+ 
+ 
+Página 16 
+• Se deberá demostrar que la propuesta ha sido validada  utilizando 
+metodologías que permitan sustentar la pertinencia de la solución, asegurando 
+que responde a una necesidad real y que su planteamiento es viable dentro del 
+contexto en el que se pretende implementar. 
+ 
+Nota 1: Evidenciar la consulta a usuarios, expertos o actores de la categoría y/o 
+área de aplicación de la Industria Eléctrica Electrónica para validar la necesidad o 
+dolor del cliente o usuario. Se sugiere utilizar la metodología Design Thinking, 
+aplicando las siguientes fases: 
+• Empatizar: Comprender profundamente las necesidades, deseos y motivaciones 
+de los usuarios para quienes se diseña, utilizando técnicas como entrevistas, 
+observación y grupos focales. 
+• Definir: Enfocar la información obtenida para identificar el problema central y las 
+oportunidades clave, replanteando el problema desde la perspectiva del usuario. 
+• Idear: Generar una amplia gama de soluciones innovadoras y creativas mediante 
+técnicas de lluvia de ideas, sin juzgar la viabilidad inicialmente.  
+• Prototipar: Crear representaciones tangibles y de bajo costo de las mejores 
+ideas, lo que permite visualizar la solución y tangibilizar el concepto.  
+• Evaluar/Probar: Probar los prototipos con usuarios reales para obtener 
+retroalimentación, entender qué funciona y qué no, e iterar el diseño. 
+ 
+Nota 2: Se pueden utilizar para validar la Propuesta de Valor  encuestas, 
+entrevistas, grupos de discusión, análisis de  datos, pruebas de campo y 
+benchmarking, con la intención de entender mejor las necesidades del cliente, sus 
+expectativas y cómo la propuesta innovadora podría satisfacerlas. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* 450 palabras 
+como máximo 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+3. Factibilidad 
+técnica y 
+normatividad 
+aplicable 
+ 
+Definición técnica de la solución y normatividad 
+ 
+• Describir de manera detallada la solución desde un enfoque técnico ( diagramas 
+eléctricos/bloques, arquitectura del sistema del proyecto o solución en lenguaje 
+común), explicando su funcionamiento, componentes, proceso de operación y 
+condiciones necesarias para su implementación en entornos relevantes o reales. 
+• Describir la  capacidad de solución para mejorar indicadores técnicos de la 
+Industria Eléctrica Electrónica , tales como tamaño de PCB, velocidad de 
+respuesta, ahorro energético, mejora de eficiencia, mayor confiabilidad, 
+incremento de autonomía, disminución de componen tes, mejora en seguridad 
+eléctrica/electrónica o disminución de costos operativos, con base en 
+estimaciones o datos sustentados en pruebas metodológicas en entornos 
+relevantes o reales. Describir las etapas generales de implementación: desde la 
+validación técnica hasta la integración en el entorno industrial, urbano, 
+comunitario, educativo o productivo correspondiente dentro del contexto 
+eléctrico / electrónico definido. 
+• Indicar el uso de tecnologías emergentes en una o varias etapas de su 
+desarrollo, comercialización y/o distribución, lo que permite potenciar su impacto 
+y eficiencia. Ejemplo: Sensores avanzados, drones y tecnología satelital, 
+inteligencia artificial (IA), dispositivos IoT, AR y VR, Robótica, etc. 
+• El nivel de desarrollo del proyecto deberá q uedar claramente identificado, 
+indicando que cuenta con simulaciones, pruebas experimentales, prototipos o 
+validaciones en entorno real o relevante. Conectar actividades del proyecto con 
+resultados técnicos medibles, y éstos con el impacto de largo plazo d entro del 
+sistema eléctrico y/o electrónico. Establecer indicadores clave de desempeño 
+(KPI) que sean medibles, verificables y relevantes para el área de aplicación del 
+proyecto. 
+• Especificar el grado de innovación de la propuesta (innovación incremental, 
+radical o disruptiva), justificando en qué medida representa una mejora respecto 
+a las soluciones existentes, así como su potencial de escalabilidad y aplicación en 
+la Industria Eléctrica Electrónica. 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 17
+ 
+ 
+Página 17 
+• Describir los riesgos asociados al desarrollo  e implementación de la solución 
+(tecnológicos y de infraestructura, de adopción y mercado), así como las 
+estrategias consideradas para su control o mitigación. 
+• El análisis deberá incluir las posibles barreras de implementación , 
+considerando factores técnicos, económ icos, sociales, ambientales y 
+regulatorios, así como el cumplimiento de la Normatividad aplicable vigente, 
+tanto a nivel nacional como internacional, demostrando la viabilidad legal y 
+operativa del proyecto. Por ejemplo: Secretaría de Energía, Ley de Servicio 
+Público de Energía Eléctrica (LSPEE) y Ley de la industria Eléctrica (LIE) , Normas 
+Oficiales Mexicanas (NOM), Ley del Sector Eléctrico, Reglamento de la Ley de la 
+Industria Eléctrica. Secretaría de Economía, Ley Federal de Protección a la 
+Propiedad Industrial. 
+ 
+ 
+4. Trámite de 
+Propiedad 
+Intelectual 
+ 
+Procedimientos para llevar a cabo la protección de Propiedad Intelectual 
+ 
+• Describir y justificar con evidencias el estatus del proceso  de investigación y 
+validación de protección de los elementos del proyecto susceptibles de ser 
+protegidos bajo las distintas figuras jurídicas de Propiedad Intelectual , 
+considerando tanto los aspe ctos técnicos como los creativos o de aplicación 
+industrial (búsqueda de anterioridad, tipos de solicitud de registro de patente, 
+diversos pagos de derechos, etc.) considerando las páginas oficiales del IMPI* y/o 
+INDAUTOR*. 
+ 
+Propiedad Industrial . Regida po r la Ley Federal de Protección a la 
+Propiedad Industrial. Esta área protege las creaciones relacionadas con la 
+industria y el comercio, enfocadas en la aplicación práctica y comercial: 
+Invenciones, Signos Distintivos, Secretos Industriales, Circuitos 
+Integrados.  
+Derechos de Autor. Regidos por la Ley Federal del Derecho de Autor. 
+Protegen las obras creativas del ingenio, literarias y artísticas, sin 
+necesidad de registro para que exista el derecho, aunque este es 
+recomendable: Obras Literarias, Obras Artísticas, Obras Musicales, Obras 
+Audiovisuales, Programas de Computación (Software), Obras de Arte 
+Aplicado, Obras de Fotografía. 
+ 
+• El análisis deberá reflejar el nivel de innovación del proyecto y su potencial de 
+diferenciación, permitiendo reconocer aqu ellos componentes que representen 
+una ventaja competitiva y elementos a proteger. Asimismo, se deberá evidenciar 
+la originalidad de la propuesta y su posible aplicación en el sector, considerando 
+los mecanismos de protección adecuados conforme a la legislación vigente. Este 
+apartado deberá ser congruente con la naturaleza del proyecto y con el nivel de 
+desarrollo alcanzado, evitando generalidades y enfocándose en los elementos 
+específicos que aportan valor al proyecto. 
+ 
+• Mostrar una búsqueda en Google Patents o en la página del IMPI utilizando los 
+términos adecuados del proyecto y/o palabras clave. Colocar capturas de pantalla 
+con rango de productos de resultados (nombre del concepto a buscar + 
+resultados encontrados):  https://patents.google.com/ 
+                                             https://patenteslibres.impi.gob.mx/ 
+ 
+ 
+Nota 1: *Consultar los siguientes enlaces:  
+https://www.gob.mx/impi  
+https://www.wipo.int/about-ip/es/index.html  
+https://www.indautor.gob.mx/ 
+https://siga.impi.gob.mx/newSIGA/content/common/principal.jf 
+ 
+* 350 
+palabras 
+como 
+máximo 
+ 
+ 
+* 3 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 18
+ 
+ 
+Página 18 
+ 
+Nota 2: Propiedad Intelectual e IA. 
+El Instituto Mexicano de la Propiedad Industrial (IMPI) y la legislación mexicana no 
+otorgan patentes, modelos de utilidad, ni derechos de autor a desarrollos 
+generados por IA . Por ejemplo, s i la Memoria Técnica de un proyecto está 
+compuesta por diseños de circuitos o algoritmos de software generados en su 
+totalidad por un LLM, el proyecto carece de viabilidad jurídica de protección. 
+ 
+5. Bitácora de 
+desarrollo del 
+proyecto 
+ 
+ 
+Nota: esta 
+sección se 
+registrará en el 
+MOMENTO 2 
+ 
+ 
+Avance progresivo del proyecto de la Etapa Local a la Etapa Regional 
+ 
+• Se debe demostrar un progreso sustancial y coherente en el estado de madurez 
+del proyecto, evidenciando que los cambios realizados fortalecen la viabilidad del 
+negocio y su alineación con las necesidades reales del mercado 
+• Describe con claridad en qué etapa de desarrollo se encuentra tu proyecto , 
+cómo mejoró la idea o propuesta (retroalimentación del Jurado en la Etapa Local, 
+validación con expertos, focus group, experimentación, simulación, etc.). 
+• De acuerdo al Nivel de Madurez de la Tecnología (TRL)*, describir en qué nivel 
+se encuentra la propuesta. Se anexa Guía de Diagnóstico de Nivel de Madurez 
+TRL: Anexo1_RT_guiaTRL_conv2025.xlsx 
+• Qué tan listo está para salir al mercado y con qué capacidades y recursos cuentas 
+para seguir avanzando.  
+ 
+Nota 1: Agregar a la bitácora de la Etapa Local  las nuevas  actividades que 
+describan el avance del proyecto para presentarse en la Etapa Regional. 
+ 
+Nota 2: *El nivel de madurez del desarrollo del prototipo se evaluará en el stand 
+al momento de observar el funcionamiento del prototipo o prueba de concepto o 
+producto que materializa el diseño de la innovación.  
+ 
+Nota 3 : *Consultar como apoyo la Guía para la Evaluación del Nivel de  
+Maduración Tecnológica (TRL) de Jaltec.mx  https://innovaciones.jaltec.mx/wp-
+content/uploads/2022/02/Gui%CC%81a-de-evaluacio%CC%81n-
+maduracio%CC%81n-tecnolo%CC%81gica.pdf 
+ 
+Preguntas guía:  
+ 
+• ¿En qué etapa se encuentra actualmente tu proyecto (idea, prototipo 
+experimental de laboratorio, prototipo de simulación en entorno real, prototipo 
+funcional validado en entorno relevante, PMV, primeras ventas)?  
+• ¿Qué elementos específicos te harían falta para estar listo para salir al mercado 
+(normativo, regulatorio, técnico, financiero, comercial)?  
+• ¿Cuentas con los conocimientos técnicos, de negocio y del sector necesarios para 
+continuar desarrollando el proyecto?  
+• ¿Qué brechas de conocimiento o experien cia identificas y cómo planeas 
+resolverlas?  
+• ¿Qué herramientas, recursos, alianzas o apoyos institucionales te harían falta 
+para avanzar a la siguiente etapa, y tienes alguno ya gestionado o en proceso?  
+ 
+* 600 palabras 
+como máximo 
+ 
+* 10 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+ 
+Nota: tienes 
+la opción de 
+mostrar con 
+las imágenes 
+el avance del 
+proyecto 
+ 
+6. Fuentes 
+consultadas 
+ 
+Fuentes Bibliográficas y otras 
+ 
+• Se deberán presentar las fuentes de información utilizadas para sustentar el 
+desarrollo del proyecto, priorizando aquellas de carácter técnico, científico y 
+especializado que respalden la problemática, la solución propuesta y su 
+validación. La selección de  fuentes deberá reflejar rigor en la investigación y 
+coherencia con el enfoque del proyecto. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 19
+ 
+ 
+Página 19 
+• Asimismo, se podrán incluir otras fuentes relevantes como consultas a expertos, 
+validaciones en campo, información generada a partir de pruebas o análisis 
+propios, siempre que contribuyan a fortalecer el sustento técnico del proyecto. 
+La información deberá presentarse de manera ordenada y conforme a los 
+formatos establecidos, asegurando su trazabilidad y confiabilidad. 
+ 
+• Fuentes bibliográficas: Listar las fuentes considerando el formato APA: 
+https://normas-apa.org/  
+• Otras fuentes: Listar otras fuentes como expertos en el tema Industria 
+Eléctrica Electrónica, sitios web especializados, Inteligencia Artificia l (IA), etc.  
+ 
+Nota 1:  *Cómo citar contenidos generados por la IA: 
+https://biblioguias.unex.es/c.php?g=657103&p=5179370  
+ 
+ 
+ 
+* 250 palabras 
+como máximo 
+ 
+* 2 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 20
+ 
+ 
+Página 20 
+ 
+3.3. SECTOR ENERGÉTICO Y ELECTROMOVILIDAD 
+ 
+La Memoria Técnica del proyecto que se deberá registrar en el SISTEMA InnovaTecNM para la Etapa 
+Regional comprenderá la siguiente información: 
+ 
+Sección Objetivos Requisitos 
+1. Definición del 
+problema y 
+necesidad real 
+ 
+Definición objetiva de la propuesta  
+ 
+• Describir en detalle qué hace tu producto o proceso, o qué proporciona tu 
+servicio, permitiendo comprender el propósito y la generación de un resultado 
+que sea útil y cuantificable para el segmento objetivo. Se deberá desarrollar una 
+caracterización integral de la problemática u oportunidad identificada, 
+sustentada en información técnica , datos cuantificables y evidencia de fuentes 
+confiables*, que permita dimensionar su relevancia dentro del Sector 
+Energético y Electromovilidad. 
+• El análisis deberá explicar el origen del problema, sus implicaciones en el sistema 
+productivo o cadena de val or, así como los efectos que genera en términos de 
+eficiencia, costos, calidad, sostenibilidad o competitividad. 
+• Se deberá justificar con claridad Área de aplicación  del Sector Energético y 
+Electromovilidad (Movilidad eléctrica terrestre, Infraestructura de recarga, 
+Operación del sistema de Electromovilidad, Transición Energética, Energías 
+Renovables, Electromovilidad en Ciudades Inteligentes, Aplicaciones de la 
+Electromovilidad y las Energías Renovables) donde esté inmersa la propuesta, 
+así como su relació n con dos o más ejes transversales (Inclusión y Equidad, 
+Impacto Social, Sustentabilidad y Sostenibilidad y Tecnologías Emergentes) 
+evidenciando la manera en que estos influyen en la problemática identificada. 
+• El planteamiento deberá reflejar un entendimiento técnico del contexto , 
+evitando descripciones generales y priorizando el uso de información verificable, 
+actualizada y relevante, que permita establecer una base sólida para el desarrollo 
+de la solución propuesta. 
+• Explicar el grado en que la problemática y la solución propuesta se ubican de 
+manera clara dentro de la cadena de valor del Sector Energético y 
+Electromovilidad (producción, transformación inicial, o aprovechamiento), 
+demostrando su relevancia en el sector 
+ 
+Nota 1:  *Bases de datos oficiales, por ejemplo: SIGA, WIPO, Consorcio Nacional 
+de Recursos de Información Científica y Tecnológica (CONRICYT), SCOPUS, Google 
+Académico, Scielo, Redalyc u otras similares. 
+ 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+ 
+2. Propuesta de 
+valor de la 
+solución en el 
+sector 
+estratégico 
+ 
+Caracterización de la Propuesta de Valor 
+ 
+• Argumentar la propuesta de valor a partir de un análisis claro del usuario o 
+cliente, evidenciando la comprensión de sus necesidades, limitantes y 
+expectativas dentro del Sector Energético y Electromovilidad . Se deberá 
+identificar cómo se atiende actualmen te la problemática, cuáles son las 
+deficiencias de las soluciones existentes y qué elementos justifican y generan la 
+diferencia de una alternativa innovadora. 
+• La solución propuesta deberá describirse de manera precisa, destacando sus 
+atributos técnicos, fu ncionales y diferenciadores, así como los beneficios que 
+aporta en comparación con las alternativas actuales. Se deberá evidenciar que la 
+propuesta incorpora uno o varios elementos de innovación o mejora sustancial 
+en el proceso, sistema o tecnología, y no únicamente en aspectos superficiales. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 21
+ 
+ 
+Página 21 
+• Se deberá demostrar que la propuesta ha sido validada  utilizando 
+metodologías que permitan sustentar la pertinencia de la solución, asegurando 
+que responde a una necesidad real y que su planteamiento es viable dentro del 
+contexto en el que se pretende implementar. 
+ 
+Nota 1: Evidenciar la consulta a usuarios, expertos o actores de la categoría y/o 
+área de  aplicación del Sector Energético y Electromovilidad  para validar la 
+necesidad o dolor  del cliente o usuario. Se sugiere utilizar la metodología Design 
+Thinking, aplicando las siguientes fases: 
+ 
+• Empatizar: Comprender profundamente las necesidades, deseos y 
+motivaciones de los usuarios para quienes se diseña, utilizando técnicas como 
+entrevistas, observación y grupos focales. 
+• Definir: Enfocar la información obtenida para identificar el problema central 
+y las oportunidades clave, replanteando el problema desde la perspectiva del 
+usuario. 
+• Idear: Generar una amplia gama de soluciones innovadoras y creativas 
+mediante técnicas de lluvia de ideas, sin juzgar la viabilidad inicialmente. 
+• Prototipar: Crear representaciones tangibles y de bajo costo de las mejores 
+ideas, lo que permite visualizar la solución y tangibilizar el concepto. 
+• Evaluar/Probar: Probar los prototipos con usuarios reales para 
+obtener retroalimentación, entender qué funciona y qué no, e iterar el diseño. 
+ 
+Nota 2: Se pueden utilizar para validar la Propuesta de Valor encuestas , 
+entrevistas, grupos de discusión, análisis de  datos, pruebas de campo y 
+benchmarking, con la intención de entender mejor las necesidades del cliente, sus 
+expectativas y cómo la propuesta innovadora podría satisfacerlas. 
+Evidenciar la consulta a usuarios reales, clientes, operadores, técnicos o expertos 
+del sector energético y de electromovilidad  como respaldo del valor diferencial 
+identificado. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* 450 palabras 
+como máximo 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+3. Factibilidad 
+técnica y 
+normatividad 
+aplicable 
+ 
+Definición técnica de la Solución y normatividad 
+ 
+• Describir de manera detallada la solución desde un enfoque técnico, explicando 
+su funcionamiento, componentes, proceso de operación y condiciones necesarias 
+para su implementación en entornos relevantes o reales. Demostrar que el valor 
+del proyecto no se limita a instalar o usar tecnologías comerciales existentes, sino 
+que rediseña, adapta, integra, convierte u optimiza un sistema con un resultado 
+técnico verificable y diferenciado. 
+• Describir la capacidad de solución para mejorar indicadores técnicos del , 
+Sector Energético y Electromovilidad tales como, mayor eficiencia energética, 
+menor costo de operación, mejor seguridad eléctrica, mayor autonomía, 
+confiabilidad operativa, interoperabilidad, reducción de pérdidas, integración 
+funcional o desempeño verificable superior en entornos relevantes o reales. 
+• Indicar el uso de tecnologías emergentes en una o varias etapas de su 
+desarrollo, comercialización y/o distribución, lo que permite potenciar su impacto 
+y eficiencia. Ejemplo: Sensores avanzados, drones y tecnología satelital, 
+inteligencia artificial (IA), dispositivos IoT, AR y VR, Robótica, etc. 
+• El nivel de desarrollo del proyecto deberá quedar claramente identificado, 
+indicando que cuenta con simulaciones, pruebas experimentales, prototipos o 
+validaciones en entorno real o relevante. 
+• Explicar el sistema completo según corresponda al área de aplicación: vehículo–
+recarga–operación, generación –conversión–almacenamiento–uso, red –control–
+gestión–demanda, o arquitectura equivalente demostrable. 
+• Describir los componentes, materiales, subsistemas, protecciones, criter ios 
+técnicos, procesos, software y condiciones de operación que integran la solución. 
+• Demostrar coherencia entre diseño, materiales, parámetros técnicos y 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+
+PAGE 22
+ 
+ 
+Página 22 
+desempeño esperado: la propuesta debe ser internamente consistente y 
+técnicamente justificada. 
+• Determinar el estatus actual de la solución: simulada, probada en concepto, con 
+prototipo, o en etapa de validación. 
+• Demostrar que la propuesta puede pasar de concepto a solución tangible, 
+funcional y escalable dentro del contexto energético o de electromovilida d 
+definido. 
+• Especificar el grado de innovación de la propuesta (innovación incremental, 
+radical o disruptiva), justificando en qué medida representa una mejora respecto 
+a las soluciones existentes, así como su potencial de escalabilidad y aplicación en 
+el Sector Energético y Electromovilidad. 
+• Describir los riesgos asociados al desarrollo  e implementación de la solución 
+(tecnológicos y de infraestructura, de adopción y mercado), así como las 
+estrategias consideradas para su control o mitigación. 
+• Establecer una línea base que describa la situación actual antes de aplicar la 
+innovación: consumo energético, emisiones, costos, tiempos, pérdidas, 
+eficiencia, autonomía u otros indicadores relevantes según el área de aplicación. 
+• Definir qué mejora específica se esp era obtener con la solución propuesta y en 
+qué magnitud: reducción de emisiones, ahorro energético, mejora de eficiencia, 
+mayor confiabilidad, reducción de pérdidas, menor tiempo de recarga, 
+incremento de autonomía, mejora en seguridad eléctrica o disminución de costos 
+operativos. 
+• El análisis deberá incluir las posibles barreras de implementación , 
+considerando factores técnicos, económicos, sociales, ambientales y 
+regulatorios, así como el cumplimiento de la Normatividad aplicable vigente, 
+tanto a nivel nac ional como internacional, demostrando la viabilidad legal y 
+operativa del proyecto. Ejemplo: NOM-001-SEDE, Código de Red, Normas de 
+International Electrotechnical Commission (IEC), el Instituto Nacional de Electricidad 
+y Energías Limpias (INEEL) y la SEMAR NAT), estándares de almacenamiento, 
+interconexión, recarga o seguridad eléctrica que correspondan. considerando la 
+aprobación del comité de bioética (sí aplica) para su elaboración, escalamiento, 
+producción y comercialización en el mercado objetivo. Normas  Oficiales 
+Mexicanas (NOM) relacionadas con el Internet de las Cosas (IoT), estándares 
+abiertos e internacionales del Open Geospatial Consortium  (OGC), el concepto 
+Smart District Data Infrastructure  (SDDI) que integra diferentes sensores, 
+dispositivos IoT, herramientas de simulación que son esenciales dentro de un 
+marco operativo común. 
+ 
+Nota 1 : Para Energía/Electromovilidad , la NOM-001-SEDE es la base de las 
+instalaciones eléctricas en México. 
+ 
+ 
+4. Trámite de 
+Propiedad 
+Intelectual 
+ 
+Procedimientos para llevar a cabo la protección de Propiedad Intelectual 
+ 
+• Describir y justificar con evidencias el estatus del proceso de investigación y 
+validación de protección de los elementos del proyecto susceptibles de ser 
+protegidos bajo las distintas figuras jurídicas de Propiedad Intelectual , 
+considerando tanto los aspe ctos técnicos como los creativos o de aplicación 
+industrial (búsqueda de anterioridad, tipos de solicitud de registro de patente, 
+diversos pagos de derechos, etc.) considerando las páginas oficiales del IMPI* y/o 
+INDAUTOR*. 
+Propiedad Industrial . Regida por  la Ley Federal de Protección a la 
+Propiedad Industrial. Esta área protege las creaciones relacionadas con la 
+industria y el comercio, enfocadas en la aplicación práctica y comercial: 
+Invenciones, Signos Distintivos, Secretos Industriales, Circuitos Integrados  
+Derechos de Autor. Regidos por la Ley Federal del Derecho de Autor. 
+Protegen las obras creativas del ingenio, literarias y artísticas, sin 
+necesidad de registro para que exista el derecho, aunque este es 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 23
+ 
+ 
+Página 23 
+recomendable: Obras Literarias, Obras Artísticas, Obras Musicales, Obras 
+Audiovisuales, Programas de Computación (Software), Obras de Arte 
+Aplicado, Obras de Fotografía. 
+ 
+• El análisis deberá reflejar el nivel de innovación del proyecto y su potencial de 
+diferenciación, permitiendo reconocer aquellos componentes que representen 
+una ventaja competitiva y elementos a proteger. Asimismo, se deberá evidenciar 
+la originalidad de la propuesta y su posible aplicación en el sector, considerando 
+los mecanismos de protección adecuados conforme a la legislación vigente. Este 
+apartado deberá ser congruente con la naturaleza del proyecto y con el nivel de 
+desarrollo alcanzado, evitando generalidades y enfocándose en los elementos 
+específicos que aportan valor al proyecto. 
+• Mostrar una búsqueda en Google Patents o en la página del IMPI utilizando los 
+términos adecuados del proyecto y/o palabras clave. Colocar capturas de 
+pantalla con rango de productos de resultados (nombre del concepto a buscar + 
+resultados encontrados):  https://patents.google.com/ 
+                                              https://patenteslibres.impi.gob.mx/ 
+ 
+Nota 1: *Consultar los siguientes enlaces:  
+https://www.gob.mx/impi  
+https://www.wipo.int/about-ip/es/index.html  
+https://www.indautor.gob.mx/ 
+https://siga.impi.gob.mx/newSIGA/content/common/principal.jf 
+ 
+Nota 2: Propiedad Intelectual e IA. 
+El Instituto Mexicano de la Propiedad Industrial (IMPI) y la legislación mexicana no 
+otorgan patentes, modelos de utilidad, ni derechos de autor a desarrollos 
+generados por IA . Por ejemplo, s i la Memoria Técnica de un proyecto está 
+compuesta por diseños de circuitos o algoritmos de software generados en su 
+totalidad por un LLM, el proyecto carece de viabilidad jurídica de protección. 
+ 
+ 
+ 
+ 
+ 
+ 
+* 350 
+palabras 
+como 
+máximo 
+ 
+ 
+* 3 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+5. Bitácora de 
+desarrollo del 
+proyecto 
+ 
+ 
+ 
+Nota: esta 
+sección se 
+registrará en el 
+MOMENTO 2 
+ 
+ 
+Avance progresivo del proyecto de la Etapa Local a la Etapa Regional 
+ 
+• Se debe demostrar un progreso sustancial y coherente en el estado de madurez 
+del proyecto, evidenciando que los cambios realizados fortalecen la viabilidad del 
+negocio y su alineación con las necesidades reales del mercado 
+• Describe con claridad en qué etapa de desarrollo se encuentra tu proyecto , 
+cómo mejoró la idea o propuesta (retroalimentación del Jurado en la Etapa Local, 
+validación con expertos, focus group, experimentación, simulación, etc.). 
+• De acuerdo al Nivel de Madurez de la Tecnología (TRL)*, describir en qué nivel 
+se encuentra la propuesta. Se anexa Guía de Diagnóstico de Nivel de Madurez 
+TRL: Anexo1_RT_guiaTRL_conv2025.xlsx 
+• Qué tan listo está para salir al mercado y con qué capacidades y recursos cuentas 
+para seguir avanzando.  
+ 
+Nota 1:  Agregar a la bitácora de la Etapa Local  las nuevas  actividades que 
+describan el avance del proyecto para presentarse en la Etapa Regional. 
+ 
+Nota 2: *El nivel de madurez del desarrollo del prototipo se evaluará en el stand 
+al momento de observar el funcionamiento del prototipo o prueba de concepto o 
+producto que materializa el diseño de la innovación.  
+ 
+Nota 3 : *Consultar como apoyo la Guía para la Evaluación del Nivel de  
+Maduración Tecnológica (TRL) de Jaltec.mx  https://innovaciones.jaltec.mx/wp-
+content/uploads/2022/02/Gui%CC%81a-de-evaluacio%CC%81n-
+maduracio%CC%81n-tecnolo%CC%81gica.pdf 
+ 
+ 
+* 600 palabras 
+como máximo 
+ 
+* 10 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+ 
+Nota: tienes 
+la opción de 
+mostrar con 
+las imágenes 
+el avance del 
+proyecto 
+
+PAGE 24
+ 
+ 
+Página 24 
+Preguntas guía:  
+ 
+• ¿En qué etapa se encuentra actualmente tu proyecto (idea, prototipo 
+experimental de laboratorio, prototipo de simulación en entorno real, prototipo 
+funcional validado en entorno relevante, PMV, primeras ventas)?  
+• ¿Qué elementos específicos te harían falta para estar listo para salir al mercado 
+(normativo, regulatorio, técnico, financiero, comercial)?  
+• ¿Cuentas con los conocimientos técnicos, de negocio y del sector necesarios para 
+continuar desarrollando el proyecto?  
+• ¿Qué brechas de conocimiento o experien cia identificas y cómo planeas 
+resolverlas?  
+• ¿Qué herramientas, recursos, alianzas o apoyos institucionales te harían falta 
+para avanzar a la siguiente etapa, y tienes alguno ya gestionado o en proceso?  
+ 
+ 
+6. Fuentes 
+consultadas 
+ 
+Fuentes Bibliográficas y otras 
+ 
+• Se deberán presentar las fuentes de información utilizadas para sustentar el 
+desarrollo del proyecto, priorizando aquellas de carácter técnico, científico y 
+especializado que respalden la problemática, la solución propuesta y su 
+validación. La selección de fuentes deberá reflejar rigor en la investigación y 
+coherencia con el enfoque del proyecto. 
+• Asimismo, se podrán incluir otras fuentes relevantes como consultas a expertos, 
+validaciones en campo, información generada a partir de pruebas o análisis 
+propios, siempre que contribuyan a fortalecer el sustento técnico del proyecto. 
+La información deber á presentarse de manera ordenada y conforme a los 
+formatos establecidos, asegurando su trazabilidad y confiabilidad. 
+ 
+• Fuentes bibliográficas: Listar las fuentes considerando el formato APA: 
+https://normas-apa.org/  
+• Otras fuentes:  Listar otras fuentes como expertos en el Sector Energético y 
+Electromovilidad, sitios web especializados, Inteligencia Artificial (IA), etc.  
+ 
+Nota 1:  *Cómo citar contenidos generados por la IA: 
+https://biblioguias.unex.es/c.php?g=657103&p=5179370  
+ 
+* 250 palabras 
+como máximo 
+ 
+* 2 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 25
+ 
+ 
+Página 25 
+ 
+3.4. TECNOLOGÍAS PARA LA SALUD HUMANA 
+ 
+La Memoria Técnica del proyecto que se deberá registrar en el SISTEMA InnovaTecNM para la Etapa 
+Regional comprenderá la siguiente información: 
+ 
+Sección Objetivos Requisitos 
+1. Definición del 
+problema y 
+necesidad real 
+ 
+Definición objetiva de la propuesta  
+ 
+• Describir en detalle qué hace tu producto o proceso, o qué proporciona tu 
+servicio, permitiendo comprender el propósito y la generación de un resultado 
+que sea útil y cuantificable para el segmento objetivo. Se deberá desarrollar una 
+caracterización integral de la problemática u oportunidad identificada, 
+sustentada en información técnica , datos cuantificables y evidencia de fuentes 
+confiables*, que permita dimensionar su relevancia dentro de la categoría 
+Tecnologías para la Salud Humana. 
+• El análisis deberá explicar el origen del problema, sus implicaciones en el sistema 
+productivo o caden a de valor, así como los efectos que genera en términos de 
+eficiencia, costos, calidad, sostenibilidad o competitividad. 
+• Se deberá justificar con claridad Área de aplicación de la categoría Tecnologías 
+para la Salud Humana (Telemedicina y Salud Digital, Dispositivos Médicos y 
+Equipos clínicos, IA y Análisis de Datos en Servicios para la Salud, Sistemas 
+de Información y Gestión de la Salud, Innovación en la Atención al Paciente, 
+Biotecnología Aplicada a los Servicios de Salud.)  donde esté inmersa la 
+propuesta, así como su relación con dos o más ejes transversales (Inclusión y 
+Equidad, Impacto Social, Sustentabilidad y Sostenibilidad y Tecnologías 
+Emergentes) evidenciando la manera en que estos influyen en la problemática 
+identificada. 
+• El planteamiento deberá reflejar un entendimiento técnico del contexto , 
+evitando descripciones generales y priorizando el uso de información verificable, 
+actualizada y relevante, que permita establecer una base sólida para el desarrollo 
+de la solución propuesta. 
+• Explicar el grado  en que la problemática y la solución propuesta se ubican de 
+manera clara dentro de la cadena de valor de la categoría Tecnologías para la 
+Salud Humana  (producción, manejo, transformación o aprovechamiento), 
+demostrando su relevancia en el sector). 
+ 
+Nota 1 : *Bases de datos oficiales, por ejemplo: SIGA, WIPO, Consorcio Nacional 
+de Recursos de Información Científica y Tecnológica (CONRICYT), SCOPUS, Google 
+Académico, Scielo, Redalyc u otras similares. 
+ 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+ 
+2. Propuesta de 
+valor de la 
+solución en el 
+sector 
+estratégico 
+ 
+Caracterización de la Propuesta de Valor 
+ 
+• Argumentar la propuesta de valor a partir de un análisis claro del usuario o 
+cliente, evidenciando la comprensión de sus necesidades, limitantes y 
+expectativas dentro de la categoría Tecnologías para la Salud Humana . Se 
+deberá identificar cómo se atiende a ctualmente la problemática, cuáles son las 
+deficiencias de las soluciones existentes y qué elementos justifican y generan la 
+diferencia de una alternativa innovadora. 
+• La solución propuesta deberá describirse de manera precisa, destacando sus 
+atributos técn icos, funcionales y diferenciadores, así como los beneficios que 
+aporta en comparación con las alternativas actuales. Se deberá evidenciar que la 
+propuesta incorpora uno o varios elementos de innovación o mejora sustancial 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 26
+ 
+ 
+Página 26 
+en el proceso, sistema o tecnología, y no únicamente en aspectos superficiales. 
+• Se deberá demostrar que la propuesta ha sido validada  utilizando 
+metodologías que permitan sustentar la pertinencia de la solución, asegurando 
+que responde a una necesidad real y que su planteamiento es viable dentro del 
+contexto en el que se pretende implementar. 
+ 
+Nota 1: Evidenciar la consulta a usuarios, expertos o actores de la categoría y/o 
+área de aplicación de la categoría Tecnologías para la Salud Humana para validar 
+la necesidad o dolor del cliente o usuario. Se sugiere utilizar la metodología Design 
+Thinking, aplicando las siguientes fases: 
+ 
+• Empatizar: Comprender profundamente las necesidades, deseos y motivaciones 
+de los usuarios para quienes se diseña, utilizando técnicas como entrevistas, 
+observación y grupos focales. 
+• Definir: Enfocar la información obtenida para identificar el problema central y las 
+oportunidades clave, replanteando el problema desde la perspectiva del usuario. 
+• Idear: Generar una amplia gama de soluciones innovadoras y creativas mediante 
+técnicas de lluvia de ideas, sin juzgar la viabilidad inicialmente. 
+• Prototipar: Crear representaciones tangibles y de bajo costo de las mejores ideas, 
+lo que permite visualizar la solución y tangibilizar el concepto. 
+• Evaluar/Probar: Probar los prototipos con usuarios reales para obtener 
+retroalimentación, entender qué funciona y qué no, e iterar el diseño. 
+ 
+Nota 2: Se pueden utilizar para validar la Propuesta de Valor  encuestas, 
+entrevistas, grupos de discusión, análisis de  datos, pruebas de campo y 
+benchmarking, con la intención de entender mejor las necesidades del cliente, sus 
+expectativas y cómo la propuesta innovadora podría satisfacerlas. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* 450 palabras 
+como máximo 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+3. Factibilidad 
+técnica y 
+normatividad 
+aplicable 
+ 
+Definición técnica de la Solución y normatividad 
+ 
+• Describir de manera detallada la solución desde un enfoque técnico, explicando 
+su funcionamiento, componentes, proceso de operación y condiciones necesarias 
+para su implementación en entornos relevantes o reales. 
+• Describir la capacidad de solución para mejorar indicadores técnicos de la 
+categoría Tecnologías para la Salud Humana , tales como, diagrama de 
+funciones del dispositivo, donde se muestre cada función, las opciones técnicas 
+para realizarlas, la selección de la opción viable y su traducción a requerimientos 
+técnicos (peso, dimensiones, material, energía, etc.) y resultados esperados como 
+reducir tiempo de espera, mejorar acceso a salud. 
+• Indicar el uso de tecnologías emergentes en una o varias etapas de su 
+desarrollo, comercialización y/o distribución, lo que permite potenciar su impacto 
+y eficiencia. Ejemplo: Sensores avanzados, drones y tecnología satelital, 
+inteligencia artificial (IA), dispositivos IoT, AR y VR, Robótica, etc. 
+• El nivel de desarrollo del proyecto deberá quedar claramente identificado, 
+indicando que cuenta con simulaciones, pruebas experimentales, prototipos o 
+validaciones en entorno real o relevante. 
+• Especificar el grado de innovación de la propuesta (innovación incremental, 
+radical o disruptiva), justificando en qué medida representa una mejora respecto 
+a las soluciones existentes, así como su potencial de escalabilidad y aplicación de 
+la categoría Tecnologías para la Salud Humana.  
+• Describir los riesgos asociados al desarrollo  e implementación de la solución 
+(tecnológicos y de infraestructura, de adopción y mercado), así como las 
+estrategias consideradas para su control o mitigación. 
+• El análisis deberá incluir las posibles barreras de implementación , 
+considerando factores técnicos, económicos, sociales, ambientales y 
+regulatorios, así como el cumplimiento de la Normatividad aplicable vigente, 
+tanto a nivel nacional como internacional, demostrando la viabilidad legal y 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+
+PAGE 27
+ 
+ 
+Página 27 
+operativa del proyecto. Por ejemplo: Decretos y normativas de Secretaría de 
+Salud, OMS, Secretaría de Salud, COFEPRIS, FARMACOPEA etc.), considerando la 
+aprobación del comité de bioética (sí aplica) para su elaboración, escalamiento, 
+producción y comercialización en el mercado objetivo. 
+ 
+Nota 1: Normas Estratégicas: Para Salud, siempre cita la NOM-241 (Dispositivos 
+médicos) o la NOM-012 (Investigación en humanos). 
+ 
+4. Trámite de 
+Propiedad 
+Intelectual 
+ 
+Procedimientos para llevar a cabo la protección de propiedad intelectual 
+ 
+• Describir y justificar con evidencias el estatus del proceso de investigación y 
+validación de protección de los elementos del proyecto susceptibles de ser 
+protegidos bajo las distintas figuras jurídicas de Propiedad Intelectual , 
+considerando tanto los aspe ctos técnicos como los creativos o de aplicación 
+industrial (búsqueda de anterioridad, tipos de solicitud de registro de patente, 
+diversos pagos de derechos, etc.) considerando las páginas oficiales del IMPI* y/o 
+INDAUTOR*. 
+Propiedad Industrial . Regida por  la Ley Federal de Protección a la 
+Propiedad Industrial. Esta área protege las creaciones relacionadas con la 
+industria y el comercio, enfocadas en la aplicación práctica y comercial: 
+Invenciones, Signos Distintivos, Secretos Industriales, Circuitos Integrados  
+Derechos de Autor. Regidos por la Ley Federal del Derecho de Autor. 
+Protegen las obras creativas del ingenio, literarias y artísticas, sin necesidad 
+de registro para que exista el derecho, aunque este es recomendable: Obras 
+Literarias, Obras Artísticas, Obras Musicales, Obras Audiovisuales, 
+Programas de Computación (Software), Obras de Arte Aplicado, Obras de 
+Fotografía. 
+ 
+• El análisis deberá reflejar el nivel de innovación del proyecto y su potencial de 
+diferenciación, permitiendo reconocer aqu ellos componentes que representen 
+una ventaja competitiva y elementos a proteger. Asimismo, se deberá evidenciar 
+la originalidad de la propuesta y su posible aplicación en el sector, considerando 
+los mecanismos de protección adecuados conforme a la legislación vigente. Este 
+apartado deberá ser congruente con la naturaleza del proyecto y con el nivel de 
+desarrollo alcanzado, evitando generalidades y enfocándose en los elementos 
+específicos que aportan valor al proyecto. 
+ 
+• Mostrar una búsqueda en Google Patents o en la página del IMPI utilizando los 
+términos adecuados del proyecto y/o palabras clave. Colocar capturas de pantalla 
+con rango de productos de resultados (nombre del concepto a buscar + 
+resultados encontrados):  https://patents.google.com/ 
+                                        https://patenteslibres.impi.gob.mx/  
+ 
+Nota 1: *Consultar los siguientes enlaces:  
+https://www.gob.mx/impi  
+https://www.wipo.int/about-ip/es/index.html  
+https://www.indautor.gob.mx/ 
+https://siga.impi.gob.mx/newSIGA/content/common/principal.jf 
+ 
+Nota 2: Propiedad Intelectual e IA. 
+El Instituto Mexicano de la Propiedad Industrial (IMPI) y la legislación mexicana no 
+otorgan patentes, modelos de utilidad, ni derechos de autor a desarrollos 
+generados por IA . Por ejemplo, s i la Memoria Técnica de un proyecto está 
+compuesta por diseños de circuitos o algoritmos de software generados en su 
+totalidad por un LLM, el proyecto carece de viabilidad jurídica de protección. 
+ 
+* 350 
+palabras 
+como 
+máximo 
+ 
+ 
+* 3 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 28
+ 
+ 
+Página 28 
+ 
+5. Bitácora de 
+desarrollo del 
+proyecto 
+ 
+ 
+Nota: esta 
+sección se 
+registrará en el 
+MOMENTO 2 
+ 
+ 
+Avance progresivo del proyecto de la Etapa Local a la Etapa Regional 
+ 
+• Se debe demostrar un progreso sustancial y coherente en el estado de madurez 
+del proyecto, evidenciando que los cambios realizados fortalecen la viabilidad del 
+negocio y su alineación con las necesidades reales del mercado 
+• Describe con claridad en qué etapa de desarrollo se encuentra tu proyecto , 
+cómo mejoró la idea o propuesta (retroalimentación del Jurado en la Etapa Local, 
+validación con expertos, focus group, experimentación, simulación, etc.). 
+• De acuerdo al Nivel de Madurez de la Tecnología (TRL)*, describir en qué nivel 
+se encuentra la propuesta. Se anexa Guía de Diagnóstico de Nivel de Madurez 
+TRL: Anexo1_RT_guiaTRL_conv2025.xlsx 
+• Qué tan listo está para salir al mercado y con qué capacidades y recursos cuentas 
+para seguir avanzando.  
+ 
+Nota 1: Agregar a la bitácora de la Etapa Local  las nuevas  actividades que 
+describan el avance del proyecto para presentarse en la Etapa Regional. 
+ 
+Nota 2: *El nivel de madurez del desarrollo del prototipo se evaluará en el stand 
+al momento de observar el funcionamiento del prototipo o prueba de concepto o 
+producto que materializa el diseño de la innovación.  
+ 
+Nota 3 : *Consultar como apoyo la Guía para la Evaluación del Nivel de  
+Maduración Tecnológica (TRL) de Jaltec.mx  https://innovaciones.jaltec.mx/wp-
+content/uploads/2022/02/Gui%CC%81a-de-evaluacio%CC%81n-
+maduracio%CC%81n-tecnolo%CC%81gica.pdf 
+ 
+Preguntas guía:  
+ 
+• ¿En qué etapa se encuentra actualmente tu proyecto (idea, prototipo 
+experimental de laboratorio, prototipo de simulación en entorno real, prototipo 
+funcional validado en entorno relevante, PMV, primeras ventas)?  
+• ¿Qué elementos específicos te harían falta para estar listo para salir al mercado 
+(normativo, regulatorio, técnico, financiero, comercial)?  
+• ¿Cuentas con los conocimientos técnicos, de negocio y del sector necesarios para 
+continuar desarrollando el proyecto?  
+• ¿Qué brechas de conocimiento o experien cia identificas y cómo planeas 
+resolverlas?  
+• ¿Qué herramientas, recursos, alianzas o apoyos institucionales te harían falta 
+para avanzar a la siguiente etapa, y tienes alguno ya gestionado o en proceso?  
+ 
+* 600 palabras 
+como máximo 
+ 
+* 10 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+ 
+Nota: tienes 
+la opción de 
+mostrar con 
+las imágenes 
+el avance del 
+proyecto 
+6. Fuentes 
+consultadas 
+ 
+Fuentes Bibliográficas y otras 
+ 
+• Se deberán presentar las fuentes de información utilizadas para sustentar el 
+desarrollo del proyecto, priorizando aquellas de carácter técnico, científico y 
+especializado que respalden la problemática, la solución propuesta y su 
+validación. La selección de  fuentes deberá reflejar rigor en la investigación y 
+coherencia con el enfoque del proyecto. 
+• Asimismo, se podrán incluir otras fuentes relevantes como consultas a expertos, 
+validaciones en campo, información generada a partir de pruebas o análisis 
+propios, siempre que contribuyan a fortalecer el sustento técnico del proyecto. 
+La información deberá presentarse de manera ordenada y conforme a los 
+formatos establecidos, asegurando su trazabilidad y confiabilidad. 
+ 
+• Fuentes bibliográficas: Listar las fuentes considerando el formato APA: 
+https://normas-apa.org/  
+ 
+* 250 palabras 
+como máximo 
+ 
+* 2 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 29
+ 
+ 
+Página 29 
+• Otras fuentes:  Listar otras fuentes como expertos en temas de Tecnologías 
+para la Salud Humana, sitios web especializados, Inteligencia Artificial (IA), etc.  
+ 
+Nota 1:  *Cómo citar contenidos generados por la IA: 
+https://biblioguias.unex.es/c.php?g=657103&p=5179370  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 30
+ 
+ 
+Página 30 
+ 
+3.5. SOSTENIBILIDAD AMBIENTAL 
+ 
+La Memoria Técnica del proyecto que se deberá registrar en el SISTEMA InnovaTecNM para la Etapa 
+Regional comprenderá la siguiente información: 
+ 
+Sección Objetivos Requisitos 
+1. Definición del 
+problema y 
+necesidad real 
+ 
+Definición objetiva de la propuesta  
+ 
+• Describir en detalle qué hace tu producto o proceso, o qué proporciona tu 
+servicio, permitiendo comprender el propósito y la generación de un resultado 
+que sea útil y cuantificable para el segmento objetivo. Se deberá desarrollar una 
+caracterización integral de la problemática u oportunidad identificada 
+(degradación de suelos, contamina ción hídrica o atmosférica, pérdida de 
+biodiversidad, vulnerabilidad ante perturbaciones climáticas, gestión deficiente 
+de residuos u otro deterioro verificable del capital natural o del entorno 
+comunitario), sustentada en información técnica, datos cuantificables y evidencia 
+de fuentes confiables *, que permita dimensionar su relevancia dentro de la 
+categoría de Sostenibilidad Ambiental. 
+• El análisis deberá explicar el origen del problema (causas antrópicas, procesos 
+industriales, patrones de consumo, defici encias en gestión pública, eventos 
+climáticos extremos u otros factores técnicos, sociales o económicos), sus 
+implicaciones en el sistema productivo o cadena de valor, así como los efectos 
+que genera en términos de impactos al ecosistema, comunidad, especie, cuerpo 
+de agua, suelo, calidad del aire, salud pública o resiliencia territorial afectados, 
+con alcance geográfico y poblacional definido. 
+• Se deberá justificar con claridad Área de aplicación  de Sostenibilidad 
+Ambiental (Restauración Ambiental, Resilien cia de Ecosistemas, 
+Comunidades Sostenibles)  donde esté inmersa la propuesta, así como su 
+relación con dos o más ejes transversales (Inclusión y Equidad, Impacto Social, 
+Sustentabilidad y Sostenibilidad y Tecnologías Emergentes) evidenciando la 
+manera en que estos influyen en la problemática identificada. 
+• Demostrar que la propuesta atiende causas raíz  del deterioro ambiental y no 
+únicamente síntomas superficiales o acciones declarativas de "cuidado del 
+ambiente" sin impacto verificable y priorizando el uso de información, actualizada 
+y relevante, que permita establecer una base sólida para el desarrollo de la 
+solución propuesta. 
+• Explicar el grado en que la problemática y la solución propuesta se ubican de 
+manera clara dentro de la categoría de Sostenibilidad Ambiental (protección del 
+medio ambiente y el bienestar social, regeneración de ecosistemas, reducción de 
+residuos y uso eficiente de recursos, mitigación del cambio climático, mejora de 
+la calidad de vida urbana y creación de economía circular), demostra ndo su 
+relevancia. 
+ 
+Nota 1:  *Bases de datos oficiales, por ejemplo: SIGA, WIPO, Consorcio Nacional 
+de Recursos de Información Científica y Tecnológica (CONRICYT), SCOPUS, Google 
+Académico, Scielo, Redalyc u otras similares. 
+ 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Caracterización de la Propuesta de Valor 
+ 
+• Argumentar la propuesta de valor a partir de un análisis claro del usuario o 
+cliente, evidenciando la comprensión de sus necesidades, limitantes y 
+expectativas dentro de la categoría de  Sostenibilidad Ambiental . Se deberá 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 31
+ 
+ 
+Página 31 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2. Propuesta de 
+valor de la 
+solución en el 
+sector 
+estratégico 
+identificar cómo se atiende actualmente la problemática, cuáles son las 
+deficiencias de las soluciones actuales, tecnologías existentes o intervenciones 
+convencionales aplicadas al problema ambiental identificado y qué elementos 
+justifican y generan la diferencia de una alternativa innovadora. 
+• Identificar cómo se aborda actualmente el problema : tecnologías de 
+remediación convencionales, prácticas de manejo existentes, infraestructura 
+verde disponible, programas institucionales o soluciones de mercado en uso. 
+• La solución propuesta deberá describirse de manera precisa, destacando sus 
+atributos técnicos, funcionales y diferenciadores, así como los beneficios que 
+aporta en comparación con las alternativas actuales. Se deberá evidenciar que la 
+propuesta incorpora uno o varios elementos de i nnovación o mejora sustancial 
+en el proceso, sistema o tecnología, y no únicamente en aspectos superficiales. 
+• Se deberá demostrar que la propuesta ha sido validada  utilizando 
+metodologías que permitan sustentar la pertinencia de la solución, asegurando 
+que responde a una necesidad real y que su planteamiento es viable dentro del 
+contexto en el que se pretende implementar. 
+ 
+Nota 1: Evidenciar la consulta a usuarios, expertos o actores de la categoría y/o 
+área de  aplicación de la categoría de  Sostenibilidad Ambiental para validar la 
+necesidad o dolor  del cliente o usuario. Se sugiere utilizar la metodología Design 
+Thinking, aplicando las siguientes fases: 
+ 
+• Empatizar: Comprender profundamente las necesidades, deseos y motivaciones 
+de los usuarios para quienes se diseña, utilizando técnicas como entrevistas, 
+observación y grupos focales. 
+• Definir: Enfocar la información obtenida para identificar el problema central y las 
+oportunidades clave, replanteando el problema desde la perspectiva del usuario. 
+• Idear: Generar una amplia gama de soluciones innovadoras y creativas mediante 
+técnicas de lluvia de ideas, sin juzgar la viabilidad inicialmente. 
+• Prototipar: Crear representaciones tangibles y de bajo costo de las mejores ideas, 
+lo que permite visualizar la solución y tangibilizar el concepto. 
+• Evaluar/Probar: Probar los prototipos con usuarios reales para obtener 
+retroalimentación, entender qué funciona y qué no, e iterar el diseño. 
+ 
+Nota 2: Se pueden utilizar para validar la Propuesta de Valor  encuestas, 
+entrevistas, grupos de discusión, análisis de  datos, pruebas de campo y 
+benchmarking, con la intención de entender mejor las necesidades del cliente, sus 
+expectativas y cómo la propuesta innovadora podría satisfacerlas. 
+Presentar evidencia de validación mediante pruebas de laboratorio, ensayos en 
+campo, análisis de muestras, mediciones ambientales, fotografías del proceso, 
+registros de monitoreo, entrevistas con expertos ambientales, opinión de 
+comunidades involucradas o comparación de indicadores antes y después de la 
+intervención. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* 450 palabras 
+como máximo 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+3. Factibilidad 
+técnica y 
+normatividad 
+aplicable 
+ 
+Definición técnica de la Solución y normatividad 
+ 
+• Describir técnicamente la solución propuesta, demostrando que su arquitectura 
+o metodología de intervención es funcional, segura, ecológicamente coherente y 
+viable en las condiciones ambientales del área de aplicación seleccionada. 
+• Establecer una línea base que describa la condición ambiental actual antes de 
+la intervención: concentración de contaminantes, grado de degradación del suelo 
+o cuerpo de agua, cobertura vegetal, índice de biodiversidad, nivel de 
+vulnerabilidad ecosistémica, volumen de residuos generados u otros indicadores 
+cuantificables según el área de aplicación. 
+• Explicar el sistema, proceso o intervención completa  según aplique al área: 
+cadena de restauración-remediación-recuperación, secuencia de tratamiento de 
+contaminantes, sistema de monitoreo y alerta temprana, infraestructura 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 32
+ 
+ 
+Página 32 
+verde/azul integrada, proceso de valorización de residuos, o arquitectura 
+equivalente demostrable. 
+• Describir los componentes , materiales, organismos, procesos biológicos o 
+fisicoquímicos, tecnologías de monitoreo, sensores, software, equipos o técnicas 
+de intervención que integran la solución, con criterios de selección justificados. 
+• Explicar el tipo de prototipo o evidencia desarrollada : físico (reactor, filtro, 
+módulo de remediación, infraestructura verde/azul a escala), digital (simulación 
+de flujo, modelo de dispersión, sistema de monitoreo), piloto de campo, prueba 
+en laboratorio, maqueta funcional de intervención o sistema integrado de 
+monitoreo ambiental. 
+• Describir técnicamente el prototipo paso a paso: qué entra al sistema (residuo, 
+efluente contaminado,  suelo degradado, área afectada, flujo de datos 
+ambientales), qué proceso ocurre internamente (biológico, fisicoquímico, 
+mecánico, digital), qué variables se miden o controlan (pH, temperatura, 
+concentración de contaminante, cobertura, humedad, emisiones),  qué 
+componentes intervienen y qué resultado o salida entrega. 
+• Demostrar coherencia entre el diseño técnico, los parámetros ambientales del 
+sitio, los materiales o insumos seleccionados y el desempeño ambiental 
+esperado: la propuesta debe ser internamente consistente y técnicamente 
+justificada. 
+• Describir la capacidad de solución  para mejorar indicadores técnicos de la 
+categoría de Sostenibilidad Ambiental, tales como mayor eficacia de restauración, 
+menor costo de intervención, menor impacto secundario, mayo r escalabilidad, 
+mejor integración con servicios ecosistémicos, tecnología emergente aplicada al 
+entorno ambiental. 
+• Señalar que el valor del proyecto no se limita a replicar soluciones comerciales 
+existentes, sino que adapta, rediseña, integra o innova en un proceso, material, 
+método de captación, sistema de monitoreo o intervención con resultado 
+ambiental verificable y diferenciado. 
+• Indicar el uso de tecnologías emergentes en una o varias etapas de su 
+desarrollo, comercialización y/o distribución, lo que permite potenciar su impacto 
+y eficiencia. Ejemplo: Sensores avanzados, plataformas de monitoreo, software 
+ambiental, IoT, nanomateriales, tecnologías emergentes o procesos 
+ecotecnológicos utilizados en el prototipo, drones y tecnología satelital, IA, AR y 
+VR, Robótica, etc. 
+• El nivel de desarrollo del proyecto deberá quedar claramente identificado, 
+indicando que cuenta con simulaciones, pruebas experimentales, prototipos o 
+validaciones en entorno real o relevante. Demostrar que la propuesta puede 
+pasar de concepto a intervención ambiental tangible, funcional y replicable en el 
+contexto ecológico, comunitario o territorial definido. 
+• Describir las etapas generales de implementación: diagnóstico de sitio, diseño 
+de intervención, fase piloto, monitoreo de resulta dos, ajuste adaptativo e 
+integración en el ecosistema o comunidad objetivo. 
+• Evaluar la posibilidad de escalar, replicar o adaptar la intervención a otros sitios, 
+ecosistemas, comunidades o escalas de operación mayores, indicando qué 
+condiciones mínimas deben cumplirse para ello. 
+• Especificar el grado de innovación  de la propuesta (innovación incremental, 
+radical o disruptiva), justificando en qué medida representa una mejora respecto 
+a las soluciones existentes, así como su potencial de escalabilidad y aplicación en 
+la categoría de Sostenibilidad Ambiental.  
+• Describir los riesgos asociados al desarrollo  e implementación de la solución 
+(variabilidad ambiental, condiciones extremas del sitio, resistencia biológica, 
+disponibilidad de insumos, impactos secundario s no deseados), así como las 
+estrategias consideradas para su control o mitigación.  
+• El análisis deberá incluir las posibles barreras de implementación , 
+considerando factores técnicos, económicos, sociales, ambientales y 
+regulatorios, así como el cumplimiento de la Normatividad aplicable vigente, 
+tanto a nivel nacional como internacional, demostrando la viabilidad legal y 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 33
+ 
+ 
+Página 33 
+operativa del proyecto. Por ejemplo: Ley General del Equilibrio Ecológico y la 
+Protección al Ambiente (LGEEPA), la Ley General para la Prevención y Gestión 
+Integral de Residuos (LGPGIR), y la Ley General de Cambio Climático. A nivel 
+internacional, destacan normas como la ISO 14001 (sistemas de gestión 
+ambiental), el Convenio de Aarhus (acceso a la información y participación 
+pública en materia ambiental), y las normas del Consejo de Normas 
+Internacionales de Sostenibilidad (ISSB), regulación en materia de residuos, 
+agua, suelo, aire o biodiversidad que corresponda al área de aplicación.  
+ 
+4. Trámite de 
+Propiedad 
+Intelectual 
+ 
+Procedimientos para llevar a cabo la protección de Propiedad Intelectual 
+ 
+• Describir y justificar con evidencias el estatus del proceso  de investigación y 
+validación de protección de los elementos del proyecto susceptibles de ser 
+protegidos bajo las distintas figuras jurídicas de Propiedad Intelectual , 
+considerando tanto los aspectos técnicos como los creativos o de aplicación 
+industrial (búsqueda de anterioridad, tipos de solicitud de registro de patente, 
+diversos pagos de derechos, etc.) considerando las páginas oficiales del IMPI* y/o 
+INDAUTOR*. 
+Propiedad Industrial. Regida por la Ley Federal de Protección a la 
+Propiedad Industrial. Esta área protege las creaciones relacionadas con la 
+industria y el comercio, enfocadas en la aplicación práctica y comercial: 
+Invenciones, Signos Distintivos, Secretos Industriales, Circuitos Integrados  
+Derechos de Autor. Regidos por la Ley Federal del Derecho de Autor. 
+Protegen las obras creativas del ingenio, literarias y artísticas, sin 
+necesidad de registro para que exista el derecho, aunque este es 
+recomendable: Obras Literarias, Obras Artísticas, Obras Musicales, Obras 
+Audiovisuales, Programas de Computación (Software), Obras de Arte 
+Aplicado, Obras de Fotografía. 
+ 
+• El análisis deberá reflejar el nivel de innovación del proyecto y su potencial de 
+diferenciación, permitiendo reconocer aquellos componentes que representen 
+una ventaja competitiva y elementos a proteger. Asimismo, se deberá evidenciar 
+la originalidad de la propuesta y su posible aplicación en el sector, considerando 
+los mecanismos de protección adecuados conforme a la legislación vigente. Este 
+apartado deberá ser congruente con la naturaleza del proyecto y con el nivel de 
+desarrollo alcanzado, evitando generalidades y enfocándose en los elementos 
+específicos que aportan valor al proyecto. 
+• Mostrar una búsqueda en Google Patents o en la página del IMPI utilizando los 
+términos adecuados del proyecto y/o palabras clave. Colocar capturas de pantalla 
+con rango de productos de resultados (nombre del concepto a buscar + 
+resultados encontrados):  https://patents.google.com/ 
+                                        https://patenteslibres.impi.gob.mx/  
+ 
+Nota 1: *Consultar los siguientes enlaces:  
+https://www.gob.mx/impi  
+https://www.wipo.int/about-ip/es/index.html  
+https://www.indautor.gob.mx/ 
+https://siga.impi.gob.mx/newSIGA/content/common/principal.jf 
+ 
+Nota 2: Propiedad Intelectual e IA. 
+El Instituto Mexicano de la Propiedad Industrial (IMPI) y la legislación mexicana no 
+otorgan patentes, modelos de utilidad, ni derechos de autor a desarrollos 
+generados por IA . Por ejemplo, s i la Memoria Técnica de un proyecto está 
+compuesta por diseños de circuitos o algoritmos de software generados en su 
+totalidad por un LLM, el proyecto carece de viabilidad jurídica de protección. 
+ 
+ 
+* 350 
+palabras 
+como 
+máximo 
+ 
+ 
+* 3 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+ 
+ 
+
+PAGE 34
+ 
+ 
+Página 34 
+5. Bitácora de 
+desarrollo del 
+proyecto 
+ 
+ 
+ 
+Nota: esta 
+sección se 
+registrará en el 
+MOMENTO 2 
+ 
+ 
+Avance progresivo del proyecto de la Etapa Local a la Etapa Regional 
+ 
+• Se debe demostrar un progreso sustancial y coherente en el estado de madurez 
+del proyecto, evidenciando que los cambios realizados fortalecen la viabilidad del 
+negocio y su alineación con las necesidades reales del mercado 
+• Describe con claridad en qué etapa de desarrollo se encuentra tu proyecto , 
+cómo mejoró la idea o propuesta (retroalimentación del Jurado en la Etapa Local, 
+validación con expertos, focus group, experimentación, simulación, etc.). 
+• De acuerdo al Nivel de Madurez de la Tecnología (TRL)*, describir en qué nivel 
+se encuentra la propuesta. Se anexa Guía de Diagnóstico de Nivel de Madurez 
+TRL: Anexo1_RT_guiaTRL_conv2025.xlsx 
+• ¿Qué tan cerca se encuentra para competir en el mercado? y con qué capacidades 
+y recursos cuentas para seguir avanzando.  
+ 
+Nota 1:  Agregar a la bitácora de la Etapa Local  las nuevas  actividades que 
+describan el avance del proyecto para presentarse en la Etapa Regional. 
+ 
+Nota 2: *El nivel de madurez del desarrollo del prototipo se evaluará en el stand 
+al momento de observar el funcionamiento del prototipo o prueba de concepto o 
+producto que materializa el diseño de la innovación.  
+ 
+Nota 3 : *Consultar como apoyo la Guía para la Evaluación del Nivel de  
+Maduración Tecnológica (TRL) de Jaltec.mx  https://innovaciones.jaltec.mx/wp-
+content/uploads/2022/02/Gui%CC%81a-de-evaluacio%CC%81n-
+maduracio%CC%81n-tecnolo%CC%81gica.pdf 
+ 
+Preguntas guía:  
+ 
+• ¿En qué etapa se encuentra actualmente tu proyecto (idea, prototipo 
+experimental de laboratorio, prototipo de simulación en entorno real, prototipo 
+funcional validado en entorno relevante, PMV, primeras ventas)?  
+• ¿Qué elementos específicos te harían falta para estar listo para salir al mercado 
+(normativo, regulatorio, técnico, financiero, comercial)?  
+• ¿Cuentas con los conocimientos técnicos, de negocio y del sector necesarios para 
+continuar desarrollando el proyecto?  
+• ¿Qué brechas de conocimiento o experien cia identificas y cómo planeas 
+resolverlas?  
+• ¿Qué herramientas, recursos, alianzas o apoyos institucionales te harían falta 
+para avanzar a la siguiente etapa, y tienes alguno ya gestionado o en proceso?  
+ 
+* 600 palabras 
+como máximo 
+ 
+* 10 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+ 
+Nota: tienes 
+la opción de 
+mostrar con 
+las imágenes 
+el avance del 
+proyecto 
+6. Fuentes 
+consultadas 
+ 
+Fuentes Bibliográficas y otras 
+ 
+• Se deberán presentar las fuentes de información utilizadas para sustentar el 
+desarrollo del proyecto, priorizando aquellas de carácter técnico, científico y 
+especializado que respalden la problemática, la solución propuesta y su 
+validación. La selección de  fuentes deberá reflejar rigor en la investigación y 
+coherencia con el enfoque del proyecto. 
+• Asimismo, se podrán incluir otras fuentes relevantes como consultas a expertos, 
+validaciones en campo, información generada a partir de pruebas o análisis 
+propios, siempre que contribuyan a fortalecer el sustento técnico del proyecto. 
+La información deberá presentarse de manera ordenada y conforme a los 
+formatos establecidos, asegurando su trazabilidad y confiabilidad. 
+ 
+• Fuentes bibliográficas: Listar las fuentes considerando el formato APA: 
+https://normas-apa.org/  
+ 
+* 250 palabras 
+como máximo 
+ 
+* 2 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 35
+ 
+ 
+Página 35 
+• Otras fuentes:  Listar otras fuentes como expertos en la categoría de 
+Sostenibilidad Ambiental, sitios web especializados, Inteligencia Artifici al (IA), 
+etc.  
+ 
+Nota 1:  *Cómo citar contenidos generados por la IA: 
+https://biblioguias.unex.es/c.php?g=657103&p=5179370  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 36
+ 
+ 
+Página 36 
+ 
+3.6. BIENES DE CONSUMO FINAL 
+ 
+La Memoria Técnica del proyecto que se deberá registrar en el SISTEMA InnovaTecNM para la Etapa 
+Regional comprenderá la siguiente información: 
+ 
+Sección Objetivos Requisitos 
+1. Definición del 
+problema y 
+necesidad real 
+ 
+Definición objetiva de la propuesta  
+ 
+• Describir en detalle qué hace tu producto o proceso, o qué proporciona tu 
+servicio, permitiendo comprender el propósito y la generación de un resultado 
+que sea útil y cuantificable para el segmento objetivo. Se deberá desarrollar una 
+caracterización integral de la problemática u oportunidad identificada, 
+sustentada en información técnic a, datos cuantificables y evidencia de fuentes 
+confiables*, que permita dimensionar su relevancia dentro de la categoría de 
+Bienes de Consumo Final. 
+• El análisis deberá explicar el origen del problema , sus implicaciones en el 
+sistema productivo o cadena de valor, así como los efectos que genera en 
+términos de eficiencia, costos, calidad, sostenibilidad o competitividad. 
+• Se deberá justificar con claridad el Área de aplicación de Bienes de Consumo 
+Final (Bienes de Consumo Duraderos, Bienes de Consumo No Durade ros, 
+Bienes de Consumo de Servicios, Bienes de Consumo de Soluciones y 
+Servicios Digitales) donde esté inmersa la propuesta, así como su relación con 
+dos o más ejes transversales (Inclusión y Equidad, Impacto Social, Sustentabilidad 
+y Sostenibilidad y Tecnologías Emergentes) evidenciando la manera en que estos 
+influyen en la problemática identificada. 
+• El planteamiento deberá reflejar un entendimiento técnico del contexto , 
+evitando descripciones generales y priorizando el uso de información verificable, 
+actualizada y relevante, que permita establecer una base sólida para el desarrollo 
+de la solución propuesta. 
+• Explicar el grado en que la problemática y la solución propuesta se ubican de 
+manera clara dentro de categoría de Bienes de Consumo Final  (producción 
+primaria, manejo, transformación inicial, postcosecha o aprovechamiento), 
+demostrando su relevancia en el sistema productivo. 
+ 
+Nota 1:  *Bases de datos oficiales, por ejemplo: SIGA, WIPO, Consorcio Nacional 
+de Recursos de Información Científica y Tecnológica (CONRICYT), SCOPUS, Google 
+Académico, Scielo, Redalyc u otras similares. 
+ 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+ 
+2. Propuesta de 
+valor de la 
+solución en el 
+sector 
+estratégico 
+ 
+Caracterización de la Propuesta de Valor 
+ 
+• Argumentar la propuesta de valor a partir de un análisis claro del usuario o 
+cliente, evidenciando la comprensión de sus necesidades, limitantes y 
+expectativas dentro de la categoría de  Bienes de Consumo Final . Se deberá 
+identificar cómo se atiende actualmente la problemática, cuáles son las 
+deficiencias de las soluciones existentes y qué elementos justifican y generan la 
+diferencia de una alternativa innovadora. 
+• No se limita a describir el producto, sino que resalta su singularidad y la manera 
+en que los elementos diferenciadores ofrecen una ventaja sostenible frente a la 
+problemática asociada basada en: 
+ 
+• La relevancia (El "Qué"): ¿Resuelve un problema crítico o mejora una 
+situación específica para el mercado objetivo definido? 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 37
+ 
+ 
+Página 37 
+• El valor cuantificable  (El "Cuánto"): ¿Presenta beneficios tangibles (ej. 
+ahorro del 20% en costos, reducción de 15 min en procesos, o mayor 
+sostenibilidad certificada)?  
+• El diferenciador exclusivo (El "Por qué ustedes"): ¿Qué tiene este proyecto 
+que la competencia no pueda replicar fácilmente? (Personalización, diseño 
+superior, especialización técnica o experiencia del usuario). 
+ 
+• La solución propuesta deberá describirse de manera precisa, destacando sus 
+atributos técnicos, funcionales y diferenciadores, así como los beneficios que 
+aporta en comparación con las alternativas actuales. Ejemplo: Diferenciación 
+sostenible es una estrategia para lograr disti nguirse de sus competidores que 
+además integra criterios económicos, sociales y ambientales (responsable con el 
+entorno, alineada a tendencias futuras). 
+ 
+• Se deberá evidenciar que la propuesta incorpora uno o varios elementos de 
+innovación o mejora sustanci al en el proceso, sistema o tecnología y no 
+únicamente en aspectos superficiales. Ejemplo: para "Bienes de Consumo 
+Duraderos", la propuesta de valor debe incluir obligatoriamente el Diseño para 
+la Durabilidad (evitar la obsolescencia); para "Servicios y Soluciones y Productos 
+Digitales", la propuesta debe resaltar la Inclusión Digital y la facilidad de acceso 
+para el usuario final. 
+• Se deberá demostrar que la propuesta ha sido validada utilizando metodologías 
+que permitan sustentar la pertinencia de la soluc ión, asegurando que responde 
+a una necesidad real y que su planteamiento es viable dentro del contexto en el 
+que se pretende implementar. 
+ 
+Nota 1: Evidenciar la consulta a usuarios, expertos o actores de la categoría y/o 
+área de aplicación de Bienes de Consumo Final a través de encuestas, entrevistas, 
+grupos de discusión, análisis de  datos, pruebas de campo y benchmarking, con la 
+intención de entender mejor las  necesidades del cliente o usuario,  sus 
+expectativas y cómo la propuesta innovadora podría satisfacerlas. Se sugiere 
+utilizar la metodología Design Thinking, aplicando las siguientes fases: 
+ 
+1. Empatizar: Comprender profundamente las necesidades, deseos y motivaciones 
+de los usuarios para quienes se diseña, utilizando técnicas como entrevistas, 
+observación y grupos focales. 
+2. Definir: Enfocar la información obtenida para identificar el problema central y las 
+oportunidades clave, replanteando el problema desde la perspectiva del usuario. 
+3. Idear: Generar una amplia gama de soluciones innovadoras y creativas mediante 
+técnicas de lluvia de ideas, sin juzgar la viabilidad inicialmente. 
+4. Prototipar: Crear representaciones tangibles y de bajo costo de las mejores 
+ideas, lo que permite visualizar la solución y tangibilizar el concepto. 
+5. Evaluar/Probar: Probar los prototipos con usuarios reales para obtener 
+retroalimentación, entender qué funciona y qué no, e iterar el diseño. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* 450 palabras 
+como máximo 
+ 
+* 4 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+3. Factibilidad 
+técnica y 
+normatividad 
+aplicable 
+ 
+Definición técnica de la Solución y normatividad 
+ 
+• Describir de manera detallada la solución desde un enfoque técnico, explicando 
+su funcionamiento, componentes, proceso de operación y condiciones necesarias 
+para su implementación en entornos relevantes o reales. 
+• Describir la capacidad de solución para mejorar indicadores técnicos de la 
+categoría de Bienes de Consumo Final, tales como rendimiento, eficiencia en el 
+uso de los insumos, reducción de pérdidas o aprovechamiento de subproductos, 
+con base en estimaciones o datos sustentados en pruebas metodológicas en 
+entornos relevantes o reales. 
+• Indicar el uso de tecnologías emergentes en una o varias etapas de su 
+desarrollo, comercialización y/o distribución, lo que permite potenciar su impacto 
+y eficiencia. Ejemplo: Sensores avanzados, drones y tecnología satelital, 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 38
+ 
+ 
+Página 38 
+inteligencia artificial (IA), dispositivos IoT, AR y VR, Robótica, etc. 
+• El nivel de desarrollo del proyecto deberá quedar claramente identificado, 
+indicando que cuenta con simulaciones, pruebas experimentales, prototipos o 
+validaciones en entorno real o relevante. 
+• Especificar el grado de innovación de la propuesta de acuerdo a la siguiente 
+clasificación:  
+• Bajo/Incremental: Mejoras a algo ya existente 
+• Medio-Alto/Evolutivo: Cambios notables, nuevos usos 
+• Alto/Disruptivo: Introducción de algo totalmente nuevo que transforma 
+el mercado. 
+ 
+• Justificar en qué medida representa una mejora respecto a las soluciones 
+existentes, así como su potencial de escalabilidad y aplicación en la categoría de 
+Bienes de Consumo Final.  
+• Describir los riesgos asociados al desarrollo  e implementación de la solución 
+(tecnológicos y de infraestructura, de adopción y mercado), así como las 
+estrategias consideradas para su control o mitigación. 
+• El análisis deberá incluir las posibles barreras de implementación , 
+considerando factores técnicos, económicos, sociales, ambientales y 
+regulatorios, así como el cumplimiento de la Normatividad vigente nacional e 
+internacional, demostrando la viabilidad legal y operativa del proyecto aplicable 
+al Sector de Bienes de Consumo Final. Por ejemplo: Regulaciones de calidad 
+y seguridad, Normas de etiquetado, Normas de comercio, Normas de 
+transporte y almacenamiento, Información al consumidor, empaque y 
+seguridad de producto. NOM -051-SCFI/SSA1-2010, NOM -050-SCFI-2004, 
+NOM-189-SSA1/SCFI-2018, NOM -113-STPS-2009. Ley Orgánica de la Agencia 
+para el Desarrollo de Industrias Creativas y Digítales, Ley General de Fomento a 
+las Industrias Creativas y Culturales, UNESCO, La Ley Federal para el Fomento de 
+la Microindustria y la Actividad Artesanal (FONART), la leg islación que regula la 
+industria textil y del calzado se basa principalmente en Normas Oficiales 
+Mexicanas (NOM/NMX y Contratos, etc.).  Ley de la aprobación del comité de 
+bioética (sí aplica) para su elaboración, escalamiento, producción y 
+comercialización en el mercado objetivo.  
+ 
+ 
+ 
+ 
+* 400 palabras 
+como máximo 
+ 
+ 
+* 4 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+4. Trámite de 
+Propiedad 
+Intelectual 
+ 
+Procedimientos para llevar a cabo la protección de Propiedad Intelectual 
+ 
+• Describir y justificar con evidencias el estatus del proceso  de investigación y 
+validación de protección de los elementos del proyecto susceptibles de ser 
+protegidos bajo las distintas figuras jurídicas de Propiedad Intelectual , 
+considerando tanto los aspectos técnicos como los creativos o de aplicación 
+industrial (búsqueda de anterioridad, tipos de solicitud de registro de patente, 
+diversos pagos de derechos, etc.) considerando las páginas oficiales del IMPI* y/o 
+INDAUTOR*. 
+Propiedad Industrial . Regida por la Ley Federal de Protección a la 
+Propiedad Industrial. Esta área protege las creaciones relacionadas con la 
+industria y el comercio, enfocadas en la aplicación práctica y comercial: 
+Invenciones, Signos Distintivos, Secretos Industriales, Circuitos Integrados  
+Derechos de Autor. Regidos por la Ley Federal del Derecho de Autor. 
+Protegen las obras creativas del ingenio, literarias y artísticas, sin 
+necesidad de registro para que exista el derecho, aunque este es 
+recomendable: Obras Literarias, Obras Artísticas, Obras Musicales, Obras 
+Audiovisuales, Programas de Computación (Software), Obras de Arte 
+Aplicado, Obras de Fotografía. 
+ 
+• El análisis deberá reflejar el nivel de innovación del proyecto y su potencial de 
+diferenciación, permitiendo reconocer  aquellos componentes que representen 
+una ventaja competitiva y elementos a proteger. Asimismo, se deberá evidenciar 
+la originalidad de la propuesta y su posible aplicación en el sector, considerando 
+los mecanismos de protección adecuados conforme a la legislación vigente. Este 
+* 350 
+palabras 
+como 
+máximo 
+ 
+ 
+* 3 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+
+PAGE 39
+ 
+ 
+Página 39 
+apartado deberá ser congruente con la naturaleza del proyecto y con el nivel de 
+desarrollo alcanzado, evitando generalidades y enfocándose en los elementos 
+específicos que aportan valor al proyecto. 
+• Mostrar una búsqueda en Google Patents o en la página del IMPI utilizando los 
+términos adecuados del proyecto y/o palabras clave. Colocar capturas de pantalla 
+con rango de productos de resultados (nombre del concepto a buscar + 
+resultados encontrados):  https://patents.google.com/ 
+                                            https://patenteslibres.impi.gob.mx/ 
+ 
+¿Se ha realizado la búsqueda fonética y figurativa en las bases de datos de 
+propiedad industrial (ej. IMPI, OEPM, INDECOPI) para verificar la disponibilidad de 
+la marca y asegurar que no existan impedimentos legales para su registro y uso 
+comercial? 
+ 
+¿Se identificó la clase Niza correspondiente? 
+ 
+Nota 1: *Consultar los siguientes enlaces:  
+https://www.gob.mx/impi  
+https://www.wipo.int/about-ip/es/index.html  
+https://www.indautor.gob.mx/ 
+https://siga.impi.gob.mx/newSIGA/content/common/principal.jf 
+ 
+Nota 2: Propiedad Intelectual e IA. 
+El Instituto Mexicano de la Propiedad Industrial (IMPI) y la legislación mexicana no 
+otorgan patentes, modelos de utilidad, ni derechos de autor a desarrollos 
+generados por IA . Por ejemplo, s i la Memoria Técnica de un proyecto está 
+compuesta por diseños de circuitos o algoritmos de software generados en su 
+totalidad por un LLM, el proyecto carece de viabilidad jurídica de protección. 
+ 
+5. Bitácora de 
+desarrollo del 
+proyecto 
+ 
+ 
+Nota: esta 
+sección se 
+registrará en el 
+MOMENTO 2 
+ 
+ 
+Avance progresivo del proyecto de la Etapa Local a la Etapa Regional 
+ 
+• Se debe demostrar un progreso sustancial y coherente en el estado de madurez 
+del proyecto, evidenciando que los cambios realizados fortalecen la viabilidad del 
+negocio y su alineación con las necesidades reales del mercado 
+• Describe con claridad en qué etapa de desarrollo se encuentra tu proyecto , 
+cómo mejoró la idea o propuesta (retroalimentación del Jurado en la Etapa Local, 
+validación con expertos, focus group, experimentación, simulación, etc.). 
+• De acuerdo al Nivel de Madurez de la Tecnología (TRL)*, describir en qué nivel 
+se encuentra la propuesta. Se anexa Guía de Diagnóstico de Nivel de Madurez 
+TRL: Anexo1_RT_guiaTRL_conv2025.xlsx 
+• Qué tan listo está para salir al mercado y con qué capacidades y recursos cuentas 
+para seguir avanzando.  
+ 
+Nota 1: Agregar a la bitácora de la Etapa Local  las nuevas  actividades que 
+describan el avance del proyecto para presentarse en la Etapa Regional. 
+ 
+Nota 2: *El nivel de madurez del desarrollo del prototipo se evaluará en el stand 
+al momento de observar el funcionamiento del prototipo o prueba de concepto o 
+producto que materializa el diseño de la innovación.  
+ 
+Nota 3 : *Consultar como apoyo la Guía para la Evaluación del Nivel de  
+Maduración Tecnológica (TRL) de Jaltec.mx  https://innovaciones.jaltec.mx/wp-
+content/uploads/2022/02/Gui%CC%81a-de-evaluacio%CC%81n-
+maduracio%CC%81n-tecnolo%CC%81gica.pdf 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* 600 palabras 
+como máximo 
+ 
+* 10 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+ 
+Nota: tienes 
+la opción de 
+mostrar con 
+las imágenes 
+el avance del 
+proyecto 
+
+PAGE 40
+ 
+ 
+Página 40 
+Preguntas guía:  
+ 
+• ¿En qué etapa se encuentra actualmente tu proyecto (idea, prototipo 
+experimental de laboratorio, prototipo de simulación en entorno real, prototipo 
+funcional validado en entorno relevante, PMV, primeras ventas)?  
+• ¿Qué elementos específicos te harían falta para estar listo para salir al mercado 
+(normativo, regulatorio, técnico, financiero, comercial)?  
+• ¿Cuentas con los conocimientos técnicos, de negocio y del sector necesarios para 
+continuar desarrollando el proyecto?  
+• ¿Qué brechas de conocimiento o experien cia identificas y cómo planeas 
+resolverlas?  
+• ¿Qué herramientas, recursos, alianzas o apoyos institucionales te harían falta 
+para avanzar a la siguiente etapa, y tienes alguno ya gestionado o en proceso?  
+ 
+6. Fuentes 
+consultadas 
+ 
+Fuentes Bibliográficas y otras 
+ 
+• Se deberán presentar las fuentes de información utilizadas para sustentar el 
+desarrollo del proyecto, priorizando aquellas de carácter técnico, científico y 
+especializado que respalden la problemática, la solución propuesta y su 
+validación. La selección de fuentes deberá reflejar rigor en la investigación y 
+coherencia con el enfoque del proyecto. 
+• Asimismo, se podrán incluir otras fuentes relevantes como consultas a expertos, 
+validaciones en campo, información generada a partir de pruebas o a nálisis 
+propios, siempre que contribuyan a fortalecer el sustento técnico del proyecto. 
+La información deberá presentarse de manera ordenada y conforme a los 
+formatos establecidos, asegurando su trazabilidad y confiabilidad. 
+ 
+• Fuentes bibliográficas: Listar las fuentes considerando el formato APA: 
+https://normas-apa.org/  
+• Otras fuentes: Listar otras fuentes como expertos en La categoría de Bienes de 
+Consumo Final, sitios web especializados, Inteligencia Artificia l (IA), etc.  
+ 
+Nota 1:  *Cómo citar contenidos generados por la IA: 
+https://biblioguias.unex.es/c.php?g=657103&p=5179370  
+ 
+ 
+* 250 palabras 
+como máximo 
+ 
+* 2 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 41
+ 
+ 
+Página 41 
+4. ESTRUCTURA DEL PLAN DE NEGOCIOS INICIAL PARA CINCO 
+CATEGORÍAS. 
+ 
+Aplica para las siguientes categorías:  Sector Agroindustrial, Industria Eléctrica y Electrónica, Sector 
+Energético y Electromovilidad, Tecnologías para la Salud Humana y Sostenibilidad Ambiental. 
+ 
+El Plan de Negocios Inicial de los proyectos participantes en estas categorías que se deberá registrar en el 
+SISTEMA InnovaTecNM para la Etapa Regional comprende la siguiente información: 
+ 
+Sección Objetivos Requisitos 
+1. Validación del 
+mercado y del 
+cliente 
+ 
+Describir y justificar el mercado objetivo validado, el perfil del cliente potencial y 
+la evidencia obtenida para sustentar el interés por la solución tecnológica 
+propuesta. Mostrar evolución respecto de la Etapa Local y evidencia de 
+aprendizaje del mercado. 
+ 
+Debe incluir: 
+• Segmentación del mercado refinada  (usuario, comprador y tomador de 
+decisión, cuando aplique). 
+• Evidencia de  validación preliminar  (entrevistas, reuniones, encuestas, 
+observación de usuarios, pruebas, acercamientos institucionales, 
+demostraciones técnicas, interés de potenciales clientes, entre otros). 
+• Principales hallazgos obtenidos del proceso de validación. 
+• Cambios realizados o decisiones tomadas derivadas de la retroalimentación del 
+mercado. 
+• Principales barreras de adopción de la tecnología propuesta identificadas. 
+ 
+Preguntas guía: 
+• ¿Quién usaría la solución, quién la adquiriría y quién tomaría la decisión de 
+compra? 
+• ¿Qué evidencia existe de interés real del mercado? 
+• ¿Qué aprendieron sobre las necesidades o comportamiento del cliente 
+potencial? 
+• ¿Qué supuestos del mercado fueron confirmados o descartados? 
+• ¿Qué cambios realizaron al proyecto a partir de la validación? 
+ 
+* 500 palabras 
+como máximo 
+ 
+* 6 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+2. Modelo de 
+comercialización 
+tecnológica 
+ 
+Describir el mecanismo mediante el cual la solución tecnológica propuesta 
+llegará al mercado y cómo se pretende capturar valor económico. El análisis 
+deberá considerar las dinámicas reales de comercialización del sector. 
+ 
+Debe incluir: 
+• Descripción del mecanismo de comercialización  (venta directa, servicio 
+especializado, suscripción, licenciamiento, integración tecnológica, OEM, 
+arrendamiento, marketplace, distribución, mantenimiento, consumibles, pago 
+por uso, proyecto, entre otros). 
+• Descripción del proceso esperado de compra o adopción del cliente. 
+• Principales canales de comercialización y distribución. 
+• Identificación de actores clave necesarios para comercializar la solución (socios 
+estratégicos, distribuidores, instituciones, integradores, laboratorios, hospitales, 
+empresas tractoras, gobierno, etc.). 
+• Barreras comerciales y operativas para ingresar al mercado. 
+ 
+ 
+ 
+ 
+* 600 palabras 
+como máximo 
+ 
+* 6 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 42
+ 
+ 
+Página 42 
+Preguntas guía: 
+• ¿Cómo se comercializan actualmente tecnologías similares en el sector? 
+• ¿Quién aprueba, autoriza o influye en la compra? 
+• ¿Qué validaciones o pruebas exige normalmente el cliente antes de comprar? 
+• ¿Qué canal de comercialización parece más viable para introducir la solución? 
+• ¿Qué dificultades existen para vender o adoptar esta tecnología? 
+ 
+3. Modelo 
+económico y 
+proyección de 
+ingresos 
+ 
+ 
+ 
+Describir de manera integrada cómo el proyecto generaría ingresos, cuáles son 
+los principales elementos económicos necesarios para operar o comercializar la 
+solución tecnológica y qué nivel de comercialización podría alcanzarse en una 
+etapa inicial.  
+ 
+Debe incluir: 
+• Forma de generación de ingresos (venta, servicio, licenciamiento, suscripción, 
+arrendamiento, proyecto, mantenimiento, pago por uso, consumibles, entre 
+otros). 
+• Principales costos asociados a implementación, operación, comercialización o 
+mantenimiento. 
+• Recursos o inversiones mínimas  necesarias para iniciar operación o 
+comercialización. 
+• Estimación preliminar de precio, rango de precio o esquema de cobro. 
+• Nivel preliminar de comercialización  alcanzable (clientes, proyectos, 
+implementaciones, usuarios, servicios o unidades, según corresponda). 
+• Relación entre capacidad operativa y comercialización estimada. 
+• Factores que podrían favorecer o limitar la comercialización inicial. 
+ 
+Preguntas guía: 
+• ¿Cómo generaría ingresos el proyecto? 
+• ¿Qué pagaría el cliente y bajo qué modalidad? 
+• ¿Cuáles son los principales costos para operar o comercializar la solución? 
+• ¿Qué recursos mínimos serían necesarios para iniciar operaciones? 
+• ¿Qué nivel de comercialización consideran alcanzable en una etapa inicial? 
+• ¿Cuántos clientes, proyectos, implementaciones, usuarios o servicios podrían 
+atender inicialmente? 
+• ¿Qué capacidades necesita el equipo para operar o implementar la solución? 
+• ¿Qué factores podrían acelerar o limitar la comercialización? 
+• ¿Qué elementos hacen económicamente viable la propuesta? 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* 600 palabras 
+como máximo 
+ 
+* 6 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+4. Viabilidad de 
+adopción y 
+escalamiento 
+temprano 
+ 
+ 
+Describir las condiciones necesarias para avanzar hacia la implementación, 
+adopción, validación o primeras ventas del proyecto, mostrando claridad sobre 
+los actores involucrados, requerimientos, evidencias de factibilidad operativa y 
+condiciones para el escalamiento inicial. 
+ 
+Debe incluir: 
+• Clientes iniciales, usuarios piloto y aliados estr atégicos potenciales, 
+identificando los actores clave  para validar, implementar o comercializar la 
+propuesta y justificando su relevancia para la adopción temprana. 
+• Requerimientos para la implementación inicial , describiendo insumos, 
+equipamiento, servicio s, capacidades, permisos, infraestructura o recursos 
+necesarios para avanzar hacia pilotos, validaciones o primeras ventas. 
+• Evidencia preliminar de factibilidad operativa,  incorporando cotizaciones, 
+referencias comerciales o evidencia de costos reales de i nsumos, materiales, 
+servicios o requerimientos clave para la implementación inicial. 
+• Estrategia de adopción temprana , explicando cómo se buscarán pilotos, 
+validaciones, clientes iniciales o primeras implementaciones y las acciones 
+previstas para facilitar la adopción. 
+ 
+ 
+ 
+ 
+* 400 palabras 
+como máximo 
+ 
+* 6 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 43
+ 
+ 
+Página 43 
+• Factores que favorecen o limitan el escalamiento , identificando riesgos, 
+dependencias, barreras y capacidades organizacionales o alianzas necesarias 
+para crecer comercialmente. 
+ 
+Preguntas guía: 
+• ¿Qué tendría que suceder para lograr el primer cliente, piloto o implementación? 
+• ¿Qué actores serían necesarios para validar, implementar o comercializar la 
+solución? 
+• ¿Qué recursos, insumos o capacidades requiere el proyecto para operar 
+inicialmente? 
+• ¿Qué evidencia existe sobre los costos reales de los  requerimientos clave del 
+proyecto? 
+• ¿Cómo se planea obtener adopción temprana, pilotos o primeras ventas? 
+• ¿Qué obstáculos, dependencias o capacidades pendientes podrían limitar el 
+crecimiento del proyecto? 
+• ¿Qué alianzas podrían acelerar la adopción o el escalamiento? 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 44
+ 
+ 
+Página 44 
+4. ESTRUCTURA DEL PLAN DE NEGOCIOS INICIAL  PARA BIENES DE 
+CONSUMO. 
+ 
+El Plan de Negocios Inicial  de los proyectos participantes en esta categoría  que se deberá registrar en el 
+SISTEMA InnovaTecNM para la Etapa Regional comprende la siguiente información: 
+ 
+Sección Objetivos Requisitos 
+1. Mercado 
+objetivo y 
+validación 
+inicial del 
+cliente 
+ 
+Describir y justificar el mercado objetivo validado, el perfil del consumidor o 
+usuario final y la evidencia obtenida para sustentar el interés preliminar por el 
+producto o servicio propuesto. Mostrar evolución respecto a la Etapa Local y 
+evidencia de aprendizaje sobre el mercado objetivo. 
+ 
+Debe incluir: 
+• Segmentación afinada del mercado objetivo  (usuario, comprador y tomador 
+de decisión, cuando aplique). 
+• Caracterización del consumidor final  (perfil demográfico, geográfico, 
+psicográfico, hábitos de consumo, comportamiento de compra, frecuencia de uso 
+y motivaciones). 
+• Evidencia de validación preliminar del mercado  (entrevistas, encuestas, 
+observación, pruebas piloto, usuarios de prueba, demostraciones, acercamientos 
+comerciales o institucionales, retroalimentación, entre otros). 
+• Hallazgos principales derivados del proceso de validación del cliente o usuario. 
+• Cambios realizados o decisiones tomadas a partir de la retroalimentación del 
+consumidor. 
+• Principales barreras de adopción, compra o aceptaciones identificadas. 
+ 
+Preguntas guía: 
+• ¿Quién usaría el producto o servicio?, ¿quién lo adquiriría y quién tomaría la 
+decisión de compra? 
+• ¿Qué evidencia existe de interés preliminar del mercado? 
+• ¿Qué aprendieron sobre las necesidades, preferencias o hábitos del consumidor? 
+• ¿Qué supuestos del mercado fueron confirmados, ajustados o descartados? 
+• ¿Qué cambios realizaron al proyecto a partir de la validación obtenida? 
+• ¿Cuáles fueron los descubrimientos más importantes de la validación? 
+ 
+* 600 palabras 
+como máximo 
+ 
+* 6 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+2. Modelo 
+comercial e 
+ingresos 
+ 
+Describir y justificar cómo el proyecto llegará al consumidor final, generará 
+ingresos y comercializará su propuesta de valor, mostrando consistencia entre 
+mercado objetivo, estrategia comercial, precio, identidad del producto o servicio 
+y potencial inicial de ventas. 
+ 
+Debe incluir: 
+• Modelo comercial y mecanismo de ingresos , especificando cómo obtendrá 
+ingresos el proyecto (venta directa, suscripción , marketplace, licenciamiento, 
+intermediación, servicio recurrente, entre otros). 
+• Canales de comercialización y estrategia de llegada al cliente, indicando cómo 
+el producto o servicio llegará al consumidor final, incluyendo distribución, 
+promoción y comunicación inicial. 
+• Propuesta comercial del producto o servicio , incorporando identidad 
+comercial preliminar (marca o nombre c omercial), verificación básica de 
+disponibilidad, empaque, presentación o forma de entrega y su contribución al 
+posicionamiento o diferenciación. 
+ 
+ 
+* 600 palabras 
+como máximo 
+ 
+* 8 imágenes 
+formato jpg de 
+300 Kb como 
+máximo 
+(opcional) 
+
+PAGE 45
+ 
+ 
+Página 45 
+• Lógica de precio y valor percibido , justificando preliminarmente el precio en 
+función del cliente objetivo, el problema que resuelve y el valor ofrecido. 
+• Estimación razonada de ventas iniciales , describiendo las ventas esperadas 
+durante el primer año y la lógica utilizada para proyectarlas. 
+• Factores que pueden favorecer o limitar el desempeño comercial, identificando 
+riesgos, condiciones de mercado o elementos internos que impacten la 
+comercialización. 
+ 
+Preguntas guía: 
+• ¿Cómo obtendrá ingresos el proyecto y cuál es su modelo comercial? 
+• ¿Cómo llegará el producto o servicio al consumidor final y qué canales utilizarán 
+para comercializarlo y comunicarlo? 
+• ¿Qué identidad comercial tendrá la propuesta y cómo contribuyen la marca, el 
+empaque o la presentación a su comercialización? 
+• ¿La marca o nombre propuesto presenta disponibilidad preliminar? 
+• ¿Por qué el cliente estaría dispuesto a pagar el precio definido? 
+• ¿Cómo estimaron las ventas proyectadas del primer año? 
+• ¿Qué factores podrían favorecer o limitar el desempeño comercial? 
+ 
+ 
+ 
+ 
+3. Viabilidad 
+económica 
+inicial 
+ 
+ 
+ 
+Describir y justificar la lógica económica inicial del proyecto mediante la 
+identificación de recursos, costos, gastos e inversión requerida para operar, 
+mostrando consistencia entre el precio planteado y la viabilidad preliminar del 
+negocio. 
+ 
+Debe incluir: 
+• Identificación de recursos e insumos  necesarios para iniciar operaciones del 
+producto o servicio. 
+• Estimación preliminar de inversión inicial requerida y distribución esperada de 
+su uso (desarrollo, validación, pruebas , producción inicial, comercialización, 
+equipamiento, entre otros). 
+• Identificación de costos unitarios  principales asociados a la producción, 
+operación o prestación del servicio. 
+• Gastos relevantes necesarios para la operación inicial del proyecto. 
+• Justificación preliminar del precio de venta considerando costos, gastos y valor 
+esperado para el cliente. 
+• Principales riesgos económicos o financieros que podrían afectar la viabilidad 
+inicial. 
+ 
+Preguntas guía: 
+• ¿Qué recursos serían necesarios para comenzar operaciones? 
+• ¿Cuáles son los principales costos e insumos requeridos? 
+• ¿Qué inversión inicial sería necesaria y cómo se utilizaría? 
+• ¿Cómo definieron el precio del producto o servicio? 
+• ¿Existe relación razonable entre costos, gastos y precio de venta? 
+• ¿Qué factores podrían afectar la viabilidad económica del proyecto? 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* 600 palabras 
+como máximo 
+ 
+* 8 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional) 
+ 
+ 
+4. Estrategias de 
+implementación 
+y operación 
+inicial 
+ 
+ 
+Describir y justificar las condiciones  necesarias para iniciar operaciones, 
+identificando actividades clave, capacidades requeridas, recursos estratégicos y 
+riesgos operativos para la puesta en marcha del proyecto. 
+ 
+Debe incluir: 
+• Actividades clave  necesarias para iniciar operaciones y comercia lización del 
+producto o servicio. 
+• Recursos humanos, técnicos, materiales, tecnológicos y logísticos necesarios 
+para operar. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 46
+ 
+ 
+Página 46 
+• Identificación de proveedores, aliados, servicios externos o apoyos requeridos 
+para la implementación. 
+• Riesgos operativos, logísticos, regulatorios o de abastecimiento identificados. 
+• Acciones previstas para reducir, atender o mitigar riesgos relevantes. 
+• Elementos pendientes  o necesarios para lograr condiciones mínimas de 
+operación. 
+ 
+Preguntas guía: 
+• ¿Qué tendría que suceder para comenzar operaciones? 
+• ¿Qué recursos y capacidades serían indispensables para iniciar? 
+• ¿Qué aliados, proveedores o apoyos externos serían necesarios? 
+• ¿Qué riesgos podrían dificultar la operación inicial? 
+• ¿Qué acciones consideran necesarias para reducir dichos riesgos? 
+• ¿Qué elementos faltan para estar listos para operar? 
+ 
+ 
+* 500 palabras 
+como máximo 
+ 
+* 8 imágenes, 
+formato jpg, de 
+300 Kb como 
+máximo 
+(opcional 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 47
+ 
+ 
+Página 47 
+4. ESPECIFICACIONES Y CARACTERÍSTICAS DE LOS VIDEOS  
+ 
+4.1 Generalidades  
+ 
+El video es una herramienta que permite presentar la propuesta de cada equipo participante al 
+Jurado Calificador Interno (en Línea ), de manera breve, sencilla, creativa y atractiva , 
+evidenciando de manera clara el funcionamiento, desarrollo y nivel de avance del proyecto, así 
+como facilitando la validación, implementación y visualización de su posible escalabilidad. 
+ 
+Al formar parte del proceso de evaluación en línea por el Jurado Calificador Interno, los videos 
+deben mantener una estructura clara, ordenada y verificable, priorizando la comprensión y 
+funcionalidad del proyecto. 
+ 
+Desarrollo de los videos 
+ 
+Para la Etapa Regional del InnovaTecNM 2026, la o el estudiante líder deberá compartir en el 
+apartado respectivo del SISTEMA InnovaTecNM, DOS videos que contengan lo siguiente: 
+ 
+• Video 1: Pitch (2.5 minutos como mínimo y 3 minutos como máximo). 
+• Video 2:  Desarrollo y funcionamiento del prototipo,  prueba de concepto (4 minutos 
+como mínimo y máximo 6 minutos). 
+ 
+Características técnicas generales de los videos:  
+ 
+• No se permite incorporar secuencias audiovisuales o imágenes obtenidas de internet, 
+televisión u otros medios externos como contenido principal del video. Únicamente 
+podrán utilizarse como elementos de apoyo o referencia cuando resulten indispensables 
+para explicar el contexto o funcionamiento de la propuesta, debiendo citarse 
+adecuadamente la fuente original. 
+• Los videos no deberán desarrollarse bajo formatos verticales con relación 9:16 ni basarse 
+en estilos audiovisuales similares a TikTok, Instagram Reels o YouTube Shorts, evitando 
+contenidos orientados al consumo rápido o de corta duración. 
+• Se considera solamente el formato MP4 y con una resolución HD o FullHD. 
+• Contemplar el uso de subtítulos o lenguaje de señas para garantizar la inclusión y 
+accesibilidad, especialmente para personas con discapacidad auditiva, hipoacusia o 
+sordoceguera. 
+• Se sugiere apoyarse con el Departamento de Comunicación y Difusión del Instituto 
+Tecnológico de origen para un desarrollo profesional de los videos. 
+• Deben de ser originales y de elaboración propia, no generados con inteligencia 
+artificial. 
+ 
+ 
+
+PAGE 48
+ 
+ 
+Página 48 
+Sugerencias generales de grabación (aplican a los dos videos sin excepción): 
+ 
+ELEMENTO INSTRUCCIÓN CONCRETA POR QUÉ IMPORTA / QUÉ EVITAR 
+Orientación Grabar en horizontal. Apoyar el dispositivo 
+de grabación en superficie fija o usar 
+tripié. 
+El video vertical recorta la imagen y dificulta 
+la evaluación. Evitar sostener el dispositivo 
+de grabación con la mano. 
+Audio Elegir un lugar sin ruido. Hablar a 40 – 50 
+cm del micrófono, despacio y con volumen 
+constante. 
+El audio deficiente impide que el Jurado comprenda 
+la explicación. No grabar cerca de ventiladores o 
+equipo y maquinaria que genere ruido. 
+Iluminación Usar luz natural o lámpara frente a la 
+persona que expone y/o prototipo, no 
+detrás. Verificar que los displays, sensores 
+y pantallas sean legibles. 
+Sombras sobre la persona que expone y/o sobre el 
+prototipo o fondos brillantes anulan la evidencia 
+visual. Evitar contraluces. 
+Estructura Seguir el orden: identificación, problema, 
+solución, demostración, resultados, cierre. 
+No presentar estructura en la exposición confunde al 
+Jurado y resta credibilidad. 
+Encuadre La persona que expone y/o el prototipo 
+deben ocupar el centro del cuadro. 
+Acercar la cámara a mediciones, pantallas 
+e instrumentos. 
+Imágenes decorativas, logos o presentaciones de 
+PowerPoint no sustituyen evidencia real del 
+funcionamiento. 
+Preparación Revisar las instrucciones de contenido de 
+cada video antes de grabar. Realizar al 
+menos un ensayo completo. 
+Sin preparación, los tiempos se exceden o se omiten 
+elementos obligatorios como mediciones o 
+resultados. 
+Imagen del 
+equipo 
+participante 
+Vestirse para presentar un proyecto 
+requiere un equilibrio entre 
+profesionalismo y autenticidad.  
+Portar una prenda con la marca o logo de su 
+proyecto es una buena opción para dar publicidad a 
+su propio emprendimiento. 
+Revisión de 
+tomas 
+Verificar posteriormente cada toma o 
+sesión de grabación para asegurar la 
+correcta captura de audio, video y 
+contenido. 
+Detectar errores a tiempo evita repetir grabaciones 
+completas y mejora la continuidad del video final. 
+Respaldo de 
+material 
+Mantener respaldo y organización 
+adecuada de las tomas realizadas durante 
+la grabación. 
+Evita pérdida de material audiovisual y reduce la 
+necesidad de regrabar escenas o demostraciones. 
+Manejo del 
+material 
+audiovisual 
+Compartir y respaldar las tomas mediante 
+plataformas que mantengan la calidad 
+original del material, como Google Drive o 
+archivos en HD. 
+El envío repetido mediante aplicaciones de 
+mensajería puede comprimir los archivos y afectar la 
+calidad visual y de audio durante la edición final. 
+Edición Utilizar plataformas o programas de 
+edición que permitan mantener 
+estabilidad, legibilidad y calidad 
+audiovisual del contenido. 
+Ediciones excesivas o plataformas con baja calidad 
+de exportación pueden afectar la claridad técnica y 
+visual del proyecto. 
+ 
+4.2. Video del PITCH 
+ 
+Objetivo:  
+Que el Jurado Calificador Interno no tenga duda de la relevancia del proyecto, a 
+quién beneficia, en qué se diferencia de las alternativas actuales y cuál es su impacto 
+medible. No es un video de ventas , es una justificación técnica con orientación de 
+mercado. 
+
+PAGE 49
+ 
+ 
+Página 49 
+ 
+Consistirá en la exposición por una o un integrante del equipo , a través de  la modalidad de 
+PITCH, siendo una presentación oral, breve, persuasiva y memorable para la promoción del 
+proyecto, que logre captar la atención del Jurado Calificador Interno (en Línea) en un tiempo 
+de 2.5 minutos como mínimo y 3 minutos como máximo. 
+ 
+Durante la exposición en el video del PITCH no se permite mostrar el prototipo del proyecto; 
+sin embargo , está permit ido hacer uso de  recursos visuales  opcionales tanto para la 
+grabación del video como para la realización del PITCH de forma presencial: 
+ 
+• Campaña publicitaria en flyer (tríptico, díptico). 
+• Póster: Opciones de medida: 60 x 90 cm/ 70x100cm (tipo de material libre). 
+• Infografía estructurada: flyer o poster. 
+ 
+Estructura sugerida del video del PITCH: 
+ 
+ELEMENTO QUÉ COMUNICAR (contenido verbal) 
+Identificación del 
+proyecto 
+Nombre completo del proyecto e Institución participante. 
+Gancho Iniciar con una afirmación sorprendente o una pregunta que destaque una necesidad real del 
+mercado. Inicia con algo impactante: “¿Sabías que…?”, “¿Qué pasaría si…?”, “Ayer logramos…” 
+Problema y 
+contexto 
+Describir el problema con precisión: qué ocurre, dónde ocurre, a cuántas personas o procesos 
+afecta y cuál es la consecuencia si no se atiende. 
+Solución 
+propuesta 
+Explicar qué hace el proyecto para resolver el problema. Describir el mecanismo principal en 
+lenguaje claro y congruente con la descripción técnica del proyecto. 
+Diferenciación y 
+propuesta de 
+valor 
+Explicar en qué mejora respecto a lo que ya existe: eficiencia, costo, tiempo, accesibilidad y/o 
+sostenibilidad. La propuesta de valor responde tres preguntas concretas: ¿qué problema 
+resuelve que otros no resuelven?, ¿por qué el usuario elegiría esta solución sobre la alternativa 
+actual?, ¿qué beneficio concreto y medible obtiene quien la usa? No es suficiente decir 'es más 
+eficiente' o 'es innovador' — se debe indicar cuánto más eficiente, para quién y en qué 
+condición. 
+Impacto medible Indicar el beneficio esperado con un indicador específico: porcentaje de mejora, ahorro en 
+pesos, reducción de emisiones, usuarios atendidos, etc. 
+Cierre Reafirmar el beneficio principal del proyecto en una sola oración directa. 
+ 
+ 
+Además, deberá demostrar durante los 3 minutos que dura el video, un dominio destacado en 
+los siguientes aspectos:  
+• Administración adecuada del tiempo.  
+• Uso de lenguaje especializado.  
+• Adecuada comunicación verbal y no verbal.  
+• Habilidad para comunicar de manera clara y precisa.  
+ 
+ 
+ 
+
+PAGE 50
+ 
+ 
+Página 50 
+ 
+4.3. Video del desarrollo y funcionamiento del prototipo, prueba de concepto 
+ 
+Objetivo:  
+Demostrar técnicamente lo que el equipo diseñó, construyó, funcionamiento, mediciones y 
+resultados. El prototipo debe verse en operación real durante el video. Las mediciones deben ser 
+legibles en cámara. 
+ 
+Estructura sugerida del video del prototipo 
+ 
+ELEMENTO QUÉ COMUNICAR (contenido verbal) QUÉ MOSTRAR EN IMAGEN (evidencia visual) 
+Descripción 
+general 
+Nombre del prototipo, función principal y 
+problema que resuelve. Dar contexto antes 
+de mostrar componentes. 
+Prototipo completo, ensamblado y en su 
+posición de operación. Mostrar escala real. 
+Componentes y 
+materiales 
+Identificar las partes principales: sensores, 
+actuadores, estructura, módulos de control, 
+piezas o materiales utilizados. 
+Señalar cada componente mientras se nombra. 
+Etiquetas o flechas en cámara si es necesario. 
+Principio de 
+funcionamiento 
+Explicar la lógica completa del sistema en 
+términos de entrada, proceso y salida: qué 
+dato o señal entra, qué hace el sistema con 
+esa entrada y qué produce como resultado. 
+Incluir el principio físico, químico o 
+computacional involucrado. Para prototipos 
+cuyo funcionamiento no es visualmente 
+evidente — tarjetas electrónicas, 
+microcontroladores, software, sensores, 
+módulos de comunicación — es obligatorio 
+mostrar: (1) la entrada en tiempo real (señal 
+del sensor, dato capturado, valor leído), (2) 
+el proceso ocurriendo (terminal, pantalla, 
+LED, actuador respondiendo), y (3) la salida 
+verificable (valor en display, acción física, 
+dato registrado). No basta encender el 
+prototipo; debe verse que responde a una 
+condición real. 
+Para hardware no evidente: mostrar el monitor 
+serial, display o terminal con el valor de entrada 
+capturado; luego la respuesta del sistema 
+(actuador, alarma, pantalla). Para software: 
+grabar la pantalla con datos de prueba reales 
+ingresados y el resultado generado por el 
+sistema. Para sensores: acercar la cámara a la 
+lectura del sensor mientras cambia la condición 
+medida (temperatura, luz, presión, distancia). La 
+operación debe ocurrir en cámara, no editarse 
+después. Para productos y servicios acercar la 
+cámara al proceso de producción. 
+Prueba y 
+medición 
+Indicar: qué variable se midió, qué 
+instrumento se usó, cuántas repeticiones se 
+realizaron y cuál fue el resultado obtenido 
+(valor numérico con unidades). 
+El instrumento de medición debe aparecer en 
+cámara con la lectura visible. Pantalla, sensor, 
+báscula, multímetro o gráfica según 
+corresponda. 
+Comparación y 
+nivel TRL 
+Señalar en qué mejora respecto al estado 
+anterior del prototipo o a la alternativa 
+existente. Indicar el nivel de madurez 
+tecnológica (TRL) alcanzado. 
+Imagen antes/después del desarrollo. Incluir 
+tabla o indicador de TRL si se tiene 
+documentado. 
+Conclusión 
+técnica 
+Sintetizar qué se logró: el resultado 
+principal, su significado técnico y el 
+siguiente paso de desarrollo. 
+Imagen del prototipo funcionando o resultado 
+final de la prueba más relevante. 
+ 
+ 
+
+PAGE 51
+ 
+ 
+Página 51 
+ 
+ 
+Para el desarrollo de este video se sugiere que aparezcan a cuadro todas y todos los integrantes 
+del equipo participante. No necesariamente todas las personas tendrán que exponer el 
+funcionamiento del prototipo, pueden tener roles diferentes (mostrar los componentes y 
+materiales, hacer funcionar el prototipo, mostrar las pruebas y mediciones y/o prop orcionar las 
+concusiones, etc.). 
+ 
+Ejemplos de mediciones e indicadores por categoría (referencia para el video 2): 
+ 
+Toda medición debe incluir: variable medida — instrumento utilizado — valor obtenido — 
+unidades. Si no se cumple este formato, el resultado no es verificable. 
+ 
+CATEGORÍA DE 
+PROYECTO 
+INDICADORES ESPERADOS CÓMO EVIDENCIARLO EN VIDEO 
+Sector Agroindustrial Rendimiento (kg/h o %), humedad 
+(%), temperatura (°C), tiempo de 
+proceso (min), pérdida postcosecha 
+(%), concentración de nutrientes. 
+Sensor de humedad, termómetro, báscula o 
+muestra física pesada en cámara. Comparar lote 
+con tratamiento vs. lote sin tratamiento con 
+valores reales. 
+Sector Energético y 
+Electromovilidad 
+Potencia (W), consumo (kWh), 
+eficiencia energética (%), 
+autonomía (h), factor de potencia, 
+densidad de energía (Wh/kg). 
+Multímetro, vatímetro o analizador de red con 
+pantalla visible. Cálculo documentado. Para 
+electromovilidad: distancia recorrida, consumo 
+medido y comparación con línea base. 
+Industria Eléctrica y 
+Electrónica 
+Voltaje (V), corriente (A), frecuencia 
+(Hz), temperatura (°C), velocidad 
+(RPM), desplazamiento (mm), 
+tiempo de respuesta (ms). 
+Instrumento de medición visible en cámara con 
+lectura estable: multímetro, osciloscopio, sensor 
+o display del sistema. Mostrar entrada, proceso y 
+salida del circuito o sistema. 
+Sostenibilidad 
+Ambiental 
+Volumen de agua tratada (L), 
+reducción de residuos (kg), 
+emisiones de CO₂ equivalente (kg), 
+eficiencia del proceso (%), 
+parámetros de calidad ambiental. 
+Tabla comparativa antes/después con valores 
+reales. Báscula, recipiente graduado, análisis de 
+laboratorio o sensor ambiental con lectura visible 
+en cámara. 
+Tecnologías para la 
+Salud Humana 
+Concentración (mg/L o %), 
+sensibilidad del sensor (%), tiempo 
+de detección (s), reducción de 
+patógenos (log UFC), precisión 
+diagnóstica (%). 
+Equipo de laboratorio o dispositivo médico en 
+operación con resultado legible. Tiras reactivas, 
+espectrofotómetro, sensor biométrico o pantalla 
+del sistema con dato capturado. 
+Bienes de Consumo 
+Final 
+Resistencia (N o kg), vida útil 
+estimada (h o ciclos), costo de 
+producción ($/unidad), tiempo de 
+fabricación (min), índice de 
+satisfacción o usabilidad. 
+Prototipo en uso real con usuario o simulación de 
+uso. Prueba de carga, durabilidad o 
+funcionamiento con resultado numérico visible. 
+Comparación con producto de referencia del 
+mercado. 
+ 
+ 
+ 
+ 
+ 
+
+PAGE 52
+ 
+ 
+Página 52 
+ 
+Especificaciones para compartir los videos a través del SISTEMA InnovaTeCNM: 
+ 
+Para asegurar una evaluación adecuada y a tiempo por parte del Jurado Calificador Interno (en 
+Línea), es necesario que los videos sean almacenados en un espacio Drive (el que sea de su 
+preferencia) y que el enlace sea compartido a través de los formularios respectivos en la sesión 
+del estudiante líder del SISTEMA InnovaTecNM, PERMITA EL ACCESO LIBRE, es decir que cuente 
+con los permisos necesarios abiertos, se recomienda ampliamente verificar el acceso.  
+ 
+Es fundamental y de suma importancia que el enlace sea accesible sin restricciones para 
+asegurar que el Jurado Calificador Interno pueda visualizar los videos sin inconvenientes. 
+ 
+ 
+Ciudad de México, 27 de mayo de 2026 
+ 
+ 
+ 
