@@ -1,4 +1,5 @@
 import { controlBombas } from '../services/controlBombas.instance.js';
+import { cancelDemoForManual } from '../services/demo.service.js';
 import { Request, Response } from 'express';
 import { DispositivoModel } from '../models/Dispositivo.model.js';
 import { EspecieModel } from '../models/Especie.model.js';
@@ -105,6 +106,7 @@ export const activarBomba = async (req: Request, res: Response) => {
   try {
     const dispositivo = await db.query('SELECT id FROM dispositivos WHERE mac_address = $1 AND usuario_id = $2 AND estado_activo = TRUE', [mac_address, (req as any).user.id]);
     if (!dispositivo.rows.length) return res.status(404).json({ success: false, mensaje: 'Dispositivo no encontrado' });
+    await cancelDemoForManual(mac_address);
     await controlBombas.ejecutar({ mac: mac_address, bomba: 'B_NORMAL', accion: estado, origen: 'manual' });
     return res.json({ success: true, mensaje: 'Orden enviada' });
   } catch (error) { return res.status(409).json({ success: false, mensaje: error instanceof Error ? error.message : 'No se pudo controlar' }); }
@@ -163,7 +165,8 @@ export const configurarIntervaloDispositivo = async (req: Request, res: Response
     }
 
     const mensaje = JSON.stringify({ intervalo_ms: intervalo });
-    await Promise.all(dispositivosValidos.map((dispositivo: any) => {
+    await Promise.all(dispositivosValidos.map(async (dispositivo: any) => {
+      await cancelDemoForManual(dispositivo.mac_address);
       const topic = `cultivo/config/${dispositivo.mac_address}`;
       return publicarMqtt(topic, mensaje);
     }));
@@ -239,11 +242,13 @@ export const controlarDispositivoBridge = async (req: Request, res: Response) =>
 
     const { mac_address } = result.rows[0];
     if (dosis) {
+      await cancelDemoForManual(mac_address);
       await controlBombas.ejecutar({ mac: mac_address, bomba: dosis.bomba, accion: 'DOSIS', duracion: dosis.duracion, origen: 'manual' });
       return res.json({ success: true, duracion_ms: dosis.duracion, mensaje: `OFF programado en ${dosis.duracion / 1000} segundos. Automatizacion pausada para esta bomba.` });
     }
     const comando = /^(B_NORMAL|B[1-4])_(ON|OFF|AUTO)$/.exec(String(accion));
     if (!comando) return res.status(400).json({ success: false, mensaje: 'Comando no permitido' });
+    await cancelDemoForManual(mac_address);
     await controlBombas.ejecutar({ mac: mac_address, bomba: comando[1], accion: comando[2] as 'ON' | 'OFF' | 'AUTO', origen: 'manual' });
     return res.json({ success: true, mensaje: comando[2] === 'AUTO' ? 'Automatizacion reanudada' : 'Orden enviada. Automatizacion pausada para esta bomba.' });
   } catch (error) {

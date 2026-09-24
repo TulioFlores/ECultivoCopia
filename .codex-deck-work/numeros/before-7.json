@@ -1,0 +1,1325 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/gnmp4jqx",
+    "id": "gnmp4jqx",
+    "slide": 7,
+    "layoutId": "/ppt/slideLayouts/slideLayout1.xml",
+    "layoutName": "DEFAULT",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "backgroundColor": "#F0F5F0",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 960,
+      "height": 540
+    }
+  },
+  "theme": {
+    "colorSchemeName": "Office",
+    "colors": {
+      "accent1": "#4472C4",
+      "accent2": "#ED7D31",
+      "accent3": "#A5A5A5",
+      "accent4": "#FFC000",
+      "accent5": "#5B9BD5",
+      "accent6": "#70AD47",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#44546A",
+      "lt2": "#E7E6E6",
+      "hlink": "#0563C1",
+      "folHlink": "#954F72"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Georgia"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout1.xml",
+      "name": "DEFAULT",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/l0vuh0rm",
+      "id": "7",
+      "name": "Rectángulo 6",
+      "bbox": [
+        0,
+        0,
+        960,
+        106
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#1B3A2B",
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/cb2tkvap",
+      "id": "2",
+      "name": "Rectángulo 1",
+      "bbox": [
+        48,
+        26,
+        870,
+        60
+      ],
+      "geometry": "rect",
+      "text": "06  Precios por versión",
+      "textPreview": "06  Precios por versión",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "06  Precios por versión"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "06  Precios por versión",
+          "resolvedTextStyle": {
+            "fontSize": 36,
+            "typeface": "Georgia",
+            "color": "#FFFFFF",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "06  Precios por versión",
+              "fontSize": 36,
+              "typeface": "Georgia",
+              "color": "#FFFFFF",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dcbud0ra",
+      "id": "3",
+      "name": "Rectángulo 2",
+      "bbox": [
+        48,
+        122,
+        860,
+        30
+      ],
+      "geometry": "rect",
+      "text": "Precios propuestos en MXN por sistema",
+      "textPreview": "Precios propuestos en MXN por sistema",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Precios propuestos en MXN por sistema"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Precios propuestos en MXN por sistema",
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "typeface": "Calibri",
+            "color": "#526652",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Precios propuestos en MXN por sistema",
+              "fontSize": 20,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "table",
+      "scope": "slide",
+      "aid": "tb/bm98jid4",
+      "id": "8",
+      "name": "Tabla 9",
+      "bbox": [
+        48,
+        160,
+        864,
+        285
+      ],
+      "text": "Concepto | Interior + 3D | Exterior + 3D | MultiZona 4\nZonas | 1 | 1 | 4\nHardware | $3,291.78 | $5,700.62 | $12,696.27\nCosto considerado | $4,523.28 | $7,004.39 | $15,609.91\nVenta sin IVA | $6,376.21 | $9,873.68 | $22,004.38\nPrecio con IVA | $7,396.40 | $11,453.47 | $25,525.08\nResultado estimado¹ | $1,594.05 | $2,468.42 | $5,501.10",
+      "textPreview": "Concepto | Interior + 3D | Exterior + 3D | MultiZona 4 | Zonas | 1 | 1 | 4 | Hardware | $3,291.78 | $5,700.62 | $12,696.27 | Costo consid...",
+      "rows": 7,
+      "cols": 4,
+      "cells": [
+        {
+          "index": 1,
+          "row": 1,
+          "column": 1,
+          "bbox": [
+            48,
+            160,
+            252,
+            40.71
+          ],
+          "text": "Concepto",
+          "textPreview": "Concepto",
+          "fillColor": "#1B3A2B",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Concepto",
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Concepto",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#FFFFFF",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "row": 1,
+          "column": 2,
+          "bbox": [
+            300,
+            160,
+            204,
+            40.71
+          ],
+          "text": "Interior + 3D",
+          "textPreview": "Interior + 3D",
+          "fillColor": "#1B3A2B",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Interior + 3D",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Interior + 3D",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#FFFFFF",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "row": 1,
+          "column": 3,
+          "bbox": [
+            504,
+            160,
+            204,
+            40.71
+          ],
+          "text": "Exterior + 3D",
+          "textPreview": "Exterior + 3D",
+          "fillColor": "#1B3A2B",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Exterior + 3D",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Exterior + 3D",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#FFFFFF",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 4,
+          "bbox": [
+            708,
+            160,
+            204,
+            40.71
+          ],
+          "text": "MultiZona 4",
+          "textPreview": "MultiZona 4",
+          "fillColor": "#1B3A2B",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "MultiZona 4",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "MultiZona 4",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#FFFFFF",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "row": 2,
+          "column": 1,
+          "bbox": [
+            48,
+            200.71,
+            252,
+            40.71
+          ],
+          "text": "Zonas",
+          "textPreview": "Zonas",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Zonas",
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Zonas",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "row": 2,
+          "column": 2,
+          "bbox": [
+            300,
+            200.71,
+            204,
+            40.71
+          ],
+          "text": "1",
+          "textPreview": "1",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "1",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "1",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "row": 2,
+          "column": 3,
+          "bbox": [
+            504,
+            200.71,
+            204,
+            40.71
+          ],
+          "text": "1",
+          "textPreview": "1",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "1",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "1",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 4,
+          "bbox": [
+            708,
+            200.71,
+            204,
+            40.71
+          ],
+          "text": "4",
+          "textPreview": "4",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "4",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "4",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "row": 3,
+          "column": 1,
+          "bbox": [
+            48,
+            241.43,
+            252,
+            40.71
+          ],
+          "text": "Hardware",
+          "textPreview": "Hardware",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Hardware",
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Hardware",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "row": 3,
+          "column": 2,
+          "bbox": [
+            300,
+            241.43,
+            204,
+            40.71
+          ],
+          "text": "$3,291.78",
+          "textPreview": "$3,291.78",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$3,291.78",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$3,291.78",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "row": 3,
+          "column": 3,
+          "bbox": [
+            504,
+            241.43,
+            204,
+            40.71
+          ],
+          "text": "$5,700.62",
+          "textPreview": "$5,700.62",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$5,700.62",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$5,700.62",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 4,
+          "bbox": [
+            708,
+            241.43,
+            204,
+            40.71
+          ],
+          "text": "$12,696.27",
+          "textPreview": "$12,696.27",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$12,696.27",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$12,696.27",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "row": 4,
+          "column": 1,
+          "bbox": [
+            48,
+            282.14,
+            252,
+            40.71
+          ],
+          "text": "Costo considerado",
+          "textPreview": "Costo considerado",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Costo considerado",
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Costo considerado",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "row": 4,
+          "column": 2,
+          "bbox": [
+            300,
+            282.14,
+            204,
+            40.71
+          ],
+          "text": "$4,523.28",
+          "textPreview": "$4,523.28",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$4,523.28",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$4,523.28",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "row": 4,
+          "column": 3,
+          "bbox": [
+            504,
+            282.14,
+            204,
+            40.71
+          ],
+          "text": "$7,004.39",
+          "textPreview": "$7,004.39",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$7,004.39",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$7,004.39",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "row": 4,
+          "column": 4,
+          "bbox": [
+            708,
+            282.14,
+            204,
+            40.71
+          ],
+          "text": "$15,609.91",
+          "textPreview": "$15,609.91",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$15,609.91",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$15,609.91",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "row": 5,
+          "column": 1,
+          "bbox": [
+            48,
+            322.86,
+            252,
+            40.71
+          ],
+          "text": "Venta sin IVA",
+          "textPreview": "Venta sin IVA",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Venta sin IVA",
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Venta sin IVA",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "row": 5,
+          "column": 2,
+          "bbox": [
+            300,
+            322.86,
+            204,
+            40.71
+          ],
+          "text": "$6,376.21",
+          "textPreview": "$6,376.21",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$6,376.21",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$6,376.21",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "row": 5,
+          "column": 3,
+          "bbox": [
+            504,
+            322.86,
+            204,
+            40.71
+          ],
+          "text": "$9,873.68",
+          "textPreview": "$9,873.68",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$9,873.68",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$9,873.68",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "row": 5,
+          "column": 4,
+          "bbox": [
+            708,
+            322.86,
+            204,
+            40.71
+          ],
+          "text": "$22,004.38",
+          "textPreview": "$22,004.38",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$22,004.38",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$22,004.38",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "row": 6,
+          "column": 1,
+          "bbox": [
+            48,
+            363.57,
+            252,
+            40.71
+          ],
+          "text": "Precio con IVA",
+          "textPreview": "Precio con IVA",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Precio con IVA",
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Precio con IVA",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "row": 6,
+          "column": 2,
+          "bbox": [
+            300,
+            363.57,
+            204,
+            40.71
+          ],
+          "text": "$7,396.40",
+          "textPreview": "$7,396.40",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$7,396.40",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$7,396.40",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "row": 6,
+          "column": 3,
+          "bbox": [
+            504,
+            363.57,
+            204,
+            40.71
+          ],
+          "text": "$11,453.47",
+          "textPreview": "$11,453.47",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$11,453.47",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$11,453.47",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "row": 6,
+          "column": 4,
+          "bbox": [
+            708,
+            363.57,
+            204,
+            40.71
+          ],
+          "text": "$25,525.08",
+          "textPreview": "$25,525.08",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$25,525.08",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$25,525.08",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "row": 7,
+          "column": 1,
+          "bbox": [
+            48,
+            404.29,
+            252,
+            40.71
+          ],
+          "text": "Resultado estimado¹",
+          "textPreview": "Resultado estimado¹",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Resultado estimado¹",
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Resultado estimado¹",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 26,
+          "row": 7,
+          "column": 2,
+          "bbox": [
+            300,
+            404.29,
+            204,
+            40.71
+          ],
+          "text": "$1,594.05",
+          "textPreview": "$1,594.05",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$1,594.05",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$1,594.05",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 27,
+          "row": 7,
+          "column": 3,
+          "bbox": [
+            504,
+            404.29,
+            204,
+            40.71
+          ],
+          "text": "$2,468.42",
+          "textPreview": "$2,468.42",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$2,468.42",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$2,468.42",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 28,
+          "row": 7,
+          "column": 4,
+          "bbox": [
+            708,
+            404.29,
+            204,
+            40.71
+          ],
+          "text": "$5,501.10",
+          "textPreview": "$5,501.10",
+          "fillColor": "#E7EFE5",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "$5,501.10",
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "$5,501.10",
+                  "fontSize": 19,
+                  "typeface": "Calibri",
+                  "color": "#1B3A2B"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zedcfa9g",
+      "id": "5",
+      "name": "Rectángulo 4",
+      "bbox": [
+        48,
+        458,
+        864,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Margen del modelo: 25 % sin IVA. Comisión: 3.5 % del precio con IVA.",
+      "textPreview": "Margen del modelo: 25 % sin IVA. Comisión: 3.5 % del precio con IVA.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Margen del modelo: 25 % sin IVA. Comisión: 3.5 % del precio con IVA."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Margen del modelo: 25 % sin IVA. Comisión: 3.5 % del precio con IVA.",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "typeface": "Calibri",
+            "color": "#1B3A2B",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Margen del modelo: 25 % sin IVA. Comisión: 3.5 % del precio con IVA.",
+              "fontSize": 18,
+              "typeface": "Calibri",
+              "color": "#1B3A2B",
+              "bold": true
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kzmdova1",
+      "id": "6",
+      "name": "Rectángulo 5",
+      "bbox": [
+        48,
+        490,
+        864,
+        44
+      ],
+      "geometry": "rect",
+      "text": "¹ Modelo sin ensamble, pruebas, empaque, envío, instalación ni remuneración.\nResultado después de comisión y costos considerados, antes de ISR.",
+      "textPreview": "¹ Modelo sin ensamble, pruebas, empaque, envío, instalación ni remuneración. | Resultado después de comisión y costos considerados, antes...",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "¹ Modelo sin ensamble, pruebas, empaque, envío, instalación ni remuneración."
+          },
+          {
+            "index": 2,
+            "text": "Resultado después de comisión y costos considerados, antes de ISR."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "¹ Modelo sin ensamble, pruebas, empaque, envío, instalación ni remuneración.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Calibri",
+            "color": "#526652",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "¹ Modelo sin ensamble, pruebas, empaque, envío, instalación ni remuneración.",
+              "fontSize": 14,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Resultado después de comisión y costos considerados, antes de ISR.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Calibri",
+            "color": "#526652",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Resultado después de comisión y costos considerados, antes de ISR.",
+              "fontSize": 14,
+              "typeface": "Calibri",
+              "color": "#526652"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

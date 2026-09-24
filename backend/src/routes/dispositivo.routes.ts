@@ -1,5 +1,6 @@
 import { obtenerEstadoBombas } from '../controllers/dispositivo.controller.js';
 import { Router } from 'express';
+import automatizacionRoutes from './automatizacion.routes.js';
 import { 
   obtenerDetallesDispositivo, 
   activarBomba, 
@@ -20,6 +21,7 @@ import { obtenerClimaCultivo, guardarUbicacionCultivo, climaLimiter } from '../c
 
 const upload = multer({ dest: 'uploads/' });
 const router = Router();
+router.use(automatizacionRoutes);
 router.get('/:id/clima', authMiddleware, validateUuidParam('id'), climaLimiter, obtenerClimaCultivo);
 router.put('/:id/ubicacion', authMiddleware, validateUuidParam('id'), climaLimiter, guardarUbicacionCultivo);
 

@@ -18,6 +18,17 @@ const dataBuffer:    Record<string, SensorData[]> = {};
 const deviceMeta:    Record<string, { mac: string; alias: string }> = {};
 const debounceTimers: Record<string, ReturnType<typeof setTimeout> | null> = {};
 
+// Estado efímero y deliberadamente conservador del modo demostración.
+// Los umbrales son provisionales: se calibrarán con tierra seca/húmeda.
+const DEMO_LOW = Number(process.env.DEMO_HUMEDAD_BAJA ?? 45);
+const DEMO_OK = Number(process.env.DEMO_HUMEDAD_SUFFICIENTE ?? 55);
+const DEMO_LOW_READINGS = 3;
+const DEMO_OK_READINGS = 2;
+const DEMO_WATER_PULSE_MS = 3_000;
+const DEMO_NUTRIENT_PULSE_MS = 1_000;
+const DEMO_MAX_NUTRIENT_PULSES = 3;
+const demoState = new Map<string, { low: number; ok: number; next: number; pulses: number; running: Promise<void> | null }>();
+
 const SENSOR_KEYS = [
     'temp_aire', 'hum_aire', 'hum_tierra', 'temp_tierra', 'luz', 'lluvia',
     'gas', 'ph', 'conductividad', 'nitrogeno', 'fosforo', 'potasio', 'salinidad',
@@ -37,6 +48,37 @@ function calcularPromedios(lecturas: SensorData[]): Record<string, number> {
         if (v !== null) out[key] = v;
     }
     return out;
+}
+
+async function procesarDemostracion(dispositivoId: string, mac: string, humedad: unknown) {
+    const value = Number(humedad);
+    if (!Number.isFinite(value)) return;
+    const state = demoState.get(dispositivoId) ?? { low: 0, ok: 0, next: 0, pulses: 0, running: null };
+    if (value >= DEMO_OK) state.ok += 1; else state.ok = 0;
+    if (value <= DEMO_LOW) state.low += 1; else if (value > DEMO_LOW) state.low = 0;
+
+    // La humedad suficiente cancela la secuencia y apaga todo lo que pudiera quedar activo.
+    if (state.ok >= DEMO_OK_READINGS) {
+        state.low = 0; state.next = 0; state.pulses = 0;
+        if (!state.running) {
+            state.running = Promise.all(['B_NORMAL', 'B1', 'B2', 'B3'].map(bomba =>
+                controlBombas.ejecutar({ mac, bomba, accion: 'OFF', origen: 'ia' }).catch(() => {}))).then(() => {}).finally(() => { state.running = null; });
+        }
+        demoState.set(dispositivoId, state);
+        return;
+    }
+    if (state.low < DEMO_LOW_READINGS || state.running || state.pulses >= DEMO_MAX_NUTRIENT_PULSES || state.next > Date.now()) {
+        demoState.set(dispositivoId, state); return;
+    }
+
+    const bomba = state.next === 0 ? 'B_NORMAL' : ['B1', 'B2', 'B3'][state.next - 1];
+    if (!bomba) return;
+    state.next += 1;
+    if (bomba !== 'B_NORMAL') state.pulses += 1;
+    state.running = controlBombas.ejecutar({ mac, bomba, accion: 'DOSIS', duracion: bomba === 'B_NORMAL' ? DEMO_WATER_PULSE_MS : DEMO_NUTRIENT_PULSE_MS, origen: 'ia' })
+        .catch(error => console.error(`[DEMO] Pulso ${bomba} no aplicado:`, error instanceof Error ? error.message : error))
+        .finally(() => { state.running = null; state.next = Math.min(state.next, 4); state.next = state.next === 4 ? 0 : state.next; });
+    demoState.set(dispositivoId, state);
 }
 
 // ---------- PROCESAMIENTO IA ----------
@@ -253,6 +295,8 @@ export const procesarMediciones = async (data: SensorData) => {
     }
 
     await DispositivoModel.actualizarConexion(dispositivo_id);
+
+    // Demo is handled once, after MQTT signature validation, using RAM only.
 
     // 3. Emisión en tiempo real de datos crudos (Para las gráficas del frontend)
     const io = getIO();

@@ -10,6 +10,7 @@
 #include <ModbusMaster.h>
 #include "mbedtls/md.h"
 #include <math.h>
+#include "DemoController.h"
 
 // -----------------------------------------------------------------------------
 // MQTT Y RED
@@ -36,11 +37,13 @@ const char *TOPIC_MEDICIONES = "cultivo/sensores";
 #define RXD2 16
 #define TXD2 17
 
-#define BOMBA_NORMAL 5
-#define BOMBA_P1 4
-#define BOMBA_P2 18
-#define BOMBA_P3 19
-#define BOMBA_P4 23
+// Asignación lógica. En demostración todos los depósitos contienen solo agua.
+// Verificar físicamente relés y mangueras antes de etiquetar los depósitos.
+#define BOMBA_NORMAL 5 // B_NORMAL: agua / riego
+#define BOMBA_P1 4     // B1: nitrógeno (N)
+#define BOMBA_P2 18    // B2: fósforo (P)
+#define BOMBA_P3 19    // B3: potasio (K)
+#define BOMBA_P4 23    // B4: reserva, sin nutriente asignado
 #define LED_WIFI 2
 
 // -----------------------------------------------------------------------------
@@ -75,6 +78,12 @@ String passDinamica = "";
 // -----------------------------------------------------------------------------
 unsigned long ultimaMedicion = 0;
 unsigned long intervaloActual = INTERVALO_DEFAULT_MS;
+unsigned long intervaloSinDemo = INTERVALO_DEFAULT_MS;
+DemoController demo;
+long demoCommandId = 0;
+void detenerDemo();
+bool configurarDemo(const String &mensaje);
+void evaluarDemo();
 unsigned long finDosificacionRiego = 0;
 unsigned long finDosificacionFertilizante = 0;
 bool medicionPendiente = true;
@@ -219,6 +228,8 @@ void publicarEstadoConfig(const String &estado, const String &detalle = "") {
   String topic = "cultivo/config/ack/" + WiFi.macAddress();
   String payload = "{\"estado\":\"" + estado + "\",\"intervalo_ms\":" +
                    String(intervaloActual);
+  payload += ",\"demo_id\":" + String(demoCommandId) +
+             ",\"demo_activa\":" + String(demo.enabled ? 1 : 0);
   if (detalle.length() > 0) {
     payload += ",\"detalle\":\"" + detalle + "\"";
   }
@@ -227,6 +238,7 @@ void publicarEstadoConfig(const String &estado, const String &detalle = "") {
 }
 
 void aplicarConfiguracion(const String &mensaje) {
+  if (configurarDemo(mensaje)) return;
   long intervaloMs = extraerNumeroJson(mensaje, "intervalo_ms");
   long intervaloSegundos = extraerNumeroJson(mensaje, "intervalo_segundos");
 
@@ -248,8 +260,9 @@ void aplicarConfiguracion(const String &mensaje) {
     return;
   }
 
-  intervaloActual = nuevoIntervalo;
-  guardarIntervalo(intervaloActual);
+  if (demo.enabled) intervaloSinDemo = nuevoIntervalo;
+  else intervaloActual = nuevoIntervalo;
+  guardarIntervalo(nuevoIntervalo);
   medicionPendiente = true;
   ultimaMedicion = millis();
 
@@ -388,6 +401,63 @@ void iniciarDosificacionFertilizante(uint8_t canal, unsigned long duracionMs) {
                  " por " + String(duracionMs) + " ms");
 }
 
+void apagarBombasDemo() {
+  detenerDosificacionRiego();
+  detenerDosificacionFertilizante();
+  const uint8_t pines[] = {BOMBA_P1, BOMBA_P2, BOMBA_P3, BOMBA_P4};
+  for (int i = 0; i < 4; i++) {
+    if (temporizadoresFertilizante[i]) esp_timer_stop(temporizadoresFertilizante[i]);
+    controlarBombaPeristaltica(pines[i], false);
+  }
+}
+
+void detenerDemo() {
+  bool estabaActiva = demo.enabled;
+  demo.stop();
+  apagarBombasDemo();
+  if (estabaActiva) intervaloActual = intervaloSinDemo;
+  publicarEstadoConfig("ok", "demo_detenida");
+}
+
+bool configurarDemo(const String &mensaje) {
+  long activar = extraerNumeroJson(mensaje, "demo_activa");
+  if (activar < 0) return false;
+  long id = extraerNumeroJson(mensaje, "demo_id");
+  // QoS redelivery must not restart a sequence or extend its lifetime.
+  if (id > 0 && id == demoCommandId) { publicarEstadoConfig("ok"); return true; }
+  detenerDemo();
+  demoCommandId = id;
+  if (activar == 0) { publicarEstadoConfig("ok"); return true; }
+  long bajo = extraerNumeroJson(mensaje, "demo_baja");
+  long alto = extraerNumeroJson(mensaje, "demo_alta");
+  if (activar != 1 || id <= 0 || !demo.arm(bajo, alto,
+        extraerNumeroJson(mensaje, "demo_riego") == 1,
+        extraerNumeroJson(mensaje, "demo_npk") == 1, millis())) {
+    publicarEstadoConfig("error", "umbrales_invalidos"); return true;
+  }
+  intervaloSinDemo = intervaloActual;
+  intervaloActual = DemoController::intervalMs;
+  medicionPendiente = true;
+  publicarEstadoConfig("ok", "demo_armada");
+  return true;
+}
+
+void evaluarDemo() {
+  if (!demo.enabled) return;
+  int accion = demo.sample(soil.humedad, soilDisponible, millis());
+  if (!demo.enabled) {
+    // sample() disarmed on sensor failure/timeout: restore explicitly.
+    intervaloActual = intervaloSinDemo;
+    detenerDemo(); return;
+  }
+  if (accion == -2) apagarBombasDemo();
+  if (accion >= 0) {
+    apagarBombasDemo();
+    if (accion == 0) iniciarDosificacionRiego(DemoController::pulseMs);
+    else iniciarDosificacionFertilizante(accion, DemoController::pulseMs);
+  }
+}
+
 void procesarComandoActuador(const String &mensaje) {
   if (mensaje == "B_NORMAL_ON") {
     if (dosificandoRiego) return;
@@ -520,6 +590,9 @@ void mqttCallback(char *topic, byte *payload, unsigned int length) {
     return;
   }
 
+  // Manual control always cancels the local automatic sequence first.
+  if (demo.enabled && (topicoStr == topicBomba || topicoStr == topicActuadores)) detenerDemo();
+
   if (topicoStr == topicBomba) {
     // El backend publica {"bomba":"ON"} o {"bomba":"OFF"}.
     if (mensaje.indexOf("\"bomba\":\"ON\"") >= 0 || mensaje == "ON") {
@@ -562,6 +635,7 @@ void publicarMedicion() {
   }
 
   leerSensorSuelo();
+  evaluarDemo();
 
   float temperaturaAire = dht.readTemperature();
   float humedadAire = dht.readHumidity();
@@ -700,6 +774,7 @@ void setup() {
 // LOOP
 // -----------------------------------------------------------------------------
 void loop() {
+  if (demo.enabled && (demo.expired(millis()) || WiFi.status() != WL_CONNECTED || !client.connected() || intentarConexionWiFi)) detenerDemo();
   if (WiFi.status() != WL_CONNECTED && wifiAnteriorConectado) {
     wifiAnteriorConectado = false;
     medicionPendiente = true;

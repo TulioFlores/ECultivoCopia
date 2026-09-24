@@ -9,7 +9,7 @@
 
 
 #define LED_WIFI 2
-#define BOMBA_NORMAL 5
+#define BOMBA_NORMAL 5 // B_NORMAL: agua / riego. Esta variante no controla B1-B4.
 
 WiFiClient espClient;
 PubSubClient client(espClient);

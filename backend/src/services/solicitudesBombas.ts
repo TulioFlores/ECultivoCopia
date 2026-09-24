@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import db from '../config/db.js';
+import { CANALES_FERTILIZACION } from '../config/bombas.js';
 import { controlBombas } from './controlBombas.instance.js';
 const recibidas = new Map<string, number>();
 export async function recibirSolicitudIA(raw: string) {
@@ -18,8 +19,7 @@ export async function recibirSolicitudIA(raw: string) {
   recibidas.set(o.id, ahora);
   const result = await db.query('SELECT mac_address FROM dispositivos WHERE id = $1 AND estado_activo = TRUE', [o.dispositivo_id]);
   if (!result.rows.length || result.rows[0].mac_address !== o.mac) throw new Error('Dispositivo invalido');
-  const canales: Record<string, string> = { FERTILIZAR_N: 'B1', FERTILIZAR_P: 'B2', FERTILIZAR_K: 'B3' };
-  const bomba = canales[o.accion];
+  const bomba = CANALES_FERTILIZACION[o.accion];
   if (bomba) {
     const ml = Number(o.parametros?.dosis_ml);
     const caudal = Number(process.env[`DOSIFICACION_${bomba}_ML_POR_SEGUNDO`] ?? (200 / 26));

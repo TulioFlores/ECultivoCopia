@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Droplets, Beaker, Power, Loader2, Send, type LucideIcon } from 'lucide-react';
 import { usePumpState } from '@/lib/usePumpState';
 import { csrfFetch } from '@/lib/csrf';
+import AutomationControls from './AutomationControls';
 
 interface IrrigationPanelProps {
   dispositivoId: string;
@@ -19,6 +20,7 @@ type PumpControlProps = {
   onAction: string;
   offAction: string;
   icon: LucideIcon;
+  allowDose?: boolean;
 };
 
 const readControlResponse = async (response: Response): Promise<ControlResponse | null> => {
@@ -36,6 +38,7 @@ const readControlResponse = async (response: Response): Promise<ControlResponse 
 export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
   const { states, dosing, available, record } = usePumpState(dispositivoId);
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
+  const [automationRefresh, setAutomationRefresh] = useState(0);
   const [dosisMl, setDosisMl] = useState(25);
   const [dosisNutrientes, setDosisNutrientes] = useState<Record<string, number>>({ B1: 25, B2: 25, B3: 25, B4: 25 });
 
@@ -62,6 +65,7 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
       alert(error instanceof Error ? error.message : 'No se pudo establecer conexión con el servidor');
     } finally {
       setLoadingAction(null);
+      setAutomationRefresh(value => value + 1);
     }
   };
 
@@ -82,13 +86,13 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
     await enviarOrden('DOSIFICAR_FERTILIZANTE', dosis, bomba);
   };
 
-  const PumpControl = ({ label, onAction, offAction, icon: Icon, bomba }: PumpControlProps & { bomba?: string }) => (
+  const PumpControl = ({ label, onAction, offAction, icon: Icon, bomba, allowDose = true }: PumpControlProps & { bomba?: string }) => (
     <div className="bg-surface-hover p-4 rounded-xl border border-outline-subtle flex flex-col gap-3 transition-colors">
       <div className="flex items-center gap-2 text-content-main font-semibold text-sm">
         <Icon size={16} className="text-brand-main" />
         {label}
       </div>
-      {bomba ? <div className="flex gap-2 border-t border-outline-subtle pt-3"><input aria-label={`Mililitros ${label}`} type="number" min={1} max={1000} value={dosisNutrientes[bomba]} onChange={e => setDosisNutrientes(prev => ({ ...prev, [bomba]: Number(e.target.value) }))} className="h-9 min-w-0 flex-1 rounded-lg border border-outline-subtle bg-surface px-2 text-xs font-semibold" /><button onClick={() => dosificarNutriente(bomba)} disabled={!!loadingAction || !available || dosing[bomba] || states[bomba] === true} className="rounded-lg bg-brand-main px-3 text-[11px] font-bold text-white disabled:opacity-50">{loadingAction === 'DOSIFICAR_FERTILIZANTE' ? <Loader2 size={13} className="animate-spin" /> : 'Dosificar ml'}</button></div> : null}
+      {bomba && allowDose ? <div className="flex gap-2 border-t border-outline-subtle pt-3"><input aria-label={`Mililitros ${label}`} type="number" min={1} max={1000} value={dosisNutrientes[bomba]} onChange={e => setDosisNutrientes(prev => ({ ...prev, [bomba]: Number(e.target.value) }))} className="h-9 min-w-0 flex-1 rounded-lg border border-outline-subtle bg-surface px-2 text-xs font-semibold" /><button onClick={() => dosificarNutriente(bomba)} disabled={!!loadingAction || !available || dosing[bomba] || states[bomba] === true} className="rounded-lg bg-brand-main px-3 text-[11px] font-bold text-white disabled:opacity-50">{loadingAction === 'DOSIFICAR_FERTILIZANTE' ? <Loader2 size={13} className="animate-spin" /> : 'Dosificar ml'}</button></div> : null}
       <button
         onClick={() => enviarOrden(states[bomba || 'B_NORMAL'] === false ? onAction : offAction)}
         disabled={!!loadingAction || (states[bomba || 'B_NORMAL'] === false && (!available || dosing[bomba || 'B_NORMAL']))}
@@ -109,6 +113,7 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
       </h3>
 
       {!available && <p role="status" className="mb-3 text-sm text-content-muted">Verificando estado de bombas. Apagar sigue disponible.</p>}
+      <AutomationControls key={dispositivoId} dispositivoId={dispositivoId} refreshKey={automationRefresh} />
       <div className="space-y-6">
         {/* Bomba Principal */}
         <div>
@@ -155,10 +160,10 @@ export const IrrigationPanel = ({ dispositivoId }: IrrigationPanelProps) => {
         <div>
           <h4 className="text-[10px] font-bold text-content-muted uppercase tracking-widest mb-3">Bombas Peristálticas (Nutrientes)</h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <PumpControl label="Bomba P1" bomba="B1" onAction="B1_ON" offAction="B1_OFF" icon={Beaker} />
-            <PumpControl label="Bomba P2" bomba="B2" onAction="B2_ON" offAction="B2_OFF" icon={Beaker} />
-            <PumpControl label="Bomba P3" bomba="B3" onAction="B3_ON" offAction="B3_OFF" icon={Beaker} />
-            <PumpControl label="Bomba P4" bomba="B4" onAction="B4_ON" offAction="B4_OFF" icon={Beaker} />
+            <PumpControl label="B1 · Nitrógeno (N)" bomba="B1" onAction="B1_ON" offAction="B1_OFF" icon={Beaker} />
+            <PumpControl label="B2 · Fósforo (P)" bomba="B2" onAction="B2_ON" offAction="B2_OFF" icon={Beaker} />
+            <PumpControl label="B3 · Potasio (K)" bomba="B3" onAction="B3_ON" offAction="B3_OFF" icon={Beaker} />
+            <PumpControl label="B4 · pH" bomba="B4" onAction="B4_ON" offAction="B4_OFF" icon={Beaker} />
           </div>
         </div>
       </div>

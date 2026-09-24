@@ -5,10 +5,11 @@ import { procesarMediciones } from '../services/iot.service.js';
 import { verifyMeasurementIntegrity } from '../utils/measurementIntegrity.js';
 
 const MQTT_HOST = process.env.MQTT_HOST || 'localhost';
-const mqttClient = mqtt.connect(`mqtt://${MQTT_HOST}:1883`);
+const mqttClient = mqtt.connect(`mqtt://${MQTT_HOST}:1883`, { queueQoSZero: false });
 
 mqttClient.on('connect', () => {
     console.log('📡 Backend conectado a MQTT');
+    void import('../services/demo.service.js').then(m => m.recoverDemo(true)).catch(error => console.error('Recuperación demo:', error));
     mqttClient.subscribe('cultivo/solicitudes/ia', { qos: 1 });
     
     // Suscribirse a tópicos de sensores
@@ -21,7 +22,8 @@ mqttClient.on('connect', () => {
     });
 });
 
-mqttClient.on('message', async (topic, message) => {
+mqttClient.on('offline', () => { void import('../services/demo.service.js').then(m => m.demoDisconnected()); });
+mqttClient.on('message', async (topic, message, packet) => {
     if (topic === 'cultivo/solicitudes/ia') {
         try { await recibirSolicitudIA(message.toString()); }
         catch (error) { console.error('Solicitud IA no aplicada:', error instanceof Error ? error.message : error); }
@@ -36,6 +38,11 @@ mqttClient.on('message', async (topic, message) => {
                 throw new Error(integrity.reason || 'Integridad de medicion invalida');
             }
             console.log('📥 Mensaje MQTT recibido:', payload);
+            // Never actuate from retained readings or before validating the signature.
+            if (!packet.retain) {
+                const demo = await import('../services/demo.service.js');
+                await demo.sampleDemo(payload);
+            }
             await procesarMediciones(payload);
         } catch (error: any) {
             console.error('❌ Error procesando mensaje MQTT:', error.message);

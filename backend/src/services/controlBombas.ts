@@ -13,7 +13,7 @@ export class ControlBombas {
       dosificando: this.dosificador.ocupada(`cultivo/actuadores/${mac}`, bomba),
     }]));
   }
-  constructor(private publicar: (topic: string, accion: string) => Promise<void>) {
+  constructor(private publicar: (topic: string, accion: string) => Promise<void>, private permitirIA: (mac: string, bomba: string) => Promise<boolean> = async () => false) {
     this.publicar = async (topic, accion) => {
       await publicar(topic, accion);
       const comando = /^(B_NORMAL|B[1-4])_(ON|OFF)$/.exec(accion);
@@ -33,6 +33,7 @@ export class ControlBombas {
     if (!/^(?:[0-9a-f]{2}:){5}[0-9a-f]{2}$/i.test(o.mac) || !/^(B_NORMAL|B[1-4])$/.test(o.bomba)) throw new Error('Bomba o MAC invalida');
     const key = `${o.mac}/${o.bomba}`;
     const topic = `cultivo/actuadores/${o.mac}`;
+    if (o.origen === 'ia' && !await this.permitirIA(o.mac, o.bomba)) throw new Error('Automatizacion desactivada para esta planta');
     if (o.accion === 'AUTO') {
       if (o.origen !== 'manual' || this.dosificador.ocupada(topic, o.bomba)) throw new Error('No se puede reanudar durante una dosis');
       await this.dosificador.detener(topic, o.bomba);

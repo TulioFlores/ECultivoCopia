@@ -1,0 +1,401 @@
+
+SHEET Resumen
+A1: ECultivo — tres versiones, precio y punto de equilibrio
+A2: Interior + 3D, Exterior + 3D y MultiZona 4. Los precios incluyen hardware, garantía y 24 meses de plataforma; el VPS se trata como costo fijo mensual en el equilibrio.
+A4: Comparación principal
+A5: Versión | B5: Uso | C5: Zonas | D5: Hardware | E5: Inv. por unidad | F5: Costo considerado | G5: Venta sin IVA | H5: IVA | I5: Precio final | J5: Ganancia | K5: Margen | L5: Eq. operativo/mes | M5: Recup. inversión
+A6: Interior + 3D | B6: Interior / protegido | C6: 1 | D6: 3291.7799999999997 [='Interior'!E26] | E6: 0 [='Interior'!B32] | F6: 4210.017278871999 [='Interior'!B37] | G6: 5934.616970499013 [='Interior'!B49] | H6: 949.5387152798412 [='Interior'!B50] | I6: 6884.155685778855 [='Interior'!B48] | J6: 1483.6542426247543 [='Interior'!B52] | K6: 0.25000000000000017 [='Interior'!B53] | L6: 2 [=ROUNDUP('Interior'!B64,0)] | M6: 0
+A7: Exterior + 3D | B7: Exterior | C7: 1 | D7: 5700.620000000001 [='Exterior'!E26] | E7: 0 [='Exterior'!B32] | F7: 6691.122478872001 [='Exterior'!B37] | G7: 9432.08694512546 [='Exterior'!B49] | H7: 1509.133911220073 [='Exterior'!B50] | I7: 10941.220856345533 [='Exterior'!B48] | J7: 2358.0217362813655 [='Exterior'!B52] | K7: 0.25000000000000006 [='Exterior'!B53] | L7: 2 [=ROUNDUP('Exterior'!B64,0)] | M7: 0
+A8: MultiZona 4 | B8: Exterior / 4 zonas | C8: 4 | D8: 12696.27 [='MultiZona 4'!E34] | E8: 1400 [='MultiZona 4'!B40] | F8: 15296.641978872001 [='MultiZona 4'!B45] | G8: 21562.788241996055 [='MultiZona 4'!B57] | H8: 3450.0461187193687 [='MultiZona 4'!B58] | I8: 25012.834360715424 [='MultiZona 4'!B56] | J8: 5390.697060499013 [='MultiZona 4'!B60] | K8: 0.24999999999999994 [='MultiZona 4'!B61] | L8: 1 [=ROUNDUP('MultiZona 4'!B72,0)] | M8: 21 [='MultiZona 4'!B73]
+A11: Lectura rápida
+A12: Interior | C12: Menor costo; adecuada para ambiente protegido. No incluye inversión de molde/PCB.
+A13: Exterior | C13: Componentes más resistentes a intemperie; la carcasa 3D todavía requiere validación de sellado.
+A14: MultiZona 4 | C14: Mayor inversión, pero una central atiende cuatro zonas y reduce la duplicación de sensores/actuadores compartidos.
+A15: Punto de equilibrio | C15: Equilibrio operativo mensual con VPS fijo: 2 Interior, 2 Exterior y 1 MultiZona. Recuperación de inversión MultiZona: 21 sistemas (4.12 meses con la mezcla actual). [="Equilibrio operativo mensual con VPS fijo: "&L6&" Interior, "&L7&" Exterior y "&L8&" MultiZona. Recuperación de inversión MultiZona: "&M8&" sistemas ("&TEXT('MultiZona 4'!B75,"0.00")&" meses con la mezcla actual)."]
+A16: Plataforma por 24 meses | C16: Reserva por dispositivo: $819.48 con 120 usuarios activos objetivo. Fondo VPS 12 meses: $45,787.85; fondo conservador 24 meses: $91,575.70. [="Reserva por dispositivo: "&TEXT('Plataforma 24M'!B30,"$#,##0.00")&" con "&'Plataforma 24M'!B12&" usuarios activos objetivo. Fondo VPS 12 meses: "&TEXT('Plataforma 24M'!B15,"$#,##0.00")&"; fondo conservador 24 meses: "&TEXT('Plataforma 24M'!B16,"$#,##0.00")&"."]
+A38: Notas importantes
+A39: El margen se calcula sobre la venta sin IVA; la ganancia mostrada no incluye impuesto sobre la renta.
+A40: Quitar LoRa reduce $309.00 del hardware de cada sistema. MultiZona opera mediante RS485 cableado; las versiones de una zona conservan el módulo TTL-RS485.
+A41: La remuneración del equipo está en $0 y debe definirse antes de fijar el precio definitivo. Puedes cambiarla en la hoja Supuestos.
+A42: Cada precio supone una cartera objetivo de 120 usuarios activos. Con pocos usuarios el costo unitario del VPS aumenta; usa el fondo de continuidad y la hoja Plataforma 24M para presentar este riesgo.
+
+SHEET Interior
+A29: 2. Costo considerado por sistema
+A30: Concepto | B30: Monto | C30: Cálculo | D30: Explicación
+A31: Hardware del sistema | B31: 3291.7799999999997 [=E26] | C31: Suma de componentes | D31: Componentes y carcasa; sin LoRa
+A32: Inversión inicial repartida | B32: 0 [=('Supuestos'!B22+'Supuestos'!B23)/'Supuestos'!B8] | C32: (Molde + diseño PCB) ÷ lote | D32: Se asigna una parte a cada equipo
+A33: VPS incluido por 24 meses | B33: 763.1308 [='Plataforma 24M'!$B$29] | C33: VPS × instancias × 24 ÷ usuarios | D33: Reserva compartida con la cartera esperada
+A34: Groq LLM incluido por 24 meses | B34: 56.353078872 [='Plataforma 24M'!$B$28] | C34: Costo mensual × 24 | D34: Cuotas y tokens definidos en Plataforma 24M
+A35: Remuneración del equipo | B35: 0 [='Supuestos'!B17] | C35: Por equipo | D35: Visible aunque hoy sea $0
+A36: Reserva de garantía | B36: 98.75339999999998 [=B31*'Supuestos'!B18] | C36: % del hardware | D36: Fondo para reparaciones
+A37: COSTO CONSIDERADO POR SISTEMA | B37: 4210.017278871999 [=SUM(B31:B36)] | C37: Suma de costos incluidos | D37: Incluye 24 meses de plataforma y reserva de garantía
+A45: 3. Precio, IVA y ganancia
+A46: Resultado | B46: Monto | C46: Cálculo | D46: Qué significa
+A47: Costo considerado | B47: 4210.017278871999 [=B37] | C47: Resultado anterior | D47: Excluye ensamble, pruebas, empaque, envío e instalación; incluye plataforma 24M
+A48: PRECIO FINAL AL CLIENTE | B48: 6884.155685778855 [=B47/((1-'Supuestos'!B21)/(1+'Supuestos'!B20)-'Supuestos'!B19)] | C48: Incluye IVA | D48: Precio sugerido con el margen elegido
+A49: Venta antes de IVA | B49: 5934.616970499013 [=B48/(1+'Supuestos'!B20)] | C49: Precio ÷ (1 + IVA) | D49: Ingreso sin contar el impuesto
+A50: IVA incluido | B50: 949.5387152798412 [=B48-B49] | C50: Precio − venta sin IVA | D50: Se entrega al gobierno; no es ganancia
+A51: Comisión de venta | B51: 240.94544900225992 [=B48*'Supuestos'!B19] | C51: % del precio final | D51: Costo del cobro o canal
+A52: GANANCIA POR SISTEMA | B52: 1483.6542426247543 [=B49-B51-B47] | C52: Venta sin IVA − comisión − costo | D52: Antes de impuesto sobre la renta
+A53: Margen obtenido | B53: 0.25000000000000017 [=B52/B49] | C53: Ganancia ÷ venta sin IVA | D53: Debe coincidir con el margen deseado
+A56: 4. Punto de equilibrio
+A57: Dato | B57: Valor | C57: Cálculo | D57: Interpretación
+A58: Costo variable por sistema | B58: 3446.8864788719993 [=B37-B32-B33] | C58: Costo − inversión − reserva VPS | D58: Incluye hardware, garantía, remuneración y Groq 24M
+A59: Aporte por sistema | B59: 2246.785042624754 [=B49-B51-B58] | C59: Venta sin IVA − comisión − variable | D59: Disponible para cubrir VPS fijo e inversión
+A60: Costos fijos mensuales | B60: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!B24] | C60: VPS mensual + otros fijos | D60: El VPS se paga aunque existan pocos usuarios
+A61: Inversión inicial | B61: 0 [='Supuestos'!B22+'Supuestos'!B23] | C61: Molde + diseño PCB | D61: Desembolso por recuperar
+A62: Ventas estimadas por mes | B62: 5 [='Supuestos'!B10] | C62: Ritmo comercial supuesto | D62: Se usa para estimar recuperación
+A63: Aporte neto mensual | B63: 7418.2712131237695 [=B59*B62-B60] | C63: Aporte × ventas − fijos | D63: Flujo mensual para recuperar inversión
+A64: Equilibrio operativo exacto | B64: 1.6982728332312784 [=IF(B59>0,B60/B59,0)] | C64: Fijos mensuales ÷ aporte | D64: Ventas mensuales para cubrir operación
+A65: PUNTO DE EQUILIBRIO | B65: 2 [=IF(B61>0,ROUNDUP(B66,0),ROUNDUP(B64,0))] | C65: Con inversión: recuperación; sin inversión: operación | D65: Sistemas mínimos a vender
+A66: Unidades exactas para recuperar inversión | B66: 0 [=IF(B61=0,0,IF(B59>B60/B62,B61/(B59-B60/B62),0))] | C66: Inversión ÷ aporte neto por unidad | D66: Considera los fijos durante la recuperación
+A67: Meses para recuperar inversión | B67: 0 [=IF(B61=0,0,IF(B63>0,B61/B63,0))] | C67: Inversión ÷ aporte neto mensual | D67: 0 significa que no hay inversión inicial
+A70: Notas de alcance
+A71: Pensada para invernadero, vivero o instalación protegida. Los componentes iniciales no se presentan como aptos para intemperie.
+A72: No incluye PCB personalizada, molde, ensamble final, pruebas de calidad, empaque, envío, instalación en campo ni remuneración del equipo.
+A73: El equilibrio operativo usa el VPS como costo fijo mensual. La reserva VPS incluida en el precio se excluye del costo variable para no contar el servidor dos veces.
+
+SHEET Exterior
+A29: 2. Costo considerado por sistema
+A30: Concepto | B30: Monto | C30: Cálculo | D30: Explicación
+A31: Hardware del sistema | B31: 5700.620000000001 [=E26] | C31: Suma de componentes | D31: Componentes y carcasa; sin LoRa
+A32: Inversión inicial repartida | B32: 0 [=('Supuestos'!C22+'Supuestos'!C23)/'Supuestos'!C8] | C32: (Molde + diseño PCB) ÷ lote | D32: Se asigna una parte a cada equipo
+A33: VPS incluido por 24 meses | B33: 763.1308 [='Plataforma 24M'!$B$29] | C33: VPS × instancias × 24 ÷ usuarios | D33: Reserva compartida con la cartera esperada
+A34: Groq LLM incluido por 24 meses | B34: 56.353078872 [='Plataforma 24M'!$B$28] | C34: Costo mensual × 24 | D34: Cuotas y tokens definidos en Plataforma 24M
+A35: Remuneración del equipo | B35: 0 [='Supuestos'!C17] | C35: Por equipo | D35: Visible aunque hoy sea $0
+A36: Reserva de garantía | B36: 171.01860000000002 [=B31*'Supuestos'!C18] | C36: % del hardware | D36: Fondo para reparaciones
+A37: COSTO CONSIDERADO POR SISTEMA | B37: 6691.122478872001 [=SUM(B31:B36)] | C37: Suma de costos incluidos | D37: Incluye 24 meses de plataforma y reserva de garantía
+A45: 3. Precio, IVA y ganancia
+A46: Resultado | B46: Monto | C46: Cálculo | D46: Qué significa
+A47: Costo considerado | B47: 6691.122478872001 [=B37] | C47: Resultado anterior | D47: Excluye ensamble, pruebas, empaque, envío e instalación; incluye plataforma 24M
+A48: PRECIO FINAL AL CLIENTE | B48: 10941.220856345533 [=B47/((1-'Supuestos'!C21)/(1+'Supuestos'!C20)-'Supuestos'!C19)] | C48: Incluye IVA | D48: Precio sugerido con el margen elegido
+A49: Venta antes de IVA | B49: 9432.08694512546 [=B48/(1+'Supuestos'!C20)] | C49: Precio ÷ (1 + IVA) | D49: Ingreso sin contar el impuesto
+A50: IVA incluido | B50: 1509.133911220073 [=B48-B49] | C50: Precio − venta sin IVA | D50: Se entrega al gobierno; no es ganancia
+A51: Comisión de venta | B51: 382.94272997209373 [=B48*'Supuestos'!C19] | C51: % del precio final | D51: Costo del cobro o canal
+A52: GANANCIA POR SISTEMA | B52: 2358.0217362813655 [=B49-B51-B47] | C52: Venta sin IVA − comisión − costo | D52: Antes de impuesto sobre la renta
+A53: Margen obtenido | B53: 0.25000000000000006 [=B52/B49] | C53: Ganancia ÷ venta sin IVA | D53: Debe coincidir con el margen deseado
+A56: 4. Punto de equilibrio
+A57: Dato | B57: Valor | C57: Cálculo | D57: Interpretación
+A58: Costo variable por sistema | B58: 5927.991678872001 [=B37-B32-B33] | C58: Costo − inversión − reserva VPS | D58: Incluye hardware, garantía, remuneración y Groq 24M
+A59: Aporte por sistema | B59: 3121.1525362813654 [=B49-B51-B58] | C59: Venta sin IVA − comisión − variable | D59: Disponible para cubrir VPS fijo e inversión
+A60: Costos fijos mensuales | B60: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!C24] | C60: VPS mensual + otros fijos | D60: El VPS se paga aunque existan pocos usuarios
+A61: Inversión inicial | B61: 0 [='Supuestos'!C22+'Supuestos'!C23] | C61: Molde + diseño PCB | D61: Desembolso por recuperar
+A62: Ventas estimadas por mes | B62: 5 [='Supuestos'!C10] | C62: Ritmo comercial supuesto | D62: Se usa para estimar recuperación
+A63: Aporte neto mensual | B63: 11790.108681406828 [=B59*B62-B60] | C63: Aporte × ventas − fijos | D63: Flujo mensual para recuperar inversión
+A64: Equilibrio operativo exacto | B64: 1.2225144255673208 [=IF(B59>0,B60/B59,0)] | C64: Fijos mensuales ÷ aporte | D64: Ventas mensuales para cubrir operación
+A65: PUNTO DE EQUILIBRIO | B65: 2 [=IF(B61>0,ROUNDUP(B66,0),ROUNDUP(B64,0))] | C65: Con inversión: recuperación; sin inversión: operación | D65: Sistemas mínimos a vender
+A66: Unidades exactas para recuperar inversión | B66: 0 [=IF(B61=0,0,IF(B59>B60/B62,B61/(B59-B60/B62),0))] | C66: Inversión ÷ aporte neto por unidad | D66: Considera los fijos durante la recuperación
+A67: Meses para recuperar inversión | B67: 0 [=IF(B61=0,0,IF(B63>0,B61/B63,0))] | C67: Inversión ÷ aporte neto mensual | D67: 0 significa que no hay inversión inicial
+A70: Notas de alcance
+A71: Los componentes expuestos se actualizaron para exterior cuando existía una alternativa definida; la carcasa 3D no equivale a una certificación IP.
+A72: Las cuatro bombas peristálticas cuestan $626.02 en total. El costo unitario usado es $156.505.
+A73: El equilibrio operativo usa el VPS como costo fijo mensual. La reserva VPS incluida en el precio se excluye del costo variable para no contar el servidor dos veces.
+
+SHEET MultiZona 4
+A29: Cableado | B29: Cable RS485 para exterior | C29: 100 [='Supuestos'!D7] | D29: 15 [=15] | E29: 1500 [=C29*D29] | F29: Exterior | G29: Estimación editable | H29: Costo por metro
+A30: Protección | B30: Cajas y kits de conexión impermeables | C30: 4 [='Supuestos'!D6] | D30: 150 [=150] | E30: 600 [=C30*D30] | F30: Exterior | G30: Estimación editable | H30: Una conexión protegida por zona
+A31: Hidráulica | B31: Manifold, conexiones y tubería corta | C31: 1 [=1] | D31: 600 [=600] | E31: 600 [=C31*D31] | F31: Exterior | G31: Estimación editable | H31: Distribución principal
+A32: Control | B32: Módulo adicional de control para válvulas | C32: 1 [=1] | D32: 250 [=250] | E32: 250 [=C32*D32] | F32: Interno | G32: Estimación editable | H32: Control de cuatro zonas
+A33: Integración | B33: Fuente, cableado y consumibles adicionales | C33: 1 [=1] | D33: 400 [=400] | E33: 400 [=C33*D33] | F33: Mixto | G33: Estimación editable | H33: Integración MultiZona
+A34: TOTAL DE HARDWARE | E34: 12696.27 [=SUM(E7:E33)]
+A37: 2. Costo considerado por sistema
+A38: Concepto | B38: Monto | C38: Cálculo | D38: Explicación
+A39: Hardware del sistema | B39: 12696.27 [=E34] | C39: Suma de componentes | D39: Componentes y carcasa; sin LoRa
+A40: Inversión inicial repartida | B40: 1400 [=('Supuestos'!D22+'Supuestos'!D23)/'Supuestos'!D8] | C40: (Molde + diseño PCB) ÷ lote | D40: Se asigna una parte a cada equipo
+A41: VPS incluido por 24 meses | B41: 763.1308 [='Plataforma 24M'!$B$29] | C41: VPS × instancias × 24 ÷ usuarios | D41: Reserva compartida con la cartera esperada
+A42: Groq LLM incluido por 24 meses | B42: 56.353078872 [='Plataforma 24M'!$B$28] | C42: Costo mensual × 24 | D42: Cuotas y tokens definidos en Plataforma 24M
+A43: Remuneración del equipo | B43: 0 [='Supuestos'!D17] | C43: Por equipo | D43: Visible aunque hoy sea $0
+A44: Reserva de garantía | B44: 380.8881 [=B39*'Supuestos'!D18] | C44: % del hardware | D44: Fondo para reparaciones
+A45: COSTO CONSIDERADO POR SISTEMA | B45: 15296.641978872001 [=SUM(B39:B44)] | C45: Suma de costos incluidos | D45: Incluye 24 meses de plataforma y reserva de garantía
+A53: 3. Precio, IVA y ganancia
+A54: Resultado | B54: Monto | C54: Cálculo | D54: Qué significa
+A55: Costo considerado | B55: 15296.641978872001 [=B45] | C55: Resultado anterior | D55: Excluye ensamble, pruebas, empaque, envío e instalación; incluye plataforma 24M
+A56: PRECIO FINAL AL CLIENTE | B56: 25012.834360715424 [=B55/((1-'Supuestos'!D21)/(1+'Supuestos'!D20)-'Supuestos'!D19)] | C56: Incluye IVA | D56: Precio sugerido con el margen elegido
+A57: Venta antes de IVA | B57: 21562.788241996055 [=B56/(1+'Supuestos'!D20)] | C57: Precio ÷ (1 + IVA) | D57: Ingreso sin contar el impuesto
+A58: IVA incluido | B58: 3450.0461187193687 [=B56-B57] | C58: Precio − venta sin IVA | D58: Se entrega al gobierno; no es ganancia
+A59: Comisión de venta | B59: 875.4492026250399 [=B56*'Supuestos'!D19] | C59: % del precio final | D59: Costo del cobro o canal
+A60: GANANCIA POR SISTEMA | B60: 5390.697060499013 [=B57-B59-B55] | C60: Venta sin IVA − comisión − costo | D60: Antes de impuesto sobre la renta
+A61: Margen obtenido | B61: 0.24999999999999994 [=B60/B57] | C61: Ganancia ÷ venta sin IVA | D61: Debe coincidir con el margen deseado
+A64: 4. Punto de equilibrio
+A65: Dato | B65: Valor | C65: Cálculo | D65: Interpretación
+A66: Costo variable por sistema | B66: 13133.511178872 [=B45-B40-B41] | C66: Costo − inversión − reserva VPS | D66: Incluye hardware, garantía, remuneración y Groq 24M
+A67: Aporte por sistema | B67: 7553.827860499014 [=B57-B59-B66] | C67: Venta sin IVA − comisión − variable | D67: Disponible para cubrir VPS fijo e inversión
+A68: Costos fijos mensuales | B68: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!D24] | C68: VPS mensual + otros fijos | D68: El VPS se paga aunque existan pocos usuarios
+A69: Inversión inicial | B69: 140000 [='Supuestos'!D22+'Supuestos'!D23] | C69: Molde + diseño PCB | D69: Desembolso por recuperar
+A70: Ventas estimadas por mes | B70: 5 [='Supuestos'!D10] | C70: Ritmo comercial supuesto | D70: Se usa para estimar recuperación
+A71: Aporte neto mensual | B71: 33953.485302495064 [=B67*B70-B68] | C71: Aporte × ventas − fijos | D71: Flujo mensual para recuperar inversión
+A72: Equilibrio operativo exacto | B72: 0.5051285348919685 [=IF(B67>0,B68/B67,0)] | C72: Fijos mensuales ÷ aporte | D72: Ventas mensuales para cubrir operación
+A73: PUNTO DE EQUILIBRIO | B73: 21 [=IF(B69>0,ROUNDUP(B74,0),ROUNDUP(B72,0))] | C73: Con inversión: recuperación; sin inversión: operación | D73: Sistemas mínimos a vender
+A74: Unidades exactas para recuperar inversión | B74: 20.6164402200136 [=IF(B69=0,0,IF(B67>B68/B70,B69/(B67-B68/B70),0))] | C74: Inversión ÷ aporte neto por unidad | D74: Considera los fijos durante la recuperación
+A75: Meses para recuperar inversión | B75: 4.123288044002721 [=IF(B69=0,0,IF(B71>0,B69/B71,0))] | C75: Inversión ÷ aporte neto mensual | D75: 0 significa que no hay inversión inicial
+A78: Notas de alcance
+A79: Incluye cuatro sensores de suelo, cuatro electroválvulas, 100 m de cable RS485, conexiones protegidas y manifold. La instalación en campo está excluida del precio.
+A80: Los sensores de clima, la bomba de agua y las cuatro bombas peristálticas se comparten entre las zonas; no hay un equipo completo por zona.
+A81: La cobertura depende de la uniformidad del cultivo, longitud hidráulica y cableado. Como referencia, cada zona puede manejar un sector homogéneo, no una superficie fija universal.
+A82: El equilibrio operativo usa el VPS como costo fijo mensual. La reserva VPS incluida en el precio se excluye del costo variable para no contar el servidor dos veces.
+
+SHEET Supuestos
+A1: ECultivo — supuestos editables para las tres versiones
+A2: Modifica únicamente las celdas amarillas. Los costos, precios, IVA, utilidad y punto de equilibrio se recalculan automáticamente.
+A4: Supuestos comerciales y operativos
+A5: Concepto | B5: Interior | C5: Exterior | D5: MultiZona 4 | E5: Unidad | F5: Explicación
+A6: Número de zonas | B6: 1 | C6: 1 | D6: 4 | E6: zonas | F6: MultiZona usa una central para cuatro áreas de riego
+A7: Cable RS485 exterior | B7: 0 | C7: 0 | D7: 100 | E7: metros | F7: Solo se agrega como extensión en MultiZona
+A8: Tamaño del lote | B8: 100 | C8: 100 | D8: 100 | E8: equipos | F8: Reparte inversiones únicas
+A9: Costo VPS mensual | B9: 3815.654 [='Plataforma 24M'!$B$9] | C9: 3815.654 [='Plataforma 24M'!$B$9] | D9: 3815.654 [='Plataforma 24M'!$B$9] | E9: $/mes | F9: US$218 convertido al tipo de cambio editable
+A10: Ventas totales estimadas | B10: 5 [='Plataforma 24M'!$B$11] | C10: 5 [='Plataforma 24M'!$B$11] | D10: 5 [='Plataforma 24M'!$B$11] | E10: equipos/mes | F10: Mezcla mensual definida en Modelo ingresos
+A11: Groq LLM por 24 meses | B11: 56.353078872 [='Plataforma 24M'!$B$28] | C11: 56.353078872 [='Plataforma 24M'!$B$28] | D11: 56.353078872 [='Plataforma 24M'!$B$28] | E11: $/equipo | F11: Costo variable con límites Premium y 50% de buffer
+A12: Ensamble final (excluido) | B12: 0 | C12: 0 | D12: 0 | E12: $/equipo | F12: Excluido del costo y del precio por decisión del equipo
+A13: Pruebas de calidad (excluido) | B13: 0 | C13: 0 | D13: 0 | E13: $/equipo | F13: Excluido del costo y del precio por decisión del equipo
+A14: Empaque (excluido) | B14: 0 | C14: 0 | D14: 0 | E14: $/equipo | F14: Excluido del costo y del precio por decisión del equipo
+A15: Envío (excluido) | B15: 0 | C15: 0 | D15: 0 | E15: $/equipo | F15: Excluido del costo y del precio por decisión del equipo
+A16: Instalación en campo (excluida) | B16: 0 | C16: 0 | D16: 0 | E16: $/equipo | F16: Excluida del costo y del precio por decisión del equipo
+A17: Remuneración del equipo | B17: 0 | C17: 0 | D17: 0 | E17: $/equipo | F17: Pendiente de definir; hoy no aumenta el costo
+A18: Reserva de garantía | B18: 0.03 | C18: 0.03 | D18: 0.03 | E18: % hardware | F18: Fondo para fallas, cambios o reparaciones
+A19: Comisión de venta/cobro | B19: 0.035 | C19: 0.035 | D19: 0.035 | E19: % precio final | F19: Pasarela, terminal o canal de venta
+A20: IVA | B20: 0.16 | C20: 0.16 | D20: 0.16 | E20: % | F20: Incluido en el precio al cliente; no es ganancia
+A21: Margen deseado | B21: 0.25 | C21: 0.25 | D21: 0.25 | E21: % venta sin IVA | F21: Ganancia objetivo antes de ISR
+A22: Molde de inyección | B22: 0 | C22: 0 | D22: 100000 | E22: $ una vez | F22: Solo MultiZona conserva carcasa inyectada
+A23: Diseño y desarrollo de PCB | B23: 0 | C23: 0 | D23: 40000 | E23: $ una vez | F23: Solo MultiZona conserva PCB personalizada
+A24: Otros costos fijos mensuales | B24: 0 | C24: 0 | D24: 0 | E24: $/mes | F24: Sueldos fijos, renta u otros todavía no incluidos
+A25: Carcasa impresa en 3D | B25: 250 | C25: 250 | D25: 0 | E25: $/equipo | F25: Interior y exterior usan carcasa 3D
+A26: Carcasa por inyección | B26: 0 | C26: 0 | D26: 600 | E26: $/equipo | F26: Costo unitario estimado de la carcasa MultiZona
+A27: Fabricación y ensamble de PCB | B27: 0 | C27: 0 | D27: 250 | E27: $/equipo | F27: Costo unitario estimado de la PCB MultiZona
+A31: Decisiones aplicadas
+A32: El módulo LoRa SX1262 fue retirado de las tres versiones. El ahorro directo es de $309.00 por sistema, más la reducción correspondiente en la reserva de garantía.
+A33: Interior y Exterior usan carcasa impresa en 3D y no incluyen PCB personalizada ni inversión inicial de molde/PCB.
+A34: MultiZona 4 conserva carcasa por inyección y PCB, usa RS485 cableado y contempla cuatro zonas y 100 m de cable.
+A35: Ensamble final, pruebas, empaque, envío e instalación permanecen excluidos. Cada precio sí contempla VPS compartido, Groq y garantía.
+A36: La reserva por dispositivo supone una cartera de 120 usuarios activos. Si hay menos usuarios, el fondo de continuidad evita cargar todo el VPS al primer cliente.
+A38: Para completar el modelo regional, revisa también: Modelo ingresos, Proyección 12M, Inversión inicial, ROI cliente, Capacidad y riesgos y Evidencias.
+
+SHEET Modelo ingresos
+A1: ECultivo — modelo de ingresos
+A2: Supuestos comerciales editables y correspondencia con los requisitos del Plan de Negocios InnovaTecNM.
+A4: Supuestos comerciales
+A5: Supuesto | B5: Valor | C5: Unidad | D5: Explicación
+A6: Suscripción Premium EBee IA | B6: 299 | C6: $/cliente/mes | D6: Propuesta previa; precio final con IVA
+A7: IVA | B7: 0.16 [='Supuestos'!B20] | C7: % | D7: Vinculado al supuesto general
+A8: Comisión de cobro | B8: 0.035 [='Supuestos'!B19] | C8: % precio final | D8: Vinculada al supuesto general
+A9: Adopción esperada de Premium | B9: 0.3 | C9: % nuevos clientes | D9: Escenario editable; todavía no validado
+A10: Cancelación mensual de Premium | B10: 0 | C10: % clientes activos | D10: Sin historial; actualizar cuando existan datos
+A11: Costo incremental Premium | B11: 18 | C11: $/cliente/mes | D11: Soporte y consumo adicional a la cuota Base
+A12: Marketing y operación comercial | B12: 0 | C12: $/mes | D12: No incluye el VPS; agregar campañas u otros gastos
+A13: Clientes Premium al inicio | B13: 0 | C13: clientes | D13: Clientes activos antes del Mes 1
+A14: Ventas Interior por mes | B14: 2 | C14: equipos | D14: Mezcla base editable
+A15: Ventas Exterior por mes | B15: 2 | C15: equipos | D15: Mezcla base editable
+A16: Ventas MultiZona por mes | B16: 1 | C16: sistemas | D16: Mezcla base editable
+A17: Acceso Base incluido | B17: 24 [='Plataforma 24M'!B6] | C17: meses | D17: Incluido con cada dispositivo
+A18: Usuarios activos objetivo | B18: 120 [='Plataforma 24M'!B12] | C18: usuarios | D18: Cartera usada para repartir el VPS
+A19: Fuentes de ingreso
+A20: Ingreso | B20: Modalidad | C20: Precio final | D20: Frecuencia | E20: Costo variable | F20: Aporte unitario | G20: Estado | H20: Nota
+A21: ECultivo Interior | B21: Venta directa | C21: 6884.155685778855 [='Interior'!B48] | D21: Una vez | E21: 3446.8864788719993 [='Interior'!B58] | F21: 2246.785042624754 [='Interior'!B59] | G21: Costeado | H21: Incluye 24 meses de plataforma Base; el VPS se comparte con la cartera y requiere fondo de continuidad
+A22: ECultivo Exterior | B22: Venta directa | C22: 10941.220856345533 [='Exterior'!B48] | D22: Una vez | E22: 5927.991678872001 [='Exterior'!B58] | F22: 3121.1525362813654 [='Exterior'!B59] | G22: Costeado | H22: Incluye 24 meses de plataforma Base; el VPS se comparte con la cartera y requiere fondo de continuidad
+A23: ECultivo MultiZona 4 | B23: Venta directa / proyecto | C23: 25012.834360715424 [='MultiZona 4'!B56] | D23: Una vez | E23: 13133.511178872 [='MultiZona 4'!B66] | F23: 7553.827860499014 [='MultiZona 4'!B67] | G23: Costeado | H23: Incluye cuatro zonas y 24 meses de plataforma Base; los cinco costos operativos retirados siguen excluidos
+A24: EBee IA Premium | B24: Suscripción | C24: 299 [=$B$6] | D24: Mensual | E24: 18 [=$B$11] | F24: 229.29362068965517 [=C24/(1+$B$7)-C24*$B$8-E24] | G24: Supuesto por validar | H24: Premium agrega funciones y consumo por encima de la cuota Base incluida
+A25: Mantenimiento y reemplazos | B25: Servicio | C25: 0 | D25: Según servicio | E25: 0 | F25: 0 | G25: Pendiente de definir | H25: Agregar precio, materiales, tiempo técnico y periodicidad
+A28: Cobertura de los requisitos InnovaTecNM
+A29: Requisito | B29: Evidencia en el archivo | C29: Estado | D29: Pendiente principal
+A30: Validación del mercado y cliente | B30: ROI cliente y hoja de Evidencias | C30: Parcial | D30: Agregar entrevistas, pilotos, hallazgos y barreras de adopción
+A31: Modelo de comercialización | B31: Fuentes de ingreso y mezcla mensual | C31: Parcial | D31: Confirmar canal, proceso de compra, aliados y comisión real
+A32: Modelo económico y proyección | B32: Proyección 12M, inversión y costos por versión | C32: Desarrollado | D32: Validar ventas, suscripción y costos todavía estimados
+A33: Adopción y escalamiento temprano | B33: Capacidad y riesgos | C33: Parcial | D33: Definir pilotos, horas de producción, permisos, aliados y responsables
+A36: Fuente de los requisitos: Guía Soporte InnovaTecNM 2026, Etapa Regional, Plan de Negocios para cinco categorías, páginas 41–43.
+
+SHEET Inversión inicial
+A1: ECultivo — inversión mínima para iniciar
+A2: El total es provisional. Los importes en cero significan que falta una cotización, no que el recurso sea gratuito.
+A4: Recursos e inversiones
+A5: Concepto | B5: Monto | C5: Tipo | D5: Evidencia / estado | E5: Fecha | F5: Observación
+A6: Molde de inyección | B6: 100000 [='Supuestos'!D22] | C6: Única | D6: Estimación actual | F6: Aplica a MultiZona
+A7: Diseño y desarrollo de PCB | B7: 40000 [='Supuestos'!D23] | C7: Única | D7: Estimación actual | F7: Aplica a MultiZona
+A8: Equipos para pilotos | B8: 0 | C8: Única | D8: Pendiente cotizar | F8: Unidades para pruebas con usuarios
+A9: Pruebas de sellado / protección | B9: 0 | C9: Única | D9: Pendiente cotizar | F9: No afirmar certificación IP sin evidencia
+A10: Calibración de sensores | B10: 0 | C10: Inicial / periódica | D10: Pendiente cotizar | F10: Trazabilidad de mediciones
+A11: Herramientas y plantillas de ensamble | B11: 0 | C11: Única | D11: Pendiente cotizar | F11: Equipo para producción y pruebas
+A12: Inventario inicial | B12: 0 | C12: Capital de trabajo | D12: Pendiente definir | F12: Componentes antes de cobrar ventas
+A13: Registro de marca y propiedad intelectual | B13: 0 | C13: Única | D13: Pendiente cotizar | F13: IMPI / INDAUTOR según corresponda
+A14: Promoción, demostraciones y traslados | B14: 0 | C14: Inicial | D14: Pendiente definir | F14: Adopción temprana
+A15: Capital de trabajo adicional | B15: 0 | C15: Capital de trabajo | D15: Pendiente definir | F15: Efectivo para operar antes de cobrar
+A16: Otros permisos o servicios | B16: 0 | C16: Única | D16: Pendiente revisar | F16: Normatividad y servicios externos
+A18: TOTAL PROVISIONAL | B18: 140000 [=SUM(B6:B16)]
+A20: Financiamiento y continuidad
+A21: Concepto | B21: Monto | C21: Tratamiento | D21: Lectura
+A22: Inversión recuperable | B22: 140000 [=$B$18] | C22: Punto de equilibrio | D22: Molde, PCB y demás inversiones únicas cotizadas
+A23: Fondo VPS de 12 meses | B23: 45787.848 [='Plataforma 24M'!$B$15] | C23: Liquidez | D23: Respaldo operativo; no se suma otra vez como gasto
+A24: Fondo VPS conservador de 24 meses | B24: 91575.696 [='Plataforma 24M'!$B$16] | C24: Liquidez | D24: Alternativa para garantizar el compromiso completo
+A25: Financiamiento con respaldo de 12 meses | B25: 185787.848 [=SUM(B22:B23)] | C25: Referencia | D25: Inversión recuperable más 12 meses de VPS
+A26: Financiamiento conservador | B26: 231575.696 [=SUM(B22,B24)] | C26: Referencia | D26: Inversión recuperable más 24 meses de VPS
+A28: Los fondos de continuidad son efectivo disponible para pagar el VPS si hay pocas ventas. La proyección mensual ya registra el VPS como gasto, por eso estos fondos no se restan de nuevo del flujo ni del punto de equilibrio.
+
+SHEET Proyección 12M
+A1: ECultivo — proyección de 12 meses
+A2: Escenario base editable. El flujo paga el VPS cada mes y Groq según usuarios activos; el precio de cada equipo ya reserva 24 meses de plataforma.
+A4: Escenario base | F4: Resultados del escenario
+A5: Supuesto | B5: Valor | C5: Unidad | D5: Origen | F5: Resultado | G5: Valor
+A6: Ventas Interior por mes | B6: 2 [='Modelo ingresos'!B14] | C6: equipos | D6: Modelo ingresos | F6: Sistemas vendidos | G6: 60 [=SUM(E14:E25)]
+A7: Ventas Exterior por mes | B7: 2 [='Modelo ingresos'!B15] | C7: equipos | D7: Modelo ingresos | F7: Ingresos de hardware sin IVA | G7: 627554.3528789402 [=SUM(F14:F25)]
+A8: Ventas MultiZona por mes | B8: 1 [='Modelo ingresos'!B16] | C8: sistemas | D8: Modelo ingresos | F8: Ingresos Premium sin IVA | G8: 30157.758620689656 [=SUM(K14:K25)]
+A9: Adopción Premium | B9: 0.3 [='Modelo ingresos'!B9] | C9: % clientes | D9: Modelo ingresos | F9: Flujo neto de 12 meses | G9: 62981.38904107473 [=SUM(Q14:Q25)]
+A10: Inversión inicial provisional | B10: 140000 [='Inversión inicial'!B18] | C10: $ | D10: Inversión inicial | F10: Usuarios Base activos al cierre | G10: 60 [=I25]
+A11: Acceso Base incluido | B11: 24 [='Plataforma 24M'!B6] | C11: meses | D11: Plataforma 24M | F11: Fondo VPS conservador de 24 meses | G11: 91575.696 [='Plataforma 24M'!B16]
+A12: Proyección mensual
+A13: Periodo | B13: Interior | C13: Exterior | D13: MultiZona | E13: Total | F13: Hardware sin IVA | G13: Comisión hardware | H13: Costo entrega | I13: Usuarios Base activos | J13: Premium activos | K13: Premium sin IVA | L13: Comisión Premium | M13: Costo Premium | N13: Groq Base | O13: VPS y otros fijos | P13: Inversión inicial | Q13: Flujo neto | R13: Flujo acumulado
+A14: Mes 1 | B14: 2 [='Modelo ingresos'!$B$14] | C14: 2 [='Modelo ingresos'!$B$15] | D14: 1 [='Modelo ingresos'!$B$16] | E14: 5 [=SUM(B14:D14)] | F14: 52296.196073245 [=B14*'Interior'!$B$49+C14*'Exterior'!$B$49+D14*'MultiZona 4'!$B$57] | G14: 2123.2255605737473 [=B14*'Interior'!$B$51+C14*'Exterior'!$B$51+D14*'MultiZona 4'!$B$59] | H14: 31601.5021 [=B14*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C14*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D14*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I14: 5 [=E14] | J14: 1.5 [='Modelo ingresos'!$B$13+E14*'Modelo ingresos'!$B$9] | K14: 386.6379310344828 [=J14*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L14: 15.697500000000002 [=J14*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M14: 27 [=J14*'Modelo ingresos'!$B$11] | N14: 11.740224765 [=I14*'Plataforma 24M'!$B$27] | O14: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P14: 140000 [='Inversión inicial'!$B$18] | Q14: -124911.98538105926 [=F14-G14-H14+K14-L14-M14-N14-O14-P14] | R14: -124911.98538105926 [=Q14]
+A15: Mes 2 | B15: 2 [='Modelo ingresos'!$B$14] | C15: 2 [='Modelo ingresos'!$B$15] | D15: 1 [='Modelo ingresos'!$B$16] | E15: 5 [=SUM(B15:D15)] | F15: 52296.196073245 [=B15*'Interior'!$B$49+C15*'Exterior'!$B$49+D15*'MultiZona 4'!$B$57] | G15: 2123.2255605737473 [=B15*'Interior'!$B$51+C15*'Exterior'!$B$51+D15*'MultiZona 4'!$B$59] | H15: 31601.5021 [=B15*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C15*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D15*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I15: 10 [=I14+E15] | J15: 3 [=J14*(1-'Modelo ingresos'!$B$10)+E15*'Modelo ingresos'!$B$9] | K15: 773.2758620689656 [=J15*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L15: 31.395000000000003 [=J15*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M15: 54 [=J15*'Modelo ingresos'!$B$11] | N15: 23.48044953 [=I15*'Plataforma 24M'!$B$27] | O15: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P15: 0 [=0] | Q15: 15420.214825210222 [=F15-G15-H15+K15-L15-M15-N15-O15-P15] | R15: -109491.77055584904 [=R14+Q15]
+A16: Mes 3 | B16: 2 [='Modelo ingresos'!$B$14] | C16: 2 [='Modelo ingresos'!$B$15] | D16: 1 [='Modelo ingresos'!$B$16] | E16: 5 [=SUM(B16:D16)] | F16: 52296.196073245 [=B16*'Interior'!$B$49+C16*'Exterior'!$B$49+D16*'MultiZona 4'!$B$57] | G16: 2123.2255605737473 [=B16*'Interior'!$B$51+C16*'Exterior'!$B$51+D16*'MultiZona 4'!$B$59] | H16: 31601.5021 [=B16*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C16*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D16*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I16: 15 [=I15+E16] | J16: 4.5 [=J15*(1-'Modelo ingresos'!$B$10)+E16*'Modelo ingresos'!$B$9] | K16: 1159.9137931034484 [=J16*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L16: 47.0925 [=J16*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M16: 81 [=J16*'Modelo ingresos'!$B$11] | N16: 35.220674295 [=I16*'Plataforma 24M'!$B$27] | O16: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P16: 0 [=0] | Q16: 15752.415031479706 [=F16-G16-H16+K16-L16-M16-N16-O16-P16] | R16: -93739.35552436934 [=R15+Q16]
+A17: Mes 4 | B17: 2 [='Modelo ingresos'!$B$14] | C17: 2 [='Modelo ingresos'!$B$15] | D17: 1 [='Modelo ingresos'!$B$16] | E17: 5 [=SUM(B17:D17)] | F17: 52296.196073245 [=B17*'Interior'!$B$49+C17*'Exterior'!$B$49+D17*'MultiZona 4'!$B$57] | G17: 2123.2255605737473 [=B17*'Interior'!$B$51+C17*'Exterior'!$B$51+D17*'MultiZona 4'!$B$59] | H17: 31601.5021 [=B17*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C17*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D17*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I17: 20 [=I16+E17] | J17: 6 [=J16*(1-'Modelo ingresos'!$B$10)+E17*'Modelo ingresos'!$B$9] | K17: 1546.5517241379312 [=J17*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L17: 62.790000000000006 [=J17*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M17: 108 [=J17*'Modelo ingresos'!$B$11] | N17: 46.96089906 [=I17*'Plataforma 24M'!$B$27] | O17: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P17: 0 [=0] | Q17: 16084.615237749187 [=F17-G17-H17+K17-L17-M17-N17-O17-P17] | R17: -77654.74028662016 [=R16+Q17]
+A18: Mes 5 | B18: 2 [='Modelo ingresos'!$B$14] | C18: 2 [='Modelo ingresos'!$B$15] | D18: 1 [='Modelo ingresos'!$B$16] | E18: 5 [=SUM(B18:D18)] | F18: 52296.196073245 [=B18*'Interior'!$B$49+C18*'Exterior'!$B$49+D18*'MultiZona 4'!$B$57] | G18: 2123.2255605737473 [=B18*'Interior'!$B$51+C18*'Exterior'!$B$51+D18*'MultiZona 4'!$B$59] | H18: 31601.5021 [=B18*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C18*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D18*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I18: 25 [=I17+E18] | J18: 7.5 [=J17*(1-'Modelo ingresos'!$B$10)+E18*'Modelo ingresos'!$B$9] | K18: 1933.189655172414 [=J18*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L18: 78.48750000000001 [=J18*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M18: 135 [=J18*'Modelo ingresos'!$B$11] | N18: 58.701123825 [=I18*'Plataforma 24M'!$B$27] | O18: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P18: 0 [=0] | Q18: 16416.81544401867 [=F18-G18-H18+K18-L18-M18-N18-O18-P18] | R18: -61237.92484260149 [=R17+Q18]
+A19: Mes 6 | B19: 2 [='Modelo ingresos'!$B$14] | C19: 2 [='Modelo ingresos'!$B$15] | D19: 1 [='Modelo ingresos'!$B$16] | E19: 5 [=SUM(B19:D19)] | F19: 52296.196073245 [=B19*'Interior'!$B$49+C19*'Exterior'!$B$49+D19*'MultiZona 4'!$B$57] | G19: 2123.2255605737473 [=B19*'Interior'!$B$51+C19*'Exterior'!$B$51+D19*'MultiZona 4'!$B$59] | H19: 31601.5021 [=B19*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C19*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D19*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I19: 30 [=I18+E19] | J19: 9 [=J18*(1-'Modelo ingresos'!$B$10)+E19*'Modelo ingresos'!$B$9] | K19: 2319.8275862068967 [=J19*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L19: 94.185 [=J19*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M19: 162 [=J19*'Modelo ingresos'!$B$11] | N19: 70.44134859 [=I19*'Plataforma 24M'!$B$27] | O19: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P19: 0 [=0] | Q19: 16749.01565028815 [=F19-G19-H19+K19-L19-M19-N19-O19-P19] | R19: -44488.90919231334 [=R18+Q19]
+A20: Mes 7 | B20: 2 [='Modelo ingresos'!$B$14] | C20: 2 [='Modelo ingresos'!$B$15] | D20: 1 [='Modelo ingresos'!$B$16] | E20: 5 [=SUM(B20:D20)] | F20: 52296.196073245 [=B20*'Interior'!$B$49+C20*'Exterior'!$B$49+D20*'MultiZona 4'!$B$57] | G20: 2123.2255605737473 [=B20*'Interior'!$B$51+C20*'Exterior'!$B$51+D20*'MultiZona 4'!$B$59] | H20: 31601.5021 [=B20*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C20*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D20*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I20: 35 [=I19+E20] | J20: 10.5 [=J19*(1-'Modelo ingresos'!$B$10)+E20*'Modelo ingresos'!$B$9] | K20: 2706.4655172413795 [=J20*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L20: 109.88250000000001 [=J20*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M20: 189 [=J20*'Modelo ingresos'!$B$11] | N20: 82.181573355 [=I20*'Plataforma 24M'!$B$27] | O20: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P20: 0 [=0] | Q20: 17081.21585655764 [=F20-G20-H20+K20-L20-M20-N20-O20-P20] | R20: -27407.6933357557 [=R19+Q20]
+A21: Mes 8 | B21: 2 [='Modelo ingresos'!$B$14] | C21: 2 [='Modelo ingresos'!$B$15] | D21: 1 [='Modelo ingresos'!$B$16] | E21: 5 [=SUM(B21:D21)] | F21: 52296.196073245 [=B21*'Interior'!$B$49+C21*'Exterior'!$B$49+D21*'MultiZona 4'!$B$57] | G21: 2123.2255605737473 [=B21*'Interior'!$B$51+C21*'Exterior'!$B$51+D21*'MultiZona 4'!$B$59] | H21: 31601.5021 [=B21*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C21*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D21*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I21: 40 [=I20+E21] | J21: 12 [=J20*(1-'Modelo ingresos'!$B$10)+E21*'Modelo ingresos'!$B$9] | K21: 3093.1034482758623 [=J21*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L21: 125.58000000000001 [=J21*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M21: 216 [=J21*'Modelo ingresos'!$B$11] | N21: 93.92179812 [=I21*'Plataforma 24M'!$B$27] | O21: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P21: 0 [=0] | Q21: 17413.416062827117 [=F21-G21-H21+K21-L21-M21-N21-O21-P21] | R21: -9994.277272928583 [=R20+Q21]
+A22: Mes 9 | B22: 2 [='Modelo ingresos'!$B$14] | C22: 2 [='Modelo ingresos'!$B$15] | D22: 1 [='Modelo ingresos'!$B$16] | E22: 5 [=SUM(B22:D22)] | F22: 52296.196073245 [=B22*'Interior'!$B$49+C22*'Exterior'!$B$49+D22*'MultiZona 4'!$B$57] | G22: 2123.2255605737473 [=B22*'Interior'!$B$51+C22*'Exterior'!$B$51+D22*'MultiZona 4'!$B$59] | H22: 31601.5021 [=B22*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C22*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D22*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I22: 45 [=I21+E22] | J22: 13.5 [=J21*(1-'Modelo ingresos'!$B$10)+E22*'Modelo ingresos'!$B$9] | K22: 3479.741379310345 [=J22*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L22: 141.2775 [=J22*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M22: 243 [=J22*'Modelo ingresos'!$B$11] | N22: 105.662022885 [=I22*'Plataforma 24M'!$B$27] | O22: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P22: 0 [=0] | Q22: 17745.6162690966 [=F22-G22-H22+K22-L22-M22-N22-O22-P22] | R22: 7751.338996168019 [=R21+Q22]
+A23: Mes 10 | B23: 2 [='Modelo ingresos'!$B$14] | C23: 2 [='Modelo ingresos'!$B$15] | D23: 1 [='Modelo ingresos'!$B$16] | E23: 5 [=SUM(B23:D23)] | F23: 52296.196073245 [=B23*'Interior'!$B$49+C23*'Exterior'!$B$49+D23*'MultiZona 4'!$B$57] | G23: 2123.2255605737473 [=B23*'Interior'!$B$51+C23*'Exterior'!$B$51+D23*'MultiZona 4'!$B$59] | H23: 31601.5021 [=B23*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C23*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D23*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I23: 50 [=I22+E23] | J23: 15 [=J22*(1-'Modelo ingresos'!$B$10)+E23*'Modelo ingresos'!$B$9] | K23: 3866.379310344828 [=J23*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L23: 156.97500000000002 [=J23*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M23: 270 [=J23*'Modelo ingresos'!$B$11] | N23: 117.40224765 [=I23*'Plataforma 24M'!$B$27] | O23: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P23: 0 [=0] | Q23: 18077.81647536609 [=F23-G23-H23+K23-L23-M23-N23-O23-P23] | R23: 25829.155471534108 [=R22+Q23]
+A24: Mes 11 | B24: 2 [='Modelo ingresos'!$B$14] | C24: 2 [='Modelo ingresos'!$B$15] | D24: 1 [='Modelo ingresos'!$B$16] | E24: 5 [=SUM(B24:D24)] | F24: 52296.196073245 [=B24*'Interior'!$B$49+C24*'Exterior'!$B$49+D24*'MultiZona 4'!$B$57] | G24: 2123.2255605737473 [=B24*'Interior'!$B$51+C24*'Exterior'!$B$51+D24*'MultiZona 4'!$B$59] | H24: 31601.5021 [=B24*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C24*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D24*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I24: 55 [=I23+E24] | J24: 16.5 [=J23*(1-'Modelo ingresos'!$B$10)+E24*'Modelo ingresos'!$B$9] | K24: 4253.017241379311 [=J24*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L24: 172.6725 [=J24*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M24: 297 [=J24*'Modelo ingresos'!$B$11] | N24: 129.14247241500001 [=I24*'Plataforma 24M'!$B$27] | O24: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P24: 0 [=0] | Q24: 18410.01668163557 [=F24-G24-H24+K24-L24-M24-N24-O24-P24] | R24: 44239.17215316968 [=R23+Q24]
+A25: Mes 12 | B25: 2 [='Modelo ingresos'!$B$14] | C25: 2 [='Modelo ingresos'!$B$15] | D25: 1 [='Modelo ingresos'!$B$16] | E25: 5 [=SUM(B25:D25)] | F25: 52296.196073245 [=B25*'Interior'!$B$49+C25*'Exterior'!$B$49+D25*'MultiZona 4'!$B$57] | G25: 2123.2255605737473 [=B25*'Interior'!$B$51+C25*'Exterior'!$B$51+D25*'MultiZona 4'!$B$59] | H25: 31601.5021 [=B25*('Interior'!$B$58-'Plataforma 24M'!$B$28)+C25*('Exterior'!$B$58-'Plataforma 24M'!$B$28)+D25*('MultiZona 4'!$B$66-'Plataforma 24M'!$B$28)] | I25: 60 [=I24+E25] | J25: 18 [=J24*(1-'Modelo ingresos'!$B$10)+E25*'Modelo ingresos'!$B$9] | K25: 4639.6551724137935 [=J25*'Modelo ingresos'!$B$6/(1+'Modelo ingresos'!$B$7)] | L25: 188.37 [=J25*'Modelo ingresos'!$B$6*'Modelo ingresos'!$B$8] | M25: 324 [=J25*'Modelo ingresos'!$B$11] | N25: 140.88269718 [=I25*'Plataforma 24M'!$B$27] | O25: 3815.654 [='Plataforma 24M'!$B$9+'Supuestos'!$B$24+'Modelo ingresos'!$B$12] | P25: 0 [=0] | Q25: 18742.21688790505 [=F25-G25-H25+K25-L25-M25-N25-O25-P25] | R25: 62981.38904107473 [=R24+Q25]
+A27: El flujo muestra caja del negocio y paga VPS/Groq conforme se usan. Parte del efectivo positivo corresponde al servicio Base todavía pendiente; no debe tratarse como utilidad distribuible sin revisar Plataforma 24M.
+
+SHEET ROI cliente
+A1: ECultivo — retorno para el cliente
+A2: Las celdas amarillas deben llenarse con resultados de pilotos o fuentes verificables. No se incluyen ahorros no demostrados.
+A4: Retorno económico anual
+A5: Concepto | B5: Interior | C5: Exterior | D5: MultiZona 4 | E5: Explicación
+A6: Precio del sistema | B6: 6884.155685778855 [='Interior'!B48] | C6: 10941.220856345533 [='Exterior'!B48] | D6: 25012.834360715424 [='MultiZona 4'!B56] | E6: Precio con IVA
+A7: Suscripción Premium anual | B7: 3588 [='Modelo ingresos'!$B$6*12] | C7: 3588 [='Modelo ingresos'!$B$6*12] | D7: 3588 [='Modelo ingresos'!$B$6*12] | E7: Costo si el cliente contrata Premium
+A8: Pago total del primer año | B8: 10472.155685778855 [=B6+B7] | C8: 14529.220856345533 [=C6+C7] | D8: 28600.834360715424 [=D6+D7] | E8: Sistema + Premium
+A9: Ahorro anual de agua | B9: 0 | C9: 0 | D9: 0 | E9: Completar con consumo medido y tarifa
+A10: Ahorro anual de fertilizante | B10: 0 | C10: 0 | D10: 0 | E10: Completar con kg y precio
+A11: Ahorro anual de mano de obra | B11: 0 | C11: 0 | D11: 0 | E11: Completar con horas y costo
+A12: Pérdidas evitadas | B12: 0 | C12: 0 | D12: 0 | E12: Solo con evidencia del cultivo
+A13: Valor por mayor producción | B13: 0 | C13: 0 | D13: 0 | E13: Solo con evidencia del cultivo
+A14: Mantenimiento anual | B14: 0 | C14: 0 | D14: 0 | E14: Servicio, refacciones y visitas
+A15: BENEFICIO NETO ANUAL | B15: 0 [=IF(SUM(B9:B13)=0,0,SUM(B9:B13)-B7-B14)] | C15: 0 [=IF(SUM(C9:C13)=0,0,SUM(C9:C13)-C7-C14)] | D15: 0 [=IF(SUM(D9:D13)=0,0,SUM(D9:D13)-D7-D14)] | E15: Ahorros y beneficios menos Premium y mantenimiento
+A16: Recuperación de la compra (meses) | B16: 0 [=IF(B15>0,B6/(B15/12),0)] | C16: 0 [=IF(C15>0,C6/(C15/12),0)] | D16: 0 [=IF(D15>0,D6/(D15/12),0)] | E16: Precio ÷ beneficio mensual
+A17: ROI del primer año | B17: 0 [=IF(SUM(B9:B13)=0,0,IF(B6>0,(B15-B6)/B6,0))] | C17: 0 [=IF(SUM(C9:C13)=0,0,IF(C6>0,(C15-C6)/C6,0))] | D17: 0 [=IF(SUM(D9:D13)=0,0,IF(D6>0,(D15-D6)/D6,0))] | E17: Beneficio neto menos compra ÷ compra
+A18: Estado de evidencia | B18: PENDIENTE DE PILOTO [=IF(SUM(B9:B13)=0,"PENDIENTE DE PILOTO","REVISAR EVIDENCIA")] | C18: PENDIENTE DE PILOTO [=IF(SUM(C9:C13)=0,"PENDIENTE DE PILOTO","REVISAR EVIDENCIA")] | D18: PENDIENTE DE PILOTO [=IF(SUM(D9:D13)=0,"PENDIENTE DE PILOTO","REVISAR EVIDENCIA")] | E18: No afirmar ROI hasta contar con evidencia
+A21: Mediciones de impacto para el piloto
+A22: Variable | B22: Línea base | C22: Con ECultivo | D22: Cambio | E22: Unidad | F22: Instrumento | G22: Repeticiones | H22: Evidencia / archivo
+A23: Consumo de agua | D23: None [=IF(OR(B23="",C23=""),"",IF(B23=0,0,(B23-C23)/B23))] | E23: L/periodo
+A24: Uso de fertilizante | D24: None [=IF(OR(B24="",C24=""),"",IF(B24=0,0,(B24-C24)/B24))] | E24: kg/periodo
+A25: Horas de trabajo | D25: None [=IF(OR(B25="",C25=""),"",IF(B25=0,0,(B25-C25)/B25))] | E25: h/periodo
+A26: Tiempo de respuesta del riego | D26: None [=IF(OR(B26="",C26=""),"",IF(B26=0,0,(B26-C26)/B26))] | E26: min
+A27: Pérdida o estrés del cultivo | D27: None [=IF(OR(B27="",C27=""),"",IF(B27=0,0,(B27-C27)/B27))] | E27: % o $
+A30: Formato requerido por la guía para una medición verificable: variable medida, instrumento utilizado, valor obtenido y unidades. Incluyan también el número de repeticiones.
+
+SHEET Capacidad y riesgos
+A1: ECultivo — capacidad y riesgos
+A2: Completa las horas y la capacidad del equipo para comprobar que la proyección puede ejecutarse. Estas actividades siguen requiriendo tiempo aunque sus costos se excluyeron del precio.
+A4: Capacidad operativa
+A5: Dato | B5: Interior | C5: Exterior | D5: MultiZona 4 | E5: Unidad | F5: Explicación
+A6: Unidades planeadas por mes | B6: 2 [='Modelo ingresos'!B14] | C6: 2 [='Modelo ingresos'!B15] | D6: 1 [='Modelo ingresos'!B16] | E6: equipos/mes | F6: Proyección base
+A7: Horas de ensamble por unidad | E7: h/equipo | F7: Cronometrar el ensamble
+A8: Horas de pruebas por unidad | E8: h/equipo | F8: Incluir calibración y prueba
+A9: Horas de instalación por unidad | E9: h/equipo | F9: Traslado y puesta en marcha
+A10: Horas totales por unidad | B10: 0 [=SUM(B7:B9)] | C10: 0 [=SUM(C7:C9)] | D10: 0 [=SUM(D7:D9)] | E10: h/equipo | F10: Suma de actividades
+A11: Horas requeridas al mes | B11: 0 [=B6*B10] | C11: 0 [=C6*C10] | D11: 0 [=D6*D10] | E11: h/mes | F11: Unidades × horas
+A12: Horas disponibles del equipo | C12: 0 [=$B$12] | D12: 0 [=$B$12] | E12: h/mes | F12: Horas productivas reales, no horas calendario
+A13: Utilización de capacidad | B13: 0 [=IF(B12="",0,SUM(B11:D11)/B12)] | E13: % | F13: Horas requeridas ÷ disponibles
+A14: Estado | B14: FALTAN HORAS [=IF(COUNT(B7:D9)<9,"FALTAN HORAS",IF(B12="","FALTA CAPACIDAD",IF(B13<=1,"CAPACIDAD SUFICIENTE","CAPACIDAD INSUFICIENTE")))] | E14: estado | F14: No presentar capacidad sin completar los datos
+A18: Riesgos para implementación y escalamiento
+A19: Riesgo | B19: Probabilidad | C19: Impacto | D19: Reserva estimada | E19: Mitigación | F19: Responsable | G19: Estado | H19: Evidencia necesaria
+A20: La carcasa 3D no acredita IP65/IP67 | B20: Pendiente | C20: Pendiente | D20: 0 | E20: Realizar prueba de sellado y no anunciar certificación antes de validarla | F20: Pendiente | G20: Abierto | H20: Resultado de prueba / cotización
+A21: Variación de precio o disponibilidad de sensores | B21: Pendiente | C21: Pendiente | D21: 0 | E21: Segundo proveedor y actualización periódica de cotizaciones | F21: Pendiente | G21: Abierto | H21: Cotizaciones vigentes
+A22: Calibración y precisión de sensores | B22: Pendiente | C22: Pendiente | D22: 0 | E22: Plan de calibración y comparación con instrumento de referencia | F22: Pendiente | G22: Abierto | H22: Registro de calibración
+A23: Dependencia de internet, servidor o API | B23: Pendiente | C23: Pendiente | D23: 0 | E23: Modo local básico, monitoreo de disponibilidad y límites de gasto | F23: Pendiente | G23: Abierto | H23: SLA y costos reales
+A24: Distancias y complejidad de instalación | B24: Pendiente | C24: Pendiente | D24: 0 | E24: Cotizar por distancia y realizar levantamiento previo | F24: Pendiente | G24: Abierto | H24: Cotización de instalación
+A25: Adopción del productor y curva de aprendizaje | B25: Pendiente | C25: Pendiente | D25: 0 | E25: Pilotos, capacitación y manual sencillo | F25: Pendiente | G25: Abierto | H25: Entrevistas y prueba piloto
+A26: Remuneración del equipo todavía en $0 | B26: Pendiente | C26: Pendiente | D26: 0 | E26: Definir pago por unidad o sueldo mensual antes del precio definitivo | F26: Pendiente | G26: Abierto | H26: Acuerdo interno / nómina
+A27: Normatividad, marca y propiedad intelectual | B27: Pendiente | C27: Pendiente | D27: 0 | E27: Consulta de antecedentes y ruta de registro | F27: Pendiente | G27: Abierto | H27: Búsqueda y comprobantes
+A30: La reserva estimada de riesgos no entra todavía al precio. Cuando definan un monto, agréguenlo a Inversión inicial o a los costos por unidad, según sea un gasto único o recurrente.
+
+SHEET Evidencias
+A1: ECultivo — evidencias y cotizaciones
+A2: Adjunta o referencia aquí cada cotización, prueba, entrevista o carta de interés utilizada en la presentación.
+A4: Registro de evidencias
+A5: ID | B5: Tipo | C5: Concepto | D5: Versión | E5: Proveedor / fuente | F5: Monto | G5: Fecha | H5: Vigencia | I5: Archivo / enlace | J5: Estado y observación
+A6: E-001 | B6: Cotización | C6: Cuatro bombas peristálticas | D6: Exterior / MultiZona | E6: Tabla de componentes | F6: 626.02 | J6: Costo registrado; falta adjuntar cotización vigente
+A7: E-002 | B7: Cotización | C7: Sensor de suelo 8 en 1 RS485 | D7: Todas | E7: Tabla de componentes | F7: 843.83 | J7: Costo registrado; falta adjuntar cotización vigente
+A8: E-003 | B8: Cotización | C8: SenseCAP CO2, temperatura y humedad | D8: Exterior / MultiZona | E8: Tabla de componentes | F8: 1688.3 | J8: Costo registrado; falta adjuntar cotización vigente
+A9: E-004 | B9: Supuesto | C9: Carcasa impresa en 3D | D9: Interior / Exterior | E9: Modelo actual | F9: 250 | J9: Confirmar con proveedor de impresión
+A10: E-005 | B10: Servicio | C10: Servidor y servicios mensuales | D10: Todas | E10: Modelo actual | F10: 3503.75 | J10: Desglosar proveedor, plan y servicios incluidos
+A11: E-006 | B11: Servicio | C11: API del LLM por dispositivo | D11: Todas | E11: Modelo actual | F11: 432 | J11: Validar con consumo real y límite de uso
+A12: E-007 | B12: Cotización | C12: Molde de inyección | D12: MultiZona | E12: Estimación actual | F12: 100000 | J12: Falta cotización formal
+A13: E-008 | B13: Cotización | C13: Diseño y desarrollo de PCB | D13: MultiZona | E13: Estimación actual | F13: 40000 | J13: Falta alcance y cotización formal
+A14: E-009 | B14: Prueba piloto | C14: Ahorro de agua | D14: Por definir | E14: Prueba de campo | F14: 0 | J14: Registrar línea base, instrumento, resultado y repeticiones
+A15: E-010 | B15: Validación comercial | C15: Entrevista o carta de interés | D15: Por definir | E15: Cliente potencial | F15: 0 | J15: Registrar hallazgo, cambio realizado y barrera de adopción
+A18: Una cifra puede usarse en la exposición como costo real cuando tiene proveedor o fuente identificable, fecha, monto y evidencia localizable. Si falta alguno, preséntenla como estimación o supuesto.
+A22: Control | B22: Resultado | C22: Meta | D22: Lectura
+A23: Registros totales | B23: 10 [=COUNTA(A6:A15)] | C23: 10 | D23: Evidencias preparadas
+A24: Con fecha | B24: 0 [=COUNT(G6:G15)] | C24: 10 | D24: Permite comprobar vigencia
+A25: Con archivo o enlace | B25: 0 [=COUNTA(I6:I15)] | C25: 10 | D25: Permite localizar el soporte
+A26: Con monto mayor a cero | B26: 8 [=COUNTIF(F6:F15,">0")] | D26: Aplica a cotizaciones y servicios
+
+SHEET Plataforma 24M
+A1: ECultivo — costo y continuidad de la plataforma por 24 meses
+A2: El VPS es un costo fijo mensual. Groq cambia con los usuarios y sus límites de uso. El precio reserva 24 meses de servicio; los fondos de continuidad cubren el riesgo de pocos usuarios o de detener las ventas.
+A4: Supuestos de infraestructura | F4: Límites recomendados por usuario
+A5: Supuesto | B5: Valor | C5: Unidad | D5: Explicación | F5: Plan | G5: Simples/mes | H5: Complejas/mes | I5: Fotos/mes | J5: Máx./día | K5: Solicitudes/min | L5: Concurrencia
+A6: Acceso Base incluido | B6: 24 | C6: meses/dispositivo | D6: Compromiso asumido con cada venta | F6: Base | G6: 30 | H6: 0 | I6: 2 | J6: 5 | K6: 5 | L6: 1
+A7: VPS | B7: 218 | C7: USD/mes | D7: Cotización indicada por el equipo; capacidad estimada de 200 usuarios | F7: Premium | G7: 70 | H7: 30 | I7: 10 | J7: 10 | K7: 5 | L7: 1
+A8: Tipo de cambio | B8: 17.503 | C8: MXN/USD | D8: FIX Banxico del 23-sep-2026; editable
+A9: VPS convertido | B9: 3815.654 [=B7*B8] | C9: MXN/mes | D9: Costo fijo aun con un solo usuario | F9: Imágenes: una por solicitud y máximo 5 MB desde la aplicación.
+A10: Capacidad por VPS | B10: 200 | C10: usuarios activos | D10: Validar con pruebas de carga | F10: Contexto: conservar las últimas 8–10 interacciones y resumir el historial anterior.
+A11: Ventas nuevas esperadas | B11: 5 [=SUM('Modelo ingresos'!B14:B16)] | C11: dispositivos/mes | D11: Suma de la mezcla de ventas del modelo | F11: Enrutamiento: 20B para consultas simples, 120B para casos complejos y Qwen solo cuando exista fotografía.
+A12: Usuarios activos objetivo | B12: 120 [=MAX(1,B11*B6)] | C12: usuarios | D12: Ventas mensuales por los 24 meses incluidos | F12: Control: límite de gasto sugerido de US$100/mes, alertas 50/75/90 y un modelo alterno para visión porque Qwen está en Preview.
+A13: Instancias VPS requeridas | B13: 1 [=ROUNDUP(B12/B10,0)] | C13: VPS | D13: Una instancia por cada 200 usuarios o fracción
+A14: Respaldo operativo | B14: 12 | C14: meses | D14: Caja recomendada para absorber el arranque
+A15: Fondo VPS de 12 meses | B15: 45787.848 [=B9*B14] | C15: MXN | D15: Necesidad de liquidez; no es un gasto adicional
+A16: Fondo VPS conservador de 24 meses | B16: 91575.696 [=B9*B6] | C16: MXN | D16: Cobertura fija completa si las ventas se detienen
+A18: Costo mensual estimado de Groq por usuario | J18: Resultado base
+A19: Modelo | B19: Consultas/mes | C19: Tokens entrada | D19: Tokens salida | E19: USD/M entrada | F19: USD/M salida | G19: USD usuario/mes | H19: Uso | J19: Resultado | K19: Valor | L19: Unidad | M19: Lectura
+A20: GPT-OSS 20B | B20: 70 [=$G$7] | C20: 1000 | D20: 400 | E20: 0.075 | F20: 0.3 | G20: 0.01365 [=B20*(C20*E20+D20*F20)/1000000] | H20: Consultas sencillas | J20: Usuarios activos objetivo | K20: 120 [=$B$12] | L20: usuarios | M20: Con cinco ventas mensuales y 24 meses incluidos
+A21: GPT-OSS 120B | B21: 30 [=$H$7] | C21: 2000 | D21: 800 | E21: 0.15 | F21: 0.6 | G21: 0.0234 [=B21*(C21*E21+D21*F21)/1000000] | H21: Consultas complejas | J21: VPS mensual | K21: 3815.654 [=$B$9] | L21: MXN/mes | M21: Se paga aunque exista un solo usuario
+A22: Qwen 3.8 27B | B22: 10 [=$I$7] | C22: 3048 | D22: 700 | E22: 0.8 | F22: 4 | G22: 0.052384 [=B22*(C22*E22+D22*F22)/1000000] | H22: Análisis con fotografía | J22: Groq por usuario | K22: 2.348044953 [=$B$27] | L22: MXN/mes | M22: Con cuotas Premium y 50% de buffer
+J23: Reserva por dispositivo | K23: 819.483878872 [=$B$30] | L23: MXN | M23: VPS compartido más Groq por 24 meses
+A24: Costo Groq sin buffer | B24: 0.089434 [=SUM(G20:G22)] | J24: Fondo de 12 meses | K24: 45787.848 [=$B$15] | L24: MXN | M24: Respaldo operativo recomendado
+A25: Buffer de presupuesto | B25: 0.5 | J25: Fondo de 24 meses | K25: 91575.696 [=$B$16] | L25: MXN | M25: Opción conservadora para garantizar continuidad
+A26: Groq con buffer | B26: 0.134151 [=B24*(1+B25)]
+A27: Groq por usuario | B27: 2.348044953 [=B26*$B$8]
+A28: Groq por 24 meses/dispositivo | B28: 56.353078872 [=B27*$B$6]
+A29: VPS por 24 meses/dispositivo | B29: 763.1308 [=$B$9*$B$13*$B$6/$B$12]
+A30: RESERVA DE PLATAFORMA POR DISPOSITIVO | B30: 819.483878872 [=SUM(B28:B29)]
+A33: Costo de 24 meses según usuarios activos
+A34: Usuarios activos | B34: VPS/usuario/mes | C34: VPS 24 meses | D34: Groq 24 meses | E34: Costo plataforma 24 meses
+A35: 1 | B35: 3815.654 [=$B$9/A35] | C35: 91575.696 [=B35*$B$6] | D35: 56.353078872 [=$B$28] | E35: 91632.04907887199 [=SUM(C35:D35)]
+A36: 10 | B36: 381.5654 [=$B$9/A36] | C36: 9157.5696 [=B36*$B$6] | D36: 56.353078872 [=$B$28] | E36: 9213.922678872 [=SUM(C36:D36)]
+A37: 50 | B37: 76.31308 [=$B$9/A37] | C37: 1831.5139199999999 [=B37*$B$6] | D37: 56.353078872 [=$B$28] | E37: 1887.8669988719998 [=SUM(C37:D37)]
+A38: 100 | B38: 38.15654 [=$B$9/A38] | C38: 915.7569599999999 [=B38*$B$6] | D38: 56.353078872 [=$B$28] | E38: 972.1100388719999 [=SUM(C38:D38)]
+A39: 120 | B39: 31.797116666666668 [=$B$9/A39] | C39: 763.1308 [=B39*$B$6] | D39: 56.353078872 [=$B$28] | E39: 819.483878872 [=SUM(C39:D39)]
+A40: 200 | B40: 19.07827 [=$B$9/A40] | C40: 457.87847999999997 [=B40*$B$6] | D40: 56.353078872 [=$B$28] | E40: 514.2315588719999 [=SUM(C40:D40)]
+A43: Seguimiento de la reserva y la obligación de servicio
+A44: Periodo | B44: Nuevos dispositivos | C44: Usuarios activos | D44: Uso capacidad | E44: VPS pagado | F44: Groq pagado | G44: Costo plataforma | H44: Reserva cobrada | I44: Saldo mensual | J44: Reserva acumulada | K44: Meses-usuario pendientes | L44: Groq futuro | M44: VPS futuro conservador | N44: Obligación futura | O44: Faltante de continuidad
+A45: Mes 1 | B45: 5 [=$B$11] | C45: 5 [=B45] | D45: 0.025 [=C45/($B$10*ROUNDUP(C45/$B$10,0))] | E45: 3815.654 [=ROUNDUP(C45/$B$10,0)*$B$9] | F45: 11.740224765 [=C45*$B$27] | G45: 3827.394224765 [=SUM(E45:F45)] | H45: 4097.41939436 [=B45*$B$30] | I45: 270.0251695950001 [=H45-G45] | J45: 270.0251695950001 [=I45] | K45: 115 [=B45*($B$6-1)] | L45: 270.025169595 [=K45*$B$27] | M45: 87760.042 [=IF(C45>0,($B$6-1)*E45,0)] | N45: 88030.067169595 [=SUM(L45:M45)] | O45: 87760.042 [=MAX(0,N45-J45)]
+A46: Mes 2 | B46: 5 [=$B$11] | C46: 10 [=C45+B46] | D46: 0.05 [=C46/($B$10*ROUNDUP(C46/$B$10,0))] | E46: 3815.654 [=ROUNDUP(C46/$B$10,0)*$B$9] | F46: 23.48044953 [=C46*$B$27] | G46: 3839.13444953 [=SUM(E46:F46)] | H46: 4097.41939436 [=B46*$B$30] | I46: 258.2849448300003 [=H46-G46] | J46: 528.3101144250004 [=J45+I46] | K46: 225 [=MAX(0,K45-C45)+B46*($B$6-1)] | L46: 528.310114425 [=K46*$B$27] | M46: 87760.042 [=IF(C46>0,($B$6-1)*E46,0)] | N46: 88288.352114425 [=SUM(L46:M46)] | O46: 87760.042 [=MAX(0,N46-J46)]
+A47: Mes 3 | B47: 5 [=$B$11] | C47: 15 [=C46+B47] | D47: 0.075 [=C47/($B$10*ROUNDUP(C47/$B$10,0))] | E47: 3815.654 [=ROUNDUP(C47/$B$10,0)*$B$9] | F47: 35.220674295 [=C47*$B$27] | G47: 3850.874674295 [=SUM(E47:F47)] | H47: 4097.41939436 [=B47*$B$30] | I47: 246.5447200650001 [=H47-G47] | J47: 774.8548344900005 [=J46+I47] | K47: 330 [=MAX(0,K46-C46)+B47*($B$6-1)] | L47: 774.85483449 [=K47*$B$27] | M47: 87760.042 [=IF(C47>0,($B$6-1)*E47,0)] | N47: 88534.89683449 [=SUM(L47:M47)] | O47: 87760.042 [=MAX(0,N47-J47)]
+A48: Mes 4 | B48: 5 [=$B$11] | C48: 20 [=C47+B48] | D48: 0.1 [=C48/($B$10*ROUNDUP(C48/$B$10,0))] | E48: 3815.654 [=ROUNDUP(C48/$B$10,0)*$B$9] | F48: 46.96089906 [=C48*$B$27] | G48: 3862.61489906 [=SUM(E48:F48)] | H48: 4097.41939436 [=B48*$B$30] | I48: 234.80449530000033 [=H48-G48] | J48: 1009.6593297900008 [=J47+I48] | K48: 430 [=MAX(0,K47-C47)+B48*($B$6-1)] | L48: 1009.65932979 [=K48*$B$27] | M48: 87760.042 [=IF(C48>0,($B$6-1)*E48,0)] | N48: 88769.70132979 [=SUM(L48:M48)] | O48: 87760.042 [=MAX(0,N48-J48)]
+A49: Mes 5 | B49: 5 [=$B$11] | C49: 25 [=C48+B49] | D49: 0.125 [=C49/($B$10*ROUNDUP(C49/$B$10,0))] | E49: 3815.654 [=ROUNDUP(C49/$B$10,0)*$B$9] | F49: 58.701123825 [=C49*$B$27] | G49: 3874.355123825 [=SUM(E49:F49)] | H49: 4097.41939436 [=B49*$B$30] | I49: 223.0642705350001 [=H49-G49] | J49: 1232.723600325001 [=J48+I49] | K49: 525 [=MAX(0,K48-C48)+B49*($B$6-1)] | L49: 1232.723600325 [=K49*$B$27] | M49: 87760.042 [=IF(C49>0,($B$6-1)*E49,0)] | N49: 88992.765600325 [=SUM(L49:M49)] | O49: 87760.042 [=MAX(0,N49-J49)]
+A50: Mes 6 | B50: 5 [=$B$11] | C50: 30 [=C49+B50] | D50: 0.15 [=C50/($B$10*ROUNDUP(C50/$B$10,0))] | E50: 3815.654 [=ROUNDUP(C50/$B$10,0)*$B$9] | F50: 70.44134859 [=C50*$B$27] | G50: 3886.09534859 [=SUM(E50:F50)] | H50: 4097.41939436 [=B50*$B$30] | I50: 211.32404577000034 [=H50-G50] | J50: 1444.0476460950013 [=J49+I50] | K50: 615 [=MAX(0,K49-C49)+B50*($B$6-1)] | L50: 1444.0476460950001 [=K50*$B$27] | M50: 87760.042 [=IF(C50>0,($B$6-1)*E50,0)] | N50: 89204.089646095 [=SUM(L50:M50)] | O50: 87760.042 [=MAX(0,N50-J50)]
+A51: Mes 7 | B51: 5 [=$B$11] | C51: 35 [=C50+B51] | D51: 0.175 [=C51/($B$10*ROUNDUP(C51/$B$10,0))] | E51: 3815.654 [=ROUNDUP(C51/$B$10,0)*$B$9] | F51: 82.181573355 [=C51*$B$27] | G51: 3897.835573355 [=SUM(E51:F51)] | H51: 4097.41939436 [=B51*$B$30] | I51: 199.58382100500012 [=H51-G51] | J51: 1643.6314671000014 [=J50+I51] | K51: 700 [=MAX(0,K50-C50)+B51*($B$6-1)] | L51: 1643.6314671 [=K51*$B$27] | M51: 87760.042 [=IF(C51>0,($B$6-1)*E51,0)] | N51: 89403.6734671 [=SUM(L51:M51)] | O51: 87760.042 [=MAX(0,N51-J51)]
+A52: Mes 8 | B52: 5 [=$B$11] | C52: 40 [=C51+B52] | D52: 0.2 [=C52/($B$10*ROUNDUP(C52/$B$10,0))] | E52: 3815.654 [=ROUNDUP(C52/$B$10,0)*$B$9] | F52: 93.92179812 [=C52*$B$27] | G52: 3909.57579812 [=SUM(E52:F52)] | H52: 4097.41939436 [=B52*$B$30] | I52: 187.84359624000035 [=H52-G52] | J52: 1831.4750633400017 [=J51+I52] | K52: 780 [=MAX(0,K51-C51)+B52*($B$6-1)] | L52: 1831.4750633400001 [=K52*$B$27] | M52: 87760.042 [=IF(C52>0,($B$6-1)*E52,0)] | N52: 89591.51706334 [=SUM(L52:M52)] | O52: 87760.042 [=MAX(0,N52-J52)]
+A53: Mes 9 | B53: 5 [=$B$11] | C53: 45 [=C52+B53] | D53: 0.225 [=C53/($B$10*ROUNDUP(C53/$B$10,0))] | E53: 3815.654 [=ROUNDUP(C53/$B$10,0)*$B$9] | F53: 105.662022885 [=C53*$B$27] | G53: 3921.316022885 [=SUM(E53:F53)] | H53: 4097.41939436 [=B53*$B$30] | I53: 176.10337147500013 [=H53-G53] | J53: 2007.5784348150019 [=J52+I53] | K53: 855 [=MAX(0,K52-C52)+B53*($B$6-1)] | L53: 2007.578434815 [=K53*$B$27] | M53: 87760.042 [=IF(C53>0,($B$6-1)*E53,0)] | N53: 89767.620434815 [=SUM(L53:M53)] | O53: 87760.042 [=MAX(0,N53-J53)]
+A54: Mes 10 | B54: 5 [=$B$11] | C54: 50 [=C53+B54] | D54: 0.25 [=C54/($B$10*ROUNDUP(C54/$B$10,0))] | E54: 3815.654 [=ROUNDUP(C54/$B$10,0)*$B$9] | F54: 117.40224765 [=C54*$B$27] | G54: 3933.05624765 [=SUM(E54:F54)] | H54: 4097.41939436 [=B54*$B$30] | I54: 164.36314671000036 [=H54-G54] | J54: 2171.941581525002 [=J53+I54] | K54: 925 [=MAX(0,K53-C53)+B54*($B$6-1)] | L54: 2171.941581525 [=K54*$B$27] | M54: 87760.042 [=IF(C54>0,($B$6-1)*E54,0)] | N54: 89931.983581525 [=SUM(L54:M54)] | O54: 87760.042 [=MAX(0,N54-J54)]
+A55: Mes 11 | B55: 5 [=$B$11] | C55: 55 [=C54+B55] | D55: 0.275 [=C55/($B$10*ROUNDUP(C55/$B$10,0))] | E55: 3815.654 [=ROUNDUP(C55/$B$10,0)*$B$9] | F55: 129.14247241500001 [=C55*$B$27] | G55: 3944.796472415 [=SUM(E55:F55)] | H55: 4097.41939436 [=B55*$B$30] | I55: 152.62292194500014 [=H55-G55] | J55: 2324.5645034700024 [=J54+I55] | K55: 990 [=MAX(0,K54-C54)+B55*($B$6-1)] | L55: 2324.56450347 [=K55*$B$27] | M55: 87760.042 [=IF(C55>0,($B$6-1)*E55,0)] | N55: 90084.60650347 [=SUM(L55:M55)] | O55: 87760.042 [=MAX(0,N55-J55)]
+A56: Mes 12 | B56: 5 [=$B$11] | C56: 60 [=C55+B56] | D56: 0.3 [=C56/($B$10*ROUNDUP(C56/$B$10,0))] | E56: 3815.654 [=ROUNDUP(C56/$B$10,0)*$B$9] | F56: 140.88269718 [=C56*$B$27] | G56: 3956.53669718 [=SUM(E56:F56)] | H56: 4097.41939436 [=B56*$B$30] | I56: 140.88269718000038 [=H56-G56] | J56: 2465.4472006500027 [=J55+I56] | K56: 1050 [=MAX(0,K55-C55)+B56*($B$6-1)] | L56: 2465.44720065 [=K56*$B$27] | M56: 87760.042 [=IF(C56>0,($B$6-1)*E56,0)] | N56: 90225.48920065 [=SUM(L56:M56)] | O56: 87760.042 [=MAX(0,N56-J56)]
+A57: Mes 13 | B57: 5 [=$B$11] | C57: 65 [=C56+B57] | D57: 0.325 [=C57/($B$10*ROUNDUP(C57/$B$10,0))] | E57: 3815.654 [=ROUNDUP(C57/$B$10,0)*$B$9] | F57: 152.622921945 [=C57*$B$27] | G57: 3968.276921945 [=SUM(E57:F57)] | H57: 4097.41939436 [=B57*$B$30] | I57: 129.14247241500016 [=H57-G57] | J57: 2594.589673065003 [=J56+I57] | K57: 1105 [=MAX(0,K56-C56)+B57*($B$6-1)] | L57: 2594.589673065 [=K57*$B$27] | M57: 87760.042 [=IF(C57>0,($B$6-1)*E57,0)] | N57: 90354.631673065 [=SUM(L57:M57)] | O57: 87760.042 [=MAX(0,N57-J57)]
+A58: Mes 14 | B58: 5 [=$B$11] | C58: 70 [=C57+B58] | D58: 0.35 [=C58/($B$10*ROUNDUP(C58/$B$10,0))] | E58: 3815.654 [=ROUNDUP(C58/$B$10,0)*$B$9] | F58: 164.36314671 [=C58*$B$27] | G58: 3980.01714671 [=SUM(E58:F58)] | H58: 4097.41939436 [=B58*$B$30] | I58: 117.40224765000039 [=H58-G58] | J58: 2711.9919207150033 [=J57+I58] | K58: 1155 [=MAX(0,K57-C57)+B58*($B$6-1)] | L58: 2711.991920715 [=K58*$B$27] | M58: 87760.042 [=IF(C58>0,($B$6-1)*E58,0)] | N58: 90472.033920715 [=SUM(L58:M58)] | O58: 87760.04199999999 [=MAX(0,N58-J58)]
+A59: Mes 15 | B59: 5 [=$B$11] | C59: 75 [=C58+B59] | D59: 0.375 [=C59/($B$10*ROUNDUP(C59/$B$10,0))] | E59: 3815.654 [=ROUNDUP(C59/$B$10,0)*$B$9] | F59: 176.10337147500002 [=C59*$B$27] | G59: 3991.757371475 [=SUM(E59:F59)] | H59: 4097.41939436 [=B59*$B$30] | I59: 105.66202288500017 [=H59-G59] | J59: 2817.6539436000035 [=J58+I59] | K59: 1200 [=MAX(0,K58-C58)+B59*($B$6-1)] | L59: 2817.6539436000003 [=K59*$B$27] | M59: 87760.042 [=IF(C59>0,($B$6-1)*E59,0)] | N59: 90577.6959436 [=SUM(L59:M59)] | O59: 87760.042 [=MAX(0,N59-J59)]
+A60: Mes 16 | B60: 5 [=$B$11] | C60: 80 [=C59+B60] | D60: 0.4 [=C60/($B$10*ROUNDUP(C60/$B$10,0))] | E60: 3815.654 [=ROUNDUP(C60/$B$10,0)*$B$9] | F60: 187.84359624 [=C60*$B$27] | G60: 4003.49759624 [=SUM(E60:F60)] | H60: 4097.41939436 [=B60*$B$30] | I60: 93.9217981200004 [=H60-G60] | J60: 2911.575741720004 [=J59+I60] | K60: 1240 [=MAX(0,K59-C59)+B60*($B$6-1)] | L60: 2911.57574172 [=K60*$B$27] | M60: 87760.042 [=IF(C60>0,($B$6-1)*E60,0)] | N60: 90671.61774172 [=SUM(L60:M60)] | O60: 87760.04199999999 [=MAX(0,N60-J60)]
+A61: Mes 17 | B61: 5 [=$B$11] | C61: 85 [=C60+B61] | D61: 0.425 [=C61/($B$10*ROUNDUP(C61/$B$10,0))] | E61: 3815.654 [=ROUNDUP(C61/$B$10,0)*$B$9] | F61: 199.583821005 [=C61*$B$27] | G61: 4015.237821005 [=SUM(E61:F61)] | H61: 4097.41939436 [=B61*$B$30] | I61: 82.18157335500018 [=H61-G61] | J61: 2993.757315075004 [=J60+I61] | K61: 1275 [=MAX(0,K60-C60)+B61*($B$6-1)] | L61: 2993.757315075 [=K61*$B$27] | M61: 87760.042 [=IF(C61>0,($B$6-1)*E61,0)] | N61: 90753.799315075 [=SUM(L61:M61)] | O61: 87760.04199999999 [=MAX(0,N61-J61)]
+A62: Mes 18 | B62: 5 [=$B$11] | C62: 90 [=C61+B62] | D62: 0.45 [=C62/($B$10*ROUNDUP(C62/$B$10,0))] | E62: 3815.654 [=ROUNDUP(C62/$B$10,0)*$B$9] | F62: 211.32404577 [=C62*$B$27] | G62: 4026.97804577 [=SUM(E62:F62)] | H62: 4097.41939436 [=B62*$B$30] | I62: 70.44134859000042 [=H62-G62] | J62: 3064.1986636650045 [=J61+I62] | K62: 1305 [=MAX(0,K61-C61)+B62*($B$6-1)] | L62: 3064.198663665 [=K62*$B$27] | M62: 87760.042 [=IF(C62>0,($B$6-1)*E62,0)] | N62: 90824.240663665 [=SUM(L62:M62)] | O62: 87760.04199999999 [=MAX(0,N62-J62)]
+A63: Mes 19 | B63: 5 [=$B$11] | C63: 95 [=C62+B63] | D63: 0.475 [=C63/($B$10*ROUNDUP(C63/$B$10,0))] | E63: 3815.654 [=ROUNDUP(C63/$B$10,0)*$B$9] | F63: 223.064270535 [=C63*$B$27] | G63: 4038.718270535 [=SUM(E63:F63)] | H63: 4097.41939436 [=B63*$B$30] | I63: 58.701123825000195 [=H63-G63] | J63: 3122.8997874900047 [=J62+I63] | K63: 1330 [=MAX(0,K62-C62)+B63*($B$6-1)] | L63: 3122.89978749 [=K63*$B$27] | M63: 87760.042 [=IF(C63>0,($B$6-1)*E63,0)] | N63: 90882.94178749 [=SUM(L63:M63)] | O63: 87760.04199999999 [=MAX(0,N63-J63)]
+A64: Mes 20 | B64: 5 [=$B$11] | C64: 100 [=C63+B64] | D64: 0.5 [=C64/($B$10*ROUNDUP(C64/$B$10,0))] | E64: 3815.654 [=ROUNDUP(C64/$B$10,0)*$B$9] | F64: 234.8044953 [=C64*$B$27] | G64: 4050.4584953 [=SUM(E64:F64)] | H64: 4097.41939436 [=B64*$B$30] | I64: 46.96089906000043 [=H64-G64] | J64: 3169.860686550005 [=J63+I64] | K64: 1350 [=MAX(0,K63-C63)+B64*($B$6-1)] | L64: 3169.86068655 [=K64*$B$27] | M64: 87760.042 [=IF(C64>0,($B$6-1)*E64,0)] | N64: 90929.90268655 [=SUM(L64:M64)] | O64: 87760.042 [=MAX(0,N64-J64)]
+A65: Mes 21 | B65: 5 [=$B$11] | C65: 105 [=C64+B65] | D65: 0.525 [=C65/($B$10*ROUNDUP(C65/$B$10,0))] | E65: 3815.654 [=ROUNDUP(C65/$B$10,0)*$B$9] | F65: 246.544720065 [=C65*$B$27] | G65: 4062.198720065 [=SUM(E65:F65)] | H65: 4097.41939436 [=B65*$B$30] | I65: 35.22067429500021 [=H65-G65] | J65: 3205.0813608450053 [=J64+I65] | K65: 1365 [=MAX(0,K64-C64)+B65*($B$6-1)] | L65: 3205.081360845 [=K65*$B$27] | M65: 87760.042 [=IF(C65>0,($B$6-1)*E65,0)] | N65: 90965.123360845 [=SUM(L65:M65)] | O65: 87760.04199999999 [=MAX(0,N65-J65)]
+A66: Mes 22 | B66: 5 [=$B$11] | C66: 110 [=C65+B66] | D66: 0.55 [=C66/($B$10*ROUNDUP(C66/$B$10,0))] | E66: 3815.654 [=ROUNDUP(C66/$B$10,0)*$B$9] | F66: 258.28494483000003 [=C66*$B$27] | G66: 4073.93894483 [=SUM(E66:F66)] | H66: 4097.41939436 [=B66*$B$30] | I66: 23.480449530000442 [=H66-G66] | J66: 3228.5618103750057 [=J65+I66] | K66: 1375 [=MAX(0,K65-C65)+B66*($B$6-1)] | L66: 3228.5618103750003 [=K66*$B$27] | M66: 87760.042 [=IF(C66>0,($B$6-1)*E66,0)] | N66: 90988.603810375 [=SUM(L66:M66)] | O66: 87760.042 [=MAX(0,N66-J66)]
+A67: Mes 23 | B67: 5 [=$B$11] | C67: 115 [=C66+B67] | D67: 0.575 [=C67/($B$10*ROUNDUP(C67/$B$10,0))] | E67: 3815.654 [=ROUNDUP(C67/$B$10,0)*$B$9] | F67: 270.025169595 [=C67*$B$27] | G67: 4085.679169595 [=SUM(E67:F67)] | H67: 4097.41939436 [=B67*$B$30] | I67: 11.740224765000221 [=H67-G67] | J67: 3240.302035140006 [=J66+I67] | K67: 1380 [=MAX(0,K66-C66)+B67*($B$6-1)] | L67: 3240.30203514 [=K67*$B$27] | M67: 87760.042 [=IF(C67>0,($B$6-1)*E67,0)] | N67: 91000.34403514 [=SUM(L67:M67)] | O67: 87760.042 [=MAX(0,N67-J67)]
+A68: Mes 24 | B68: 5 [=$B$11] | C68: 120 [=C67+B68] | D68: 0.6 [=C68/($B$10*ROUNDUP(C68/$B$10,0))] | E68: 3815.654 [=ROUNDUP(C68/$B$10,0)*$B$9] | F68: 281.76539436 [=C68*$B$27] | G68: 4097.41939436 [=SUM(E68:F68)] | H68: 4097.41939436 [=B68*$B$30] | I68: 0 [=H68-G68] | J68: 3240.302035140006 [=J67+I68] | K68: 1380 [=MAX(0,K67-C67)+B68*($B$6-1)] | L68: 3240.30203514 [=K68*$B$27] | M68: 87760.042 [=IF(C68>0,($B$6-1)*E68,0)] | N68: 91000.34403514 [=SUM(L68:M68)] | O68: 87760.042 [=MAX(0,N68-J68)]
+A70: Fuentes y alcance
+A71: Groq — modelos y precios: https://console.groq.com/docs/models (consultado el 24-sep-2026).
+A72: Groq — límites y control de gasto: https://console.groq.com/docs/rate-limits y https://console.groq.com/docs/spend-limits.
+A73: Groq — visión con Qwen: https://console.groq.com/docs/vision. Qwen 3.8 27B está en Preview; mantener un modelo alterno.
+A74: Banco de México — FIX 23-sep-2026: 17.5030 MXN/USD. https://www.banxico.org.mx/tipcamb/llenarTiposCambioAction.do
+A75: Los cálculos no descuentan prompt caching. Si ocurre, el gasto real de entrada de GPT-OSS puede ser menor.

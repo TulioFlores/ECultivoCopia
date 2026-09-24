@@ -4,16 +4,17 @@ import { Feather } from "@expo/vector-icons";
 import Alert from "@/components/ui/Alert";
 import { usePumpState } from "@/lib/usePumpState";
 import * as api from "@/lib/api";
+import AutomationControls from './AutomationControls';
 
 interface IrrigationPanelProps {
   dispositivoId: string;
 }
 
 const BOMBAS = [
-  { key: "B1", label: "Bomba 1" },
-  { key: "B2", label: "Bomba 2" },
-  { key: "B3", label: "Bomba 3" },
-  { key: "B4", label: "Bomba 4" },
+  { key: "B1", label: "B1 · Nitrógeno (N)" },
+  { key: "B2", label: "B2 · Fósforo (P)" },
+  { key: "B3", label: "B3 · Potasio (K)" },
+  { key: "B4", label: "B4 · pH" },
 ];
 
 export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps) {
@@ -87,6 +88,7 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
       ) : null}
 
       {/* Bomba principal de riego */}
+      <AutomationControls key={dispositivoId} dispositivoId={dispositivoId} />
       <Text className="text-sm font-semibold text-content-main mb-2">Bomba de riego</Text>
       <View className="flex-row gap-2 mb-4">
         <ToggleButton label={states.B_NORMAL === false ? "Encender" : "Apagar"}
@@ -96,10 +98,11 @@ export default function IrrigationPanel({ dispositivoId }: IrrigationPanelProps)
       </View>
 
       {/* Bombas peristálticas */}
+      <Text className="text-xs text-content-muted mb-3">Para la demostración usa solo agua en todos los depósitos. N, P y K identifican los canales; no son una recomendación de fertilización.</Text>
       <Text className="text-sm font-semibold text-content-main mb-2">Bombas de nutrientes</Text>
       <View className="gap-2.5">
         {BOMBAS.map((b) => (
-          <View key={b.key} className="flex-row items-center justify-between">
+            <View key={b.key} className="flex-row items-center justify-between">
             <View className="flex-1 mr-2"><Text className="text-content-main text-sm font-medium">{b.label}</Text><Text className="text-xs text-content-muted">Estado estimado: {states[b.key] === undefined ? "desconocido" : states[b.key] ? "encendida" : "apagada"}</Text><TextInput value={dosisNutrientes[b.key] ?? ""} onChangeText={t => setDosisNutrientes(prev => ({ ...prev, [b.key]: t.replace(/[^0-9]/g, "").slice(0, 4) }))} placeholder="ml" placeholderTextColor="#9CA3AF" keyboardType="number-pad" className="mt-1 bg-white border border-outline-strong rounded-lg px-2 py-1.5 text-xs text-content-main" /></View>
             <View className="flex-row gap-2">
               <ToggleButton label={states[b.key] === false ? "Encender" : "Apagar"} active={states[b.key] !== false} loading={!!loadingAccion || dosificando || (states[b.key] === false && (!available || dosing[b.key]))} onPress={() => send(`${b.key}_${states[b.key] === false ? 'ON' : 'OFF'}`)} small />
