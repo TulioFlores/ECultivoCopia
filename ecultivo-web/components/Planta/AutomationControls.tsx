@@ -14,7 +14,12 @@ export default function AutomationControls({ dispositivoId, refreshKey = 0 }: { 
       method: body ? 'POST' : 'GET', cache: 'no-store', credentials: 'include',
       ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
     });
-    const json = await res.json(); if (!res.ok) throw new Error(json.mensaje || 'Error de conexión'); return json;
+    const text = await res.text();
+    let json: { datos: Config; mensaje?: string } | null = null;
+    try { json = text ? (JSON.parse(text) as { datos: Config; mensaje?: string }) : null; } catch { json = null; }
+    if (!res.ok) throw new Error(json?.mensaje || `Error de conexión (${res.status})`);
+    if (!json) throw new Error('Respuesta inválida del servidor');
+    return json;
   }
   useEffect(() => {
     mounted.current = true;
@@ -33,7 +38,7 @@ export default function AutomationControls({ dispositivoId, refreshKey = 0 }: { 
   async function toggle(key: keyof Config) {
     if (!config || pending.current) return;
     pending.current = true; version.current++; setBusy(true); setMessage('');
-    try { const data = await request({ [key]: !config[key] }); if (mounted.current) { setConfig(data.datos); setMessage(data.mensaje); } }
+    try { const data = await request({ [key]: !config[key] }); if (mounted.current) { setConfig(data.datos); setMessage(data.mensaje ?? 'Configuración aplicada'); } }
     catch (e) { if (mounted.current) { setConfig(null); setMessage(e instanceof Error ? e.message : 'Error de conexión'); } }
     finally { pending.current = false; if (mounted.current) setBusy(false); }
   }
