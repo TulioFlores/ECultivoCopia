@@ -49,7 +49,8 @@ function interval(mac: string, value?: number): Promise<number> {
 
 // Caller holds the in-process lock. This demo requires ONE backend process.
 export async function configurarDemo(mac: string, config: Record<string, number>) {
-  if (!config.demo_activa) { await stopDemo(mac); return; }
+  // Detener la demo no debe borrar la configuración de automatización ML.
+  if (!config.demo_activa) { await stopDemo(mac, false); return; }
   if (process.env.DEMO_ENABLED !== 'true') throw new Error('Demostración deshabilitada. Configura DEMO_ENABLED=true en el backend para usarla.');
   if (!ready || !mqtt.connected) throw new Error('MQTT recuperándose; vuelve a intentar');
   const existing = sessions.get(mac);
@@ -67,9 +68,9 @@ export async function configurarDemo(mac: string, config: Record<string, number>
   state.counts = [0,0,0,0]; state.demand = [false,false,false,false];
   sessions.set(mac, state);
 }
-async function stopDemo(mac: string) {
+async function stopDemo(mac: string, deshabilitarAutomatizacion = true) {
   sessions.delete(mac);
-  disableAutomation(mac);
+  if (deshabilitarAutomatizacion) disableAutomation(mac);
   await off(mac);
   const previous = previousIntervals.get(mac);
   if (previous != null) {
