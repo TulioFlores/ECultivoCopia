@@ -7,12 +7,19 @@ import { authMiddleware } from '../middlewares/auth.middleware.js';
 import { validateUuidParam } from '../middlewares/inputSecurity.middleware.js';
 const router = Router();
 router.use('/:id/automatizacion', authMiddleware, validateUuidParam('id'));
+function datosAutomatizacion(mac: string) {
+  const config = getAutomation(mac);
+  return {
+    ...config,
+    ml_activo: config.riego_automatico && !config.modo_demostracion,
+  };
+}
 router.all('/:id/automatizacion', async (req, res) => {
   if (!['GET','POST'].includes(req.method)) { res.sendStatus(405); return; }
   const { rows } = await db.query('SELECT mac_address FROM dispositivos WHERE id=$1 AND usuario_id=$2 AND estado_activo=TRUE', [req.params.id, (req as any).user.id]);
   const mac = rows[0]?.mac_address;
   if (!mac) { res.status(404).json({ mensaje: 'Planta no encontrada' }); return; }
-  if (req.method === 'GET') { res.json({ datos: getAutomation(mac) }); return; }
+  if (req.method === 'GET') { res.json({ datos: datosAutomatizacion(mac) }); return; }
   const keys = Object.keys(req.body ?? {});
   const key = keys[0] as 'riego_automatico' | 'fertilizacion_automatica';
   const stop = keys.length === 1 && req.body.detener_todas === true;
@@ -33,7 +40,7 @@ router.all('/:id/automatizacion', async (req, res) => {
         if (results.some(r => r.status === 'rejected')) throw new Error('No se enviaron todos los apagados');
         await configurarDemo(mac, { demo_activa: config.modo_demostracion ? 1 : 0,
           demo_riego: config.riego_automatico ? 1 : 0, demo_npk: config.fertilizacion_automatica ? 1 : 0 });
-        res.json({ datos: getAutomation(mac), mensaje: 'Configuración aplicada. Demostración solo con agua; límites de seguridad activos.' });
+        res.json({ datos: datosAutomatizacion(mac), mensaje: 'Automatización ML actualizada.' });
       } catch (error) {
         disableAutomation(mac);
         await configurarDemo(mac, { demo_activa: 0 }).catch(() => {});
