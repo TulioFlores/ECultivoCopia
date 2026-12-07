@@ -36,7 +36,9 @@ router.all('/:id/automatizacion', async (req, res) => {
       config.modo_demostracion = false;
       setAutomation(mac, config);
       try {
-        const results = await Promise.allSettled(['B_NORMAL','B1','B2','B3','B4'].map(bomba => controlBombas.ejecutar({ mac, bomba, accion: 'OFF', origen: 'manual' })));
+        // AUTO limpia cualquier pausa manual anterior sin volver a registrar
+        // la salida como control manual. También deja todas las bombas apagadas.
+        const results = await Promise.allSettled(['B_NORMAL','B1','B2','B3','B4'].map(bomba => controlBombas.ejecutar({ mac, bomba, accion: 'AUTO', origen: 'manual' })));
         if (results.some(r => r.status === 'rejected')) throw new Error('No se enviaron todos los apagados');
         await configurarDemo(mac, { demo_activa: config.modo_demostracion ? 1 : 0,
           demo_riego: config.riego_automatico ? 1 : 0, demo_npk: config.fertilizacion_automatica ? 1 : 0 });

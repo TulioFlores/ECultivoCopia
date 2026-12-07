@@ -38,6 +38,7 @@ export class ControlBombas {
       if (o.origen !== 'manual' || this.dosificador.ocupada(topic, o.bomba)) throw new Error('No se puede reanudar durante una dosis');
       await this.dosificador.detener(topic, o.bomba);
       this.manual.delete(key);
+      await this.publicar(topic, `${o.bomba}_OFF`);
       return;
     }
     if (o.origen === 'ia' && this.manual.has(key)) throw new Error('Automatizacion pausada por control manual');
