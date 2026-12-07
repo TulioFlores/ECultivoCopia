@@ -31,6 +31,39 @@ export interface SensorChartCardProps {
   comparacion?: { actual: any[]; anterior: any[] } | null;
 }
 
+type SensorStatus = { label: string; color: string; bg: string };
+
+function estadoSegunValor(sensorCode: string, value: number | null, fallback: SensorStatus): SensorStatus {
+  if (value == null || !Number.isFinite(value)) {
+    return { label: 'Sin datos', color: 'text-zinc-500', bg: 'bg-zinc-400' };
+  }
+
+  if (sensorCode === 'HUM_TIERRA' || sensorCode === 'HUM_AIRE') {
+    if (value <= 0) return { label: 'Sin humedad', color: 'text-red-600', bg: 'bg-red-500' };
+    if (value < 30) return { label: 'Humedad baja', color: 'text-red-600', bg: 'bg-red-500' };
+    if (value > 85) return { label: 'Humedad alta', color: 'text-amber-600', bg: 'bg-amber-500' };
+    return { label: 'Óptimo', color: 'text-green-700', bg: 'bg-green-600' };
+  }
+
+  if (sensorCode === 'LUZ' && value <= 0) {
+    return { label: 'Sin luz', color: 'text-zinc-600', bg: 'bg-zinc-500' };
+  }
+
+  if (sensorCode === 'PH' && value <= 0) {
+    return { label: 'Sin datos', color: 'text-zinc-500', bg: 'bg-zinc-400' };
+  }
+
+  if (['TEMP_AIRE', 'TEMP_TIERRA'].includes(sensorCode) && value === 0) {
+    return { label: 'Temperatura baja', color: 'text-blue-600', bg: 'bg-blue-500' };
+  }
+
+  if (['NITROGENO', 'FOSFORO', 'POTASIO', 'CONDUCTIVIDAD', 'SALINIDAD'].includes(sensorCode) && value === 0) {
+    return { label: 'Sin lectura', color: 'text-zinc-500', bg: 'bg-zinc-400' };
+  }
+
+  return fallback;
+}
+
 export const SensorChartCard = ({
   dispositivoId,
   sensorCode,
@@ -58,7 +91,7 @@ export const SensorChartCard = ({
   const esControlado = datos !== undefined;
 
   const [chartData, setChartData] = useState<{ value: number; label: string }[]>(esControlado ? (datos ?? []) : []);
-  const [currentValue, setCurrentValue] = useState<string>("0");
+  const [currentValue, setCurrentValue] = useState<string>("—");
   const [isLoading, setIsLoading] = useState(!esControlado);
 
   useEffect(() => {
@@ -66,9 +99,9 @@ export const SensorChartCard = ({
       setChartData(datos ?? []);
       if (datos && datos.length > 0) {
         const ultimo = datos[datos.length - 1].value;
-        setCurrentValue(ultimo != null ? ultimo.toString() : "0");
+        setCurrentValue(ultimo != null && Number.isFinite(ultimo) ? ultimo.toString() : "—");
       } else {
-        setCurrentValue("0");
+        setCurrentValue("—");
       }
       return;
     }
@@ -85,7 +118,7 @@ export const SensorChartCard = ({
           setChartData(json.datos);
           if (json.datos.length > 0) {
             const lastValue = json.datos[json.datos.length - 1].value;
-            setCurrentValue(lastValue != null ? lastValue.toString() : "0");
+            setCurrentValue(lastValue != null && Number.isFinite(lastValue) ? lastValue.toString() : "—");
           }
         }
       } catch (error: any) {
@@ -145,6 +178,13 @@ export const SensorChartCard = ({
     );
   }
 
+  const ultimoDato = chartData[chartData.length - 1]?.value;
+  const estado = estadoSegunValor(sensorCode, ultimoDato ?? null, {
+    label: statusLabel,
+    color: statusColor,
+    bg: statusBg,
+  });
+
   return (
     <div className="bg-surface rounded-3xl p-5 shadow-sm border border-outline-subtle overflow-hidden w-full transition-colors">
       <div className="flex items-center justify-between mb-4">
@@ -155,8 +195,8 @@ export const SensorChartCard = ({
           <div>
             <h3 className="text-content-muted font-medium text-sm">{label}</h3>
             <div className="flex items-center mt-0.5">
-              <div className={`w-2 h-2 rounded-full ${statusBg} mr-1.5`} />
-              <span className={`${statusColor} font-medium text-xs`}>{statusLabel}</span>
+              <div className={`w-2 h-2 rounded-full ${estado.bg} mr-1.5`} />
+              <span className={`${estado.color} font-medium text-xs`}>{estado.label}</span>
             </div>
           </div>
         </div>
