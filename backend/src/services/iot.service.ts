@@ -174,10 +174,14 @@ async function procesarConIA(
             });
         }
 
-        if (confianza > 0.70 && ['ACTIVAR_RIEGO', 'DETENER_RIEGO'].includes(accion_sugerida)) {
+        // El riego ML debe poder probarse aunque el clasificador tenga baja
+        // confianza. La activación sigue pasando por ControlBombas, que valida
+        // que la automatización de riego esté habilitada para la planta.
+        if (['ACTIVAR_RIEGO', 'DETENER_RIEGO'].includes(accion_sugerida)) {
             try {
+                console.log(`Orden ML de riego: ${mac_oficial} → ${accion_sugerida} (confianza ${confianza})`);
                 await controlBombas.ejecutar({ mac: mac_oficial, bomba: 'B_NORMAL', accion: accion_sugerida === 'ACTIVAR_RIEGO' ? 'ON' : 'OFF', origen: 'ia' });
-            } catch (error) { console.log('Orden IA no aplicada:', error instanceof Error ? error.message : error); }
+            } catch (error) { console.log(`Orden ML no aplicada para ${mac_oficial}:`, error instanceof Error ? error.message : error); }
         }
 
         io.to(dispositivo_id).emit('status-update', {

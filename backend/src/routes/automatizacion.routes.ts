@@ -24,7 +24,9 @@ router.all('/:id/automatizacion', async (req, res) => {
       const config = getAutomation(mac);
       if (stop) config.riego_automatico = config.fertilizacion_automatica = false;
       else config[key] = req.body[key];
-      config.modo_demostracion = config.riego_automatico || config.fertilizacion_automatica;
+      // La automatización ML no es el modo demostración. Si se mezclan,
+      // ControlBombas rechaza las órdenes de IA aunque el modelo decida regar.
+      config.modo_demostracion = false;
       setAutomation(mac, config);
       try {
         const results = await Promise.allSettled(['B_NORMAL','B1','B2','B3','B4'].map(bomba => controlBombas.ejecutar({ mac, bomba, accion: 'OFF', origen: 'manual' })));

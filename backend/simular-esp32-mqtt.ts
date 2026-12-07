@@ -138,6 +138,11 @@ const mqttHost = getArg('host', process.env.MQTT_HOST || 'localhost')!;
 const mqttPort = Number(getArg('port', process.env.MQTT_PORT || '1883'));
 let intervaloMs = clampInterval(parseInterval(getArg('interval', process.env.SIM_ESP32_INTERVAL)));
 let escenarioIndex = 0;
+const escenarioFijo = getArg('escenario', process.env.SIM_ESP32_ESCENARIO);
+const escenarioFijoIndex = escenarioFijo ? escenarios.findIndex((e) => e.nombre === escenarioFijo) : -1;
+if (escenarioFijo && escenarioFijoIndex < 0) {
+  console.warn(`Escenario "${escenarioFijo}" no existe. Disponibles: ${escenarios.map((e) => e.nombre).join(', ')}`);
+}
 let timer: NodeJS.Timeout | null = null;
 
 const client = mqtt.connect(`mqtt://${mqttHost}:${mqttPort}`, {
@@ -145,8 +150,8 @@ const client = mqtt.connect(`mqtt://${mqttHost}:${mqttPort}`, {
 });
 
 const buildPayload = () => {
-  const escenario = escenarios[escenarioIndex];
-  escenarioIndex = (escenarioIndex + 1) % escenarios.length;
+  const escenario = escenarioFijoIndex >= 0 ? escenarios[escenarioFijoIndex]! : escenarios[escenarioIndex]!;
+  if (escenarioFijoIndex < 0) escenarioIndex = (escenarioIndex + 1) % escenarios.length;
 
   return {
     mac_address: macAddress,
