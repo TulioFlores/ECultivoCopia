@@ -46,7 +46,10 @@ export const obtenerUltimasLecturas = async (req: Request, res: Response) => {
       success: true,
       mensaje: 'Últimas lecturas recuperadas con éxito',
       datos: datosMapeados,
-      mac_address: perfil.mac_address
+      mac_address: perfil.mac_address,
+      // La UI usa la fecha real de la última medición para mostrar el estado
+      // de conexión, no la hora en que se abrió la página.
+      ultima_conexion: perfil.tiempo
     });
 
 

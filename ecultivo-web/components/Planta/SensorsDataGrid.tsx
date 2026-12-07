@@ -70,7 +70,7 @@ export const SensorReadingsGrid = ({ dispositivoId }: SensorReadingsGridProps) =
 
         if (json.datos) setReadings(json.datos);
         if (json.mac_address) setMacAddress(json.mac_address);
-        setLastUpdate(new Date());
+        setLastUpdate(json.ultima_conexion ? new Date(json.ultima_conexion) : null);
       } catch (error: any) {
         console.error("Error cargando sensores:", error.message);
       } finally {
@@ -132,7 +132,7 @@ export const SensorReadingsGrid = ({ dispositivoId }: SensorReadingsGridProps) =
     return () => clearInterval(timer);
   }, []);
 
-  const isOnline = lastUpdate && (Date.now() - lastUpdate.getTime() < 1200000); // 20 minutos
+  const isOnline = Boolean(lastUpdate && (now - lastUpdate.getTime() < 1200000)); // 20 minutos
 
   if (isLoading) {
     return (
@@ -157,16 +157,13 @@ export const SensorReadingsGrid = ({ dispositivoId }: SensorReadingsGridProps) =
       <div className="flex justify-between items-center mb-5">
         <div className="flex items-center">
           <h3 className="text-lg font-bold text-content-main">Lecturas Actuales</h3>
-          {/* Badge de Tiempo Real dinámico */}
-          {isOnline ? (
-            <span className="ml-3 px-2 py-0.5 rounded-full bg-success-subtle text-success-main text-[10px] font-bold uppercase tracking-wider animate-pulse">
-              En Vivo
+          {/* Mismo indicador de conexión que las tarjetas del dashboard */}
+          <div className="ml-3 flex items-center gap-1.5 px-2 py-1 rounded-full bg-surface border border-outline-subtle shadow-sm">
+            <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-green-500 animate-pulse' : 'bg-gray-400'}`} />
+            <span className="text-[10px] font-bold text-content-muted uppercase tracking-wider">
+              {isOnline ? 'En Línea' : 'Desconectado'}
             </span>
-          ) : (
-            <span className="ml-3 px-2 py-0.5 rounded-full bg-outline-subtle text-content-muted text-[10px] font-bold uppercase tracking-wider">
-              Desconectado
-            </span>
-          )}
+          </div>
         </div>
         <Link
           href={`/planta/${dispositivoId}/analytics`}
